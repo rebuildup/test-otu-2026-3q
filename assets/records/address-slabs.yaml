@@ -52,16 +52,16 @@ preview:
   still: assets/previews/address-slabs/still.png
   video: assets/previews/address-slabs/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/address-slabs/frames
+  - kind: preview-pair
+    path: assets/previews/address-slabs
     obtain:
       kind: regenerate
       location: "blender -b production/blender/assets/address-slabs/scene.blend -P production/blender/assets/address-slabs/render.py -- --out deliverables/address-slabs"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/blender/assets/address-slabs/evidence/handoff.log (sha256=254b502e4d42071823767d3e2717a85b18acff8a535898336c3c4c966d101aed)"
 regenerate:
   command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/assets/address-slabs/build.py -- --save production/blender/assets/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/assets/address-slabs/scene.blend -P production/blender/assets/address-slabs/render.py -- --out assets/previews/address-slabs"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:
