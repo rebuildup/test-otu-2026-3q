@@ -1,0 +1,27 @@
+# Dependencies (none at runtime; kept for safety)
+node_modules/
+
+# Local Git LFS storage (not committed)
+lfs/
+
+# Local deliverables workspace (Git-excluded). Acquisition paths are recorded
+# in asset records per docs/policies/handoff.md, not by committing artifacts.
+deliverables/
+
+# Per-lane isolated working directories (docs/policies/repo-policy.md).
+# Each concurrent agent works in its own worktree/clone; see repo-policy.md.
+.worktrees/
+
+# Local tool state (Mace authority database); not project content.
+.mace/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Build / render caches
+.cache/
+tmp/
+*.blend1

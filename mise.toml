@@ -1,0 +1,15 @@
+# mise tasks. Toolchain: bun (scripts), git, git-lfs, gh.
+# Per-asset render/regenerate commands are added when the asset is created;
+# records reference them via `regenerate.command`.
+
+[tasks.validate]
+run = "bun run validate"
+
+[tasks.coverage]
+run = "bun run coverage"
+
+[tasks.test]
+run = "bun run test"
+
+[tasks."check:skills"]
+run = "bun run check:skills"

@@ -1,0 +1,166 @@
+#!/usr/bin/env bun
+// Preview capture for Web assets.
+//
+// Produces the two preview kinds the asset registry expects:
+//   - a still  (PNG)  for form / composition / design evaluation
+//   - a video  (MP4)  for motion evaluation
+//
+// Both are produced from the same source, so the still is guaranteed to be a
+// frame of the video. No npm dependency: it drives the Chrome that is already
+// installed and shells out to ffmpeg.
+//
+// Usage:
+//   bun run production/web/tools/capture.ts --url <url> --out <dir> \
+//     [--frames 24] [--fps 24] [--size 1920x1080] [--step 100] [--still-out <png>]
+//
+//   --frames  number of frames to capture (default 24)
+//   --fps     playback frame rate of the produced MP4 (default 24)
+//   --size    viewport WxH (default 1920x1080)
+//   --step    virtual-time milliseconds advanced per frame (default 100)
+//   --url     page to capture; a local path is accepted and resolved to file://
+//   --out     directory for the frames and the MP4 (created if absent)
+//
+// Determinism: Chrome's --virtual-time-budget advances the page's clock
+// without waiting in real time, so the same --url/--step/--frames always
+// yields the same frames. That is what makes the preview reproducible.
+
+import { mkdirSync, existsSync, copyFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+
+interface Options {
+  url: string;
+  out: string;
+  frames: number;
+  fps: number;
+  size: string;
+  step: number;
+  stillOut: string | null;
+}
+
+function parseArgs(argv: string[]): Options {
+  const raw = new Map<string, string>();
+  for (let i = 0; i < argv.length; i += 1) {
+    const token = argv[i];
+    if (!token.startsWith("--")) continue;
+    const key = token.slice(2);
+    const next = argv[i + 1];
+    if (next === undefined || next.startsWith("--")) raw.set(key, "true");
+    else {
+      raw.set(key, next);
+      i += 1;
+    }
+  }
+  const url = raw.get("url");
+  if (!url) {
+    throw new Error("--url is required");
+  }
+  const out = raw.get("out");
+  if (!out) {
+    throw new Error("--out is required");
+  }
+  return {
+    url,
+    out,
+    frames: Number(raw.get("frames") ?? 24),
+    fps: Number(raw.get("fps") ?? 24),
+    size: raw.get("size") ?? "1920x1080",
+    step: Number(raw.get("step") ?? 100),
+    stillOut: raw.get("still-out") ?? null,
+  };
+}
+
+function chromeBinary(): string {
+  const candidates = [
+    "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  ];
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate;
+  }
+  throw new Error("Chrome not found in the known install locations");
+}
+
+function ffmpegBinary(): string {
+  const probe = spawnSync("ffmpeg", ["-version"], { encoding: "utf8" });
+  if (probe.status === 0) return "ffmpeg";
+  throw new Error("ffmpeg not found on PATH");
+}
+
+function normalizeUrl(url: string): string {
+  if (/^[a-z]+:\/\//i.test(url)) return url;
+  return `file:///${resolve(url).replace(/\\/g, "/")}`;
+}
+
+function main(): void {
+  const options = parseArgs(process.argv.slice(2));
+  const outDir = resolve(options.out);
+  mkdirSync(outDir, { recursive: true });
+
+  const chrome = chromeBinary();
+  const ffmpeg = ffmpegBinary();
+  const target = normalizeUrl(options.url);
+  const framesDir = join(outDir, "frames");
+  mkdirSync(framesDir, { recursive: true });
+
+  for (let index = 0; index < options.frames; index += 1) {
+    const file = join(framesDir, `frame_${String(index).padStart(3, "0")}.png`);
+    // Chrome must be given a forward-slash path; a backslash path makes it
+    // write nowhere (and hang on a zero budget).
+    const screenshotArg = file.replace(/\\/g, "/");
+    const budget = Math.max(1, index * options.step);
+    const result = spawnSync(
+      chrome,
+      [
+        "--headless",
+        "--disable-gpu",
+        "--hide-scrollbars",
+        "--force-device-scale-factor=1",
+        // Chrome expects WIDTH,HEIGHT with a comma; the CLI accepts WxH.
+        `--window-size=${options.size.replace(/x/i, ",")}`,
+        `--virtual-time-budget=${budget}`,
+        `--screenshot=${screenshotArg}`,
+        target,
+      ],
+      { encoding: "utf8", timeout: 120_000 },
+    );
+    // Chrome writes benign notices (e.g. the TFLite delegate line) to stderr and
+    // may exit non-zero while still having written the image. The image is the
+    // artefact that matters, so its presence is the pass condition.
+    if (!existsSync(file)) {
+      throw new Error(
+        `frame ${index} failed: ${result.stderr ?? result.stdout ?? "unknown error"}`,
+      );
+    }
+    process.stdout.write(`captured ${file}\n`);
+  }
+
+  const video = join(outDir, "preview.mp4");
+  const encode = spawnSync(
+    ffmpeg,
+    [
+      "-y",
+      "-framerate",
+      String(options.fps),
+      "-i",
+      join(framesDir, "frame_%03d.png"),
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      video,
+    ],
+    { encoding: "utf8", timeout: 300_000 },
+  );
+  if (encode.status !== 0) {
+    throw new Error(`ffmpeg failed: ${encode.stderr ?? "unknown error"}`);
+  }
+  process.stdout.write(`video ${video}\n`);
+
+  const still = options.stillOut ?? join(outDir, "preview.png");
+  copyFileSync(join(framesDir, "frame_000.png"), still);
+  process.stdout.write(`still ${still}\n`);
+}
+
+main();

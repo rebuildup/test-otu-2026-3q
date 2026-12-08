@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "release-*"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Validate changed scope (normal PR)
+        if: github.event_name == 'pull_request'
+        run: bun run scripts/validate.ts --changed "origin/${{ github.base_ref }}"
+      - name: Validate full repository (release)
+        if: github.event_name != 'pull_request'
+        run: bun run validate
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun test
+
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun run check:skills
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Aggregate coverage
+        run: |
+          bun run coverage | tee -a "$GITHUB_STEP_SUMMARY"
+          bun run coverage --json > coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.json
+      # Normal PRs never fail on shortfall / unevaluated / stale.
+      # This job fails only when exploration completion is declared.
+
+  coverage-gate:
+    runs-on: ubuntu-latest
+    # Only runs when exploration completion is declared: the PR/Issue carries
+    # the `exploration-complete` label, or the release branch is explicitly
+    # named `release-exploration-*`. A foundation release (release-<version>)
+    # does not trigger this gate.
+    if: >-
+      startsWith(github.ref_name, 'release-exploration-') ||
+      (github.event_name == 'pull_request' &&
+       contains(github.event.pull_request.labels.*.name, 'exploration-complete'))
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Require 11 glyphs x >=3 valid expression_established
+        run: bun run coverage --gate

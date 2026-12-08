@@ -1,0 +1,302 @@
+import { describe, expect, test } from "bun:test";
+import { validateRepo } from "../scripts/lib/check";
+import {
+  attachEvaluation,
+  buildEvaluation,
+  codes,
+  errorCodes,
+  materialRec,
+  makeTestRepo,
+  proposalRec,
+  recSha,
+  STILL,
+  worldRec,
+} from "./helpers";
+
+function validMaterialRepo() {
+  const repo = makeTestRepo({ records: { mat: materialRec("mat") } });
+  attachEvaluation(repo, buildEvaluation(repo, "mat", "material"));
+  return repo;
+}
+
+function validProposalRepo() {
+  const repo = makeTestRepo({
+    records: { mat: materialRec("mat") },
+    proposals: { "proposal-期-a": proposalRec("proposal-期-a", "期", ["mat"]) },
+  });
+  attachEvaluation(repo, buildEvaluation(repo, "mat", "material"));
+  attachEvaluation(repo, buildEvaluation(repo, "proposal-期-a", "glyph-proposal"));
+  return repo;
+}
+
+describe("baseline validity", () => {
+  test("a complete material fixture has no errors", () => {
+    expect(errorCodes(validateRepo(validMaterialRepo()))).toEqual([]);
+  });
+
+  test("a complete proposal fixture has no errors", () => {
+    expect(errorCodes(validateRepo(validProposalRepo()))).toEqual([]);
+  });
+
+  test("a complete world fixture has no errors", () => {
+    const repo = makeTestRepo({
+      records: { mat: materialRec("mat") },
+      worlds: { "world-a": worldRec("world-a", ["mat"]) },
+    });
+    attachEvaluation(repo, buildEvaluation(repo, "mat", "material"));
+    attachEvaluation(repo, buildEvaluation(repo, "world-a", "world-layer"));
+    expect(errorCodes(validateRepo(repo))).toEqual([]);
+  });
+});
+
+describe("C1 required keys and closed sets", () => {
+  test("missing required key", () => {
+    const repo = validMaterialRepo();
+    delete repo.records.mat.name;
+    expect(errorCodes(validateRepo(repo))).toContain("C1");
+  });
+
+  test("invalid status", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.status = "approved";
+    expect(errorCodes(validateRepo(repo))).toContain("C1");
+  });
+
+  test("target_glyph outside the 11 glyphs", () => {
+    const repo = validProposalRepo();
+    repo.proposals["proposal-期-a"].target_glyph = "字";
+    expect(errorCodes(validateRepo(repo))).toContain("C1");
+  });
+});
+
+describe("C2 unknown keys", () => {
+  test("priority field is rejected", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.priority = "high";
+    expect(errorCodes(validateRepo(repo))).toContain("C2");
+  });
+
+  test("adoption rank is rejected on a proposal", () => {
+    const repo = validProposalRepo();
+    repo.proposals["proposal-期-a"].rank = 1;
+    expect(errorCodes(validateRepo(repo))).toContain("C2");
+  });
+});
+
+describe("C3 identity and location", () => {
+  test("id format", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.id = "Bad ID!";
+    expect(errorCodes(validateRepo(repo))).toContain("C3");
+  });
+
+  test("filename must match id", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.id = "other";
+    expect(errorCodes(validateRepo(repo))).toContain("C3");
+  });
+});
+
+describe("C4 referenced files exist", () => {
+  test("missing preview file", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.preview.still = "assets/previews/mat/missing.png";
+    expect(errorCodes(validateRepo(repo))).toContain("C4");
+  });
+
+  test("missing source file", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.sources[0].path = "production/blender/assets/mat/missing.blend";
+    expect(errorCodes(validateRepo(repo))).toContain("C4");
+  });
+
+  test("preview over 2MB", () => {
+    const bigPath = "assets/previews/mat/big.png";
+    const repo = makeTestRepo({
+      records: { mat: materialRec("mat", { preview: { still: bigPath, video: undefined } }) },
+      files: { [bigPath]: "x".repeat(2 * 1024 * 1024 + 1) },
+    });
+    attachEvaluation(repo, buildEvaluation(repo, "mat", "material"));
+    expect(errorCodes(validateRepo(repo))).toContain("C4");
+  });
+});
+
+describe("C5 成立 needs observation, method and evidence", () => {
+  test("missing observation", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.form.observation = "";
+    expect(errorCodes(validateRepo(repo))).toContain("C5");
+  });
+
+  test("evidence sha mismatch", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.form.evidence[0].sha256 = "0".repeat(64);
+    expect(errorCodes(validateRepo(repo))).toContain("C5");
+  });
+
+  test("成立 without evidence", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.form.evidence = [];
+    expect(errorCodes(validateRepo(repo))).toContain("C5");
+  });
+});
+
+describe("C6 method must match axis kind", () => {
+  test("motion judged from a still", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.motion.method = "still";
+    repo.evaluations.mat.axes.motion.evidence = repo.evaluations.mat.axes.form.evidence;
+    expect(errorCodes(validateRepo(repo))).toContain("C6");
+  });
+
+  test("invalid method value", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.form.method = "guess";
+    expect(errorCodes(validateRepo(repo))).toContain("C6");
+  });
+});
+
+describe("C7 self-evaluation", () => {
+  test("evaluator == produced_by is a warning and is excluded from counts", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.evaluator = repo.evaluations.mat.produced_by;
+    const issues = validateRepo(repo);
+    expect(issues.some((i) => i.code === "C7" && i.severity === "warning")).toBe(true);
+  });
+});
+
+describe("C8/C9 proposal distinctness structure", () => {
+  test("same material set is rejected", () => {
+    const repo = makeTestRepo({
+      records: { mat: materialRec("mat") },
+      proposals: {
+        "proposal-期-a": proposalRec("proposal-期-a", "期", ["mat"], { approach_key: "a" }),
+        "proposal-期-b": proposalRec("proposal-期-b", "期", ["mat"], { approach_key: "b" }),
+      },
+    });
+    expect(errorCodes(validateRepo(repo))).toContain("C8");
+  });
+
+  test("duplicate approach_key among prototyped proposals is rejected", () => {
+    const repo = makeTestRepo({
+      records: { mat: materialRec("mat"), mat2: materialRec("mat2") },
+      proposals: {
+        "proposal-期-a": proposalRec("proposal-期-a", "期", ["mat"], { approach_key: "same" }),
+        "proposal-期-b": proposalRec("proposal-期-b", "期", ["mat2"], { approach_key: "same" }),
+      },
+    });
+    expect(errorCodes(validateRepo(repo))).toContain("C9");
+  });
+});
+
+describe("C10 references resolve", () => {
+  test("unknown constituent material", () => {
+    const repo = makeTestRepo({
+      records: { mat: materialRec("mat") },
+      proposals: { "proposal-期-a": proposalRec("proposal-期-a", "期", ["mat", "ghost"]) },
+    });
+    expect(errorCodes(validateRepo(repo))).toContain("C10");
+  });
+});
+
+describe("C11 LFS declaration", () => {
+  test(".blend source without LFS declaration", () => {
+    const repo = makeTestRepo({ records: { mat: materialRec("mat") } });
+    repo.gitattributes = "*.md text eol=lf";
+    expect(errorCodes(validateRepo(repo))).toContain("C11");
+  });
+});
+
+describe("C12 subject integrity", () => {
+  test("added source reference makes the old evaluation stale", () => {
+    const extra = "production/blender/assets/mat/extra.blend";
+    const repo = makeTestRepo({
+      records: { mat: materialRec("mat") },
+      files: { [extra]: "extra-source" },
+    });
+    attachEvaluation(repo, buildEvaluation(repo, "mat", "material"));
+    repo.records.mat.sources.push({ env: "blender", path: extra });
+    const issues = validateRepo(repo);
+    expect(codes(issues)).toContain("C12");
+    // Staleness is excluded from counts; it must not block a normal PR.
+    expect(issues.filter((i) => i.code === "C12").every((i) => i.severity === "warning")).toBe(true);
+    expect(errorCodes(issues)).toEqual([]);
+  });
+
+  test("spec sha mismatch", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.subject.spec[0].sha256 = "0".repeat(64);
+    expect(codes(validateRepo(repo))).toContain("C12");
+  });
+
+  test("materials sha mismatch on a proposal", () => {
+    const repo = validProposalRepo();
+    repo.evaluations["proposal-期-a"].subject.materials[0].sha256 = "0".repeat(64);
+    expect(codes(validateRepo(repo))).toContain("C12");
+  });
+});
+
+describe("C13 distinctness comparison set", () => {
+  test("adding a same-glyph proposal stales the old distinctness subject", () => {
+    const repo = validProposalRepo();
+    repo.proposals["proposal-期-b"] = proposalRec("proposal-期-b", "期", ["mat"], {
+      approach_key: "b",
+    });
+    repo.proposalPaths["proposal-期-b"] = "assets/proposals/proposal-期-b.yaml";
+    expect(codes(validateRepo(repo))).toContain("C13");
+  });
+});
+
+describe("C14 該当なし", () => {
+  test("core axis cannot be 該当なし", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.independence = { verdict: "該当なし", method: "still", reason: "maybe" };
+    expect(errorCodes(validateRepo(repo))).toContain("C14");
+  });
+
+  test("該当なし requires a reason", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.motion = { verdict: "該当なし", method: "still" };
+    expect(errorCodes(validateRepo(repo))).toContain("C14");
+  });
+
+  test("motion 該当なし with reason is accepted", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.axes.motion = { verdict: "該当なし", method: "still", reason: "static piece" };
+    expect(errorCodes(validateRepo(repo))).toEqual([]);
+  });
+});
+
+describe("C15 handoff verified claims", () => {
+  test("verified without an actually obtained deliverable", () => {
+    const repo = validMaterialRepo();
+    repo.evaluations.mat.handoff = {
+      readiness: "verified",
+      reproducibility: "unverified",
+      checked_by: "agent:eval-01",
+      checked_at: "2026-12-08",
+      evidence: [{ path: STILL, sha256: recSha({ x: 1 }) }],
+    };
+    expect(errorCodes(validateRepo(repo))).toContain("C15");
+  });
+});
+
+describe("C16 AE execution claims", () => {
+  test("verified without AE evidence", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.ae_execution = "verified";
+    expect(errorCodes(validateRepo(repo))).toContain("C16");
+  });
+
+  test("invalid ae_execution value", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.ae_execution = "done";
+    expect(errorCodes(validateRepo(repo))).toContain("C16");
+  });
+
+  test("unverified is a valid recorded state", () => {
+    const repo = validMaterialRepo();
+    repo.records.mat.ae_execution = "unverified";
+    expect(errorCodes(validateRepo(repo))).toEqual([]);
+  });
+});

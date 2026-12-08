@@ -1,0 +1,13 @@
+{
+  "name": "test-otu-2026-3q",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "素材制作リポジトリ: 独立した素材・字形対応案・世界レイヤーの並列探索",
+  "scripts": {
+    "validate": "bun run scripts/validate.ts",
+    "coverage": "bun run scripts/coverage.ts",
+    "test": "bun test",
+    "check:skills": "bun run scripts/vendored-skills-contract.ts"
+  }
+}
