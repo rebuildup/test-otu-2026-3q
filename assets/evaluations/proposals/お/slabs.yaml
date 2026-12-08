@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/slabs.yaml, sha256: "92198aadf8b9778888277943e793959211080d26e14bd69d3003ca93bcfb9da5"}
   previews:
-    - {path: assets/previews/proposals/お/slabs.png, sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
+    - {path: assets/previews/proposals/お/slabs.png, sha256: "40cbd33e894477774834ace23b6e9063aeb59139aa5b7fc4f9247af5b11682f3"}
   materials:
     - {id: address-slabs, sha256: "cad825136fc2877df845e2894d7c294e5bbd36a72cbdb95ff2fa60c49afb280b"}
   compared_with:
@@ -21,21 +21,21 @@ axes:
     observation: >-
       再構成面には、スラブがおの円弧と縦の位置に積層して並ぶ。スラブの脫出が輪の内外を二状態にしており、「確保と解放の輪」という主張と絵が合う。以前は「丸みの輪郭を横に並べただけ」で字形への配置がなかったが、実測画への配置で解消している。
     evidence:
-      - {path: "assets/previews/proposals/お/slabs.png", sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "40cbd33e894477774834ace23b6e9063aeb59139aa5b7fc4f9247af5b11682f3"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したおの丸みの弧と縦の上にスラブが重なっている。
     evidence:
-      - {path: "assets/previews/proposals/お/slabs.png", sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "40cbd33e894477774834ace23b6e9063aeb59139aa5b7fc4f9247af5b11682f3"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の ortho・rooted・shaftloop と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/お/slabs.png", sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "40cbd33e894477774834ace23b6e9063aeb59139aa5b7fc4f9247af5b11682f3"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

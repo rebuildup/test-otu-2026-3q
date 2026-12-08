@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/allocslots.yaml, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
   previews:
-    - {path: assets/previews/proposals/期/allocslots.png, sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
+    - {path: assets/previews/proposals/期/allocslots.png, sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
   materials:
     - {id: allocator-slots, sha256: "99082ba473eefc1dda38f43fb48d0c958b5c004d75f2f285a00003ffa91b328f"}
   compared_with:
@@ -16,28 +16,29 @@ subject:
     - {proposal: proposal-期-locusfield, sha256: "fdc272fa963c781052f92acdeb7d2d1e52cb2c37dd9593135ad08e3068296ea9"}
     - {proposal: proposal-期-memmesh, sha256: "9f9c6f2e41d8b7d2dd16151984d0b3e409781dcf5148deab5bb24ddacf993c4c"}
     - {proposal: proposal-期-stagecounter, sha256: "09be519396d22197510f058420c9961d464099d52065f3873e9d2606706dbdf9"}
+    - {proposal: proposal-期-waveguide, sha256: "75ffe2f18cf286c1d3d9d76fd0089f6ef1dd2e22191d3fe39fe694ad48793365"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、月の内部の横2本の位置に薄いスロットの列が並ぶ。位置は1面の強調部位と一致するが、スロットが小さく、面のまとまりが失われて横棒の連なりとして読めない。「月の内部の横2本を確保・解放されるスロットに抽象する」という主張は位置としては確認できる。
+      再構成面には、解放されたスロットが月の内部の横2本の位置に2段の並びで並ぶ。月の上端の枠と下端の框も横の帯として現れ、月の形が骨格として読める。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      強調部位は月の内部の横2本だけで、実測したその2本の画の位置にスロットが載っている。字に無い構造の持ち込みはないが、偏のまとまりは再構成面に残らない。
+      強調部位は月の内部の横2本。実測したその2本の横画の位置にスロットが重なっている。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の levelstack は其の上部の横棒群、locusfield と memmesh と stagecounter は字形全体。allocator-slots という確保・解放の素材を使う案はこの一つで、抽象部位も局所。
+      同じ字の layerstack・inheritfork と素材が別で、抽象部位も別。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

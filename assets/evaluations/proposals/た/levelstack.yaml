@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/た/levelstack.yaml, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
   previews:
-    - {path: assets/previews/proposals/た/levelstack.png, sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
+    - {path: assets/previews/proposals/た/levelstack.png, sha256: "52a14386ba98329fce54a0c1f344170f6d198e8415961b2b9fa5adfd4550a311"}
   materials:
     - {id: taxonomy-levels, sha256: "49836f23f9f8b7f6cee9539bab1aece1ea515af9d5d210dd4c291daa924f83e1"}
   compared_with:
@@ -21,21 +21,21 @@ axes:
     observation: >-
       再構成面には、入れ子の箱がたの横画の連なり位置に積まれる。層の包含が読み取れるが、たの字形としては断片的にしか読めない。
     evidence:
-      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "52a14386ba98329fce54a0c1f344170f6d198e8415961b2b9fa5adfd4550a311"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
       強調部位は横画の連なり。実測した横画の位置に箱が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "52a14386ba98329fce54a0c1f344170f6d198e8415961b2b9fa5adfd4550a311"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の twovalues・typeunits・waveguide とは素材と部位が別。
     evidence:
-      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "52a14386ba98329fce54a0c1f344170f6d198e8415961b2b9fa5adfd4550a311"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/typeunits.yaml, sha256: "3669e23b190448a096a49288ec17527d122ba54b35d8f9b3796ec0ef3b3d22fe"}
   previews:
-    - {path: assets/previews/proposals/し/typeunits.png, sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
+    - {path: assets/previews/proposals/し/typeunits.png, sha256: "0d403fdd974199ef3e0ce1c9bb17d889a5fbe9732d9d4bb386d7a1098c434b78"}
   materials:
     - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
@@ -20,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、字形単位が縦と底の位置に並ぶ。単位の形が縦には横向きで、単位の向きが縦の画と合っておらず、縦の画として読めない。
+      再構成面には、字形単位が縦に積み重なり、下端で右へ掃き上がる並びをなす。縦と底の二区間が単位の列として読めて、しとして字形が成立する。
     evidence:
-      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "0d403fdd974199ef3e0ce1c9bb17d889a5fbe9732d9d4bb386d7a1098c434b78"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      実測した縦と底の上に単位が載っているが、単位の向きが画の向きと合っていない。
+      実測した縦と底の上に単位が載っている。
     evidence:
-      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "0d403fdd974199ef3e0ce1c9bb17d889a5fbe9732d9d4bb386d7a1098c434b78"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の stagetwin・twovalues と同じ読み方の別の素材。
     evidence:
-      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "0d403fdd974199ef3e0ce1c9bb17d889a5fbe9732d9d4bb386d7a1098c434b78"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

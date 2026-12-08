@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/locusend.yaml, sha256: "a6c0d0c554fb7424c0372761fdee5a2e817e774e2377cc93238621f9a1714b1d"}
   previews:
-    - {path: assets/previews/proposals/末/locusend.png, sha256: "350db6a088a909029c82b1a5a175225ba6c86085f8e8891dea01ae5248f50bdb"}
+    - {path: assets/previews/proposals/末/locusend.png, sha256: "e306390fd7e9eaf3312ace507f774901a36f2e67baa61a5624cbddc476b8a5ae"}
   materials:
     - {id: nyquist-locus, sha256: "b05a6c0cf354cb867cc6d715e73c9d4d45cc7a7d53939bf392801d62922a9d0e"}
   compared_with:
@@ -22,21 +22,21 @@ axes:
     observation: >-
       再構成面には、軌跡群の交点が末の構文の位置にある。横画群が密な交差として、下の木の形が実軸を大きく横切る軌跡として現れる。
     evidence:
-      - {path: "assets/previews/proposals/末/locusend.png", sha256: "350db6a088a909029c82b1a5a175225ba6c86085f8e8891dea01ae5248f50bdb"}
+      - {path: "assets/previews/proposals/末/locusend.png", sha256: "e306390fd7e9eaf3312ace507f774901a36f2e67baa61a5624cbddc476b8a5ae"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した末の画の上に交点が載っている。
     evidence:
-      - {path: "assets/previews/proposals/末/locusend.png", sha256: "350db6a088a909029c82b1a5a175225ba6c86085f8e8891dea01ae5248f50bdb"}
+      - {path: "assets/previews/proposals/末/locusend.png", sha256: "e306390fd7e9eaf3312ace507f774901a36f2e67baa61a5624cbddc476b8a5ae"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の guidesend・dotmatrix と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/末/locusend.png", sha256: "350db6a088a909029c82b1a5a175225ba6c86085f8e8891dea01ae5248f50bdb"}
+      - {path: "assets/previews/proposals/末/locusend.png", sha256: "e306390fd7e9eaf3312ace507f774901a36f2e67baa61a5624cbddc476b8a5ae"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

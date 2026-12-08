@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/decaybars.yaml, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}
   previews:
-    - {path: assets/previews/proposals/試/decaybars.png, sha256: "0e2790fed6ebed97b435868bfb056f158fcf36db99d05d177b4edb887a4993cf"}
+    - {path: assets/previews/proposals/試/decaybars.png, sha256: "cfbd750e618ee2d7caa523aba30f502c4652c7c13f73eb9251cf83743152c7a8"}
   materials:
     - {id: decay-bar-stack, sha256: "097c035e2fe0dcba4afb9a782a46b0878153f7a7a24f7d49528cbb71e54fb9f0"}
   compared_with:
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、減衰の棒が弋の横棒の位置に並ぶ。棒長が過渡応答の減衰の形で変化している。
+      再構成面には、減衰の棒が弋の横棒と縦の位置に立つ。棒長が過渡応答の減衰の形で変化し、弋の構文が棒の集合として読める。
     evidence:
-      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "0e2790fed6ebed97b435868bfb056f158fcf36db99d05d177b4edb887a4993cf"}
+      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "cfbd750e618ee2d7caa523aba30f502c4652c7c13f73eb9251cf83743152c7a8"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
       強調部位は弋の横棒。実測したその位置に棒が載っている。
     evidence:
-      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "0e2790fed6ebed97b435868bfb056f158fcf36db99d05d177b4edb887a4993cf"}
+      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "cfbd750e618ee2d7caa523aba30f502c4652c7c13f73eb9251cf83743152c7a8"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の nyquist と同じ nyquist-locus ではなく別素材。
     evidence:
-      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "0e2790fed6ebed97b435868bfb056f158fcf36db99d05d177b4edb887a4993cf"}
+      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "cfbd750e618ee2d7caa523aba30f502c4652c7c13f73eb9251cf83743152c7a8"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/rootfork.yaml, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
   previews:
-    - {path: assets/previews/proposals/し/rootfork.png, sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
+    - {path: assets/previews/proposals/し/rootfork.png, sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
   materials:
     - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
@@ -22,21 +22,21 @@ axes:
     observation: >-
       再構成面には、枝が縦と底の位置に立つ。分岐点が底の折れ目にあり、枝の太さが縦の途中から根元へ変わっている。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した縦と底の画の上に枝が載っている。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の stagetwin は段の塊、twovalues は二値の点で、同じ読み方の別の素材。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

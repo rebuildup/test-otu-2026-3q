@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/nyquist.yaml, sha256: "94ef23e67c2de20db2b487f02aed7713f58db93ba32833250d0331d2febe4b02"}
   previews:
-    - {path: assets/previews/proposals/試/nyquist.png, sha256: "62865ad388bb6200d1b17f2416097f32de8b99b1f8738f9618b75287f193dd9d"}
+    - {path: assets/previews/proposals/試/nyquist.png, sha256: "3f1dce31f873ff7dccdf73cfe04b3f8167720065cafd2773daaac74af31722fb"}
   materials:
     - {id: nyquist-locus, sha256: "b05a6c0cf354cb867cc6d715e73c9d4d45cc7a7d53939bf392801d62922a9d0e"}
   compared_with:
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、軌跡群の交点が言偏の横棒群の位置に並ぶ。交点が横画の長さに応じて並ぶため、横棒の連なりとして読める。
+      再構成面には、軌跡群の交点が言偏の横棒群の位置に並ぶ。交点が横画の長さに応じて並び、言偏の横の連なりとして対応が読める。
     evidence:
-      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "62865ad388bb6200d1b17f2416097f32de8b99b1f8738f9618b75287f193dd9d"}
+      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "3f1dce31f873ff7dccdf73cfe04b3f8167720065cafd2773daaac74af31722fb"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は言偏の横棒群。実測した横画群の位置に交点が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "62865ad388bb6200d1b17f2416097f32de8b99b1f8738f9618b75287f193dd9d"}
+      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "3f1dce31f873ff7dccdf73cfe04b3f8167720065cafd2773daaac74af31722fb"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の rootglyph（枝）・typefield（字形単位）と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "62865ad388bb6200d1b17f2416097f32de8b99b1f8738f9618b75287f193dd9d"}
+      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "3f1dce31f873ff7dccdf73cfe04b3f8167720065cafd2773daaac74af31722fb"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/nestinglevels.yaml, sha256: "07db84deb46486d47c67216f9bdf79e9e84e0e4e48307eae86980f1017172ffd"}
   previews:
-    - {path: assets/previews/proposals/様/nestinglevels.png, sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
+    - {path: assets/previews/proposals/様/nestinglevels.png, sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
   materials:
     - {id: taxonomy-levels, sha256: "49836f23f9f8b7f6cee9539bab1aece1ea515af9d5d210dd4c291daa924f83e1"}
   compared_with:
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、羊の三段の横画の位置に横長の入れ子が並ぶ。三段の層として読めるが、羊の一部として他の画とのまとまりは残らない。
+      再構成面には、横長の入れ子が羊の三段の横画の位置に縦に積まれる。三段の層として読めて、羊の横画の連なりとして対応が読める。
     evidence:
-      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
       強調部位は羊の三段の横画。実測した三本の横画の位置に箱が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の taxwhole も同じ全体だが、抽象化の対象が局所か全体かで別。
+      同じ字の taxwhole と同じ全体だが、抽象化の対象が局所か全体かで別。
     evidence:
-      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

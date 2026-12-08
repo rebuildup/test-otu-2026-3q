@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/twovalues.yaml, sha256: "97d8a4b5642f31df252cd20597aa7d2aedcdda8004e35bc0f65eb12fbbb9e374"}
   previews:
-    - {path: assets/previews/proposals/様/twovalues.png, sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
+    - {path: assets/previews/proposals/様/twovalues.png, sha256: "d734267e7c88c16920340c8407cd3a1ea2ddc1044754db60a4e0d7d7cf76a27b"}
   materials:
     - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、二値のセルが木偏と右側に分かれて並ぶ。二値の色分けが偏の境目を示していて、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
+      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "d734267e7c88c16920340c8407cd3a1ea2ddc1044754db60a4e0d7d7cf76a27b"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した全画の上にセルが載っている。
     evidence:
-      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
+      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "d734267e7c88c16920340c8407cd3a1ea2ddc1044754db60a4e0d7d7cf76a27b"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の shaftwhole・wavewhole・taxwhole と同じ全体抽象だが、素材も抽象図も別。
     evidence:
-      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
+      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "d734267e7c88c16920340c8407cd3a1ea2ddc1044754db60a4e0d7d7cf76a27b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

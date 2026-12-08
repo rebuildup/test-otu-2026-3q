@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/slabverify.yaml, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
   previews:
-    - {path: assets/previews/proposals/験/slabverify.png, sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
+    - {path: assets/previews/proposals/験/slabverify.png, sha256: "d0ed57f184b7f8c480ff0351199f8d888d9d2a61790d8a8f0857483e94e0fc61"}
   materials:
     - {id: layer-plane-stack, sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、水平面が験の構文の位置に積層して並ぶ。僉の横画群が薄い面に、馬の縦長構造が厚い面に対応している。
     evidence:
-      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
+      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "d0ed57f184b7f8c480ff0351199f8d888d9d2a61790d8a8f0857483e94e0fc61"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した験の全画の上に面が載っている。
     evidence:
-      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
+      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "d0ed57f184b7f8c480ff0351199f8d888d9d2a61790d8a8f0857483e94e0fc61"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の slabs は僉の横画群という局所。
     evidence:
-      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
+      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "d0ed57f184b7f8c480ff0351199f8d888d9d2a61790d8a8f0857483e94e0fc61"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/rootedbranch.yaml, sha256: "fe589d073274d0e3590ab4f188c82431bc05001506e297fc77ca3528a69cf85e"}
   previews:
-    - {path: assets/previews/proposals/れ/rootedbranch.png, sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
+    - {path: assets/previews/proposals/れ/rootedbranch.png, sha256: "2c14e95b627b70e9e0ead79809d87b7179da0b4a6ecfd07beef5e92001a3e69d"}
   materials:
     - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、枝がれの縦と払いの位置に立つ。根元が上部の縦に対応し、払いが枝になっている。
     evidence:
-      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
+      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "2c14e95b627b70e9e0ead79809d87b7179da0b4a6ecfd07beef5e92001a3e69d"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したれの画の上に枝が立ち、字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
+      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "2c14e95b627b70e9e0ead79809d87b7179da0b4a6ecfd07beef5e92001a3e69d"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の conformal・refine と同じ全体抽象だが、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
+      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "2c14e95b627b70e9e0ead79809d87b7179da0b4a6ecfd07beef5e92001a3e69d"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/heapfrag.yaml, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
   previews:
-    - {path: assets/previews/proposals/疲/heapfrag.png, sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
+    - {path: assets/previews/proposals/疲/heapfrag.png, sha256: "5fbd6b7ce616ecd88d94b88b6d165a07386baa1f4ea2047308265f344b1be4a6"}
   materials:
     - {id: heap-fragment, sha256: "4180919a78a2ca704e31b75530925741a0e25bcfdb3b35c3a1e1062a7528eb71"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、持ち上がり・沈下・穴のある断片が疲の下部の構成の位置に並ぶ。下部の密集が「断片」の密度として読めて、字形としても成立。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "5fbd6b7ce616ecd88d94b88b6d165a07386baa1f4ea2047308265f344b1be4a6"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は疲の下部構成。実測したその画の上に断片が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "5fbd6b7ce616ecd88d94b88b6d165a07386baa1f4ea2047308265f344b1be4a6"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の heapload も同じ「割当」の考えだが、素材が断片とスロットで別。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "5fbd6b7ce616ecd88d94b88b6d165a07386baa1f4ea2047308265f344b1be4a6"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

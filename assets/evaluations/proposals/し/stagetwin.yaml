@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/stagetwin.yaml, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
   previews:
-    - {path: assets/previews/proposals/し/stagetwin.png, sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
+    - {path: assets/previews/proposals/し/stagetwin.png, sha256: "9f5efca2a40acf5a4d09c56fd6955710ccdffbe704af88378b973f2dfe6606aa"}
   materials:
     - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
@@ -20,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、段の塊が縦と底の位置に並ぶ。位置は正しいが、塊が太すぎて縦と底の連続が読めず、「二段カウンタ」という主張の「段之间的关系」までは見えない。
+      再構成面には、段の塊が縦に積まれて上端の縦になり、下端には右へ掃き上がる並びが現れる。縦と底の二区間が段の塊として読めて、しとして字形が成立する。
     evidence:
-      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
+      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "9f5efca2a40acf5a4d09c56fd6955710ccdffbe704af88378b973f2dfe6606aa"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      実測した縦と底の位置に段が載っている。字に無い構造の持ち込みはない。
+      実測した縦と底の画の上に段が載っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
+      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "9f5efca2a40acf5a4d09c56fd6955710ccdffbe704af88378b973f2dfe6606aa"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の rootfork は枝、twovalues は二値、typeunits は字形単位で、素材が別。同じ「二区間」の読み方の上に立っている。
     evidence:
-      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
+      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "9f5efca2a40acf5a4d09c56fd6955710ccdffbe704af88378b973f2dfe6606aa"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

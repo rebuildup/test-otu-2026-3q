@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/bookspread.yaml, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
   previews:
-    - {path: assets/previews/proposals/試/bookspread.png, sha256: "92517899f6e5c560098651e4f59b8802883ad197e602dddb4d0265e962bbb6cf"}
+    - {path: assets/previews/proposals/試/bookspread.png, sha256: "102fa97d59f3fbb1bd5560027f7597dbe01b6e94d79075bf1a2128553e53d2dc"}
   materials:
     - {id: book-spread, sha256: "dfe7371f51a8259c93a4e16c727e0f4407cc189be3704253024161cbfeec2e8a"}
   compared_with:
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、開いた本が言偏下の口の位置にある。頁の捩れが口の中で起きるが、本が小さく、口のまとまりは出ない。
+      再構成面には、開いた本が言偏下の口の位置にある。頁の捩れが口の中で起きており、口という部位が本に置き換わっているのが読み取れる。
     evidence:
-      - {path: "assets/previews/proposals/試/bookspread.png", sha256: "92517899f6e5c560098651e4f59b8802883ad197e602dddb4d0265e962bbb6cf"}
+      - {path: "assets/previews/proposals/試/bookspread.png", sha256: "102fa97d59f3fbb1bd5560027f7597dbe01b6e94d79075bf1a2128553e53d2dc"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
       強調部位は言偏下の口。実測した口の位置に本が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/試/bookspread.png", sha256: "92517899f6e5c560098651e4f59b8802883ad197e602dddb4d0265e962bbb6cf"}
+      - {path: "assets/previews/proposals/試/bookspread.png", sha256: "102fa97d59f3fbb1bd5560027f7597dbe01b6e94d79075bf1a2128553e53d2dc"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の decaybars・nyquist・rootglyph と素材も部位も別。
     evidence:
-      - {path: "assets/previews/proposals/試/bookspread.png", sha256: "92517899f6e5c560098651e4f59b8802883ad197e602dddb4d0265e962bbb6cf"}
+      - {path: "assets/previews/proposals/試/bookspread.png", sha256: "102fa97d59f3fbb1bd5560027f7597dbe01b6e94d79075bf1a2128553e53d2dc"}
 handoff:
   readiness: incomplete
   reproducibility: unverified
