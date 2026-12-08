@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/counterstages.yaml, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}
   previews:
-    - {path: assets/previews/proposals/末/counterstages.png, sha256: "e35a0e2a4c0f73709ad6b6d58e82f0f812623c54b29297eba358dbd2c216eb30"}
+    - {path: assets/previews/proposals/末/counterstages.png, sha256: "e3bd7dba2eb1ffa7f5459aca10dd6b1ae4bdd4726d7f3db45ebdc39105705ad6"}
   materials:
     - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
@@ -22,21 +22,21 @@ axes:
     observation: >-
       再構成面がほぼ空欄に見える。段の塊は暗い机身で、明るい再構成面の上では輪郭が沈んで、縦の幹と横棒の位置にあることが読み取れない。宣言部位が「縦の幹と横棒」で払いが含まれないのは意図どおりだが、それ以前に素材要素が背景と同化和して対応が検証できない。
     evidence:
-      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "e35a0e2a4c0f73709ad6b6d58e82f0f812623c54b29297eba358dbd2c216eb30"}
+      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "e3bd7dba2eb1ffa7f5459aca10dd6b1ae4bdd4726d7f3db45ebdc39105705ad6"}
   "glyph-fit":
     verdict: 不成立
     method: still
     observation: >-
       要素は実測した縦の幹と横棒の位置に置かれているが、暗い机身が明るい面に溶けていて、画の上にあることを目視では確認できない。
     evidence:
-      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "e35a0e2a4c0f73709ad6b6d58e82f0f812623c54b29297eba358dbd2c216eb30"}
+      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "e3bd7dba2eb1ffa7f5459aca10dd6b1ae4bdd4726d7f3db45ebdc39105705ad6"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の dotmatrix と同じ counter-stages 素材だが、部位が局所で全体ではない。
     evidence:
-      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "e35a0e2a4c0f73709ad6b6d58e82f0f812623c54b29297eba358dbd2c216eb30"}
+      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "e3bd7dba2eb1ffa7f5459aca10dd6b1ae4bdd4726d7f3db45ebdc39105705ad6"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

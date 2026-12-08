@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/rootglyph.yaml, sha256: "6bc58077b3e7737d1da54fa6fe20c7de2a7040dfd9f3a1c5c17982a793f4b125"}
   previews:
-    - {path: assets/previews/proposals/試/rootglyph.png, sha256: "474233746f47931b394af0eb56380da1e16600509f39cfdc0e4c22506977bf81"}
+    - {path: assets/previews/proposals/試/rootglyph.png, sha256: "7f215933d303475c4e704653a380294ea234283f2cd007df5ab497d8fb75382e"}
   materials:
     - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、枝が言偏の横棒群と式の構文の位置に立つ。言偏の横画が主幹と短い枝に、式の构文が右の枝に対応し、試として最もよく読める。
     evidence:
-      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "474233746f47931b394af0eb56380da1e16600509f39cfdc0e4c22506977bf81"}
+      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "7f215933d303475c4e704653a380294ea234283f2cd007df5ab497d8fb75382e"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した試の全画の上に枝が載っている。
     evidence:
-      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "474233746f47931b394af0eb56380da1e16600509f39cfdc0e4c22506977bf81"}
+      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "7f215933d303475c4e704653a380294ea234283f2cd007df5ab497d8fb75382e"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の nyquist・typefield・valuesplit と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "474233746f47931b394af0eb56380da1e16600509f39cfdc0e4c22506977bf81"}
+      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "7f215933d303475c4e704653a380294ea234283f2cd007df5ab497d8fb75382e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/mapweb.yaml, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
   previews:
-    - {path: assets/previews/proposals/験/mapweb.png, sha256: "222b1270050a487584ccfb2ffa264b057a44d04f8dd78247d211d17430e2eb08"}
+    - {path: assets/previews/proposals/験/mapweb.png, sha256: "af2cc8b60e8fb100a11fb743585b59312e7d5f59cdaa24eba11de50daa874415"}
   materials:
     - {id: complex-map, sha256: "badb862e6bb244343d0975426f568ce9c3409025373af3a2a9c2573d51c16d0a"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、共役点対が験の構文の位置に並ぶ。点の並びが馬と僉の構文をなしているが、点の数が多く、字形としては細かくなる。
     evidence:
-      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "222b1270050a487584ccfb2ffa264b057a44d04f8dd78247d211d17430e2eb08"}
+      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "af2cc8b60e8fb100a11fb743585b59312e7d5f59cdaa24eba11de50daa874415"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した験の全画の上に点対が載っている。
     evidence:
-      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "222b1270050a487584ccfb2ffa264b057a44d04f8dd78247d211d17430e2eb08"}
+      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "af2cc8b60e8fb100a11fb743585b59312e7d5f59cdaa24eba11de50daa874415"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の orthoverify は方眼、fliptower・flipverify は段、slabs・slabverify は積層。
     evidence:
-      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "222b1270050a487584ccfb2ffa264b057a44d04f8dd78247d211d17430e2eb08"}
+      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "af2cc8b60e8fb100a11fb743585b59312e7d5f59cdaa24eba11de50daa874415"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

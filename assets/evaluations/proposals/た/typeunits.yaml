@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/た/typeunits.yaml, sha256: "df8c2a04b843a5de25c2461c52eaca4b99c79a76554dc936b291e7978d2201ab"}
   previews:
-    - {path: assets/previews/proposals/た/typeunits.png, sha256: "6190255b0ad52886de273129639569686d1062d733c252c94aacf97ef4429151"}
+    - {path: assets/previews/proposals/た/typeunits.png, sha256: "d1ee610c39ce31281b292779aca38ef812e4c03b0a38752d891b617afb632c03"}
   materials:
     - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
@@ -21,21 +21,21 @@ axes:
     observation: >-
       再構成面には、字形単位がたの縦と横と払いの位置にある。単位の並びがたの構成どおりに並ぶので、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "6190255b0ad52886de273129639569686d1062d733c252c94aacf97ef4429151"}
+      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "d1ee610c39ce31281b292779aca38ef812e4c03b0a38752d891b617afb632c03"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したたの画の上に単位が載っている。
     evidence:
-      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "6190255b0ad52886de273129639569686d1062d733c252c94aacf97ef4429151"}
+      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "d1ee610c39ce31281b292779aca38ef812e4c03b0a38752d891b617afb632c03"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の twovalues と同じ全体抽象だが、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "6190255b0ad52886de273129639569686d1062d733c252c94aacf97ef4429151"}
+      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "d1ee610c39ce31281b292779aca38ef812e4c03b0a38752d891b617afb632c03"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

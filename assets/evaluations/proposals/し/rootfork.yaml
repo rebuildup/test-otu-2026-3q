@@ -7,10 +7,12 @@ subject:
   spec:
     - {path: assets/proposals/し/rootfork.yaml, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
   previews:
-    - {path: assets/previews/proposals/し/rootfork.png, sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
+    - {path: assets/previews/proposals/し/rootfork.png, sha256: "fd50a2bf2f5c9cec1b5623039c6b9f22f896a7e6652306e3fd79e69ab511d1b9"}
   materials:
     - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
+    - {proposal: proposal-し-fracture, sha256: "fed331637ab2997ea42d75dbaa1b60cf79761521f75637a16376f7c7f35464f5"}
+    - {proposal: proposal-し-litdots, sha256: "77549a03c0da244855d7112e11eca18ba70b74708edb64888604684afdcbffbb"}
     - {proposal: proposal-し-ribbon, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
     - {proposal: proposal-し-stagetwin, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
     - {proposal: proposal-し-twovalues, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
@@ -22,21 +24,21 @@ axes:
     observation: >-
       再構成面には、枝が縦と底の位置に立つ。分岐点が底の折れ目にあり、枝の太さが縦の途中から根元へ変わっている。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fd50a2bf2f5c9cec1b5623039c6b9f22f896a7e6652306e3fd79e69ab511d1b9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した縦と底の画の上に枝が載っている。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fd50a2bf2f5c9cec1b5623039c6b9f22f896a7e6652306e3fd79e69ab511d1b9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の stagetwin は段の塊、twovalues は二値の点で、同じ読み方の別の素材。
+      同じ字の ribbon（一筆の帯）・litdots（臨界点）・fracture（破断）・stagetwin（段カウンタ）・twovalues（二値領域）・typeunits（字形単位）とは、一筆が分岐する樹という読み方が他と違う。素材も抽象図も別。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "0b16f51cddcf97e5b5ed6c63909832c5f75001834506f12f00f373f08f002d9a"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fd50a2bf2f5c9cec1b5623039c6b9f22f896a7e6652306e3fd79e69ab511d1b9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

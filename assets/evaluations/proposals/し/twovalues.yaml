@@ -7,10 +7,12 @@ subject:
   spec:
     - {path: assets/proposals/し/twovalues.yaml, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
   previews:
-    - {path: assets/previews/proposals/し/twovalues.png, sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
+    - {path: assets/previews/proposals/し/twovalues.png, sha256: "39f81ed76fb91d40ff6ae084e7eca606b4e13f5c503c8dd77862f7301e4f3856"}
   materials:
     - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
+    - {proposal: proposal-し-fracture, sha256: "fed331637ab2997ea42d75dbaa1b60cf79761521f75637a16376f7c7f35464f5"}
+    - {proposal: proposal-し-litdots, sha256: "77549a03c0da244855d7112e11eca18ba70b74708edb64888604684afdcbffbb"}
     - {proposal: proposal-し-ribbon, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
     - {proposal: proposal-し-rootfork, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
     - {proposal: proposal-し-stagetwin, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
@@ -22,21 +24,21 @@ axes:
     observation: >-
       再構成面には、二値の点が縦に並び、下端で右へ掃き上がって先の位置まで続く。上部と下部で値が変わっていることが色分けで読み取れる。
     evidence:
-      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "39f81ed76fb91d40ff6ae084e7eca606b4e13f5c503c8dd77862f7301e4f3856"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した縦と底の画の上に点が載っている。
     evidence:
-      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "39f81ed76fb91d40ff6ae084e7eca606b4e13f5c503c8dd77862f7301e4f3856"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の stagetwin・typeunits・rootfork と同じ「二区間」の読み方の上に立つ別の素材。
+      同じ字の ribbon・rootfork・litdots・fracture とは素材が別。ただし stagetwin・typeunits とは「縦の区間と底の掃引」という抽象の読み方が同じで、この三案は相互に実質的に異なる対応ではない。
     evidence:
-      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "39f81ed76fb91d40ff6ae084e7eca606b4e13f5c503c8dd77862f7301e4f3856"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

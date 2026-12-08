@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/heapload.yaml, sha256: "ba3c0ba73ac900d09794aad0a1b3d28753380d8f33ef2fe8a28be24cdd0fab78"}
   previews:
-    - {path: assets/previews/proposals/疲/heapload.png, sha256: "1333144cec44f2f882391e00eb6a00ea006c0f391bd63d93b837d2bdb10ed023"}
+    - {path: assets/previews/proposals/疲/heapload.png, sha256: "068fc969b5aaf6954bbacb1d962dd92e75dbbb76b4b426223cd3ea3755eb700a"}
   materials:
     - {id: allocator-slots, sha256: "99082ba473eefc1dda38f43fb48d0c958b5c004d75f2f285a00003ffa91b328f"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、スロットが疲全体の位置にある。大きいスロットと小さいスロットの別が、疒の点々と皮の密画に対応している。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "1333144cec44f2f882391e00eb6a00ea006c0f391bd63d93b837d2bdb10ed023"}
+      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "068fc969b5aaf6954bbacb1d962dd92e75dbbb76b4b426223cd3ea3755eb700a"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した疲の全画の上にスロットが載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "1333144cec44f2f882391e00eb6a00ea006c0f391bd63d93b837d2bdb10ed023"}
+      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "068fc969b5aaf6954bbacb1d962dd92e75dbbb76b4b426223cd3ea3755eb700a"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の heapfrag は断片で、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "1333144cec44f2f882391e00eb6a00ea006c0f391bd63d93b837d2bdb10ed023"}
+      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "068fc969b5aaf6954bbacb1d962dd92e75dbbb76b4b426223cd3ea3755eb700a"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/decayload.yaml, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
   previews:
-    - {path: assets/previews/proposals/疲/decayload.png, sha256: "abbdc7dda3d3ef6672cfcc8a9c3e44de6816a7817eb9e3091f270e93ba7dd040"}
+    - {path: assets/previews/proposals/疲/decayload.png, sha256: "ca0c74734a6643a37ec33e5862fb41b998d32553b1984a444f87cd8833f9847b"}
   materials:
     - {id: decay-bar-stack, sha256: "097c035e2fe0dcba4afb9a782a46b0878153f7a7a24f7d49528cbb71e54fb9f0"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、減衰の縦棒が疲の画の密度の位置に並ぶ。赤と黒の交互が画の密度の差として読めて、字形としても成立している。
     evidence:
-      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "abbdc7dda3d3ef6672cfcc8a9c3e44de6816a7817eb9e3091f270e93ba7dd040"}
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "ca0c74734a6643a37ec33e5862fb41b998d32553b1984a444f87cd8833f9847b"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した疲の画の上に棒が載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "abbdc7dda3d3ef6672cfcc8a9c3e44de6816a7817eb9e3091f270e93ba7dd040"}
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "ca0c74734a6643a37ec33e5862fb41b998d32553b1984a444f87cd8833f9847b"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の heapfrag・heapload・refine・refineload と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "abbdc7dda3d3ef6672cfcc8a9c3e44de6816a7817eb9e3091f270e93ba7dd040"}
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "ca0c74734a6643a37ec33e5862fb41b998d32553b1984a444f87cd8833f9847b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/slabs.yaml, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
   previews:
-    - {path: assets/previews/proposals/験/slabs.png, sha256: "e01eae59bcbe27b663589e890bdd4f52f2dea0239c03a5cfc5ac28edc52df2f9"}
+    - {path: assets/previews/proposals/験/slabs.png, sha256: "418fd4966fc4dd815ede2873e276b216250c6782e76f3b9382d1561f60fb435c"}
   materials:
     - {id: address-slabs, sha256: "cad825136fc2877df845e2894d7c294e5bbd36a72cbdb95ff2fa60c49afb280b"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、スラブが僉の横画群の位置に積層して並ぶ。各段が独立したリズムで光っている。
     evidence:
-      - {path: "assets/previews/proposals/験/slabs.png", sha256: "e01eae59bcbe27b663589e890bdd4f52f2dea0239c03a5cfc5ac28edc52df2f9"}
+      - {path: "assets/previews/proposals/験/slabs.png", sha256: "418fd4966fc4dd815ede2873e276b216250c6782e76f3b9382d1561f60fb435c"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は僉の横画群。実測した横画群の位置にスラブが重なっている。
     evidence:
-      - {path: "assets/previews/proposals/験/slabs.png", sha256: "e01eae59bcbe27b663589e890bdd4f52f2dea0239c03a5cfc5ac28edc52df2f9"}
+      - {path: "assets/previews/proposals/験/slabs.png", sha256: "418fd4966fc4dd815ede2873e276b216250c6782e76f3b9382d1561f60fb435c"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の slabverify は同じ積層だが全体 abstracted で、素材も部位も別。
     evidence:
-      - {path: "assets/previews/proposals/験/slabs.png", sha256: "e01eae59bcbe27b663589e890bdd4f52f2dea0239c03a5cfc5ac28edc52df2f9"}
+      - {path: "assets/previews/proposals/験/slabs.png", sha256: "418fd4966fc4dd815ede2873e276b216250c6782e76f3b9382d1561f60fb435c"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

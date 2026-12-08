@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/stagecounter.yaml, sha256: "09be519396d22197510f058420c9961d464099d52065f3873e9d2606706dbdf9"}
   previews:
-    - {path: assets/previews/proposals/期/stagecounter.png, sha256: "12f7acc6e0b97954c84d27f8eebe37e807aebdcc46152d08cc197adda34fdc69"}
+    - {path: assets/previews/proposals/期/stagecounter.png, sha256: "fc29c05272226a77550c3dbf66553c23c77e9a1b74ba0459edd89889ed28af5d"}
   materials:
     - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、段の塊が其と月の位置に並んでいる。位置は実測した画の上にあるが、塊が角ばっていて其の横棒と月の枠の筋をなぞっておらず、字形としては読めない。
     evidence:
-      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "12f7acc6e0b97954c84d27f8eebe37e807aebdcc46152d08cc197adda34fdc69"}
+      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "fc29c05272226a77550c3dbf66553c23c77e9a1b74ba0459edd89889ed28af5d"}
   "glyph-fit":
     verdict: 不成立
     method: still
     observation: >-
       宣言部位が「字形全体」なのに再構成は断片的に見える。実測した画の上に載っていることは確かだが、塊の単位が字の画の単位と一致していない。
     evidence:
-      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "12f7acc6e0b97954c84d27f8eebe37e807aebdcc46152d08cc197adda34fdc69"}
+      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "fc29c05272226a77550c3dbf66553c23c77e9a1b74ba0459edd89889ed28af5d"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の memmesh（格子）、locusfield（交点）、waveguide（導波路）と違い、抽象図は段積みの計器。
     evidence:
-      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "12f7acc6e0b97954c84d27f8eebe37e807aebdcc46152d08cc197adda34fdc69"}
+      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "fc29c05272226a77550c3dbf66553c23c77e9a1b74ba0459edd89889ed28af5d"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

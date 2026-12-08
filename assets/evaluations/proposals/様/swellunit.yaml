@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/swellunit.yaml, sha256: "a98a8767817003c741e8a4bb21d06495240e690e3b71b4b3e69c2ec692b4d25c"}
   previews:
-    - {path: assets/previews/proposals/様/swellunit.png, sha256: "b99ceac42f8805f1594c775a5d06897da8a43d50914e7fc9d5ca94afe6430782"}
+    - {path: assets/previews/proposals/様/swellunit.png, sha256: "b83f835c0a2a10783e252713cf839cf039fa3afe6bb17fd1854e9e25e178a007"}
   materials:
     - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、字形単位が羊の横画の位置に横の並びで並ぶ。行の並びが抽象図の行と一致し、横画の連なりとして対応が読める。
     evidence:
-      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "b99ceac42f8805f1594c775a5d06897da8a43d50914e7fc9d5ca94afe6430782"}
+      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "b83f835c0a2a10783e252713cf839cf039fa3afe6bb17fd1854e9e25e178a007"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は羊の横画の連なり。実測した横画の位置に単位が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "b99ceac42f8805f1594c775a5d06897da8a43d50914e7fc9d5ca94afe6430782"}
+      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "b83f835c0a2a10783e252713cf839cf039fa3afe6bb17fd1854e9e25e178a007"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の wavewhole・taxwhole とは素材が別。
     evidence:
-      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "b99ceac42f8805f1594c775a5d06897da8a43d50914e7fc9d5ca94afe6430782"}
+      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "b83f835c0a2a10783e252713cf839cf039fa3afe6bb17fd1854e9e25e178a007"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

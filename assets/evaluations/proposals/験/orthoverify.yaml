@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/orthoverify.yaml, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
   previews:
-    - {path: assets/previews/proposals/験/orthoverify.png, sha256: "f6798e89b281fde81dd5ddc12d1cb1c064ca8f208db3e24b2cd14aafaa2961f1"}
+    - {path: assets/previews/proposals/験/orthoverify.png, sha256: "7b283885df8a3f5e044ca87b5a0a0d308f16aeb6cf56cfc0378a78af6d9883b8"}
   materials:
     - {id: orthographic-grid, sha256: "ac5e2bfdf069de9c859c946c9b4216f2d5e34676df75dfcf4adf8d5ec6593508"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、方眼の旅人が験の構文の位置を横切る。縦長の構造が旅人帯として読めて、馬の四画の位置に太い帯が出ている。
     evidence:
-      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "f6798e89b281fde81dd5ddc12d1cb1c064ca8f208db3e24b2cd14aafaa2961f1"}
+      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "7b283885df8a3f5e044ca87b5a0a0d308f16aeb6cf56cfc0378a78af6d9883b8"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した験の全画の上に格子が載っている。
     evidence:
-      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "f6798e89b281fde81dd5ddc12d1cb1c064ca8f208db3e24b2cd14aafaa2961f1"}
+      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "7b283885df8a3f5e044ca87b5a0a0d308f16aeb6cf56cfc0378a78af6d9883b8"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の mapweb は点対で、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "f6798e89b281fde81dd5ddc12d1cb1c064ca8f208db3e24b2cd14aafaa2961f1"}
+      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "7b283885df8a3f5e044ca87b5a0a0d308f16aeb6cf56cfc0378a78af6d9883b8"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

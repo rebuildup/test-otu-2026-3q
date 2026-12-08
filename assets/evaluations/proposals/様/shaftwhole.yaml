@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/shaftwhole.yaml, sha256: "a1ed6a38445ee05f8ca493cffe0e47a18b23870f699b47cf1c0f9bdc11ff5149"}
   previews:
-    - {path: assets/previews/proposals/様/shaftwhole.png, sha256: "e0b5955b06400af25fc88b89ab7bb629843e6487a3f446df1c33ad41975f0f57"}
+    - {path: assets/previews/proposals/様/shaftwhole.png, sha256: "0f22abba277b065fc118eb841e994f9411cb566595fdb116927d625125b1c948"}
   materials:
     - {id: light-shaft-field, sha256: "ce85afcee273066af21ebbb7bfec0163a338f9ba50ae12550149f6833b9f1726"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、光の筋が木偏の縦と右側の横画・払いの位置に走り、縦横の筋が保たれていて、字形として読める。木偏が右の構造から分離して見える。
     evidence:
-      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "e0b5955b06400af25fc88b89ab7bb629843e6487a3f446df1c33ad41975f0f57"}
+      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "0f22abba277b065fc118eb841e994f9411cb566595fdb116927d625125b1c948"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した全画の位置に筋が載っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "e0b5955b06400af25fc88b89ab7bb629843e6487a3f446df1c33ad41975f0f57"}
+      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "0f22abba277b065fc118eb841e994f9411cb566595fdb116927d625125b1c948"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の wavewhole も全体だが、素材が導波路の束、光の筋ではない。
     evidence:
-      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "e0b5955b06400af25fc88b89ab7bb629843e6487a3f446df1c33ad41975f0f57"}
+      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "0f22abba277b065fc118eb841e994f9411cb566595fdb116927d625125b1c948"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

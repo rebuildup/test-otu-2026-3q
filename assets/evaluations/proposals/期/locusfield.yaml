@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/locusfield.yaml, sha256: "fdc272fa963c781052f92acdeb7d2d1e52cb2c37dd9593135ad08e3068296ea9"}
   previews:
-    - {path: assets/previews/proposals/期/locusfield.png, sha256: "08b363a5a603243c5a7b154ecffa20737a76d1d909509758b70b433e98e55e0f"}
+    - {path: assets/previews/proposals/期/locusfield.png, sha256: "76e63e901bc7f91e2f9d87107aab3d544c71f58ce5fa8972d7b32400c44bc825"}
   materials:
     - {id: nyquist-locus, sha256: "b05a6c0cf354cb867cc6d715e73c9d4d45cc7a7d53939bf392801d62922a9d0e"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、字全体の各画の位置に小さな交点群が並ぶ。交点が縦と横の筋として連続し、其と月の左右の配置が保たれていて、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/期/locusfield.png", sha256: "08b363a5a603243c5a7b154ecffa20737a76d1d909509758b70b433e98e55e0f"}
+      - {path: "assets/previews/proposals/期/locusfield.png", sha256: "76e63e901bc7f91e2f9d87107aab3d544c71f58ce5fa8972d7b32400c44bc825"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した全画の座標に交点が載っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/期/locusfield.png", sha256: "08b363a5a603243c5a7b154ecffa20737a76d1d909509758b70b433e98e55e0f"}
+      - {path: "assets/previews/proposals/期/locusfield.png", sha256: "76e63e901bc7f91e2f9d87107aab3d544c71f58ce5fa8972d7b32400c44bc825"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の memmesh（格子セル）、stagecounter（段の塊）と違い、抽象図は交差する曲線。素材も別。
     evidence:
-      - {path: "assets/previews/proposals/期/locusfield.png", sha256: "08b363a5a603243c5a7b154ecffa20737a76d1d909509758b70b433e98e55e0f"}
+      - {path: "assets/previews/proposals/期/locusfield.png", sha256: "76e63e901bc7f91e2f9d87107aab3d544c71f58ce5fa8972d7b32400c44bc825"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

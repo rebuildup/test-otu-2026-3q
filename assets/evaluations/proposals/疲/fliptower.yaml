@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/fliptower.yaml, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
   previews:
-    - {path: assets/previews/proposals/疲/fliptower.png, sha256: "dd02e37eaad8587dec192768430a8fd6123b9e5535e42b618de42f97aa0f1172"}
+    - {path: assets/previews/proposals/疲/fliptower.png, sha256: "3ceddd6a18516f75ae778f35291647f8708aedc7c5d0b98027480f75f92ee0bf"}
   materials:
     - {id: flipflop-tower, sha256: "b437744c91bcfcb852ab7015ee8701ddf3eb84c8f993e143d87a17eaba075606"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、段の塊が疒の横画の位置に横に並び、その上端の点の位置に縦の並びが立つ。疒の点と横画が一つの構文として読めて、宣言部位に対応している。
     evidence:
-      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "dd02e37eaad8587dec192768430a8fd6123b9e5535e42b618de42f97aa0f1172"}
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "3ceddd6a18516f75ae778f35291647f8708aedc7c5d0b98027480f75f92ee0bf"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は疒の点と横画。実測したその位置に段が載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "dd02e37eaad8587dec192768430a8fd6123b9e5535e42b618de42f97aa0f1172"}
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "3ceddd6a18516f75ae778f35291647f8708aedc7c5d0b98027480f75f92ee0bf"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の refineload は二値、refine は螺旋、heapfrag は断片。
     evidence:
-      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "dd02e37eaad8587dec192768430a8fd6123b9e5535e42b618de42f97aa0f1172"}
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "3ceddd6a18516f75ae778f35291647f8708aedc7c5d0b98027480f75f92ee0bf"}
 handoff:
   readiness: incomplete
   reproducibility: unverified
