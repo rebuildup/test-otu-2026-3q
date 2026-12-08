@@ -1,0 +1,71 @@
+id: allocation-mesh
+kind: material
+name: 確保メッシュ — 領域ごとに独立して満ち引きするセル格子
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:world-lane-8
+intent: >-
+  アドレス空間の確保・解放を、記号なしのセル格子として見せる。
+  格子全体が再帰分割で連続した矩形領域に区画され、各領域が一人の
+  所有者の割当を表す。領域ごとに独立した周期・位相で
+  確保→保持→解放のサイクルを回り、領域内部ではセルがスキャン順に
+  満ちていく。解放されたセルは消えずに薄い穴として残るため、
+  「総容量はあるのに連続した空きが無い」断片化の見た目が
+  濃淡のむらとしてそのまま読める。全体は決して同期しない。
+subjects:
+  - subject: memory-management
+    terms: [アドレス空間, 領域分割, 確保, 解放, 断片化, メモリマップ]
+    provenance: user-brief
+role: [world-structure, memory, grid]
+media: [2d, diagrammatic]
+form_properties: [partitioned-grid, rectangular-regions, cell-field, instrument-like]
+form: >-
+  1280×720。26×15のセル格子が画面中央に配され、再帰分割で
+  およそ7個の矩形領域に区画される。各領域の境界はシアンの細い枠。
+  確保済みセルは冷シアン、確保の波頭は明るい縁、解放済みは
+  薄いスレートの穴として残る。領域ごとに濃淡が独立に変化する。
+motion: >-
+  各領域の周期は基準4800msの0.7〜1.36倍、位相は黄金比で分散。
+  サイクル内訳: 確保45%（スキャン順に充填）・保持25%・解放30%
+  （充填が逆から抜け、セルが穴へ沈む）。全て経過時間の純関数。
+local_composition: >-
+  格子を画面中央に整列し、領域境界の枠が階層的な区画を示す。
+  濃い領域と穴の領域が画面上で混在し、空間の使われ方のむらが主役。
+standalone_criteria:
+  - 説明なしで「領域ごとに満ちては空く格子」=メモリ割当の構造に見える
+  - 確保の波頭が領域内を横切る順序が追える
+  - 解放後に残る穴の分布が断片化として読める
+parameters:
+  - {name: cols, type: int, default: 26, range: "12..40"}
+  - {name: rows, type: int, default: 15, range: "8..24"}
+  - {name: basePeriodMs, type: int, default: 4800, range: "2400..9600"}
+  - {name: regionCount, type: int, default: 7, range: "3..12"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/assets/allocation-mesh/index.html}
+  - {env: web, path: production/web/assets/allocation-mesh/main.js}
+  - {env: web, path: production/web/assets/allocation-mesh/render.ts}
+preview:
+  still: assets/previews/allocation-mesh/still.png
+  video: assets/previews/allocation-mesh/motion.mp4
+deliverables:
+  - kind: image-sequence
+    path: deliverables/allocation-mesh/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/assets/allocation-mesh/render.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/assets/allocation-mesh/render.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+constraints:
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - ラベル・文字・数値テキストを一切描かない

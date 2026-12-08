@@ -1,0 +1,69 @@
+id: light-shaft-field
+kind: material
+name: 光の帯フィールド — 一列の面光源が床に散らす光だまり
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:world-lane-8
+intent: >-
+  世界の空気・光の層を、記号なしの空間として見せる。
+  床の上方に一列に吊るされた矩形の面光源があり、それぞれが異なる高さ・
+  位置・幅・奥行きを持つ。各光源は部屋の単一の光方向へ向かって
+  床へ光の帯（シャフト）を投げ、帯の着地点は光源の位置と高さで決まる
+  ため、床には縞ではなく散らばった光だまりの集合ができる。
+  光源の強さは一つの進行波に従い、明るいランプが列を走って次へ光を
+  手渡す。個別に瞬かないので、フィールド全体が一つの呼吸として動く。
+subjects:
+  - subject: light-atmosphere
+    terms: [光源, シャフト, 空間, 雰囲気, ボリュームライト]
+    provenance: agent-exploration
+role: [world-structure, light, atmosphere]
+media: [2d, atmospheric]
+form_properties: [radiant, volumetric-feeling, scattered, layered]
+form: >-
+  1280×720。暗い室内の空気中に一列の面光源（矩形）が浮かび、
+  それぞれが床へ四角錐状の光の帯を落とす。床の光だまりは
+  光源ごとに長さも位置も異なり、奥行き方向に散る。
+  帯は光源の縁から床の帯へ線形に減衰するグラデーションで描かれる。
+motion: >-
+  1926ms周期。全光源の強度は列に沿って走る一本のガウス進行波に従い、
+  明るい光源が端から端へ移動して戻る。帯の明るさ・コア・床の帯が
+  同一位相で追従するため、フィールドが全体として呼吸する。
+local_composition: >-
+  光源の列を画面上部〜中段に水平に配し、床面が下半分を占める
+  パース的な空間構成。帯が対角方向へ抜けることで奥行きが出る。
+standalone_criteria:
+  - 説明なしで「光が空気中の帯となって床に届く」空間表現に見える
+  - 光源を個別に瞬かせず一本の波で駆動することで全体の呼吸が読める
+  - 帯の長さ・位置の散らばりが「一つの部屋の複数光源」として自然
+parameters:
+  - {name: periodMs, type: int, default: 1926, range: "1200..4000"}
+  - {name: lamps, type: int, default: 7, range: "3..12"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/assets/light-shaft-field/index.html}
+  - {env: web, path: production/web/assets/light-shaft-field/main.js}
+  - {env: web, path: production/web/assets/light-shaft-field/render.ts}
+preview:
+  still: assets/previews/light-shaft-field/still.png
+  video: assets/previews/light-shaft-field/motion.mp4
+deliverables:
+  - kind: image-sequence
+    path: deliverables/light-shaft-field/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/assets/light-shaft-field/render.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/assets/light-shaft-field/render.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+constraints:
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - ラベル・文字・数値テキストを一切描かない

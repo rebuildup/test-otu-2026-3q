@@ -27,12 +27,13 @@ form: >-
   网点は 45 度回転した点格子で、面全体を覆うように歩幅を対角線extent から取ってある。
 motion: >-
   経過時間 t のみから導出する 2 つの運動。
-  (1) 版ズレ（registration drift）: 各版は固有位相を持つ半径 0–6px の円運動をする。t=0 で完全な
-  登録（ドリフト 0）になり、1 周の中で開いて再び閉じるため、インクの重なり境界が呼吸するように
-  開閉する。
-  (2)  Roller 通過: 画面内を 1 周に 1 回、上から下へ Gaussian 帯（σ=130px）が通り、その帯内の
-  版はインク密度が最大 1.45 倍になる。版が通過する瞬間に濃度が変わり、通り越すと素地に戻る。
-  いずれも PERIOD=1928ms（48 フレーム × 41ms）で厳密に循環する。
+  (1) 版ズレ（registration drift）: 各版は固有位相を持つ円運動をする。振幅は版ごとに 6.5–34px で、
+  t=0 ではドリフトが 0（完全な登録）になり、1 周の中で開いて再び閉じる。版の重なり量が変化するので、
+  インクの重なり境界（入れ子版 B が主版面 A に重なる部分）が呼吸するように開閉する。
+  (2) Roller impression: 圧 roller が紙面を 1 周に 1 往復する（前半で下降、後半で上昇する三角波）。
+  幅 420px の帯がインクの上だけを覆い、帯内のインクは乗算合成で一段濃くなる。帯の縁が nideline として
+  版面を横切るため、圧 roller の位置が運動の指標として読める。
+  いずれも PERIOD=1926ms（47 フレーム × 41ms の実測予算跨度）で厳密に循環する。
 local_composition: >-
   1280×720 の紙面。中央にトリム領域（余白 84px）を置き、版面は左上に重く、右側に縦の柱と
   階調版、下端にストリップと階段を配す。重心を左上に持ち、右下は対重で受け止める。
@@ -47,8 +48,9 @@ parameters:
   - {name: moduleCols, type: int, default: 12, range: "6..24"}
   - {name: moduleRows, type: int, default: 8, range: "4..16"}
   - {name: dotPitch, type: int, default: 10, range: "6..18"}
-  - {name: rollerSigma, type: int, default: 130, range: "60..260"}
-  - {name: registrationPx, type: float, default: 6.0, range: "0..12"}
+  - {name: rollerSigma, type: int, default: 210, range: "60..420"}
+  - {name: registrationPx, type: float, default: 34.0, range: "0..40"}
+  - {name: rollerBandPx, type: int, default: 420, range: "120..720"}
 output_conditions:
   fps: 24
   resolution: 1280x720
