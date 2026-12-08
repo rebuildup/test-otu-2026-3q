@@ -220,7 +220,10 @@ const PROPOSALS: Proposal[] = [
         shape: "nested-levels",
         asset: "taxonomy-levels",
         assetPage: "production/web/taxonomy-levels/index.html",
-        regions: [{ x0: 0.55, y0: 0.40, x1: 0.98, y1: 0.95 }],
+        regions: [{ x0: 0.5, y0: 0.12, x1: 1.0, y1: 0.6 }],
+        strokes: [
+          { region: { x0: 0.52, y0: 0.15, x1: 1.0, y1: 0.56 }, count: 3, along: "y", note: "羊3〜5画目・三段の横画" },
+        ],
       },
     ],
   },
@@ -236,7 +239,10 @@ const PROPOSALS: Proposal[] = [
         shape: "type-units",
         asset: "experimental-type-field",
         assetPage: "production/web/experimental-type-field/index.html",
-        regions: [{ x0: 0.52, y0: 0.05, x1: 0.98, y1: 0.98 }],
+        regions: [{ x0: 0.5, y0: 0.1, x1: 1.0, y1: 0.62 }],
+        strokes: [
+          { region: { x0: 0.52, y0: 0.15, x1: 1.0, y1: 0.56 }, count: 3, along: "y", note: "羊3〜5画目・三段の横画" },
+        ],
       },
     ],
   },
@@ -245,14 +251,24 @@ const PROPOSALS: Proposal[] = [
     glyph: "様",
     title: "二要素の値遷移としての「様」",
     abstraction:
-      "「礻」と「羊」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。",
+      "「木偏（きへん）」と右側の「羊・氺」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。",
     parts: [
       {
-        label: "礻と羊の二要素",
+        label: "木偏と羊・氺の二要素",
         shape: "two-value-field",
         asset: "two-value-transition",
         assetPage: "production/web/two-value-transition/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.03, y0: 0.2, x1: 0.36, y1: 0.33 }, count: 2, along: "x", note: "木偏1画目・横画" },
+          { region: { x0: 0.07, y0: 0.0, x1: 0.18, y1: 0.97 }, count: 5, along: "y", note: "木偏2画目・縦画" },
+          { region: { x0: 0.14, y0: 0.35, x1: 0.42, y1: 0.88 }, count: 2, along: "y", note: "木偏3画目・撇" },
+          { region: { x0: 0.36, y0: 0.62, x1: 0.56, y1: 1.0 }, count: 2, along: "y", note: "木偏4画目・捺" },
+          { region: { x0: 0.56, y0: 0.0, x1: 0.98, y1: 0.17 }, count: 2, along: "x", note: "羊1・2画目・上の点と左払い" },
+          { region: { x0: 0.52, y0: 0.15, x1: 1.0, y1: 0.56 }, count: 3, along: "y", note: "羊3〜5画目・三段の横画" },
+          { region: { x0: 0.68, y0: 0.28, x1: 0.8, y1: 0.62 }, count: 3, along: "y", note: "羊6画目・中央の縦画（下端は氺の縦へ続く）" },
+          { region: { x0: 0.55, y0: 0.55, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "氺の四画（点・はね上げ・左右のはらい）" },
+        ],
       },
     ],
   },
@@ -488,6 +504,11 @@ const PROPOSALS: Proposal[] = [
         asset: "taxonomy-levels",
         assetPage: "production/web/taxonomy-levels/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.0, y0: 0.22, x1: 0.5, y1: 0.36 }, count: 3, along: "x", note: "1画目の横画" },
+          { region: { x0: 0.6, y0: 0.36, x1: 0.98, y1: 0.5 }, count: 2, along: "x", note: "3画目・右上の短い横画" },
+          { region: { x0: 0.48, y0: 0.7, x1: 0.98, y1: 1.0 }, count: 2, along: "x", note: "4画目・右下の横画" },
+        ],
       },
     ],
   },
@@ -504,6 +525,12 @@ const PROPOSALS: Proposal[] = [
         asset: "experimental-type-field",
         assetPage: "production/web/experimental-type-field/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.0, y0: 0.22, x1: 0.5, y1: 0.36 }, count: 3, along: "x", note: "1画目の横画" },
+          { region: { x0: 0.04, y0: 0.0, x1: 0.46, y1: 1.0 }, count: 5, along: "y", note: "2画目・横画を横切り左下へ流れる縦画" },
+          { region: { x0: 0.6, y0: 0.36, x1: 0.98, y1: 0.5 }, count: 2, along: "x", note: "3画目・右上の短い横画" },
+          { region: { x0: 0.48, y0: 0.7, x1: 0.98, y1: 1.0 }, count: 2, along: "x", note: "4画目・右下の横画" },
+        ],
       },
     ],
   },
@@ -512,7 +539,7 @@ const PROPOSALS: Proposal[] = [
     glyph: "た",
     title: "上部と下部の二領域としての「た」",
     abstraction:
-      "「た」を上部の横画群と下部の縦画・払いの二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。",
+      "「た」を上部の横画群と下部の縦画と横画の二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。",
     parts: [
       {
         label: "たの上下二領域",
@@ -520,6 +547,12 @@ const PROPOSALS: Proposal[] = [
         asset: "two-value-transition",
         assetPage: "production/web/two-value-transition/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.0, y0: 0.22, x1: 0.5, y1: 0.36 }, count: 3, along: "x", note: "上部・1画目の横画" },
+          { region: { x0: 0.6, y0: 0.36, x1: 0.98, y1: 0.5 }, count: 2, along: "x", note: "上部・3画目の右上の横画" },
+          { region: { x0: 0.04, y0: 0.0, x1: 0.46, y1: 1.0 }, count: 5, along: "y", note: "下部・2画目の縦画（上下領域を横断）" },
+          { region: { x0: 0.48, y0: 0.7, x1: 0.98, y1: 1.0 }, count: 2, along: "x", note: "下部・4画目の右下の横画" },
+        ],
       },
     ],
   },
@@ -576,14 +609,20 @@ const PROPOSALS: Proposal[] = [
     glyph: "お",
     title: "確保と解放の輪としての「お」",
     abstraction:
-      "「お」の丸みを帯びた輪郭を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。",
+      "「お」の三画の構成を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。",
     parts: [
       {
-        label: "おの輪郭",
+        label: "おの三画の輪郭",
         shape: "allocated-slots",
         asset: "address-slabs",
         assetPage: "production/web/asset-previews/address-slabs.html",
-        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
+        regions: [{ x0: 0.0, y0: 0.05, x1: 1.0, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.0, y0: 0.18, x1: 0.52, y1: 0.34 }, count: 3, along: "x", note: "1画目の横画" },
+          { region: { x0: 0.16, y0: 0.0, x1: 0.4, y1: 0.62 }, count: 4, along: "y", note: "2画目・縦画と左への回り込み" },
+          { region: { x0: 0.3, y0: 0.3, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "2画目・右への大きな掃引と底の返し" },
+          { region: { x0: 0.58, y0: 0.1, x1: 0.88, y1: 0.34 }, count: 1, note: "3画目・右上の点" },
+        ],
       },
     ],
   },
@@ -592,14 +631,20 @@ const PROPOSALS: Proposal[] = [
     glyph: "お",
     title: "消費される格子としての「お」",
     abstraction:
-      "「お」の単純な一筆の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。",
+      "「お」の三画の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。",
     parts: [
       {
-        label: "おの一筆",
+        label: "おの三画",
         shape: "conjugate-pair",
         asset: "orthographic-grid",
         assetPage: "production/web/orthographic-grid/index.html",
-        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
+        regions: [{ x0: 0.0, y0: 0.05, x1: 1.0, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.0, y0: 0.18, x1: 0.52, y1: 0.34 }, count: 3, along: "x", note: "1画目の横画" },
+          { region: { x0: 0.16, y0: 0.0, x1: 0.4, y1: 0.62 }, count: 4, along: "y", note: "2画目・縦画と左への回り込み" },
+          { region: { x0: 0.3, y0: 0.3, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "2画目・右への大きな掃引と底の返し" },
+          { region: { x0: 0.58, y0: 0.1, x1: 0.88, y1: 0.34 }, count: 1, note: "3画目・右上の点" },
+        ],
       },
     ],
   },
@@ -608,14 +653,20 @@ const PROPOSALS: Proposal[] = [
     glyph: "お",
     title: "根から伸びるかなとしての「お」",
     abstraction:
-      "「お」の丸みを帯びた一筆を、根元から伸びて分岐する樹形に抽象する。運筆の連続したカーブが枝の成長曲線になり、太さの強弱が配分を担う。",
+      "「お」の丸みを帯びた三画の運筆を、根元から伸びて分岐する樹形に抽象する。運筆の連続したカーブが枝の成長曲線になり、太さの強弱が配分を担う。",
     parts: [
       {
-        label: "おの一筆",
+        label: "おの三画の運筆",
         shape: "rooted-branch",
         asset: "rooted-hierarchy",
         assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
+        regions: [{ x0: 0.0, y0: 0.05, x1: 1.0, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.0, y0: 0.18, x1: 0.52, y1: 0.34 }, count: 3, along: "x", note: "1画目の横画" },
+          { region: { x0: 0.16, y0: 0.0, x1: 0.4, y1: 0.62 }, count: 4, along: "y", note: "2画目・縦画と左への回り込み" },
+          { region: { x0: 0.3, y0: 0.3, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "2画目・右への大きな掃引と底の返し" },
+          { region: { x0: 0.58, y0: 0.1, x1: 0.88, y1: 0.34 }, count: 1, note: "3画目・右上の点" },
+        ],
       },
     ],
   },
@@ -984,7 +1035,7 @@ const PROPOSALS: Proposal[] = [
     glyph: "様",
     title: "根からの分類としての「様」",
     abstraction:
-      "「様」全体を根から分岐する樹形に抽象する。木偏の縦画が根元の幹に、ヨと水の画が枝分かれする分類経路に対応し、成長・保持・溶解の周期で記録される。",
+      "「様」全体を根から分岐する樹形に抽象する。木偏の縦画が根元の幹に、羊と氺の画が枝分かれする分類経路に対応し、成長・保持・溶解の周期で記録される。",
     parts: [
       {
         label: "字形全体",
@@ -992,6 +1043,16 @@ const PROPOSALS: Proposal[] = [
         asset: "rooted-hierarchy",
         assetPage: "production/web/rooted-hierarchy/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.03, y0: 0.2, x1: 0.36, y1: 0.33 }, count: 2, along: "x", note: "木偏1画目・横画" },
+          { region: { x0: 0.07, y0: 0.0, x1: 0.18, y1: 0.97 }, count: 5, along: "y", note: "木偏2画目・縦画" },
+          { region: { x0: 0.14, y0: 0.35, x1: 0.42, y1: 0.88 }, count: 2, along: "y", note: "木偏3画目・撇" },
+          { region: { x0: 0.36, y0: 0.62, x1: 0.56, y1: 1.0 }, count: 2, along: "y", note: "木偏4画目・捺" },
+          { region: { x0: 0.56, y0: 0.0, x1: 0.98, y1: 0.17 }, count: 2, along: "x", note: "羊1・2画目・上の点と左払い" },
+          { region: { x0: 0.52, y0: 0.15, x1: 1.0, y1: 0.56 }, count: 3, along: "y", note: "羊3〜5画目・三段の横画" },
+          { region: { x0: 0.68, y0: 0.28, x1: 0.8, y1: 0.62 }, count: 3, along: "y", note: "羊6画目・中央の縦画" },
+          { region: { x0: 0.55, y0: 0.55, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "氺の四画（点・はね上げ・左右のはらい）" },
+        ],
       },
     ],
   },
@@ -1000,7 +1061,7 @@ const PROPOSALS: Proposal[] = [
     glyph: "様",
     title: "光の筋としての「様」",
     abstraction:
-      "「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、ヨと水の反復する画が平行に走る副次的な筋に対応する。",
+      "「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、羊と氺の反復する画が平行に走る副次的な筋に対応する。",
     parts: [
       {
         label: "字形全体",
@@ -1008,6 +1069,16 @@ const PROPOSALS: Proposal[] = [
         asset: "light-shaft-field",
         assetPage: "production/web/light-shaft-field/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.03, y0: 0.2, x1: 0.36, y1: 0.33 }, count: 2, along: "x", note: "木偏1画目・横画" },
+          { region: { x0: 0.07, y0: 0.0, x1: 0.18, y1: 0.97 }, count: 5, along: "y", note: "木偏2画目・縦画" },
+          { region: { x0: 0.14, y0: 0.35, x1: 0.42, y1: 0.88 }, count: 2, along: "y", note: "木偏3画目・撇" },
+          { region: { x0: 0.36, y0: 0.62, x1: 0.56, y1: 1.0 }, count: 2, along: "y", note: "木偏4画目・捺" },
+          { region: { x0: 0.56, y0: 0.0, x1: 0.98, y1: 0.17 }, count: 2, along: "x", note: "羊1・2画目・上の点と左払い" },
+          { region: { x0: 0.52, y0: 0.15, x1: 1.0, y1: 0.56 }, count: 3, along: "y", note: "羊3〜5画目・三段の横画" },
+          { region: { x0: 0.68, y0: 0.28, x1: 0.8, y1: 0.62 }, count: 3, along: "y", note: "羊6画目・中央の縦画" },
+          { region: { x0: 0.55, y0: 0.55, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "氺の四画（点・はね上げ・左右のはらい）" },
+        ],
       },
     ],
   },
@@ -1016,7 +1087,7 @@ const PROPOSALS: Proposal[] = [
     glyph: "様",
     title: "波導の束としての「様」",
     abstraction:
-      "「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、ヨと水の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。",
+      "「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、羊と氺の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。",
     parts: [
       {
         label: "字形全体",
@@ -1024,6 +1095,16 @@ const PROPOSALS: Proposal[] = [
         asset: "waveguide-bundle",
         assetPage: "production/web/waveguide-bundle/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.03, y0: 0.2, x1: 0.36, y1: 0.33 }, count: 2, along: "x", note: "木偏1画目・横画" },
+          { region: { x0: 0.07, y0: 0.0, x1: 0.18, y1: 0.97 }, count: 5, along: "y", note: "木偏2画目・縦画" },
+          { region: { x0: 0.14, y0: 0.35, x1: 0.42, y1: 0.88 }, count: 2, along: "y", note: "木偏3画目・撇" },
+          { region: { x0: 0.36, y0: 0.62, x1: 0.56, y1: 1.0 }, count: 2, along: "y", note: "木偏4画目・捺" },
+          { region: { x0: 0.56, y0: 0.0, x1: 0.98, y1: 0.17 }, count: 2, along: "x", note: "羊1・2画目・上の点と左払い" },
+          { region: { x0: 0.52, y0: 0.15, x1: 1.0, y1: 0.56 }, count: 3, along: "y", note: "羊3〜5画目・三段の横画" },
+          { region: { x0: 0.68, y0: 0.28, x1: 0.8, y1: 0.62 }, count: 3, along: "y", note: "羊6画目・中央の縦画" },
+          { region: { x0: 0.55, y0: 0.55, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "氺の四画（点・はね上げ・左右のはらい）" },
+        ],
       },
     ],
   },
@@ -1064,7 +1145,7 @@ const PROPOSALS: Proposal[] = [
     glyph: "お",
     title: "光の筋としての「お」",
     abstraction:
-      "「お」の一筆の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。",
+      "「お」の三画の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。",
     parts: [
       {
         label: "字形全体",
@@ -1072,6 +1153,12 @@ const PROPOSALS: Proposal[] = [
         asset: "light-shaft-field",
         assetPage: "production/web/light-shaft-field/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          { region: { x0: 0.0, y0: 0.18, x1: 0.52, y1: 0.34 }, count: 3, along: "x", note: "1画目の横画" },
+          { region: { x0: 0.16, y0: 0.0, x1: 0.4, y1: 0.62 }, count: 4, along: "y", note: "2画目・縦画と左への回り込み" },
+          { region: { x0: 0.3, y0: 0.3, x1: 1.0, y1: 1.0 }, count: 4, along: "y", note: "2画目・右への大きな掃引と底の返し" },
+          { region: { x0: 0.58, y0: 0.1, x1: 0.88, y1: 0.34 }, count: 1, note: "3画目・右上の点" },
+        ],
       },
     ],
   },

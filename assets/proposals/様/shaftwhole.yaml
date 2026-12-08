@@ -9,11 +9,11 @@ produced_by: agent:integrator-main
 created: 2026-12-08
 updated: 2026-12-08
 abstraction: >-
-  「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、ヨと水の反復する画が平行に走る副次的な筋に対応する。
+  「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、羊と氺の反復する画が平行に走る副次的な筋に対応する。
 parts:
   - asset: light-shaft-field
     region: "字形全体"
-    contribution: 「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、ヨと水の反復する画が平行に走る副次的な筋に対応する。
+    contribution: 「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、羊と氺の反復する画が平行に走る副次的な筋に対応する。
     role: primary
 preview:
   still: assets/previews/proposals/様/shaftwhole.png
