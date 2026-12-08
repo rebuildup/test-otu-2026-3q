@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"れの一筆の曲線","shape":"rooted-branch","regions":[{"x0":0.15,"y0":0.15,"x1":0.85,"y1":0.85}],"strokes":[]}];
+  var PARTS = [{"label":"れの筆の流れ","shape":"rooted-branch","regions":[{"x0":0.22,"y0":0,"x1":0.36,"y1":0.95},{"x0":0.25,"y0":0.1,"x1":0.82,"y1":0.62},{"x0":0.04,"y0":0.55,"x1":0.8,"y1":1}],"strokes":[{"region":{"x0":0.22,"y0":0,"x1":0.36,"y1":0.95},"count":1,"along":"y","note":"1画目の縦画：左に立つ長い縦"},{"region":{"x0":0.25,"y0":0.1,"x1":0.82,"y1":0.62},"count":1,"along":"x","note":"2画目の前半：上で輪を描くように見えるが閉じない屈曲"},{"region":{"x0":0.04,"y0":0.55,"x1":0.8,"y1":1},"count":1,"along":"x","note":"2画目の後半：縦画の左を下り、下端から右へ払ってはねる"}]}];
   var SOURCES = ["../../rooted-hierarchy/index.html"];
   var GLYPH = "れ";
 
@@ -257,7 +257,7 @@
     ctx.fillText("根から伸びる一筆としての「れ」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「れ」の一筆で流れる曲線を、根元から分岐して伸びる樹形の枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。", 60, 78, 1160, 24);
+    wrapText(ctx, "「れ」は二画の文字で、左の縦画とそれを横切って流れる曲線からなる。縦画を根元の幹に、流れる曲線を枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";

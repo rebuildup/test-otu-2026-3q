@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"での一画","shape":"type-units","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[]}];
+  var PARTS = [{"label":"での一画","shape":"type-units","regions":[{"x0":0,"y0":0,"x1":0.66,"y1":0.26},{"x0":0.22,"y0":0.14,"x1":0.76,"y1":1},{"x0":0.55,"y0":0,"x1":0.95,"y1":0.17}],"strokes":[{"region":{"x0":0,"y0":0,"x1":0.66,"y1":0.26},"count":1,"along":"x","note":"ての一筆前半：左上から右へ払う横画"},{"region":{"x0":0.22,"y0":0.14,"x1":0.76,"y1":1},"count":1,"along":"y","note":"ての一筆後半：縦に下りて下端から右へはねる"},{"region":{"x0":0.55,"y0":0,"x1":0.95,"y1":0.17},"count":2,"along":"x","note":"濁点の二画：右上の二つの点"}]}];
   var SOURCES = ["../../experimental-type-field/index.html"];
   var GLYPH = "で";
 
@@ -257,7 +257,7 @@
     ctx.fillText("組版の単位としての「で」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「で」の丸みを帯びた一画と濁点を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。", 60, 78, 1160, 24);
+    wrapText(ctx, "「で」（ての一筆と濁点）を、ベースライン上の抽象化された字形単位に抽象する。ての一筆はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";

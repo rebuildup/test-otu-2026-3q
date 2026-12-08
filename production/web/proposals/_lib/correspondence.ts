@@ -261,14 +261,38 @@ const PROPOSALS: Proposal[] = [
     glyph: "で",
     title: "掃引する値の前線としての「で」",
     abstraction:
-      "「で」の一筆の流れる曲線と濁点を、二値フィールドを横切る掃引前線に抽象する。曲線の進行方向がそのまま値の伝播方向になり、濁点は前線の先に置かれる二つの値として扱う。",
+      "「で」（ての一筆と濁点）を、二値フィールドを横切る掃引前線に抽象する。ての一筆の進行方向がそのまま値の伝播方向になり、濁点は前線の先に置かれる二つの値として扱う。",
     parts: [
       {
         label: "での一筆の曲線",
         shape: "two-value-field",
         asset: "two-value-transition",
         assetPage: "production/web/two-value-transition/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
+          { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
+          { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
+            count: 1,
+            along: "x",
+            note: "ての一筆前半：左上から右へ払う横画",
+          },
+          {
+            region: { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
+            count: 1,
+            along: "y",
+            note: "ての一筆後半：縦に下りて下端から右へはねる",
+          },
+          {
+            region: { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
+            count: 2,
+            along: "x",
+            note: "濁点の二画：右上の二つの点",
+          },
+        ],
       },
     ],
   },
@@ -277,14 +301,38 @@ const PROPOSALS: Proposal[] = [
     glyph: "で",
     title: "組版の単位としての「で」",
     abstraction:
-      "「で」の丸みを帯びた一画と濁点を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。",
+      "「で」（ての一筆と濁点）を、ベースライン上の抽象化された字形単位に抽象する。ての一筆はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。",
     parts: [
       {
         label: "での一画",
         shape: "type-units",
         asset: "experimental-type-field",
         assetPage: "production/web/experimental-type-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
+          { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
+          { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
+            count: 1,
+            along: "x",
+            note: "ての一筆前半：左上から右へ払う横画",
+          },
+          {
+            region: { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
+            count: 1,
+            along: "y",
+            note: "ての一筆後半：縦に下りて下端から右へはねる",
+          },
+          {
+            region: { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
+            count: 2,
+            along: "x",
+            note: "濁点の二画：右上の二つの点",
+          },
+        ],
       },
     ],
   },
@@ -293,46 +341,104 @@ const PROPOSALS: Proposal[] = [
     glyph: "で",
     title: "根から伸びる枝としての「で」",
     abstraction:
-      "「で」の払い出しと濁点を、根元から分岐して伸びる樹形に抽象する。払いの流れが主幹に、濁点の二画は根元の短い二股に対応し、枝の太さが配分を担う。",
+      "「で」（ての一筆と濁点）を、根元から分岐して伸びる樹形に抽象する。ての一筆の流れが主幹に、濁点の二画は根元の短い二股に対応し、枝の太さが配分を担う。",
     parts: [
       {
         label: "での払い出し",
         shape: "rooted-branch",
         asset: "rooted-hierarchy",
         assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
+          { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
+          { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
+            count: 1,
+            along: "x",
+            note: "ての一筆前半：左上から右へ払う横画",
+          },
+          {
+            region: { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
+            count: 1,
+            along: "y",
+            note: "ての一筆後半：縦に下りて下端から右へはねる",
+          },
+          {
+            region: { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
+            count: 2,
+            along: "x",
+            note: "濁点の二画：右上の二つの点",
+          },
+        ],
       },
     ],
   },
   {
     id: "proposal-し-twovalues",
     glyph: "し",
-    title: "二画の値対比としての「し」",
+    title: "一筆二区間の値対比としての「し」",
     abstraction:
-      "「し」の二つの画（縦に流れる主画と短い払い）を、値の異なる二つのセル群に抽象する。掃引が渡るたびに主画と払いの値が入れ替わる。",
+      "「し」は一筆の文字だが、見た目上は上部から下へ下る縦の区間と、下端から右へ掃ってはねる区間の二つに分かれる。その二つの区間を、値の異なる二つのセル群に抽象する。掃引が渡るたびに二区間の値が入れ替わる。",
     parts: [
       {
-        label: "しの二画",
+        label: "しの一筆の二区間",
         shape: "two-value-field",
         asset: "two-value-transition",
         assetPage: "production/web/two-value-transition/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+            count: 1,
+            along: "y",
+            note: "一筆の前半：上から下へ下る縦の主画",
+          },
+          {
+            region: { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+            count: 1,
+            along: "x",
+            note: "一筆の後半：下端を右へ掃き、右上へはねて終わる区間",
+          },
+        ],
       },
     ],
   },
   {
     id: "proposal-し-typeunits",
     glyph: "し",
-    title: "離れた二単位としての「し」",
+    title: "一筆の二区間の単位としての「し」",
     abstraction:
-      "「し」の離れて置かれた二つの画を、ベースライン上でピッチを保つ二つの字形単位に抽象する。単位は読める文字ではなく輪郭と接続関係だけを残す。",
+      "「し」は一筆の文字だが、縦に下る区間とはねる区間が離れて見える。その二つの区間を、ベースライン上でピッチを保つ二つの字形単位に抽象する。単位は読める文字ではなく輪郭と接続関係だけを残す。",
     parts: [
       {
-        label: "しの二画",
+        label: "しの一筆の二区間",
         shape: "type-units",
         asset: "experimental-type-field",
         assetPage: "production/web/experimental-type-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+            count: 1,
+            along: "y",
+            note: "一筆の前半：上から下へ下る縦の主画",
+          },
+          {
+            region: { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+            count: 1,
+            along: "x",
+            note: "一筆の後半：下端を右へ掃き、右上へはねて終わる区間",
+          },
+        ],
       },
     ],
   },
@@ -341,14 +447,31 @@ const PROPOSALS: Proposal[] = [
     glyph: "し",
     title: "分岐する二股としての「し」",
     abstraction:
-      "「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。",
+      "「し」の一筆が下端で横への払いとはねに分かれる流れを、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。",
     parts: [
       {
-        label: "しの二股の形",
+        label: "しの一筆の流れ",
         shape: "rooted-branch",
         asset: "rooted-hierarchy",
         assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+            count: 1,
+            along: "y",
+            note: "一筆の前半：上から下へ下る縦の主画（幹に対応）",
+          },
+          {
+            region: { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+            count: 1,
+            along: "x",
+            note: "一筆の後半：下端を右へ掃き、右上へはねて終わる区間（枝に対応）",
+          },
+        ],
       },
     ],
   },
@@ -549,14 +672,38 @@ const PROPOSALS: Proposal[] = [
     glyph: "れ",
     title: "根から伸びる一筆としての「れ」",
     abstraction:
-      "「れ」の一筆で流れる曲線を、根元から分岐して伸びる樹形の枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。",
+      "「れ」は二画の文字で、左の縦画とそれを横切って流れる曲線からなる。縦画を根元の幹に、流れる曲線を枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。",
     parts: [
       {
-        label: "れの一筆の曲線",
+        label: "れの筆の流れ",
         shape: "rooted-branch",
         asset: "rooted-hierarchy",
         assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.85 }],
+        regions: [
+          { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
+          { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
+          { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
+            count: 1,
+            along: "y",
+            note: "1画目の縦画：左に立つ長い縦",
+          },
+          {
+            region: { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
+            count: 1,
+            along: "x",
+            note: "2画目の前半：上で輪を描くように見えるが閉じない屈曲",
+          },
+          {
+            region: { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
+            count: 1,
+            along: "x",
+            note: "2画目の後半：縦画の左を下り、下端から右へ払ってはねる",
+          },
+        ],
       },
     ],
   },
@@ -565,14 +712,38 @@ const PROPOSALS: Proposal[] = [
     glyph: "れ",
     title: "写像で歪む輪郭としての「れ」",
     abstraction:
-      "「れ」の輪郭を複素平面上の閉じた曲線に抽象し、累乗写像 w=z^n を通す。れのループが次数に応じて畳まれ・圧縮され、写像の位相が筆順の往復に対応する。",
+      "「れ」の輪郭を複素平面上の開いた曲線に抽象し、累乗写像 w=z^n を通す。れの輪状の屈曲は実際には閉じておらず（囲みの穴を持たない）、その開いた輪郭が次数に応じて畳まれ・圧縮され、写像の位相が筆順の往復に対応する。",
     parts: [
       {
         label: "れの輪郭",
         shape: "conformal-loop",
         asset: "complex-map",
         assetPage: "production/web/complex-map/index.html",
-        regions: [{ x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.85 }],
+        regions: [
+          { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
+          { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
+          { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
+            count: 1,
+            along: "y",
+            note: "1画目の縦画：左に立つ長い縦",
+          },
+          {
+            region: { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
+            count: 1,
+            along: "x",
+            note: "2画目の前半：上で輪を描くように見えるが閉じない屈曲",
+          },
+          {
+            region: { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
+            count: 1,
+            along: "x",
+            note: "2画目の後半：縦画の左を下り、下端から右へ払ってはねる",
+          },
+        ],
       },
     ],
   },
@@ -588,7 +759,31 @@ const PROPOSALS: Proposal[] = [
         shape: "refine-spiral",
         asset: "question-refine",
         assetPage: "production/web/question-refine/index.html",
-        regions: [{ x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.85 }],
+        regions: [
+          { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
+          { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
+          { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
+            count: 1,
+            along: "y",
+            note: "1画目の縦画：左に立つ長い縦",
+          },
+          {
+            region: { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
+            count: 1,
+            along: "x",
+            note: "2画目の前半：上で輪を描くように見えるが閉じない屈曲",
+          },
+          {
+            region: { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
+            count: 1,
+            along: "x",
+            note: "2画目の後半：縦画の左を下り、下端から右へ払ってはねる",
+          },
+        ],
       },
     ],
   },
@@ -885,14 +1080,31 @@ const PROPOSALS: Proposal[] = [
     glyph: "し",
     title: "二段カウンタとしての「し」",
     abstraction:
-      "「し」の離れた二画を周期の異なる二段のカウンタに抽象する。縦に流れる主画が下位段に、短い払いが上位段に対応し、段ごとに独立した周期で反転する。",
+      "「し」は一筆の文字だが、縦に下る区間とはねる区間が離れて見える。その二つの区間を周期の異なる二段のカウンタに抽象する。縦に下る区間が下位段に、下端の払い・はねが上位段に対応し、段ごとに独立した周期で反転する。",
     parts: [
       {
         label: "字形全体",
         shape: "stacked-stages",
         asset: "counter-stages",
         assetPage: "production/web/counter-stages/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
+            count: 1,
+            along: "y",
+            note: "一筆の前半：上から下へ下る縦の主画（下位段に対応）",
+          },
+          {
+            region: { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
+            count: 1,
+            along: "x",
+            note: "一筆の後半：下端を右へ掃き、右上へはねて終わる区間（上位段に対応）",
+          },
+        ],
       },
     ],
   }
