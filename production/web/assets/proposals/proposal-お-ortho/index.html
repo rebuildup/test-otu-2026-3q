@@ -430,6 +430,43 @@
       ctx.stroke();
       break;
     }
+    case "conformal-loop": {
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0;i < 8; i++) {
+        const a = i / 8 * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16);
+        ctx.lineTo(Math.cos(a * 3) * 62, Math.sin(a * 3) * 62);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "refine-spiral": {
+      for (let i = 0;i < 4; i++) {
+        const r0 = 14 + i * 16;
+        ctx.globalAlpha = 0.3 + i * 0.2;
+        ctx.setLineDash(i === 0 ? [3, 5] : []);
+        ctx.beginPath();
+        for (let a = 0;a <= Math.PI * 4.4; a += 0.22) {
+          const rr = r0 + Math.sin(a * 3 + i) * (6 - i), x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.82;
+          if (a === 0)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
   }
   ctx.restore();
 }

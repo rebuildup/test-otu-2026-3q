@@ -523,6 +523,54 @@ const PROPOSALS: Proposal[] = [
       },
     ],
   },
+  {
+    id: "proposal-れ-rootedbranch",
+    glyph: "れ",
+    title: "根から伸びる一筆としての「れ」",
+    abstraction:
+      "「れ」の一筆で流れる曲線を、根元から分岐して伸びる樹形の枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。",
+    parts: [
+      {
+        label: "れの一筆の曲線",
+        shape: "rooted-branch",
+        asset: "rooted-hierarchy",
+        assetPage: "production/web/assets/rooted-hierarchy/index.html",
+        regions: [{ x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-れ-conformal",
+    glyph: "れ",
+    title: "写像で歪む輪郭としての「れ」",
+    abstraction:
+      "「れ」の輪郭を複素平面上の閉じた曲線に抽象し、累乗写像 w=z^n を通す。れのループが次数に応じて畳まれ・圧縮され、写像の位相が筆順の往復に対応する。",
+    parts: [
+      {
+        label: "れの輪郭",
+        shape: "conformal-loop",
+        asset: "complex-map-web",
+        assetPage: "production/web/assets/complex-map-web/index.html",
+        regions: [{ x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-れ-refine",
+    glyph: "れ",
+    title: "問いを深める螺旋としての「れ」",
+    abstraction:
+      "「れ」の丸みを帯びた反復する運動を、深さへ降りる螺旋の問いに抽象する。外側の荒い走り書きが内側へ収束するほど形が正確になり、運動の反復が精緻化の階梯になる。",
+    parts: [
+      {
+        label: "れの反復する曲線",
+        shape: "refine-spiral",
+        asset: "question-refine",
+        assetPage: "production/web/assets/question-refine/index.html",
+        regions: [{ x0: 0.15, y0: 0.15, x1: 0.85, y1: 0.85 }],
+      },
+    ],
+  },
 
 ];
 
@@ -765,6 +813,44 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.arc(-46, -52, 5, 0, Math.PI * 2);
       ctx.arc(48, -44, 5, 0, Math.PI * 2);
       ctx.stroke();
+      break;
+    }
+    case "conformal-loop": {
+      // a closed loop being folded by a power map: spokes converge, rings compress
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16);
+        ctx.lineTo(Math.cos(a * 3) * 62, Math.sin(a * 3) * 62);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "refine-spiral": {
+      // concentric question spirals: outer noisy, inner precise
+      for (let i = 0; i < 4; i++) {
+        const r0 = 14 + i * 16;
+        ctx.globalAlpha = 0.3 + i * 0.2;
+        ctx.setLineDash(i === 0 ? [3, 5] : []);
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 4.4; a += 0.22) {
+          const rr = r0 + Math.sin(a * 3 + i) * (6 - i);
+          const x = Math.cos(a) * rr;
+          const y = Math.sin(a) * rr * 0.82;
+          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.globalAlpha = 1;
       break;
     }
   }

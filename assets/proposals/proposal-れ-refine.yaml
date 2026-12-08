@@ -1,0 +1,23 @@
+id: proposal-れ-refine
+kind: glyph-proposal
+name: 問いを深める螺旋としての「れ」
+target_glyph: れ
+glyph_scope: whole
+abstraction: >-
+  「れ」の丸みを帯びた反復する運動を、深さへ降りる螺旋の問いに抽象する。外側の荒い走り書きが内側へ収束するほど形が正確になり、運動の反復が精緻化の階梯になる。
+parts:
+  - asset: question-refine
+    region: "れの反復する曲線"
+    contribution: 「れ」の丸みを帯びた反復する運動を、深さへ降りる螺旋の問いに抽象する。外側の荒い走り書きが内側へ収束するほど形が正確になり、運動の反復が精緻化の階梯になる。
+    role: primary
+approach_key: stroke-as-deepening-spiral
+status: prototyped
+produced_by: agent:prod-glyph-re
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-れ-refine/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"
