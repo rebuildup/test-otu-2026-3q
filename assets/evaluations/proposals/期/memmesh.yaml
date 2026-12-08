@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/memmesh.yaml, sha256: "9f9c6f2e41d8b7d2dd16151984d0b3e409781dcf5148deab5bb24ddacf993c4c"}
   previews:
-    - {path: assets/previews/proposals/期/memmesh.png, sha256: "6b6197521ca79d191f406210ed96e4a712be95906388089d0424899f6d663d41"}
+    - {path: assets/previews/proposals/期/memmesh.png, sha256: "406c020e6c9465c6f43bdcfa370dce167a78207f420b61ce2fdfcaec5e13cd89"}
   materials:
     - {id: allocation-mesh, sha256: "f33906e881c490926a37f727d03a5d3472409e22ab9245f977620610813bc130"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、格子セルが其の縦横棒と月の枠と其の下の八字の位置に並び、格子ではなく字形になっている。以前は単一の矩形の格子しか描かれず「其／月の具体的な再構成がない」とされたが、実測した画への配置で解消している。
     evidence:
-      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "6b6197521ca79d191f406210ed96e4a712be95906388089d0424899f6d663d41"}
+      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "406c020e6c9465c6f43bdcfa370dce167a78207f420b61ce2fdfcaec5e13cd89"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       セルが実測した其・月・八の画の上にちょうど重なっている。字形の構造を持ち込んでいない。
     evidence:
-      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "6b6197521ca79d191f406210ed96e4a712be95906388089d0424899f6d663d41"}
+      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "406c020e6c9465c6f43bdcfa370dce167a78207f420b61ce2fdfcaec5e13cd89"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の locusfield も同じ「全体」だが、抽象図は再帰分割された領域格子、素材も別。
     evidence:
-      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "6b6197521ca79d191f406210ed96e4a712be95906388089d0424899f6d663d41"}
+      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "406c020e6c9465c6f43bdcfa370dce167a78207f420b61ce2fdfcaec5e13cd89"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

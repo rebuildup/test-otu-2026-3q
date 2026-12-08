@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/flipverify.yaml, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
   previews:
-    - {path: assets/previews/proposals/験/flipverify.png, sha256: "9b2ab80a3f42dd5f3fa7793dd669e1ac53560fa5932d2d5fcdb6f58bfaae00bc"}
+    - {path: assets/previews/proposals/験/flipverify.png, sha256: "4dd1667fa8889b442b79f8819a5761b33a227a33e999618bd33c0976093c9522"}
   materials:
     - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、段の塊が馬と僉の位置に配置される。馬の四画と僉の横画群がそれぞれ段の一部として読めて、字形全体の対応が出ている。抽象図も記述どおり段積みの図であり、以前の「塔 vs 図」の不一致は解消している。
     evidence:
-      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "9b2ab80a3f42dd5f3fa7793dd669e1ac53560fa5932d2d5fcdb6f58bfaae00bc"}
+      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "4dd1667fa8889b442b79f8819a5761b33a227a33e999618bd33c0976093c9522"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した験の全画の上に段が載っている。
     evidence:
-      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "9b2ab80a3f42dd5f3fa7793dd669e1ac53560fa5932d2d5fcdb6f58bfaae00bc"}
+      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "4dd1667fa8889b442b79f8819a5761b33a227a33e999618bd33c0976093c9522"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の fliptower は馬下部四点という局所。全体対応としてとしては flipverify だけが段の素材を使う。
     evidence:
-      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "9b2ab80a3f42dd5f3fa7793dd669e1ac53560fa5932d2d5fcdb6f58bfaae00bc"}
+      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "4dd1667fa8889b442b79f8819a5761b33a227a33e999618bd33c0976093c9522"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

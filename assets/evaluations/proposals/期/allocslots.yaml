@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/allocslots.yaml, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
   previews:
-    - {path: assets/previews/proposals/期/allocslots.png, sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
+    - {path: assets/previews/proposals/期/allocslots.png, sha256: "b21b815424cbc8e3a93825cf963cd54af01194e23483a20b40dc3b17bd989486"}
   materials:
     - {id: allocator-slots, sha256: "99082ba473eefc1dda38f43fb48d0c958b5c004d75f2f285a00003ffa91b328f"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、解放されたスロットが月の内部の横2本の位置に2段の並びで並ぶ。月の上端の枠と下端の框も横の帯として現れ、月の形が骨格として読める。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "b21b815424cbc8e3a93825cf963cd54af01194e23483a20b40dc3b17bd989486"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は月の内部の横2本。実測したその2本の横画の位置にスロットが重なっている。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "b21b815424cbc8e3a93825cf963cd54af01194e23483a20b40dc3b17bd989486"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の layerstack・inheritfork と素材が別で、抽象部位も別。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "0ff24723b7dc2f9f30d4ae7c9d80cc4ef166a7c7c1b4042eb6660349e56d7c62"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "b21b815424cbc8e3a93825cf963cd54af01194e23483a20b40dc3b17bd989486"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

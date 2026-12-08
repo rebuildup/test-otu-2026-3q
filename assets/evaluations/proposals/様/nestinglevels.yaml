@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/nestinglevels.yaml, sha256: "07db84deb46486d47c67216f9bdf79e9e84e0e4e48307eae86980f1017172ffd"}
   previews:
-    - {path: assets/previews/proposals/様/nestinglevels.png, sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
+    - {path: assets/previews/proposals/様/nestinglevels.png, sha256: "0ee386f62815ea7a8d20c876f64201c1f2f7272efe45551b97e38ab53866b163"}
   materials:
     - {id: taxonomy-levels, sha256: "49836f23f9f8b7f6cee9539bab1aece1ea515af9d5d210dd4c291daa924f83e1"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、横長の入れ子が羊の三段の横画の位置に縦に積まれる。三段の層として読めて、羊の横画の連なりとして対応が読める。
     evidence:
-      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "0ee386f62815ea7a8d20c876f64201c1f2f7272efe45551b97e38ab53866b163"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は羊の三段の横画。実測した三本の横画の位置に箱が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "0ee386f62815ea7a8d20c876f64201c1f2f7272efe45551b97e38ab53866b163"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の taxwhole と同じ全体だが、抽象化の対象が局所か全体かで別。
     evidence:
-      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "35df42be521030a9723037b7e1f6ad8cfaa7daf7b353ff9d813b520212c3ac61"}
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "0ee386f62815ea7a8d20c876f64201c1f2f7272efe45551b97e38ab53866b163"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

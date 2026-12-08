@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/た/waveguide.yaml, sha256: "04202783b56e772044355f760117cb23e88e2df0f6b4666d03deb1570c245c0e"}
   previews:
-    - {path: assets/previews/proposals/た/waveguide.png, sha256: "8e7e8e2b21db141febe69da37d17c4cd31486dcb291f206620963b3f949aa7b7"}
+    - {path: assets/previews/proposals/た/waveguide.png, sha256: "0ba606cf8fc5a461604a7fd98686d2a5a80ab317065617e136b55a18dd087e3f"}
   materials:
     - {id: waveguide-bundle, sha256: "d8a939f4f22ca283d2afab13ad241154b693abd4e20d3843e87318f8b7527c5e"}
   compared_with:
@@ -21,21 +21,21 @@ axes:
     observation: >-
       再構成面には、導波路がたの構文の線をなぞる。縦の幹と横と払いがそれぞれ導波路として通り、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/た/waveguide.png", sha256: "8e7e8e2b21db141febe69da37d17c4cd31486dcb291f206620963b3f949aa7b7"}
+      - {path: "assets/previews/proposals/た/waveguide.png", sha256: "0ba606cf8fc5a461604a7fd98686d2a5a80ab317065617e136b55a18dd087e3f"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したたの画の上に導波路が載っている。
     evidence:
-      - {path: "assets/previews/proposals/た/waveguide.png", sha256: "8e7e8e2b21db141febe69da37d17c4cd31486dcb291f206620963b3f949aa7b7"}
+      - {path: "assets/previews/proposals/た/waveguide.png", sha256: "0ba606cf8fc5a461604a7fd98686d2a5a80ab317065617e136b55a18dd087e3f"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の typeunits・twovalues・levelstack と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/た/waveguide.png", sha256: "8e7e8e2b21db141febe69da37d17c4cd31486dcb291f206620963b3f949aa7b7"}
+      - {path: "assets/previews/proposals/た/waveguide.png", sha256: "0ba606cf8fc5a461604a7fd98686d2a5a80ab317065617e136b55a18dd087e3f"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -1,0 +1,51 @@
+unit: "proposal-し-fracture"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36b
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/fracture.yaml, sha256: "fed331637ab2997ea42d75dbaa1b60cf79761521f75637a16376f7c7f35464f5"}
+  previews:
+    - {path: assets/previews/proposals/し/fracture.png, sha256: "5dfc0adf7fcf4d19ca1373d2c071c5dbe752cdb96bab11affbac2913813d84b6"}
+  materials:
+    - {id: heap-fragment, sha256: "4180919a78a2ca704e31b75530925741a0e25bcfdb3b35c3a1e1062a7528eb71"}
+  compared_with:
+    - {proposal: proposal-し-litdots, sha256: "77549a03c0da244855d7112e11eca18ba70b74708edb64888604684afdcbffbb"}
+    - {proposal: proposal-し-ribbon, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
+    - {proposal: proposal-し-rootfork, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
+    - {proposal: proposal-し-stagetwin, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
+    - {proposal: proposal-し-twovalues, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
+    - {proposal: proposal-し-typeunits, sha256: "3669e23b190448a096a49288ec17527d122ba54b35d8f9b3796ec0ef3b3d22fe"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、割れた面のブロックが縦に積まれ、底で破断が横へ走って右へ続き、先で持ち上がる部分が断片として浮く。
+      1面の強調部位は「し」全体（赤）で、破断の境界がその上をなぞる。抽象どおり、破断が境界である。
+      2面の抽象図は散ったブロックと残る枠で、4面の構成と一致する。
+    evidence:
+      - {path: assets/previews/proposals/し/fracture.png, sha256: "5dfc0adf7fcf4d19ca1373d2c071c5dbe752cdb96bab11affbac2913813d84b6"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      実測した「し」の画の上に破断のブロックが載っている。縦の列と底の破断の線は实物で繋がっている。
+      破断の深さが最下部、横への走り、先の持ち上がりがブロックの並びとして読み取れる。
+    evidence:
+      - {path: assets/previews/proposals/し/fracture.png, sha256: "5dfc0adf7fcf4d19ca1373d2c071c5dbe752cdb96bab11affbac2913813d84b6"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の litdots（臨界点の軌跡）、ribbon（位相の流れる帯）、rootfork（分岐）、stagetwin（段カウンタ）、twovalues（二値領域）、typeunits（字形単位）とは、
+      破断の境界という読み方が他と違う。素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/し/fracture.png, sha256: "5dfc0adf7fcf4d19ca1373d2c071c5dbe752cdb96bab11affbac2913813d84b6"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

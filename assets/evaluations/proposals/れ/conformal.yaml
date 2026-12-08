@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/conformal.yaml, sha256: "266c1ee256ac01ecb9cc5be586c4f0fb3b2b8e77f8ac8b93afdfe5d24698577a"}
   previews:
-    - {path: assets/previews/proposals/れ/conformal.png, sha256: "266a80752363631b6f19c8644057da7ec1a0eab89686c794a5f24af555538dcc"}
+    - {path: assets/previews/proposals/れ/conformal.png, sha256: "c8e32559371ca0095d25942d32c837dfd9a1dab91e5859c3796c347bbe44faa1"}
   materials:
     - {id: complex-map, sha256: "badb862e6bb244343d0975426f568ce9c3409025373af3a2a9c2573d51c16d0a"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、共役の点対がれの三区画の位置に並ぶ。上部の縦と横、左下へ走る長い払い、右の縦と下端の掃引が点対の列として現れて、れとして読める。抽象文で「閉じている軌跡ではない」と直した点は絵にも反映されている。
     evidence:
-      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "266a80752363631b6f19c8644057da7ec1a0eab89686c794a5f24af555538dcc"}
+      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "c8e32559371ca0095d25942d32c837dfd9a1dab91e5859c3796c347bbe44faa1"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したれの三区画（上部・横joining・払いの筋）の位置に座っている。字の画の外に構造を持ち込んでいない。
     evidence:
-      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "266a80752363631b6f19c8644057da7ec1a0eab89686c794a5f24af555538dcc"}
+      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "c8e32559371ca0095d25942d32c837dfd9a1dab91e5859c3796c347bbe44faa1"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の refine（螺旋）、rootedbranch（枝）と素材も抽象図も別。
     evidence:
-      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "266a80752363631b6f19c8644057da7ec1a0eab89686c794a5f24af555538dcc"}
+      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "c8e32559371ca0095d25942d32c837dfd9a1dab91e5859c3796c347bbe44faa1"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/taxwhole.yaml, sha256: "f81cd66a9687682438c5141dccf40b40dd67b6135966604b74ef65f3164391f0"}
   previews:
-    - {path: assets/previews/proposals/様/taxwhole.png, sha256: "be1b6865425f6befef4a6241b8c8436c1656b565c5310185b4a9d8f2f01c2a11"}
+    - {path: assets/previews/proposals/様/taxwhole.png, sha256: "0612a2eaeedcfc46efeb3cccd61c1c9193a64f56fd048d15f966d1050bdbc01e"}
   materials:
     - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、枝が木偏の縦と右側の横画の位置に立つ。分岐点が字形の折れ目と一致していて、木偏と右の構造の両方が残っている。以前の版は素材と違う波導の束の案と同じ抽象図を使っていたが、抽象図も素材に合わせて揃えた。
     evidence:
-      - {path: "assets/previews/proposals/様/taxwhole.png", sha256: "be1b6865425f6befef4a6241b8c8436c1656b565c5310185b4a9d8f2f01c2a11"}
+      - {path: "assets/previews/proposals/様/taxwhole.png", sha256: "0612a2eaeedcfc46efeb3cccd61c1c9193a64f56fd048d15f966d1050bdbc01e"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した全画の位置に枝が立ち、字に無い構造を持ち込んでいない。
     evidence:
-      - {path: "assets/previews/proposals/様/taxwhole.png", sha256: "be1b6865425f6befef4a6241b8c8436c1656b565c5310185b4a9d8f2f01c2a11"}
+      - {path: "assets/previews/proposals/様/taxwhole.png", sha256: "0612a2eaeedcfc46efeb3cccd61c1c9193a64f56fd048d15f966d1050bdbc01e"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の wavewhole と同じ全体抽象だが、素材が rooted-hierarchy で波導の束ではない。抽象図も別。
     evidence:
-      - {path: "assets/previews/proposals/様/taxwhole.png", sha256: "be1b6865425f6befef4a6241b8c8436c1656b565c5310185b4a9d8f2f01c2a11"}
+      - {path: "assets/previews/proposals/様/taxwhole.png", sha256: "0612a2eaeedcfc46efeb3cccd61c1c9193a64f56fd048d15f966d1050bdbc01e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

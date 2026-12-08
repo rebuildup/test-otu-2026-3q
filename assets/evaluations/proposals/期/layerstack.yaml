@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/layerstack.yaml, sha256: "2f060fd73f0d8bd1fba6bbb9d2f304e0e76258c7ac53b322c9d31b590d1a08ea"}
   previews:
-    - {path: assets/previews/proposals/期/layerstack.png, sha256: "99af0fb561830a7c3d9ecaa49fb1518d4b6bb1e45fb4300d9a5374299ca4c6cc"}
+    - {path: assets/previews/proposals/期/layerstack.png, sha256: "ecf3275388a7f2e7ea09323399757c29a074f9584cd262fdc936ce4869e8bea7"}
   materials:
     - {id: layer-plane-stack, sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、水平の面が其の上部の横棒群の位置に積層して並ぶ。面の厚みの違いが段数として読めて、其の上部の横の連なりとして対応が読める。
     evidence:
-      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "99af0fb561830a7c3d9ecaa49fb1518d4b6bb1e45fb4300d9a5374299ca4c6cc"}
+      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "ecf3275388a7f2e7ea09323399757c29a074f9584cd262fdc936ce4869e8bea7"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は其の上部の横画群。実測した横画の位置に面が重なっている。面が面であることを優先したため、字の画そのものは残っていない。
     evidence:
-      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "99af0fb561830a7c3d9ecaa49fb1518d4b6bb1e45fb4300d9a5374299ca4c6cc"}
+      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "ecf3275388a7f2e7ea09323399757c29a074f9584cd262fdc936ce4869e8bea7"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の waveguide・memmesh・locusfield とは素材と抽象部位が別。
     evidence:
-      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "99af0fb561830a7c3d9ecaa49fb1518d4b6bb1e45fb4300d9a5374299ca4c6cc"}
+      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "ecf3275388a7f2e7ea09323399757c29a074f9584cd262fdc936ce4869e8bea7"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

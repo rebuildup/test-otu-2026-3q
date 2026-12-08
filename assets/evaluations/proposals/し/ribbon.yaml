@@ -7,10 +7,12 @@ subject:
   spec:
     - {path: assets/proposals/し/ribbon.yaml, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
   previews:
-    - {path: assets/previews/proposals/し/ribbon.png, sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
+    - {path: assets/previews/proposals/し/ribbon.png, sha256: "305fc598462b51a590c2cd76913486bf1d7e24ad3eea59c2c1af40368617d20e"}
   materials:
     - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
+    - {proposal: proposal-し-fracture, sha256: "fed331637ab2997ea42d75dbaa1b60cf79761521f75637a16376f7c7f35464f5"}
+    - {proposal: proposal-し-litdots, sha256: "77549a03c0da244855d7112e11eca18ba70b74708edb64888604684afdcbffbb"}
     - {proposal: proposal-し-rootfork, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
     - {proposal: proposal-し-stagetwin, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
     - {proposal: proposal-し-twovalues, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
@@ -22,21 +24,21 @@ axes:
     observation: >-
       再構成面には、発光する一本の帯が、上端の縦から下降し、底を回って右へ持ち上がる経路をそのままなぞっている。位相が帯の長さに沿ってずれていて、帯が一本の連続として字形をなしている。実測した「し」の形（底が水平でなく右上へ持ち上がる）と一致する。
     evidence:
-      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
+      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "305fc598462b51a590c2cd76913486bf1d7e24ad3eea59c2c1af40368617d20e"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       帯は実測した縦・底・右への持ち上がりの3区間をつないで一筆の経路としてなぞる。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
+      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "305fc598462b51a590c2cd76913486bf1d7e24ad3eea59c2c1af40368617d20e"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の四案（twovalues / typeunits / stagetwin / rootfork）はいずれも「縦と底の二区間」という読み方の上に立っている。ribbon だけが「一筆の連続」という読み方であり、媒体も発光帯で独立。
+      同じ字の rootfork（分岐）・litdots（臨界点の軌跡）・fracture（破断の境界）・stagetwin（段カウンタ）・twovalues（二値領域）・typeunits（字形単位）とは、「一筆の連続が位相を運ぶ」という読み方が他と違う。素材も抽象図も別。なお stagetwin・twovalues・typeunits の三案は「縦の区間と底の掃引」という同じ読み方の上に立っており、この三案は相互に実質的に異なる対応ではない。
     evidence:
-      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
+      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "305fc598462b51a590c2cd76913486bf1d7e24ad3eea59c2c1af40368617d20e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/waveguide.yaml, sha256: "75ffe2f18cf286c1d3d9d76fd0089f6ef1dd2e22191d3fe39fe694ad48793365"}
   previews:
-    - {path: assets/previews/proposals/期/waveguide.png, sha256: "4c8791bfa0728c8b8f2d5e321daf70d78c53ea7e2a3a4698b6d0533b12ae019a"}
+    - {path: assets/previews/proposals/期/waveguide.png, sha256: "a634598419a4de9862010d827163aa991a737f9a624f593d313a3e31ab39a5bc"}
   materials:
     - {id: waveguide-bundle, sha256: "d8a939f4f22ca283d2afab13ad241154b693abd4e20d3843e87318f8b7527c5e"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、導波路が其の縦二本と横の連なり、そして月の枠の位置に走る。二つの偏が並走する構文がそのまま出ており、期として読める。
     evidence:
-      - {path: "assets/previews/proposals/期/waveguide.png", sha256: "4c8791bfa0728c8b8f2d5e321daf70d78c53ea7e2a3a4698b6d0533b12ae019a"}
+      - {path: "assets/previews/proposals/期/waveguide.png", sha256: "a634598419a4de9862010d827163aa991a737f9a624f593d313a3e31ab39a5bc"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した其と月の全画の上に導波路が載っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/期/waveguide.png", sha256: "4c8791bfa0728c8b8f2d5e321daf70d78c53ea7e2a3a4698b6d0533b12ae019a"}
+      - {path: "assets/previews/proposals/期/waveguide.png", sha256: "a634598419a4de9862010d827163aa991a737f9a624f593d313a3e31ab39a5bc"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の memmesh（領域格子）、locusfield（軌跡）、stagecounter（段の計器）と素材が別で、抽象図も別。
     evidence:
-      - {path: "assets/previews/proposals/期/waveguide.png", sha256: "4c8791bfa0728c8b8f2d5e321daf70d78c53ea7e2a3a4698b6d0533b12ae019a"}
+      - {path: "assets/previews/proposals/期/waveguide.png", sha256: "a634598419a4de9862010d827163aa991a737f9a624f593d313a3e31ab39a5bc"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

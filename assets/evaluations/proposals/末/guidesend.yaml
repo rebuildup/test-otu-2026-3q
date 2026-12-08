@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/guidesend.yaml, sha256: "1e27b3c97bdf478ddc23e7f4460c3e8b8377e6e8d9669db551236f77f4cc7f00"}
   previews:
-    - {path: assets/previews/proposals/末/guidesend.png, sha256: "22a0d3e234ad680353e554f8aeb2159c4893bde1d482bf632ccd9b3612c0a314"}
+    - {path: assets/previews/proposals/末/guidesend.png, sha256: "290aaa8bc8c9754cc9968b6236ef72803ceedd1be97093281c85986080cd726d"}
   materials:
     - {id: waveguide-bundle, sha256: "d8a939f4f22ca283d2afab13ad241154b693abd4e20d3843e87318f8b7527c5e"}
   compared_with:
@@ -22,21 +22,21 @@ axes:
     observation: >-
       再構成面には、導波路の束が末の構文の線をなぞる。上の横画群が細い導波路に、下の木の形が太い導波路に対応している。
     evidence:
-      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "22a0d3e234ad680353e554f8aeb2159c4893bde1d482bf632ccd9b3612c0a314"}
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "290aaa8bc8c9754cc9968b6236ef72803ceedd1be97093281c85986080cd726d"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した末の画の上に導波路が載っている。
     evidence:
-      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "22a0d3e234ad680353e554f8aeb2159c4893bde1d482bf632ccd9b3612c0a314"}
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "290aaa8bc8c9754cc9968b6236ef72803ceedd1be97093281c85986080cd726d"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の dotmatrix・locusend と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "22a0d3e234ad680353e554f8aeb2159c4893bde1d482bf632ccd9b3612c0a314"}
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "290aaa8bc8c9754cc9968b6236ef72803ceedd1be97093281c85986080cd726d"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

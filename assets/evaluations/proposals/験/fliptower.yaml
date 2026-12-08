@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/fliptower.yaml, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
   previews:
-    - {path: assets/previews/proposals/験/fliptower.png, sha256: "3dc1df43506a913587f6aa8c8aabf5052266f42a2918fa2e4ae889c34dee4d0c"}
+    - {path: assets/previews/proposals/験/fliptower.png, sha256: "d0a76a2e058285dd55a81d87e13d327c5af128e14bdd8e5a38527b677a1fb4d4"}
   materials:
     - {id: flipflop-tower, sha256: "b437744c91bcfcb852ab7015ee8701ddf3eb84c8f993e143d87a17eaba075606"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、段の塊が馬下部の四点の位置に縦に並ぶ。四つの等しい印が四段の計器になる主張どおり、四点が四段として読めて、部位の対応が読み取れる。
     evidence:
-      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "3dc1df43506a913587f6aa8c8aabf5052266f42a2918fa2e4ae889c34dee4d0c"}
+      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "d0a76a2e058285dd55a81d87e13d327c5af128e14bdd8e5a38527b677a1fb4d4"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は馬下部の四点。実測した四点の位置に段が載っている。
     evidence:
-      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "3dc1df43506a913587f6aa8c8aabf5052266f42a2918fa2e4ae889c34dee4d0c"}
+      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "d0a76a2e058285dd55a81d87e13d327c5af128e14bdd8e5a38527b677a1fb4d4"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の flipverify も段の素材だが、全体 abstracted で flipflop-tower ではなく counter-stages を使う。
     evidence:
-      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "3dc1df43506a913587f6aa8c8aabf5052266f42a2918fa2e4ae889c34dee4d0c"}
+      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "d0a76a2e058285dd55a81d87e13d327c5af128e14bdd8e5a38527b677a1fb4d4"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

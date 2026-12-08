@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/typefield.yaml, sha256: "af144168348a8688a78d9ccefcf55116a9996e0fc0b74ac34c1ad77f279df935"}
   previews:
-    - {path: assets/previews/proposals/試/typefield.png, sha256: "78f52b5c4693de1906565fdf9c18b984fcab6043e04f15448e4d3f493d3e0df4"}
+    - {path: assets/previews/proposals/試/typefield.png, sha256: "d3533cddcbf9adad921e313d7dae5815e2ecef3b167a28a6f4f58572ee0bf75f"}
   materials:
     - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、字形単位が言偏と式の構文の位置にある。単位の並びが字の構成どおりで、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/試/typefield.png", sha256: "78f52b5c4693de1906565fdf9c18b984fcab6043e04f15448e4d3f493d3e0df4"}
+      - {path: "assets/previews/proposals/試/typefield.png", sha256: "d3533cddcbf9adad921e313d7dae5815e2ecef3b167a28a6f4f58572ee0bf75f"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した試の全画の上に単位が載っている。
     evidence:
-      - {path: "assets/previews/proposals/試/typefield.png", sha256: "78f52b5c4693de1906565fdf9c18b984fcab6043e04f15448e4d3f493d3e0df4"}
+      - {path: "assets/previews/proposals/試/typefield.png", sha256: "d3533cddcbf9adad921e313d7dae5815e2ecef3b167a28a6f4f58572ee0bf75f"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の rootglyph と同じ全体抽象だが、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/試/typefield.png", sha256: "78f52b5c4693de1906565fdf9c18b984fcab6043e04f15448e4d3f493d3e0df4"}
+      - {path: "assets/previews/proposals/試/typefield.png", sha256: "d3533cddcbf9adad921e313d7dae5815e2ecef3b167a28a6f4f58572ee0bf75f"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/dotmatrix.yaml, sha256: "8a3e86d6bd3732bffd9f12fbce5593f613bb1e379d9201358f5ddfa308bd60c5"}
   previews:
-    - {path: assets/previews/proposals/末/dotmatrix.png, sha256: "9030473abca67855aa28fad82dc62510c02e3d9b5f16657e477bf112a07b5d97"}
+    - {path: assets/previews/proposals/末/dotmatrix.png, sha256: "065ff737ecebee1a27af45dfef18682263c1048390281a5478cba4aa49dfa7d6"}
   materials:
     - {id: dot-matrix-glyph, sha256: "acc542bfeab5d86532e74a04bfaee56dea064b706090e5a0bda07049e47cbfb8"}
   compared_with:
@@ -22,21 +22,21 @@ axes:
     observation: >-
       再構成面には、ドットが縦・二本の横・左右の払の位置に並ぶ。ドットが列ごとに位相をずらして点滅する材料の性質が、字形を構成する網目として読める。
     evidence:
-      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "9030473abca67855aa28fad82dc62510c02e3d9b5f16657e477bf112a07b5d97"}
+      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "065ff737ecebee1a27af45dfef18682263c1048390281a5478cba4aa49dfa7d6"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した末の全画の上にドットが載っている。
     evidence:
-      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "9030473abca67855aa28fad82dc62510c02e3d9b5f16657e477bf112a07b5d97"}
+      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "065ff737ecebee1a27af45dfef18682263c1048390281a5478cba4aa49dfa7d6"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の guidesend・locusend と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "9030473abca67855aa28fad82dc62510c02e3d9b5f16657e477bf112a07b5d97"}
+      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "065ff737ecebee1a27af45dfef18682263c1048390281a5478cba4aa49dfa7d6"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

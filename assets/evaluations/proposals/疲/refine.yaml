@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/refine.yaml, sha256: "664f41934611c0119ff07e3ba0aa35efab31e2eb497a3a03c1e62ab600b742aa"}
   previews:
-    - {path: assets/previews/proposals/疲/refine.png, sha256: "7956d8f8d4183cb72597cf1c582422dff622f860da28c3d252728bf27ba17b96"}
+    - {path: assets/previews/proposals/疲/refine.png, sha256: "c1787c28b1f59974dd49f835f51e18693ddc7536c606b5c3762a5427d403e164"}
   materials:
     - {id: question-refine, sha256: "f1cdc3e227f27198bdc1b203982b6ed6ed76c21b1edea433056c18dc1cbd2a38"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、螺旋の連なりが疲の画の位置に重なる。疒の縦と横、下部の構文が螺旋の列として現れ、疲として字形が成立する。
     evidence:
-      - {path: "assets/previews/proposals/疲/refine.png", sha256: "7956d8f8d4183cb72597cf1c582422dff622f860da28c3d252728bf27ba17b96"}
+      - {path: "assets/previews/proposals/疲/refine.png", sha256: "c1787c28b1f59974dd49f835f51e18693ddc7536c606b5c3762a5427d403e164"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した疲の画の上に螺旋が載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/refine.png", sha256: "7956d8f8d4183cb72597cf1c582422dff622f860da28c3d252728bf27ba17b96"}
+      - {path: "assets/previews/proposals/疲/refine.png", sha256: "c1787c28b1f59974dd49f835f51e18693ddc7536c606b5c3762a5427d403e164"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の refineload は二値で、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/疲/refine.png", sha256: "7956d8f8d4183cb72597cf1c582422dff622f860da28c3d252728bf27ba17b96"}
+      - {path: "assets/previews/proposals/疲/refine.png", sha256: "c1787c28b1f59974dd49f835f51e18693ddc7536c606b5c3762a5427d403e164"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

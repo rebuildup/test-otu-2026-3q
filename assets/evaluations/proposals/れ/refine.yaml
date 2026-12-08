@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/refine.yaml, sha256: "f676f3d7a32782043a24c13852bc1214e1f4fe93c27e777f7c964141df1942c0"}
   previews:
-    - {path: assets/previews/proposals/れ/refine.png, sha256: "dffb187c0dda002de1252d5ec32ae0bc66438e3f731c1b5f2034763a9b538277"}
+    - {path: assets/previews/proposals/れ/refine.png, sha256: "5f826ee84d4e4c52710042feaa138d29b657a98741190c34400499cb95791479"}
   materials:
     - {id: question-refine, sha256: "f1cdc3e227f27198bdc1b203982b6ed6ed76c21b1edea433056c18dc1cbd2a38"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、螺旋の連なりがれの縦と払いの位置に重なる。上部の縦、左下への払い、右の縦が螺旋の列として現れ、れとして読める。螺旋の性質は残るが字の構文が崩れてはいない。
     evidence:
-      - {path: "assets/previews/proposals/れ/refine.png", sha256: "dffb187c0dda002de1252d5ec32ae0bc66438e3f731c1b5f2034763a9b538277"}
+      - {path: "assets/previews/proposals/れ/refine.png", sha256: "5f826ee84d4e4c52710042feaa138d29b657a98741190c34400499cb95791479"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した縦と払いの筋の位置に螺旋が載っている。
     evidence:
-      - {path: "assets/previews/proposals/れ/refine.png", sha256: "dffb187c0dda002de1252d5ec32ae0bc66438e3f731c1b5f2034763a9b538277"}
+      - {path: "assets/previews/proposals/れ/refine.png", sha256: "5f826ee84d4e4c52710042feaa138d29b657a98741190c34400499cb95791479"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の conformal は点対、rootedbranch は枝。
     evidence:
-      - {path: "assets/previews/proposals/れ/refine.png", sha256: "dffb187c0dda002de1252d5ec32ae0bc66438e3f731c1b5f2034763a9b538277"}
+      - {path: "assets/previews/proposals/れ/refine.png", sha256: "5f826ee84d4e4c52710042feaa138d29b657a98741190c34400499cb95791479"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

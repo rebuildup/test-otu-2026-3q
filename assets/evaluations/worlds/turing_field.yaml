@@ -13,7 +13,6 @@ subject:
   previews:
     - {path: assets/previews/worlds/world-turing-field/still.png, sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
     - {path: assets/previews/worlds/world-turing-field/motion.mp4, sha256: "ac372d1ee539d515c120420c50373b423294d9338e36e8a638b889c16277a4f7"}
-  materials: []
 axes:
   "visual-hierarchy":
     verdict: 成立
