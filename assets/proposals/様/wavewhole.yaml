@@ -9,11 +9,11 @@ produced_by: agent:integrator-main
 created: 2026-12-08
 updated: 2026-12-08
 abstraction: >-
-  「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、ヨと水の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。
+  「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、羊と氺の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。
 parts:
   - asset: waveguide-bundle
     region: "字形全体"
-    contribution: 「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、ヨと水の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。
+    contribution: 「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、羊と氺の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。
     role: primary
 preview:
   still: assets/previews/proposals/様/wavewhole.png

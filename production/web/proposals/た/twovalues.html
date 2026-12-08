@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"たの上下二領域","shape":"two-value-field","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[]}];
+  var PARTS = [{"label":"たの上下二領域","shape":"two-value-field","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[{"region":{"x0":0,"y0":0.22,"x1":0.5,"y1":0.36},"count":3,"along":"x","note":"上部・1画目の横画"},{"region":{"x0":0.6,"y0":0.36,"x1":0.98,"y1":0.5},"count":2,"along":"x","note":"上部・3画目の右上の横画"},{"region":{"x0":0.04,"y0":0,"x1":0.46,"y1":1},"count":5,"along":"y","note":"下部・2画目の縦画（上下領域を横断）"},{"region":{"x0":0.48,"y0":0.7,"x1":0.98,"y1":1},"count":2,"along":"x","note":"下部・4画目の右下の横画"}]}];
   var SOURCES = ["../../two-value-transition/index.html"];
   var GLYPH = "た";
 
@@ -257,7 +257,7 @@
     ctx.fillText("上部と下部の二領域としての「た」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「た」を上部の横画群と下部の縦画・払いの二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。", 60, 78, 1160, 24);
+    wrapText(ctx, "「た」を上部の横画群と下部の縦画と横画の二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";

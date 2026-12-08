@@ -25,8 +25,8 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"おの輪郭","shape":"allocated-slots","regions":[{"x0":0.2,"y0":0.15,"x1":0.8,"y1":0.85}],"strokes":[]}];
-  var SOURCES = ["../../address-slabs-preview/index.html"];
+  var PARTS = [{"label":"おの三画の輪郭","shape":"allocated-slots","regions":[{"x0":0,"y0":0.05,"x1":1,"y1":0.98}],"strokes":[{"region":{"x0":0,"y0":0.18,"x1":0.52,"y1":0.34},"count":3,"along":"x","note":"1画目の横画"},{"region":{"x0":0.16,"y0":0,"x1":0.4,"y1":0.62},"count":4,"along":"y","note":"2画目・縦画と左への回り込み"},{"region":{"x0":0.3,"y0":0.3,"x1":1,"y1":1},"count":4,"along":"y","note":"2画目・右への大きな掃引と底の返し"},{"region":{"x0":0.58,"y0":0.1,"x1":0.88,"y1":0.34},"count":1,"note":"3画目・右上の点"}]}];
+  var SOURCES = ["../../asset-previews/address-slabs.html"];
   var GLYPH = "お";
 
   var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
@@ -257,7 +257,7 @@
     ctx.fillText("確保と解放の輪としての「お」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「お」の丸みを帯びた輪郭を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。", 60, 78, 1160, 24);
+    wrapText(ctx, "「お」の三画の構成を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";

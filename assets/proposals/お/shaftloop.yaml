@@ -9,11 +9,11 @@ produced_by: agent:integrator-main
 created: 2026-12-08
 updated: 2026-12-08
 abstraction: >-
-  「お」の一筆の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。
+  「お」の三画の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。
 parts:
   - asset: light-shaft-field
     region: "字形全体"
-    contribution: 「お」の一筆の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。
+    contribution: 「お」の三画の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。
     role: primary
 preview:
   still: assets/previews/proposals/お/shaftloop.png
