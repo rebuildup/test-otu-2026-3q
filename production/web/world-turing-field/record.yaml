@@ -1,0 +1,72 @@
+id: world-turing-field
+kind: world-layer
+name: 数式が形を生む面 — 反応拡散の丘
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:main
+intent: >-
+  素材でも物理空間でもなく、**数式そのもの**が形を作った世界。
+  二種類の化学物質が格子を拡散して反応する Gray–Scott 方程式を、
+  地上の見通しが利く 手前ほど大きい 格子として描く。縦の濃度が
+  稜線の高さになり、遠景ほど霧に溶けて消える。衰退も描画も
+  一切行わない——模様は方程式がやった結果である。
+  補充率と除去率の比が周期的にはずれるので、模様は斑から
+  渦へ、縞へと自分の性格を作り替えていく。
+  字形素材を置かなくても「方程式が育てた風景」として自立する。
+media: [math]
+space: >-
+  霧に沈む斜面。手前の格子は大きく、奥の格子は地平線へ縮む。
+  地平線は画面上 1/3 の高さにあり、その直上に暖色の光の帯が
+  一筋だけ入る。格子は最遠点を中心に放射状に並ぶので、模様は
+  遠近の線に沿って走り、地平線へ収束する。値構造は上から
+  「灰白の空 → 暖色の地平線光 → 霧に消える遠景 → 手前の
+  稜線と谷」の順で、奥が明るく手前が濃い。
+materials: []
+standalone_criteria:
+  - 字形素材や他素材を置かなくても一つの情景として成立する
+  - 模様が方程式の結果として読め、描いてある形に見えない
+  - 遠近の線が地平線へ収束し、手前の稜線と奥の霧が別々に読める
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/world-turing-field/index.html}
+  - {env: web, path: production/web/world-turing-field/main.js}
+  - {env: web, path: production/web/world-turing-field/render.ts}
+preview:
+  still: assets/previews/worlds/world-turing-field/still.png
+  video: assets/previews/worlds/world-turing-field/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/worlds/world-turing-field
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/world-turing-field/render.ts"
+      verified: true
+      evidence: "production/web/world-turing-field/frames.log (sha256=dc2452abcf7e830c83ffab53eac6c13409f6503ca90a8f3729b50222ab79f492)"
+  - kind: frame-sequence
+    path: deliverables/world-turing-field/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/world-turing-field/index.html --out deliverables/world-turing-field --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: true
+      evidence: "production/web/world-turing-field/frames.log (sha256=dc2452abcf7e830c83ffab53eac6c13409f6503ca90a8f3729b50222ab79f492)"
+regenerate:
+  command: "bun run production/web/world-turing-field/render.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/world-turing-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 模様は描画しない。Gray–Scott の 2 変数を格子上で積分した濃度 v のみを画面へ出す
+  - 補充率 F と除去率 k は周期のはずれでゆっくり動く。値は縞が成立する領域に留める
+  - 各素材の運動はページ内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない

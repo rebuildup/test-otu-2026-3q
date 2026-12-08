@@ -1,0 +1,7 @@
+# deliverable obtain verification — world-turing-field
+date: 2026-12-08T18:57:15.584735Z
+deliverable: image-sequence deliverables/world-turing-field/frames
+command: bun run production/web/world-turing-field/render.ts
+exit: 0  elapsed_s: 76.6
+regenerate.command: bun run production/web/world-turing-field/render.ts
+exit: 0  elapsed_s: 76.6
