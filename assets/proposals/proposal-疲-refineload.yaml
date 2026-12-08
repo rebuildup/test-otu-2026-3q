@@ -13,7 +13,7 @@ abstraction: >-
 parts:
   - asset: two-value-transition
     region: "字形全体"
-    contribution: 「疲」全体を問いの精錬過程に抽象する。疒の重なりが外側の問いに、皮の画が内側へ絞り込まれる対象に対応し、螺旋を描きながら細くなる。
+    contribution: 「疲」を覚醒側と疲労側の二領域に分け、二値を取るセル集合に抽象する。疒の重なりが疲労側に、皮の引き締まった画が覚醒側に対応し、掃引が通るたびに値が反転する。
     role: primary
 preview:
   still: assets/previews/proposal-疲-refineload/correspondence.png

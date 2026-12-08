@@ -5,11 +5,11 @@ target_glyph: で
 glyph_scope: parts
 coverage_complete: true
 abstraction: >-
-  「で」の払い出しを、根元から分岐して伸びる樹形の枝に抽象する。枝の太さが担う配分を表し、成長→保持→溶解の周期で記録される。
+  「で」の払い出しと濁点を、根元から分岐して伸びる樹形に抽象する。払いの流れが主幹に、濁点の二画は根元の短い二股に対応し、枝の太さが配分を担う。
 parts:
   - asset: rooted-hierarchy
     region: "での払い出し"
-    contribution: 「で」の払い出しを、根元から分岐して伸びる樹形の枝に抽象する。枝の太さが担う配分を表し、成長→保持→溶解の周期で記録される。
+    contribution: 「で」の払い出しと濁点を、根元から分岐して伸びる樹形に抽象する。払いの流れが主幹に、濁点の二画は根元の短い二股に対応し、枝の太さが配分を担う。
     role: primary
 approach_key: stroke-as-rooted-branch
 status: prototyped
