@@ -1,0 +1,43 @@
+unit: "proposal-た-levelstack"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/た/levelstack.yaml, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
+  previews:
+    - {path: assets/previews/proposals/た/levelstack.png, sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+  materials:
+    - {id: taxonomy-levels, sha256: "c04d53337f806594389618c8e86e073838642af3e04a5a6320aea82d95b3aea5"}
+  compared_with:
+    - {proposal: proposal-た-twovalues, sha256: "14a4f71897c07100268ff25188cc46a3de77744d42c80c2aa59da5ce959a63e8"}
+    - {proposal: proposal-た-typeunits, sha256: "df8c2a04b843a5de25c2461c52eaca4b99c79a76554dc936b291e7978d2201ab"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      whole-glyph宣言。アクセントが「た」の横画群・縦画・下部の払いを含む全画をカバー(acc約2076px)。抽象は横画の連なりを入れ子の箱の積層に対応させ、字形の積み重なり構造を保持。shape/materialパネル非空白。
+    evidence:
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      横画が上下に積み重なる字形特徴と、深さ=レベルの入れ子箱は構造が自然に対応。
+    evidence:
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      抽象形状パネルは4重の入れ子矩形で、深さが階層レベルを示す包含そのものを図形化。素材パネルはtaxonomy-levelsの暗色の板に根の枠が出ており、生成規則は「箱の中に箱が入り、高さが量を担う」包含である。twovaluesは二値セルの格子で掃引波が値を反転させる状態遷移、typeunitsはベースライン上の等間隔単位列で1つだけ膨張する組版の逸脱であり、いずれも造形の生成規則・運動法則・表現手段が別で、色や数値・尺度の差ではない。
+    evidence:
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -16,8 +16,8 @@
 | 受け渡し | [`docs/policies/handoff.md`](docs/policies/handoff.md) | 制作完了と受け渡し完了、取得・再生成の実証 |
 | Git・CI | [`docs/policies/repo-policy.md`](docs/policies/repo-policy.md) | ブランチ、PR、release、検証スコープ、作業分離 |
 
-制作の背景（採否を確定しない）は [`docs/brief/creative-brief.md`](docs/brief/creative-brief.md)。
-未決事項は [`docs/decisions/open-questions.md`](docs/decisions/open-questions.md)。
+制作の背景（採否を確定しない）は [`docs/creative-brief.md`](docs/creative-brief.md)。
+未決事項は [`docs/open-questions.md`](docs/open-questions.md)。
 設計判断は [`docs/adr/`](docs/adr/)。
 
 ## 最初に読む順序

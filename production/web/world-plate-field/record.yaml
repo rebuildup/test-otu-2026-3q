@@ -1,0 +1,59 @@
+id: world-plate-field
+kind: world-layer
+name: 印刷世界 — 紙面の上を走る方眼トラベラー
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:world-lane-8
+intent: >-
+  plate-field の紙・刷り面を地とし、その上に orthographic-grid の
+  蛍光トラベラーと方眼線をスクリーン合成で重ねた、2D印刷の世界。
+  紙の質感と刷りのズレの上を、格子の光がインクのように走り、
+  一枚の刷り物として時間が流れる。字形素材を置かなくても、
+  「刷られた面の上を情報が走る」情景として自立する。
+media: [2d, print]
+space: >-
+  一枚の紙面。遠近はなく、全面が平面の刷り面。上層の格子線は
+  スクリーン合成で紙の明るさを残したまま重なり、刷り重ねの
+  ような二層構造になる。
+materials: [plate-field, orthographic-grid]
+standalone_criteria:
+  - 字形素材を置かなくても一つの情景として成立する
+  - 紙面と格子線が別レイヤーの貼り合わせではなく一つの刷り面に見える
+  - 上層のトラベラーの運動が下層の刷り面の時間と干渉して読める
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/world-plate-field/index.html}
+  - {env: web, path: production/web/world-plate-field/render.ts}
+  - {env: web, path: production/web/plate-field/index.html}
+  - {env: web, path: production/web/orthographic-grid/index.html}
+preview:
+  still: assets/previews/worlds/world-plate-field/still.png
+  video: assets/previews/worlds/world-plate-field/motion.mp4
+deliverables:
+  - kind: image-sequence
+    path: deliverables/world-plate-field/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/world-plate-field/render.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/world-plate-field/render.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/world-plate-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 構成は plate-field を下層、orthographic-grid を上層の iframe とし、上層に mix-blend-mode: screen を掛ける。グリッド側の暗い地はスクリーン合成で紙面に溶け、明るい線だけが刷り重ねとして残る
+  - 各素材の運動はそれぞれのページ内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない

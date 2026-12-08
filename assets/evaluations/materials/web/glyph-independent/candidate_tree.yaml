@@ -1,0 +1,30 @@
+unit: "candidate-tree"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-14"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/candidate-tree/index.html, sha256: "7e38e8d939abc86f2717fac24b418d86e8122c17ab1b84af86dc9565534b2e90"}
+    - {path: production/web/candidate-tree/main.js, sha256: "3463dbcb03f58fcb573610d82e236cb7a6dc80ec44ecbf918a5a391f906c7afa"}
+    - {path: production/web/candidate-tree/render.ts, sha256: "8406484be160be756c4a1e9fd311213339674620ed8abcc726500c8be1c99c4c"}
+  spec:
+    - {path: production/web/candidate-tree/record.yaml, sha256: "6069c194f2021b46a6322fbc11685f8a34ba172f4492c251ac03ab4262420b44"}
+  previews:
+    - {path: assets/previews/materials/candidate-tree/still.png, sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}
+    - {path: assets/previews/materials/candidate-tree/motion.mp4, sha256: "70f7d4d110af8248bf3bc324c1224666701df6b4291b8009b79cb6c9afc8984a"}
+axes:
+  form: {verdict: 成立, method: still, observation: "中心から4本の主枝が扇状に伸び、多角形の細胞でできた候補が3世代にわたり放射樹を構成する。候補ごとに頂点数の異なる形があり、遺伝子の表現として形の多様性が読める。", evidence: [{path: "assets/previews/materials/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}]}
+  composition: {verdict: 成立, method: still, observation: "樹が画面中央の楕円領域に収まり、外周を取り囲む測定環へ枝が到達する構造がある。中心から外側への放射と環への収束で、内→外の流れが一目で読める。", evidence: [{path: "assets/previews/materials/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}]}
+  motion: {verdict: 成立, method: frames, observation: "フレームを追うと回転する判定線に沿って候補が順に灯・消し、淘汰された候補が親方向へ退縮し、勝者が冠されて新しい節が芽生える一連の世代交代が確認できる。", evidence: [{path: "assets/previews/materials/candidate-tree/motion.mp4", sha256: "70f7d4d110af8248bf3bc324c1224666701df6b4291b8009b79cb6c9afc8984a"}]}
+  design: {verdict: 成立, method: still, observation: "シアン系の樹構造に対し生存候補が琥珀に灯る色設計で、生存と淘汰の階層が色で即座に読める。外周の測定環が集計情報の層を担い、配色と構造の対応が一貫している。", evidence: [{path: "assets/previews/materials/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "候補の比較・淘汰・勝者の遺伝子継承という概念が、判定線による選別と頂点数を継ぐ新節の芽生えという形と運動で表現されている。記号への依存がない。", evidence: [{path: "assets/previews/materials/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}, {path: "assets/previews/materials/candidate-tree/motion.mp4", sha256: "70f7d4d110af8248bf3bc324c1224666701df6b4291b8009b79cb6c9afc8984a"}]}
+  independence: {verdict: 成立, method: still, observation: "「候補が順に裁かれ、勝者が次の世代を生む」系として、説明なしに独立した映像表現が成立する。字形や最終画面への依存が見られない。", evidence: [{path: "assets/previews/materials/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}]}
+handoff:
+  readiness: verified
+  reproducibility: verified
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/candidate-tree/handoff.log, sha256: "aef59985a9f893929fa6c002a25c335c50369cc03255f5080af01c3fca0a04ba"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

@@ -1,0 +1,23 @@
+id: proposal-疲-decayload
+kind: glyph-proposal
+name: 疲労の減衰としての「疲」
+target_glyph: 疲
+glyph_scope: whole
+approach_key: whole-glyph-decay-response
+status: prototyped
+produced_by: agent:integrator-main
+created: 2026-12-08
+updated: 2026-12-08
+abstraction: >-
+  「疲」全体の画密度を2次系の過渡応答に抽象する。疒の垂れが立ち上がりに、皮の複雑な画がオーバーシュートと減衰尾に対応する。
+parts:
+  - asset: decay-bar-stack
+    region: "字形全体"
+    contribution: 「疲」全体の画密度を2次系の過渡応答に抽象する。疒の垂れが立ち上がりに、皮の複雑な画がオーバーシュートと減衰尾に対応する。
+    role: primary
+preview:
+  still: assets/previews/proposals/疲/decayload.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形全体を一つの素材の生成規則に対応させた案。"

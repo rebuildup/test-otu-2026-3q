@@ -11,7 +11,7 @@ import {
   recSha,
   STILL,
   worldRec,
-} from "./helpers";
+} from "./repo-fixture";
 
 function validMaterialRepo() {
   const repo = makeTestRepo({ records: { mat: materialRec("mat") } });
@@ -100,18 +100,18 @@ describe("C3 identity and location", () => {
 describe("C4 referenced files exist", () => {
   test("missing preview file", () => {
     const repo = validMaterialRepo();
-    repo.records.mat.preview.still = "assets/previews/mat/missing.png";
+    repo.records.mat.preview.still = "assets/previews/materials/mat/missing.png";
     expect(errorCodes(validateRepo(repo))).toContain("C4");
   });
 
   test("missing source file", () => {
     const repo = validMaterialRepo();
-    repo.records.mat.sources[0].path = "production/blender/assets/mat/missing.blend";
+    repo.records.mat.sources[0].path = "production/blender/mat/missing.blend";
     expect(errorCodes(validateRepo(repo))).toContain("C4");
   });
 
   test("preview over 2MB", () => {
-    const bigPath = "assets/previews/mat/big.png";
+    const bigPath = "assets/previews/materials/mat/big.png";
     const repo = makeTestRepo({
       records: { mat: materialRec("mat", { preview: { still: bigPath, video: undefined } }) },
       files: { [bigPath]: "x".repeat(2 * 1024 * 1024 + 1) },
@@ -209,7 +209,7 @@ describe("C11 LFS declaration", () => {
 
 describe("C12 subject integrity", () => {
   test("added source reference makes the old evaluation stale", () => {
-    const extra = "production/blender/assets/mat/extra.blend";
+    const extra = "production/blender/mat/extra.blend";
     const repo = makeTestRepo({
       records: { mat: materialRec("mat") },
       files: { [extra]: "extra-source" },
@@ -242,7 +242,7 @@ describe("C13 distinctness comparison set", () => {
     repo.proposals["proposal-期-b"] = proposalRec("proposal-期-b", "期", ["mat"], {
       approach_key: "b",
     });
-    repo.proposalPaths["proposal-期-b"] = "assets/proposals/proposal-期-b.yaml";
+    repo.proposalPaths["proposal-期-b"] = "assets/proposals/期/b.yaml";
     expect(codes(validateRepo(repo))).toContain("C13");
   });
 });
@@ -313,7 +313,7 @@ describe("stale vs invalid evidence", () => {
     const stale = makeTestRepo({
       records: { mat: materialRec("mat") },
       evaluations: { mat: ev },
-      files: { "assets/records/mat.yaml": "changed after the evaluation was made" },
+      files: { "production/blender/mat/record.yaml": "changed after the evaluation was made" },
     });
     const issues = validateRepo(stale);
     expect(issues.some((i) => i.code === "C12" && i.severity === "warning")).toBe(true);

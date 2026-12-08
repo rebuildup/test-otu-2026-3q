@@ -7,7 +7,7 @@ import {
   makeTestRepo,
   proposalRec,
   worldRec,
-} from "./helpers";
+} from "./repo-fixture";
 
 function scopeFixture() {
   const repo = makeTestRepo({
@@ -27,26 +27,26 @@ function scopeFixture() {
 describe("changed-scope validation selection", () => {
   test("a changed material pulls in its evaluation and dependents", () => {
     const repo = scopeFixture();
-    const files = affectedFiles(repo, ["assets/records/m1.yaml"]);
-    expect(files.has("assets/records/m1.yaml")).toBe(true);
-    expect(files.has("assets/evaluations/m1.yaml")).toBe(true);
-    expect(files.has("assets/proposals/proposal-期-a.yaml")).toBe(true);
-    expect(files.has("assets/evaluations/proposal-期-a.yaml")).toBe(true);
-    expect(files.has("assets/worlds/world-a.yaml")).toBe(true);
-    expect(files.has("assets/evaluations/world-a.yaml")).toBe(true);
+    const files = affectedFiles(repo, ["production/blender/m1/record.yaml"]);
+    expect(files.has("production/blender/m1/record.yaml")).toBe(true);
+    expect(files.has("assets/evaluations/materials/native/m1.yaml")).toBe(true);
+    expect(files.has("assets/proposals/期/a.yaml")).toBe(true);
+    expect(files.has("assets/evaluations/proposals/期/a.yaml")).toBe(true);
+    expect(files.has("production/blender/world-a/record.yaml")).toBe(true);
+    expect(files.has("assets/evaluations/worlds/a.yaml")).toBe(true);
     // Distinctness is affected for the other proposal of the same glyph.
-    expect(files.has("assets/proposals/proposal-期-b.yaml")).toBe(true);
+    expect(files.has("assets/proposals/期/b.yaml")).toBe(true);
     // m2's record itself did not change and is not a dependent of m1.
-    expect(files.has("assets/records/m2.yaml")).toBe(false);
+    expect(files.has("production/blender/m2/record.yaml")).toBe(false);
   });
 
   test("a changed proposal preview affects the proposal and same-glyph proposals", () => {
     const repo = scopeFixture();
-    const files = affectedFiles(repo, ["assets/previews/proposal-期-a/correspondence.png"]);
-    expect(files.has("assets/proposals/proposal-期-a.yaml")).toBe(true);
-    expect(files.has("assets/evaluations/proposal-期-a.yaml")).toBe(true);
-    expect(files.has("assets/proposals/proposal-期-b.yaml")).toBe(true);
-    expect(files.has("assets/records/m1.yaml")).toBe(false);
+    const files = affectedFiles(repo, ["assets/previews/proposals/期/a.png"]);
+    expect(files.has("assets/proposals/期/a.yaml")).toBe(true);
+    expect(files.has("assets/evaluations/proposals/期/a.yaml")).toBe(true);
+    expect(files.has("assets/proposals/期/b.yaml")).toBe(true);
+    expect(files.has("production/blender/m1/record.yaml")).toBe(false);
   });
 
   test("a documentation-only change selects no unit files", () => {

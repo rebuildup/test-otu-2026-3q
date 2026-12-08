@@ -1,0 +1,45 @@
+unit: "proposal-末-guidesend"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/末/guidesend.yaml, sha256: "1e27b3c97bdf478ddc23e7f4460c3e8b8377e6e8d9669db551236f77f4cc7f00"}
+  previews:
+    - {path: assets/previews/proposals/末/guidesend.png, sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+  materials:
+    - {id: waveguide-bundle, sha256: "18e694d0ee422fcb1ea1199b3109c521118ed234b78a651ebb8c5ce89f0908d6"}
+  compared_with:
+    - {proposal: proposal-末-conjugate, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
+    - {proposal: proposal-末-counterstages, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}
+    - {proposal: proposal-末-dotmatrix, sha256: "8a3e86d6bd3732bffd9f12fbce5593f613bb1e379d9201358f5ddfa308bd60c5"}
+    - {proposal: proposal-末-locusend, sha256: "a6c0d0c554fb7424c0372761fdee5a2e817e774e2377cc93238621f9a1714b1d"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約785pxが x154-308 y262-410 の字形全域をカバー。shape/materialパネル非空白(中約2370・右約4210)。上部の画→細い導波路、下部の大きな画→太い導波路、節と腹で定在波という対応は字形の画の大小差と整合。
+    evidence:
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。末の下部の木状の分岐構造を分岐する波導の束に写す対応は、字形が実際に持つ分岐・太さの差を利用しており必然性が比較的高い。上部細・下部太の導波路太さ対応も画の太さ差と一致。
+    evidence:
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他4案は共役螺旋・段カウンタ・ドットマトリクス・ナイキスト軌跡で、分岐導波路と定在波という独自の波動媒体・生成規則。locusend とは軌跡描画が近いが導波路の分岐構造と定在波則が異なる。
+    evidence:
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

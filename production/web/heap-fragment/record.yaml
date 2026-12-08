@@ -1,0 +1,89 @@
+id: heap-fragment
+kind: material
+name: ヒープ断片化 — 割り当てと解放が繰り返されるページスラブ
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-14
+intent: >-
+  SA II（システムプログラミング）のページングと断片化を、記号なしの物理的な面として見せる。
+  上から見たメモリのスラブがページの格子でできており、ブロックが持ち上がって割り当てられ、
+  解放されて沈み、穴が散らばり、最後に穴どうしが結合して、長い要求がようやく収まる。
+  「総空き容量は多いのに連続した空きが無い」という断片化の構造を、
+  持ち上がる・沈む・穴が繋がるという運動そのもので読ませる。
+subjects:
+  - subject: system-programming-ii
+    terms: [ページング, 断片化, 割り当て, 解放, 連続空き領域, ヒープ]
+    provenance: user-brief
+role: [glyph-independent, generative-structure, collective-system]
+media: [2d, abstract-space]
+form_properties: [geometric, discrete, gridded, layered]
+motion_properties: [cyclic, mechanical, translational]
+form: >-
+  24列×10行のページ格子を持つ一枚のスラブ。各ページは占有（持ち上がった灰色のタイル）か
+  空き（スラブに沈んだ窪み）かの二値。ブロックは行内の連続ページのランで、
+  9行は乱数で長さ1〜4のランを敷き詰め、結合行（MERGE_ROW=5行目）は
+  奇数タイルを早く・偶数タイルを遅く解放する固定プランで、穴が段階的に繋がるよう設計されている。
+  下部に3本の無目盛バー: 総空き容量（暗帯）・最大連続空き（明帯）・要求長（白い目盛）。
+motion: >-
+  2000ms周期の4拍。ALLOCATE: タイルが順に持ち上がる。RELEASE: タイルが沈み、
+  散らばった穴が残る（断片化）。COALESCE: 結合行で間のタイルも解放され、
+  別々の穴が一つの長い穴に伸びる。REFIT: 10ページ分の長さを要する要求バーが
+  行を滑って探し続け、結合が完了すると緑に変わって収まる。
+  終盤は左から右へ再割り当ての波が走り、周期末尾で開始状態へ連続的に戻る。
+local_composition: >-
+  1280×720。中央上にスラブ（196,168 起点、888×384）、その下に要求バーの通り道、
+  下端に計測バー3本。視覚の重心はスラブ中央やや左。結合行はスラブ中央に置き、
+  穴の成長が画面の中心で起きるようにした。
+standalone_criteria:
+  - 説明や題字なしで、タイルの上げ下げと穴の結合が「確保・解放・断片化・結合」に見える
+  - 下部のバーだけを見て、明帯（最大連続空き）が暗帯（総空き）を追い越す瞬間が読み取れる
+  - 要求バーが橙で滑り続け、緑になって収まる一連が「要求が満たされる」ことを形だけで示す
+  - 周期末尾で全タイルが再び持ち上がり、ループに切れ目がない
+parameters:
+  - {name: cols, type: int, default: 24, range: "12..48"}
+  - {name: rows, type: int, default: 10, range: "6..16"}
+  - {name: requestLen, type: int, default: 10, range: "4..16"}
+  - {name: periodMs, type: int, default: 2000, range: "1200..4000"}
+  - {name: seed, type: int, default: 0xb1e0c7, range: "1..4294967295"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/heap-fragment/index.html}
+  - {env: web, path: production/web/heap-fragment/main.js}
+  - {env: web, path: production/web/heap-fragment/render.ts}
+preview:
+  still: assets/previews/materials/heap-fragment/still.png
+  video: assets/previews/materials/heap-fragment/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/heap-fragment
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/heap-fragment/render.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/heap-fragment/handoff.log (sha256=a2badb3fdf3f0761265f5b1fc38c5956d1256eee830d5347b31294d158983d0e)"
+  - kind: frame-sequence
+    path: deliverables/heap-fragment/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/heap-fragment/index.html --out deliverables/heap-fragment --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/heap-fragment/render.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: collective
+  alpha: opaque
+  matte: null
+  editable_source: production/web/heap-fragment/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - ラベル・文字・数値テキストを一切描かない。計測はバーの長さだけで示す

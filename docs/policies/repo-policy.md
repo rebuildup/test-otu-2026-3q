@@ -129,4 +129,4 @@
 
 - 初期構築の設計・レビュー対応は `docs/superpowers/specs/` に残す。
 - 実測・検証結果は `docs/verification/` に記録する。
-- 初期構築で未検証の項目（AE 実行経路など）は `docs/decisions/open-questions.md` と検証記録に残し、後続の release で解消する。
+- 初期構築で未検証の項目（AE 実行経路など）は `docs/open-questions.md` と検証記録に残し、後続の release で解消する。

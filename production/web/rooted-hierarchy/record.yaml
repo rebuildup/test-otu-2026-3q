@@ -1,0 +1,82 @@
+id: rooted-hierarchy
+kind: material
+name: 根分岐の成長 — 幅が配分を担う樹形構造
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:integrator-main
+intent: >-
+  配分・継承・階層の構造を、記号なしの成長運動として見せる。
+  根元の幹から始まり、各分岐点で親の断面積を子へ按分する樹形が育つ。
+  枝の太さはその枝が担う配分の割合に比例し、枝分かれの点には節（joint）が残る。
+  末端の円盤はその下に集約される配分の面積に比例する。成長→保持→溶解の
+  周期で、構造が帳簿の罫線と朱印のある和紙の上に書き起こされていく。
+subjects:
+  - subject: allocation-visualization
+    terms: [階層構造, 配分, 継承, 分岐, 成長]
+    provenance: agent-exploration
+role: [generative-structure, branching, growth]
+media: [2d, organic]
+form_properties: [branching, hierarchical, tapered, textured]
+form: >-
+  1280×720。和紙（生成テクスチャ＋罫線と朱の縦規）の上に、根（512,692）から
+  上向きに育つ樹形。深さ3まで分岐し、枝は二次ベジェで緩く湾曲する。
+  太さは share^0.62 に比例し、末端に ochre の小円盤、分岐点に joint の点、
+  右上に朱の印。紙の質感・経年・粒状ノイズが全体を包む。
+motion: >-
+  1968ms周期、位相0→1の純関数。phase<0.58 で outCubic 成長、
+  0.58–0.8 で保持、0.8–1.0 で溶解（枝が薄れ根が消える）。
+  枝は order 順に逐次伸びるため、成長の順序自体が階層の読み順になる。
+local_composition: >-
+  根を下部中央（512,692）に置き、樹冠が上方へ広がる縦構図。
+  左の罫線領域と右の朱印が「帳簿への記録」という読みを補助するが、
+  素材単体でも樹形の成長として成立する。
+standalone_criteria:
+  - 説明なしで、太い枝が多くを担い細い枝が少数を担う「配分の樹」に見える
+  - 成長の途中経過を見れば、分岐点から先に細部が伸びる階層順序が読める
+  - 溶解までの一周で「記録されて消える帳簿」の時間性が感じられる
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1200..4000"}
+  - {name: maxDepth, type: int, default: 3, range: "2..5"}
+  - {name: seed, type: int, default: 510273, range: "1..999999"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/rooted-hierarchy/index.html}
+  - {env: web, path: production/web/rooted-hierarchy/main.js}
+  - {env: web, path: production/web/rooted-hierarchy/capture.ts}
+preview:
+  still: assets/previews/materials/rooted-hierarchy/still.png
+  video: assets/previews/materials/rooted-hierarchy/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/rooted-hierarchy
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/rooted-hierarchy/capture.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/rooted-hierarchy/handoff.log (sha256=3140feb301ee1c62d1f18e04747b9b0c4d3a4e67d7d47eddcd2404e710a398fd)"
+  - kind: frame-sequence
+    path: deliverables/rooted-hierarchy/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/rooted-hierarchy/index.html --out deliverables/rooted-hierarchy --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/rooted-hierarchy/capture.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/rooted-hierarchy/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 描画は位相 phase の純関数。?phase=<0..1> で任意位相の静止画を再現できる
+  - 文字・数値・ラベルを一切描かない

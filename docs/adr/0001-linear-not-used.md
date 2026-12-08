@@ -17,4 +17,4 @@
 
 - 外部サービスへの認証・secret を持たない。
 - release の完了条件と承認は `docs/policies/repo-policy.md` に置く。
-- Linear 固有のステータス同期は行わない。未決事項は `docs/decisions/open-questions.md` で追跡する。
+- Linear 固有のステータス同期は行わない。未決事項は `docs/open-questions.md` で追跡する。

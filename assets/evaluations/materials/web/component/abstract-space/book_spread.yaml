@@ -1,0 +1,29 @@
+unit: "book-spread"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/book-spread/index.html, sha256: "c30831a2b3e0f7d6b66da5de0ccb8fc9b41ca2bc27bb44b41c1c10b25c677f33"}
+    - {path: production/web/book-spread/render.ts, sha256: "5f2f93cc491d3194e4e8280712052aa65b442eb8fa5427dd3bc35354d0b61813"}
+  spec:
+    - {path: production/web/book-spread/record.yaml, sha256: "4070ed5144d78477c932173d8151ed5a6b3e185071b737b873cf85539887b684"}
+  previews:
+    - {path: assets/previews/materials/book-spread/still.png, sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}
+    - {path: assets/previews/materials/book-spread/motion.mp4, sha256: "2f319aa9c26331e3daec0820118821761bd960a1e43877287f421c09e1fa8afb"}
+axes:
+  form: {verdict: 成立, method: still, observation: "中央に背の折り目、左右に表紙、その内側に固有の捩れを持つ頁の四辺形群が「開いた本」として一貫した造形をなす。頁が扇状に開く輪郭と表紙の湾曲が物理的な本の形として読める。", evidence: [{path: "assets/previews/materials/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}]}
+  composition: {verdict: 成立, method: still, observation: "背を縦の対称軸として左右の見開きが均等に配置され、周囲に暗い余白がある。本の輪郭が画面中央で明確に際立ち、視線が背から左右の頁へ自然に流れる。", evidence: [{path: "assets/previews/materials/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}]}
+  motion: {verdict: 成立, method: frames, observation: "フレームを追うと頁のカールの波が束を上から下へ通過し、表紙の開閉に合わせて本全体の見え方と明度が周期的に変化する。頁の捩れと表紙運動が独立した時間構造として進行する。", evidence: [{path: "assets/previews/materials/book-spread/motion.mp4", sha256: "2f319aa9c26331e3daec0820118821761bd960a1e43877287f421c09e1fa8afb"}]}
+  design: {verdict: 成立, method: still, observation: "暖色の紙面と暗い背景のコントラスト、頁ごとの陰影差が一貫し、印刷物ではなく物体としての材質感が保たれている。色数は抑制的で階層が明瞭。", evidence: [{path: "assets/previews/materials/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "「本」という物体の概念が、頁を捲る波・表紙の開閉・背の構造という形と運動そのもので体現されており、ラベルやアイコンへの置き換えがない。", evidence: [{path: "assets/previews/materials/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}, {path: "assets/previews/materials/book-spread/motion.mp4", sha256: "2f319aa9c26331e3daec0820118821761bd960a1e43877287f421c09e1fa8afb"}]}
+  independence: {verdict: 成立, method: still, observation: "開閉する本として、説明なしに独立した映像表現が成立する。頁の捩れの波が「紙の束」として観測でき、字形や文脈への依存がない。", evidence: [{path: "assets/previews/materials/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}]}
+handoff:
+  readiness: verified
+  reproducibility: verified
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/book-spread/handoff.log, sha256: "c164a86ee0a648e2f5a7f7bb47bdc3fd6ce408cde2e60c34571371f1805eb912"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

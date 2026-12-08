@@ -4,16 +4,22 @@
 
 ## 0. 単位とディレクトリ
 
-| 単位 | ディレクトリ | `id` | 独立性 |
-|---|---|---|---|
-| 素材 material | `assets/records/<asset-id>.yaml` | `^[a-z0-9][a-z0-9-]*$` | 案から独立して製作・評価・再利用できる |
-| 案 proposal | `assets/proposals/<proposal-id>.yaml` | `proposal-<glyph>-<slug>` | 複数の素材から構成され得る |
-| 世界レイヤー world-layer | `assets/worlds/<world-id>.yaml` | `world-<slug>` | 複数の素材から構成される |
-| 評価 evaluation | `assets/evaluations/<unit-id>.yaml` | 対象単位の id | 単位ごとに1ファイル。評価主体のみが書く |
+レコードは制作ソースと同じ場所に置き、案・評価・プレビューは種類別に集約する。パスは命名から一意に決まる（validator が C3 で照合する）。
 
+| 単位 | レコード | `id` | 独立性 |
+|---|---|---|---|
+| 素材 material | `production/<env>/<asset-id>/record.yaml` | `^[a-z0-9][a-z0-9-]*$` | 案から独立して製作・評価・再利用できる |
+| 案 proposal | `assets/proposals/<glyph>/<slug>.yaml` | `proposal-<glyph>-<slug>` | 複数の素材から構成され得る |
+| 世界レイヤー world-layer | `production/<env>/<world-id>/record.yaml` | `world-<slug>` | 複数の素材から構成される |
+| 評価 evaluation | `assets/evaluations/<kind>/.../<unit>.yaml` | 対象単位の id | 単位ごとに1ファイル。評価主体のみが書く |
+
+- `<env>` は `sources[0].env`（`web` / `blender` / `ae`）。`production/<env>/<id>/` がその単位の制作ディレクトリで、`record.yaml` とソース・`handoff.log` を同居させる。
+- proposal の `<glyph>` は `target_glyph`、`<slug>` は id の `proposal-<glyph>-` 以降を `_` 区切りにしたもの。例: `proposal-期-counter` → `assets/proposals/期/counter.yaml`。
+- world-layer の record も material と同じ `production/<env>/<id>/record.yaml`。`kind: world-layer` で区別する。
+- evaluation のパスは単位種別で分かれる: `assets/evaluations/proposals/<glyph>/<slug>.yaml`、`assets/evaluations/worlds/<slug>.yaml`（`world-` 接頭辞を除き `_` 区切り）、material は `assets/evaluations/materials/{native|web}/...`（native = web 以外の env。web は role により `glyph-independent` / `world-structure` / `component`（さらに `abstract-space` / `diagrammatic` で細分））。
 - 同じ素材が複数の案から参照されてよい。ただし同一字形の案どうしで素材集合が同一になってはならない（C8）。
-- ファイル名は `<id>.yaml`。単位ディレクトリと `kind` が一致しなければならない。
-- プレビューは `assets/previews/<unit-id>/`。**1ファイル 2MB 上限。**
+- production 配下のディレクトリ名は `<id>`（ハイフン）。proposals / evaluations のファイル名は `<id>` のハイフンを `_` に置き換えたもの。
+- プレビューは `assets/previews/materials/<id>/`（still.png + motion.mp4）、`assets/previews/worlds/<id>/`、proposal は対応図1枚 `assets/previews/proposals/<glyph>/<slug>.png`。**1ファイル 2MB 上限。**
 
 ## 1. 素材 record（material）
 
@@ -48,10 +54,10 @@ output_conditions:
   alpha: premultiplied
   colorspace: sRGB
 sources:
-  - {env: blender, path: production/blender/assets/hero-counter-4bit/scene.blend}
+  - {env: blender, path: production/blender/hero-counter-4bit/scene.blend}
 preview:
-  still: assets/previews/hero-counter-4bit/still.png
-  video: assets/previews/hero-counter-4bit/motion.mp4
+  still: assets/previews/materials/hero-counter-4bit/still.png
+  video: assets/previews/materials/hero-counter-4bit/motion.mp4
 deliverables:
   - kind: image-sequence
     path: deliverables/hero-counter-4bit/exr
@@ -90,7 +96,7 @@ usage:
   unit: individual          # individual（個体）| collective（集合）| world（世界）
   alpha: opaque             # opaque | straight | premultiplied | matte-required
   matte: null                # matte が要るときはその種類（例: luminance-matte）
-  editable_source: production/web/assets/<id>/index.html   # 編集できる実体
+  editable_source: production/web/<id>/index.html   # 編集できる実体
   ae_notes: "…"
 ```
 
@@ -129,8 +135,7 @@ produced_by: agent:prod-01
 created: 2026-12-08
 updated: 2026-12-08
 preview:
-  still: assets/previews/proposal-期-counter/correspondence.png
-  video: assets/previews/proposal-期-counter/motion.mp4
+  still: assets/previews/proposals/期/counter.png
 standalone_criteria:
   - 文字を見ないでも、機構として成立する
 notes: ""
@@ -168,10 +173,10 @@ output_conditions:
   alpha: opaque
   colorspace: sRGB
 sources:
-  - {env: blender, path: production/blender/worlds/world-studio-floor/scene.blend}
+  - {env: blender, path: production/blender/world-studio-floor/scene.blend}
 preview:
-  still: assets/previews/world-studio-floor/still.png
-  video: assets/previews/world-studio-floor/motion.mp4
+  still: assets/previews/worlds/world-studio-floor/still.png
+  video: assets/previews/worlds/world-studio-floor/motion.mp4
 deliverables: []
 regenerate: {command: "", verified: false}
 ae_execution: not-applicable
@@ -190,7 +195,7 @@ constraints: []
 
 ## 4. 評価 record（evaluation）
 
-`assets/evaluations/<unit-id>.yaml` は評価主体のみが書く。1単位1ファイル。
+評価 record は `assets/evaluations/` 配下の種別ディレクトリに置き、評価主体のみが書く。1単位1ファイル。
 
 ```yaml
 unit: hero-counter-4bit
@@ -200,12 +205,12 @@ produced_by: agent:prod-01
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/blender/assets/hero-counter-4bit/scene.blend, sha256: "..."}
+    - {path: production/blender/hero-counter-4bit/scene.blend, sha256: "..."}
   spec:
-    - {path: assets/records/hero-counter-4bit.yaml, sha256: "..."}
+    - {path: production/blender/hero-counter-4bit/record.yaml, sha256: "..."}
   previews:
-    - {path: assets/previews/hero-counter-4bit/still.png, sha256: "..."}
-    - {path: assets/previews/hero-counter-4bit/motion.mp4, sha256: "..."}
+    - {path: assets/previews/materials/hero-counter-4bit/still.png, sha256: "..."}
+    - {path: assets/previews/materials/hero-counter-4bit/motion.mp4, sha256: "..."}
   materials: []                # proposal / world の構成素材。material は空
   compared_with: []            # distinctness のみ。{proposal: <id>, sha256: "..."}
 axes:
@@ -241,7 +246,7 @@ handoff:
 |---|---|
 | C1 | 必須キーの存在、`kind` / `status` の閉集合 |
 | C2 | 未知キーの拒否 |
-| C3 | `id` 形式、ファイル名・単位ディレクトリとの一致 |
+| C3 | `id` 形式、レコード・評価ファイルが命名規約の canonical path にあること |
 | C4 | `preview` / `sources[].path` / evidence の実在 |
 | C5 | `成立` に observation・method・実在 evidence・sha256 一致 |
 | C6 | `method` と軸種別の整合（運動軸に `still` は不可） |

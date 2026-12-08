@@ -1,0 +1,30 @@
+unit: "experimental-type-field"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/experimental-type-field/index.html, sha256: "8a9174d49fd0e84b4c75e77c04723f0ac3435e8605aa8eb38b2c32ac3faf93fe"}
+    - {path: production/web/experimental-type-field/main.js, sha256: "4960da42b92a89f677acda73b1ae77ae555be370bc0408f09cf35f6dcaaae46b"}
+    - {path: production/web/experimental-type-field/capture.ts, sha256: "fce243bc710a6d7030d986ffd1db2b21518fb5eed1756570cab984c10f751850"}
+  spec:
+    - {path: production/web/experimental-type-field/record.yaml, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+  previews:
+    - {path: assets/previews/materials/experimental-type-field/still.png, sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}
+    - {path: assets/previews/materials/experimental-type-field/motion.mp4, sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}
+axes:
+  form: {verdict: 成立, method: still, observation: "ベースラインに揃った抽象化された字形単位が等間隔ピッチで反復し、各単位がステム・ボウル・肩ブロックの三要素に還元された幾何学的な形をなす。読める文字ではないが、組版の単位としての形が一貫している。", evidence: [{path: "assets/previews/materials/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}]}
+  composition: {verdict: 成立, method: still, observation: "単位の列が画面中央のバンドに水平に配列され、上下に十分な余白がある。レジストレーションマークが上下に配置され、印刷物の正確さを支える構成が読める。", evidence: [{path: "assets/previews/materials/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}]}
+  motion: {verdict: 成立, method: frames, observation: "フレームを追うとスキャンが列を左から右へ走り、スキャン下の単位が膨張して信号赤に変わり、保持後に収縮する。ピッチは変わらず、一つの単位だけが規格を破る局所的な侵入として観測できる。", evidence: [{path: "assets/previews/materials/experimental-type-field/motion.mp4", sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}]}
+  design: {verdict: 成立, method: still, observation: "生成り色のストックに黒の輪郭線という印刷物的な配色で、膨張中の単位だけが信号赤で標される階層が明確。余白とグリッドのリズムが一貫している。", evidence: [{path: "assets/previews/materials/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "組版・ベースライン・ピッチ・グリッドという概念が、等間隔の列への一つの単位の侵入という運動として表現されている。文字や数値を表示せず、構造だけで読める。", evidence: [{path: "assets/previews/materials/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}, {path: "assets/previews/materials/experimental-type-field/motion.mp4", sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}]}
+  independence: {verdict: 成立, method: still, observation: "「等間隔の列の中の一つだけが規格を破る」緊張として、説明なしに独立した映像表現が成立する。印刷物の平坦さと動く対象の異質さが対比として読める。", evidence: [{path: "assets/previews/materials/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}]}
+handoff:
+  readiness: verified
+  reproducibility: verified
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/experimental-type-field/handoff.log, sha256: "d19f5fbbcb8ff9462388fffab90721c67d9f1bb35d4cc584a4b3e85549bfdc61"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

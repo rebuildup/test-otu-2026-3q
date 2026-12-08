@@ -1,0 +1,23 @@
+id: proposal-お-rooted
+kind: glyph-proposal
+name: 根から伸びるかなとしての「お」
+target_glyph: お
+glyph_scope: whole
+abstraction: >-
+  「お」の丸みを帯びた一筆を、根元から伸びて分岐する樹形に抽象する。運筆の連続したカーブが枝の成長曲線になり、太さの強弱が配分を担う。
+parts:
+  - asset: rooted-hierarchy
+    region: "おの一筆"
+    contribution: 「お」の丸みを帯びた一筆を、根元から伸びて分岐する樹形に抽象する。運筆の連続したカーブが枝の成長曲線になり、太さの強弱が配分を担う。
+    role: primary
+approach_key: kana-stroke-as-branch
+status: prototyped
+produced_by: agent:prod-lane-7
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/お/rooted.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

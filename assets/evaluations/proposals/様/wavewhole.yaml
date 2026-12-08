@@ -1,0 +1,46 @@
+unit: "proposal-様-wavewhole"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/様/wavewhole.yaml, sha256: "53de8b5422fdfb82d98a1ccdf3074ce7d63cc1e90d7b97927aeb0ecf24747020"}
+  previews:
+    - {path: assets/previews/proposals/様/wavewhole.png, sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+  materials:
+    - {id: waveguide-bundle, sha256: "18e694d0ee422fcb1ea1199b3109c521118ed234b78a651ebb8c5ce89f0908d6"}
+  compared_with:
+    - {proposal: proposal-様-nestinglevels, sha256: "d4945284012fc471e09d2386c86fcff68755342d7c3721f9751761710f018ece"}
+    - {proposal: proposal-様-shaftwhole, sha256: "60c1d86021678a7386864610ba765dc287aa5181e7cba0fbcd3da86e6ff31067"}
+    - {proposal: proposal-様-swellunit, sha256: "9649de35cc044e2acaf185c25dab5823850c886533b0d26562b4ca4897b2b818"}
+    - {proposal: proposal-様-taxwhole, sha256: "a048594ee983ed3fc53ae7e6adbf182c3ef95278d4cdacdf9811bcd7b6a69dd4"}
+    - {proposal: proposal-様-twovalues, sha256: "e1c6e72b4bc7687f4ed28a15ecf6e949810c3facd63c1c02034f784b878a636c"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。correspondence.png を RGB 分解し画素分類。アクセントが「様」字形領域(x154-309,y262-411)をほぼ全面に塗り、whole宣言どおり字形全体が強調される。根元を分岐点・画を枝分かれ導波路に対応させる全体対応が図上で確認できる。
+    evidence:
+      - {path: "assets/previews/proposals/様/wavewhole.png", sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。木偏の根元から分岐する導波路と、節・腹の定在波は字形の木偏からの展開構造に整合する。taxwholeと同じ「根からの分岐」比喩だが、導波路という媒体特性が字形の反復画と自然に結びつく。
+    evidence:
+      - {path: "assets/previews/proposals/様/wavewhole.png", sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。素材 waveguide-bundle(節・腹の定在波)は taxwhole の rooted-hierarchy(成長・保持・溶解の分類樹)とは生成規則・運動法則が異なり、他案とも独立。
+    evidence:
+      - {path: "assets/previews/proposals/様/wavewhole.png", sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

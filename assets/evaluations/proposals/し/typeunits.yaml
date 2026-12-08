@@ -1,0 +1,44 @@
+unit: "proposal-し-typeunits"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/し/typeunits.yaml, sha256: "92f7cda5877000a58ceb6c2441fd18be6caa5390499dadaf54083b7fa33d1f15"}
+  previews:
+    - {path: assets/previews/proposals/し/typeunits.png, sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
+  materials:
+    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+  compared_with:
+    - {proposal: proposal-し-rootfork, sha256: "bd3c5544a5665d2363b7e5bba49f2600e006e3843e0ad3eac542ca05b677b70a"}
+    - {proposal: proposal-し-stagetwin, sha256: "ecb313dde26c008f1a26f4f378926416957b8dbee0203e6687e6d23f9083123c"}
+    - {proposal: proposal-し-twovalues, sha256: "a68a873ce05868bcf49a0c4cfd01110b8c9d500476844fb7c77b062d4929f521"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画をカバー。shape/materialパネル非空白(中約2400・右約2290とやや小さいが空白ではない)。二画→ベースライン上の二つの字形単位、ピッチ保持という対応は宣言内で一貫。
+    evidence:
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。しの離れて置かれた二画を、読める文字ではなく輪郭と接続関係だけを残す二つの字形単位に写す対応は、字形の分離した二単位構造をそのまま使い必然性が高い。
+    evidence:
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他3案は二値遷移・根分岐樹形・二段カウンタで、実験的組版フィールド上の単位配置という生成規則・媒体は独立。た-typeunits と同系だが対象字形と比較集合は別。
+    evidence:
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

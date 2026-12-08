@@ -19,7 +19,10 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
+import { loadRepo } from "./lib/model";
+
 const root = process.cwd();
+const repo = loadRepo(root);
 const args = process.argv.slice(2);
 const onlyIdx = args.indexOf("--only");
 const only = onlyIdx >= 0 ? args[onlyIdx + 1] : null;
@@ -70,12 +73,11 @@ let already = 0;
 const produced: string[] = [];
 const failed: string[] = [];
 
-function processUnit(dir: string, isWorld: boolean) {
-  if (!existsSync(dir)) return;
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".yaml"))) {
-    const path = join(dir, file);
-    const rec = (Bun as any).YAML.parse(readFileSync(path, "utf8"));
-    const id = String(rec.id ?? file.replace(/\.yaml$/, ""));
+function processUnit(paths: Record<string, string>, recs: Record<string, any>, isWorld: boolean) {
+  for (const [id, rel] of Object.entries(paths)) {
+    const path = join(root, rel);
+    const rec = recs[id];
+    if (!rec) continue;
     if (only && id !== only) continue;
 
     let text = readFileSync(path, "utf8");
@@ -156,8 +158,8 @@ function processUnit(dir: string, isWorld: boolean) {
   }
 }
 
-processUnit(join(root, "assets/records"), false);
-processUnit(join(root, "assets/worlds"), true);
+processUnit(repo.recordPaths, repo.records, false);
+processUnit(repo.worldPaths, repo.worlds, true);
 
 console.log(`handoff-materialise: ${filled} edits, ${already} already had usage`);
 console.log(`produced: ${produced.length ? produced.join(", ") : "none"}`);

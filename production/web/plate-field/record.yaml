@@ -1,0 +1,94 @@
+id: plate-field
+kind: material
+name: 版面フィールド（印刷物の版組みとインクの重なり）
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:world-lane-8
+intent: >-
+  紙面に版組みされた面が重心で層をなし、インクの重なりが境界を作るという、印刷物的な版面を
+  独立した映像表現として成立させる。文字・記号・説明文は一切含まない。
+subjects:
+  - subject: print-form
+    terms: [版面, 版組み, インクの重なり, 乗算, 网点, 版 misalignment, 特色]
+    provenance: user-brief
+role: [world-structure, print, abstract-space]
+media: [2d, print]
+form_properties: [flat, geometric, layered, discrete, tonal]
+motion_properties: [cyclic, continuous, translational]
+form: >-
+  12×8 のモジュール格子の上に 5 つの版（プレート）を組む印刷版面。
+  A: 主版面（列 0–7 / 行 0–5）。B: A の下縁をまたぐ入れ子版（列 1–4 / 行 3–6）— 同じインクが
+  A の上では黒く、裸紙の上では純 Vermilion として読め、インクの重なりそのものが境界になる。
+  C: 全高の縦の柱（列 9）。D: 网点ランプの階調版（列 8–12 / 行 1–5、点の半径が種子で選んだ軸方向に増加）。
+  E: 対重となる小さな濃色版（列 10–12 / 行 6–8）。
+  さらに下部に、幅が 1.6 倍＋1 で倍増する制御ストリップの細帯、5 段階の濃淡階段（左下の階段 squares）、
+  罫線 2 本、版面外.attribution のトリムマーク・レジストレーションターゲット・インクバー。
+  网点は 45 度回転した点格子で、面全体を覆うように歩幅を対角線extent から取ってある。
+motion: >-
+  経過時間 t のみから導出する 2 つの運動。
+  (1) 版ズレ（registration drift）: 各版は固有位相を持つ円運動をする。振幅は版ごとに 6.5–34px で、
+  t=0 ではドリフトが 0（完全な登録）になり、1 周の中で開いて再び閉じる。版の重なり量が変化するので、
+  インクの重なり境界（入れ子版 B が主版面 A に重なる部分）が呼吸するように開閉する。
+  (2) Roller impression: 圧 roller が紙面を 1 周に 1 往復する（前半で下降、後半で上昇する三角波）。
+  幅 420px の帯がインクの上だけを覆い、帯内のインクは乗算合成で一段濃くなる。帯の縁が nideline として
+  版面を横切るため、圧 roller の位置が運動の指標として読める。
+  いずれも PERIOD=1926ms（47 フレーム × 41ms の実測予算跨度）で厳密に循環する。
+local_composition: >-
+  1280×720 の紙面。中央にトリム領域（余白 84px）を置き、版面は左上に重く、右側に縦の柱と
+  階調版、下端にストリップと階段を配す。重心を左上に持ち、右下は対重で受け止める。
+  主版面 A と入れ子版 B の交だけが視覚の中心になるよう、A の面積は最大、E は最小の 1/8 に抑えた。
+standalone_criteria:
+  - 字形・文字・説明文を一切示さなくても、印刷された版面として成立して見える
+  - 濃淡の網点版と濃色版が同じ版面の一部として読み取り、版と紙の関係が分かる
+  - B の領域で「同じインクが 2 つの色になる」ことが静止画で読み取れる
+  - 動画を見たとき、版ズレと Roller 通過という 2 つの運動が同じ版面の中で区別して観測できる
+parameters:
+  - {name: seed, type: int, default: 20261208, range: "1..2147483647"}
+  - {name: moduleCols, type: int, default: 12, range: "6..24"}
+  - {name: moduleRows, type: int, default: 8, range: "4..16"}
+  - {name: dotPitch, type: int, default: 10, range: "6..18"}
+  - {name: rollerSigma, type: int, default: 210, range: "60..420"}
+  - {name: registrationPx, type: float, default: 34.0, range: "0..40"}
+  - {name: rollerBandPx, type: int, default: 420, range: "120..720"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/plate-field/index.html}
+  - {env: web, path: production/web/plate-field/main.js}
+  - {env: web, path: production/web/plate-field/render.ts}
+preview:
+  still: assets/previews/materials/plate-field/still.png
+  video: assets/previews/materials/plate-field/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/plate-field
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/plate-field/render.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/plate-field/handoff.log (sha256=c287ec6f5f765d67e945bf5ed1be0e60b2f83ccebc1deb7c3223ab2f31699abc)"
+  - kind: frame-sequence
+    path: deliverables/plate-field/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/plate-field/index.html --out deliverables/plate-field --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/plate-field/render.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: world
+  alpha: opaque
+  matte: null
+  editable_source: production/web/plate-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 1280x720 静止画 / 960x540 24fps 動画。1 ファイル 2MB 上限。
+  - 運動は JS 駆動（performance.now() 由来の経過時間から算出）。CSS は静的な見た目の指定にのみ使う。

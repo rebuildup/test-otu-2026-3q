@@ -1,0 +1,24 @@
+id: proposal-で-typeunits
+kind: glyph-proposal
+name: 組版の単位としての「で」
+target_glyph: で
+glyph_scope: parts
+coverage_complete: true
+abstraction: >-
+  「で」の丸みを帯びた一画と濁点を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。
+parts:
+  - asset: experimental-type-field
+    region: "での一画"
+    contribution: 「で」の丸みを帯びた一画と濁点を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。
+    role: primary
+approach_key: kana-as-type-unit
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/で/typeunits.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

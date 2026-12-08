@@ -1,0 +1,29 @@
+unit: "complex-conjugate-pair"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/complex-conjugate-pair/index.html, sha256: "9290242429cd4fa12afb7cd0f41eb4c506466fe2af9feb15615c9ef536862fda"}
+    - {path: production/web/complex-conjugate-pair/render.ts, sha256: "f6ab05a2543cab43231a112e6ba8c7a3bc7716ce8666d85efdd9fd24d457c529"}
+  spec:
+    - {path: production/web/complex-conjugate-pair/record.yaml, sha256: "84d2c4a56858da1c301dc794ff29a42ea45f5c9677b11415cb2ffd8c8dcc6f68"}
+  previews:
+    - {path: assets/previews/materials/complex-conjugate-pair/still.png, sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}
+    - {path: assets/previews/materials/complex-conjugate-pair/motion.mp4, sha256: "07c36b811ab38d27969cf208f61a55dd82017ccab91ed90bae321b3f80d9dc71"}
+axes:
+  form: {verdict: 成立, method: still, observation: "実軸を水平の基準線とする複素平面上に、実軸対称の2点があり、それぞれ対数螺旋状の軌跡を描く。軸・目盛り・原点の記号が幾何学的に明確で、2点の対称性が形として成立している。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}]}
+  composition: {verdict: 成立, method: still, observation: "複素平面が画面中央に置かれ、実軸上の2点から開く螺旋が実軸を挟んで上下対称に配置される。上側と下側の螺旋腕が画面をバランスよく分け、焦点が中央の軸に集まる構成。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}]}
+  motion: {verdict: 成立, method: frames, observation: "フレームを追うと2点が螺旋を描きながら駆動され、軌跡が時間とともに伸び・巻きが進む。2点は常に実軸対称を保ち、鏡像としての運動関係が確認できる。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/motion.mp4", sha256: "07c36b811ab38d27969cf208f61a55dd82017ccab91ed90bae321b3f80d9dc71"}]}
+  design: {verdict: 成立, method: still, observation: "白〜グレーの線画的な構成で、実軸・軌跡・2点の輝度階層が一貫している。装飾を排した数学的な正確さが保たれ、配色の役割分担が明瞭。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "複素共役点対と累乗写像の対称性という概念が、実軸対称の2点の螺旋軌跡という形と運動そのもので表現されている。数式や記号への依存がない。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}, {path: "assets/previews/materials/complex-conjugate-pair/motion.mp4", sha256: "07c36b811ab38d27969cf208f61a55dd82017ccab91ed90bae321b3f80d9dc71"}]}
+  independence: {verdict: 成立, method: still, observation: "実軸対称の2点が螺旋を描く運動として、説明なしに独立した映像表現が成立する。数学的背景を知らなくても対称な運動の美しさが読める。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}]}
+handoff:
+  readiness: verified
+  reproducibility: verified
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/complex-conjugate-pair/handoff.log, sha256: "d4b54b0871f72a198e95d1aedd97093290f1829bfac187e314cd6da2cd78fa2f"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

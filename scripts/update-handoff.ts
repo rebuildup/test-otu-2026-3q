@@ -17,11 +17,14 @@
 // record and lose the wording the producing lanes wrote.
 //
 // Usage: bun run scripts/update-handoff.ts
-import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 
+import { loadRepo, evalRelPath, materialPreviewDir } from "./lib/model";
+
 const root = process.cwd();
+const repo = loadRepo(root);
 const sha256 = (p: string) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const today = new Date().toISOString().slice(0, 10);
 
@@ -43,12 +46,12 @@ function editSection(text: string, key: string, fn: (body: string) => string): s
 
 /** The evidence log the verification wrote, if the run succeeded. */
 function evidenceFor(id: string): { path: string; sha: string; summary: string } | null {
-  const recordPath = join(root, "assets/records", `${id}.yaml`);
-  if (!existsSync(recordPath)) return null;
-  const record = readFileSync(recordPath, "utf8");
+  const recordPath = repo.recordPaths[id];
+  if (!recordPath || !existsSync(join(root, recordPath))) return null;
+  const record = readFileSync(join(root, recordPath), "utf8");
   const src = record.match(/path:\s*([^\s,}]+)/)?.[1];
   if (!src) return null;
-  const logPath = join(root, src, "..", "evidence", "handoff.log");
+  const logPath = join(root, src, "..", "handoff.log");
   if (!existsSync(logPath)) return null;
   const log = readFileSync(logPath, "utf8");
   if (!/^exit:\s*0$/m.test(log)) return null;
@@ -68,19 +71,17 @@ function evidenceFor(id: string): { path: string; sha: string; summary: string }
   return { path: logPath, sha: sha256(logPath), summary };
 }
 
-const recordDir = join(root, "assets/records");
 let recordsUpdated = 0;
 let evaluationsUpdated = 0;
 const skipped: string[] = [];
 
-for (const file of readdirSync(recordDir).filter((f) => f.endsWith(".yaml"))) {
-  const id = file.replace(/\.yaml$/, "");
+for (const [id, relRecord] of Object.entries(repo.recordPaths)) {
   const evidence = evidenceFor(id);
   if (!evidence) {
     skipped.push(id);
     continue;
   }
-  const recordPath = join(recordDir, file);
+  const recordPath = join(root, relRecord);
   let record = readFileSync(recordPath, "utf8");
 
   // The declared deliverable must be something the route actually produces and
@@ -89,7 +90,7 @@ for (const file of readdirSync(recordDir).filter((f) => f.endsWith(".yaml"))) {
   record = editSection(record, "deliverables", (body) => {
     const declared = body.match(/path:\s*(\S+)/)?.[1];
     if (declared && !existsSync(join(root, declared))) {
-      const previewDir = `assets/previews/${id}`;
+      const previewDir = materialPreviewDir(id);
       if (existsSync(join(root, previewDir))) {
         body = body.replace(/kind:\s*\S+/, "kind: preview-pair");
         body = body.replace(/path:\s*\S+/, `path: ${previewDir}`);
@@ -112,7 +113,8 @@ for (const file of readdirSync(recordDir).filter((f) => f.endsWith(".yaml"))) {
   recordsUpdated += 1;
 
   // The evaluation: handoff block, then the refreshed subject.spec hash.
-  const evalPath = join(root, "assets/evaluations", `${id}.yaml`);
+  const evalRel = repo.evalPaths[id] ?? evalRelPath("material", id, repo.records[id]);
+  const evalPath = join(root, evalRel);
   if (!existsSync(evalPath)) continue;
   let evaluation = readFileSync(evalPath, "utf8");
   const newRecordSha = sha256(recordPath);
@@ -137,7 +139,7 @@ for (const file of readdirSync(recordDir).filter((f) => f.endsWith(".yaml"))) {
   });
 
   evaluation = editSection(evaluation, "subject", (body) => {
-    const rel = `assets/records/${id}.yaml`;
+    const rel = relRecord;
     return body.replace(
       new RegExp(`(path:\\s*${rel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")},\\s*sha256:\\s*")[^"]*(")`),
       `$1${newRecordSha}$2`,

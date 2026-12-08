@@ -1,0 +1,44 @@
+unit: "proposal-お-ortho"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/お/ortho.yaml, sha256: "8f6dd923b64b677ad778e19b5c68a3e5c4f08d08a4244c9c94c46160c525a090"}
+  previews:
+    - {path: assets/previews/proposals/お/ortho.png, sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
+  materials:
+    - {id: orthographic-grid, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
+  compared_with:
+    - {proposal: proposal-お-rooted, sha256: "6ca1fff032c4fd12f61e106ff9cd426e5dbd4c15c44ae0c422fdd6dac811e666"}
+    - {proposal: proposal-お-shaftloop, sha256: "3d3083973e5127b6ca5eaf1ddc94aa80297b4f846d89ba785f125fd943ef9e82"}
+    - {proposal: proposal-お-slabs, sha256: "43a2fd0e5c26fcf4baf458a3a6a651d64195a0904fbb9c2bbe0baf0bc45519af"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約319pxが x188-272 y290-380 の字形領域をカバー。一筆の流れ→格子を横切る旅人線のシアー運動という対応は宣言内で一貫。shape/materialパネル非空白(中約2420・右約4230)。
+    evidence:
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。おの単純な一筆の連続した流れを直交二線族上のシアー運動に写す対応は、連続一筆という字形の特徴と整合。滑らかな運動→格子横断の再解釈はやや解釈的だが、字形に無い構造の持ち込みはなく成立範囲。
+    evidence:
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他3案はスロット確保解放・根付き樹形・光の筋場で、直交格子の干渉と旅人線シアーという生成規則・媒体は独立。
+    evidence:
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

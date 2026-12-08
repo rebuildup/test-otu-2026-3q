@@ -1,0 +1,46 @@
+unit: "proposal-試-nyquist"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/試/nyquist.yaml, sha256: "94ef23e67c2de20db2b487f02aed7713f58db93ba32833250d0331d2febe4b02"}
+  previews:
+    - {path: assets/previews/proposals/試/nyquist.png, sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
+  materials:
+    - {id: nyquist-locus, sha256: "3e15e74aa3638592038f4573d9f1f6b3db6951f78dca774869b1d2ca1b0091be"}
+  compared_with:
+    - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
+    - {proposal: proposal-試-decaybars, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}
+    - {proposal: proposal-試-rootglyph, sha256: "b7e312d25944eb209db9e35976f080ddaafc019e67cc8a91930c447d40c47304"}
+    - {proposal: proposal-試-typefield, sha256: "af144168348a8688a78d9ccefcf55116a9996e0fc0b74ac34c1ad77f279df935"}
+    - {proposal: proposal-試-valuesplit, sha256: "35627006a700d47148f2a7913475b5c7a3d05b6b1f665bc742bef7e83078e679"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。アクセント 670px が x156-212 y269-319(字形左上部)に集中し、宣言領域「言偏の横棒群」(インクボックス比 x0.02-0.44, y0.04-0.42)と一致。言偏上部の横画だけが強調され、口・式・その他の部位は輪郭のまま。parts・coverage_complete:false の宣言と整合。素材 iframe はナイキスト軌跡とレベル棒の描画で非空白。
+    evidence:
+      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。言偏の横棒の反復を「軌跡の実軸交差が報告するレベルの列」に対応させる読みは、水平に並ぶ反復画という字形特徴をそのまま使い、掃引が棒を順に立てる運動も横棒の列構造に自然に写る。
+    evidence:
+      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他案(減衰バースタック・開いた本・typefield・valuesplit・rootglyph 等)のいずれとも異なり、ナイキスト線図の複素軌跡と実軸交差レベル報告という独自の計測構造・媒体。期-locusfield と素材を共有するが字形も対応部位も異なり、同字比較では独立。
+    evidence:
+      - {path: "assets/previews/proposals/試/nyquist.png", sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

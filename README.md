@@ -38,16 +38,13 @@ docs/
   verification/               実測・検証の記録
   superpowers/specs/          設計書・レビュー対応
 assets/
-  records/                    素材 record
-  proposals/                  字形対応案
-  worlds/                     世界レイヤー
-  evaluations/                評価（評価主体のみが書く）
-  previews/                   静止画・動画
+  proposals/<字形>/           字形対応案（record + 対応図）
+  evaluations/                評価（評価主体のみが書く。種別・env・role で階層化）
+  previews/                   静止画・動画（materials / worlds / proposals）
 production/
-  ae/assets/                  AE 向け素材ソースと導入レシピ（master は置かない）
-  blender/assets/             .blend とスクリプト
-  blender/worlds/
-  web/assets/                 Web 素材
+  ae/<asset-id>/              AE 向け素材ソースと導入レシピ（master は置かない）
+  blender/<asset-id>/         .blend とスクリプト
+  web/<asset-id>/             Web 素材
   web/tools/                  共有ランタイム
   shared/                     環境横断の共通設定
 scripts/                      validator / coverage / vendored-skills-contract
@@ -58,10 +55,10 @@ deliverables/                 Git 除外。成果物の作業場
 ## 素材を作る手順（最短）
 
 1. 自分の作業レーン用に独立 clone / worktree を用意する。
-2. `assets/records/<asset-id>.yaml` を書く。`production/` にソースを置く。
-3. プレビューを `assets/previews/<asset-id>/` に出力する。2MB 上限。
+2. `production/<env>/<asset-id>/` にソースを置き、同じディレクトリに `record.yaml`（素材 record）を書く。
+3. プレビューを `assets/previews/materials/<asset-id>/` に出力する。2MB 上限。
 4. `bun run validate` を通す。
-5. 別レーンの評価主体に評価を依頼する。評価は `assets/evaluations/<asset-id>.yaml` に置かれる。
+5. 別レーンの評価主体に評価を依頼する。評価は `assets/evaluations/` 配下に置かれる。
 6. 通常 PR を出す。未評価でも PR は統合できる。評価が付くと集計に算入される。
 
 ## ライセンス

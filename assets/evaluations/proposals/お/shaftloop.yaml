@@ -1,0 +1,44 @@
+unit: "proposal-お-shaftloop"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/お/shaftloop.yaml, sha256: "3d3083973e5127b6ca5eaf1ddc94aa80297b4f846d89ba785f125fd943ef9e82"}
+  previews:
+    - {path: assets/previews/proposals/お/shaftloop.png, sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+  materials:
+    - {id: light-shaft-field, sha256: "2fd7b308579c7780f021d2790ff26a8af6b161df8a7fed50ef0686d4c2ea36bb"}
+  compared_with:
+    - {proposal: proposal-お-ortho, sha256: "8f6dd923b64b677ad778e19b5c68a3e5c4f08d08a4244c9c94c46160c525a090"}
+    - {proposal: proposal-お-rooted, sha256: "6ca1fff032c4fd12f61e106ff9cd426e5dbd4c15c44ae0c422fdd6dac811e666"}
+    - {proposal: proposal-お-slabs, sha256: "43a2fd0e5c26fcf4baf458a3a6a651d64195a0904fbb9c2bbe0baf0bc45519af"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約668pxが x162-298 y272-398 と字形領域を広くカバーし、輪郭とその内外を含む。shape/materialパネル非空白(中約2380・右約4190)。輪の内外二領域→光の出入りという対応は宣言内で一貫。
+    evidence:
+      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。閉曲線の内外という二領域を持つ字形の構造を、その内外へ入る光と抜ける光の場に写す対応は字形の実在の特徴を直接使っており必然性が高い。
+    evidence:
+      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他3案はスロット確保解放・直交格子・根付き樹形で、光の筋の場という独自の媒体・生成規則。お-slabs の内外二状態と主題は近いが媒体と運動則が異なる。
+    evidence:
+      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

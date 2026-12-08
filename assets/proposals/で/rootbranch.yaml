@@ -1,0 +1,24 @@
+id: proposal-で-rootbranch
+kind: glyph-proposal
+name: 根から伸びる枝としての「で」
+target_glyph: で
+glyph_scope: parts
+coverage_complete: true
+abstraction: >-
+  「で」の払い出しと濁点を、根元から分岐して伸びる樹形に抽象する。払いの流れが主幹に、濁点の二画は根元の短い二股に対応し、枝の太さが配分を担う。
+parts:
+  - asset: rooted-hierarchy
+    region: "での払い出し"
+    contribution: 「で」の払い出しと濁点を、根元から分岐して伸びる樹形に抽象する。払いの流れが主幹に、濁点の二画は根元の短い二股に対応し、枝の太さが配分を担う。
+    role: primary
+approach_key: stroke-as-rooted-branch
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/で/rootbranch.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

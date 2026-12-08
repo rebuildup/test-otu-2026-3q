@@ -1,0 +1,43 @@
+unit: "proposal-で-sweepfront"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/で/sweepfront.yaml, sha256: "71bb97908d6ca5eed2f28fb8cd2d4f66a62be484cabf55c8e7a25ce7d1cb3e6a"}
+  previews:
+    - {path: assets/previews/proposals/で/sweepfront.png, sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
+  materials:
+    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+  compared_with:
+    - {proposal: proposal-で-rootbranch, sha256: "3b7f8f4699a039ce18b8874461b1141cc0897f8b4b9ddf881d176f88674510de"}
+    - {proposal: proposal-で-typeunits, sha256: "9bedc909f0969b452f3b5549c5c772548326ce93020575c0e57db86fd3a1f93d"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      whole-glyph宣言に対し、アクセントが「で」の全画(流れる一筆+右上の濁点二画)をほぼ全域にわたりカバー(acc約2049px、輪郭全体に沿って分布)。抽象は一筆の曲線を掃引前線に、濁点を前線先の二値に対応させ、濁点の扱いが明示されており、素材(two-value-transition)の集合が字形全体を保持している。shape/materialパネル非空白。
+    evidence:
+      - {path: "assets/previews/proposals/で/sweepfront.png", sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      一筆の流れる曲線の進行方向を値の伝播方向にする対応は字形の特徴(連続した流れ)に根ざしており、濁点=二つの値という読みも濁点が二画である事実と一致。恣意的貼付ではない。
+    evidence:
+      - {path: "assets/previews/proposals/で/sweepfront.png", sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他2案は experimental-type-field(組版単位)と rooted-hierarchy(樹形成長)で、二値フィールドの掃引前線という生成規則・運動法則が明確に異なる。
+    evidence:
+      - {path: "assets/previews/proposals/で/sweepfront.png", sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

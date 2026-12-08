@@ -18,9 +18,8 @@
 // because it genuinely needs a fresh look.
 //
 // Usage: bun run scripts/resync-evaluations.ts
-import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { createHash } from "node:crypto";
 
 import { loadRepo, sha256 } from "./lib/model";
 import { expectedSubject } from "./lib/check";
@@ -112,12 +111,16 @@ function resync(file: string, evaluation: Record<string, any>): { changed: boole
   return { changed: false, comparisonChanged };
 }
 
+const walk = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : [],
+  );
+
 const dir = join(root, "assets/evaluations");
 let changed = 0;
 const comparisonChanged: string[] = [];
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith(".yaml"))) {
-  const path = join(dir, file);
+for (const path of walk(dir)) {
   const evaluation = (Bun as any).YAML.parse(readFileSync(path, "utf8"));
   if (!evaluation) continue;
   const result = resync(path, evaluation);

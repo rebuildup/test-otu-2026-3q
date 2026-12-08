@@ -84,7 +84,7 @@
 
 ## 6. 主体分離
 
-- 製作主体が書くのは `assets/records/`, `assets/proposals/`, `assets/worlds/` のみ。
+- 製作主体が書くのは `production/**/record.yaml`（素材・世界レイヤー）と `assets/proposals/` のみ。
 - 評価主体が書くのは `assets/evaluations/` のみ。
 - 評価記録は、対象ファイルとは別ファイルに置く。製作主体が record を編集して判定を反転できない。
 - 各評価は `evaluator` と `produced_by` を宣言する。同一なら `self-evaluated` として集計から除外する。

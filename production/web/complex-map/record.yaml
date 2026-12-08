@@ -1,0 +1,86 @@
+id: complex-map
+kind: material
+name: 複素写像の網 — 極座標の網が w=z^n で歪む
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-14
+intent: >-
+  制御工学Bの複素写像と次数変換を、記号なしの幾何学的運動として見せる。
+  複素平面上の極座標の網（12本のスポークと7つの同心円）が、
+  累乗写像 w=z^n を通されると、スポークはn倍の方向へ畳まれ、
+  円は原点へ圧縮される。写像の次数nが1→2→3と変わるたびに網の対称性が変わり、
+  探針は像の中でn倍速く巻く。次数という数値を一切表示せず、
+  網の畳まれ方・円の密集・探針の巻き数の三点で次数を読ませる。
+subjects:
+  - subject: control-engineering-b
+    terms: [複素写像, 累乗写像, 次数変換, 極座標, 写像の位相]
+    provenance: user-brief
+role: [glyph-independent, generative-structure, mathematical-space]
+media: [2d, abstract-space]
+form_properties: [geometric, radial, symmetric, continuous]
+motion_properties: [cyclic, rotational, morphing]
+form: >-
+  主面（CX=668, CY=336, R=286）に極座標の網: 原点から12本のスポークと
+  半径比0.14〜1.0の7つの同心円。写像 w=z^n を通すと、スポークは角度nθの方向へ、
+  円は半径r^nへ写る。左下（SX=190, SY=566, SR=104）に原面の小さな円盤を置き、
+  探針の原位置を示す。原点の写像の零点は小さな実点で標される。
+motion: >-
+  2200ms周期。次数nがスケジュール（1→2→3→1、各区間でイージング）で遷移し、
+  網はその都度滑らかに歪む。探針は原円を1周/周期で回り、像の中ではn倍速く巻く。
+  n=3の区間では網が三回対称に畳まれ、探針が3周するのが見える。
+local_composition: >-
+  1280×720。主面の大きな円盤を右上寄り（中心 668,336）に置き、
+  原面の小円盤を左下（190,566）に置く対角構成。二つの面の対応関係が
+  画面の対角線上で読め、探針の二つの姿が同時に見える。
+standalone_criteria:
+  - 説明や題字なしで、網が次数に応じて畳まれ・圧縮される様子が「写像の次数変換」に見える
+  - スポークの本数を数えるだけで現在の次数が分かる（12→24→36方向）
+  - 原面の探針と像の探針を見比べると、像側がn倍速く巻いていることが読み取れる
+  - 原点の零点と小円盤の対応が「写像である」ことを形だけで示す
+parameters:
+  - {name: spokes, type: int, default: 12, range: "6..24"}
+  - {name: circles, type: int, default: 7, range: "4..12"}
+  - {name: maxDegree, type: int, default: 3, range: "2..5"}
+  - {name: periodMs, type: int, default: 2200, range: "1200..4000"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/complex-map/index.html}
+  - {env: web, path: production/web/complex-map/main.js}
+  - {env: web, path: production/web/complex-map/render.ts}
+preview:
+  still: assets/previews/materials/complex-map/still.png
+  video: assets/previews/materials/complex-map/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/complex-map
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/complex-map/render.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/complex-map/handoff.log (sha256=80aed22bbe3dca802efc333e70b5dc8d68fa5516f6a4495709491a946b76d43d)"
+  - kind: frame-sequence
+    path: deliverables/complex-map/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/complex-map/index.html --out deliverables/complex-map --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/complex-map/render.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/complex-map/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - ラベル・文字・数値テキストを一切描かない。次数は網の対称性と探針の巻き数だけで示す

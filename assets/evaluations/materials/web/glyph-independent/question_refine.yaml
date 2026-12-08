@@ -1,0 +1,30 @@
+unit: "question-refine"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-14"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/question-refine/index.html, sha256: "c93e9df4d2e73fec2f0ac211e6f44f75b1320e9400f918d04db77dd06f38254d"}
+    - {path: production/web/question-refine/main.js, sha256: "20dc60da70c24f38bc8eb75ace587552135de35e125fc25ac4a4ee551a256d51"}
+    - {path: production/web/question-refine/render.ts, sha256: "65d9da6cc48125def3392419df7b79e1b558e9f3fa7e93fa78c95d5e0b515aee"}
+  spec:
+    - {path: production/web/question-refine/record.yaml, sha256: "1704f038f64d16d53e999216cc3a6fc6a385ee32bd732bb3d48c682c47f1cc81"}
+  previews:
+    - {path: assets/previews/materials/question-refine/still.png, sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}
+    - {path: assets/previews/materials/question-refine/motion.mp4, sha256: "f1300a9b4a83b930c6c35e7a32a5c9bed5f840dc1433647333a78098032f424d"}
+axes:
+  form: {verdict: 成立, method: still, observation: "縦に6段の問いの列が同一螺旋の解像度違いとして並び、上位は波打つ密な螺旋・下位は短い印へと連続的に薄れていく形態が確認できる。左右の参照弧も破綻なく描かれている。", evidence: [{path: "assets/previews/materials/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
+  composition: {verdict: 成立, method: still, observation: "中央に6段の列を縦に配し左右へ参照弧の族を開く構成で、深い段ほど弧が外側へ大きく膨らみ「深さ=文脈の量」が空間として読める。上下の余白も整っている。", evidence: [{path: "assets/previews/materials/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
+  motion: {verdict: 成立, method: video, observation: "フレーム群でドリルが上から下へ降り各段が走り書きから正確な形へ収束し、色が冷たい灰から燻りへ暖まる過程が観測できる。周期的で説明可能な運動。", evidence: [{path: "assets/previews/materials/question-refine/motion.mp4", sha256: "f1300a9b4a83b930c6c35e7a32a5c9bed5f840dc1433647333a78098032f424d"}]}
+  design: {verdict: 成立, method: still, observation: "暗い地に灰から燻りへの色の推移と、螺旋・参照弧の線の明度差が深さの階層を支えている。配色と構造の一貫性が保たれている。", evidence: [{path: "assets/previews/materials/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "質問と再質問・文脈参照による抽象化が、形の薄れと参照弧の積層という構造と運動として埋め込まれており、ラベルへの依存がない。", evidence: [{path: "assets/previews/materials/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
+  independence: {verdict: 成立, method: still, observation: "説明や題字なしでも、上から下へ形が薄れていく列が「問いの精錬・抽象化」として読み取れ、独立した映像表現として成立している。", evidence: [{path: "assets/previews/materials/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
+handoff:
+  readiness: verified
+  reproducibility: verified
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/question-refine/handoff.log, sha256: "404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

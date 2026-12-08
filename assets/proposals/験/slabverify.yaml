@@ -1,0 +1,23 @@
+id: proposal-験-slabverify
+kind: glyph-proposal
+name: 積層面としての「験」
+target_glyph: 験
+glyph_scope: whole
+approach_key: whole-glyph-plane-stack
+status: prototyped
+produced_by: agent:integrator-main
+created: 2026-12-08
+updated: 2026-12-08
+abstraction: >-
+  「験」の画の水平構造を、等角投影で積層する水平面の集合に抽象する。僉の横画群が薄い面に、馬の縦長構造が厚い面に対応し、面の厚みが固有モードで減衰振動する。
+parts:
+  - asset: layer-plane-stack
+    region: "字形全体"
+    contribution: 「験」の画の水平構造を、独立に満ち引きするガラススラブの列に抽象する。僉の横画群が薄いスラブに、馬の縦長構造が厚いスラブに対応する。
+    role: primary
+preview:
+  still: assets/previews/proposals/験/slabverify.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形全体を一つの素材の生成規則に対応させた案。"

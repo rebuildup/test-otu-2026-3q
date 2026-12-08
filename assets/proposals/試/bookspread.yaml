@@ -1,0 +1,25 @@
+id: proposal-試-bookspread
+kind: glyph-proposal
+name: 開いた本としての「試」
+target_glyph: 試
+glyph_scope: parts
+coverage_complete: false
+abstraction: >-
+  「試」の言偏下の口を、矩形の外形ではなく本そのものに抽象する。
+  表紙が開閉し、頁が捩れて舞う。開いた本の造形がそのまま字形の一部になる。
+parts:
+  - asset: book-spread
+    region: "言偏下の口"
+    contribution: 口の矩形領域が開いた本の見開きに対応し、頁の捩れと表紙の開閉がその内部の時間的表情になる
+    role: primary
+approach_key: book-spread-object
+status: prototyped
+produced_by: agent:prod-lane-6
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/試/bookspread.png
+standalone_criteria:
+  - 字形を見なくても、開閉する本として成立する
+  - 対応図で「試」の言偏下の口が開いた本に対応することが1枚で読める
+notes: "言偏の他の部位と右側（式）は未対応。"

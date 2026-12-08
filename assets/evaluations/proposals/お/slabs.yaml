@@ -1,0 +1,44 @@
+unit: "proposal-お-slabs"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/お/slabs.yaml, sha256: "43a2fd0e5c26fcf4baf458a3a6a651d64195a0904fbb9c2bbe0baf0bc45519af"}
+  previews:
+    - {path: assets/previews/proposals/お/slabs.png, sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
+  materials:
+    - {id: address-slabs, sha256: "9bbcf3b5ca7add45832404f8b3456ffd12dc086d522dd19d67e4f4b3ade91f00"}
+  compared_with:
+    - {proposal: proposal-お-ortho, sha256: "8f6dd923b64b677ad778e19b5c68a3e5c4f08d08a4244c9c94c46160c525a090"}
+    - {proposal: proposal-お-rooted, sha256: "6ca1fff032c4fd12f61e106ff9cd426e5dbd4c15c44ae0c422fdd6dac811e666"}
+    - {proposal: proposal-お-shaftloop, sha256: "3d3083973e5127b6ca5eaf1ddc94aa80297b4f846d89ba785f125fd943ef9e82"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約319pxが x188-272 y290-380 の字形領域をカバー(「お」の一画の輪郭に対応)。shape/materialパネル非空白(中約2570・右約4240)。輪の内外→確保・解放の二状態、独立リズム→輪の呼吸という対応は宣言内で一貫。
+    evidence:
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。閉じた輪郭が作る内外二領域をスロットへの収まり・抜けの二状態に写す対応は、字形が実際に持つ閉曲線の内外構造を使っており必然性がある。輪の呼吸=独立リズムも形の連続性と整合。
+    evidence:
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他3案は直交格子のシアー・根付き樹形・光の筋場で、スロット収容と確保解放という生成規則・媒体は独立。
+    evidence:
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

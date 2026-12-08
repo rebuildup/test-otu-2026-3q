@@ -18,9 +18,9 @@ if (json) {
   for (const [g, v] of Object.entries(report.glyphs)) {
     console.log(`  ${g}: ${v.count}/3 ${v.complete ? "OK" : "short"}`);
   }
-  console.log(`glyph-independent materials: ${report.glyph_independent.length}`);
-  console.log(`world-structure materials:   ${report.world_materials.length}`);
-  console.log(`world layers:                ${report.world_layers.length} (media: ${report.world_media.join(", ") || "none"})`);
+  console.log(`glyph-independent materials: ${report.glyphIndependent.length}`);
+  console.log(`world-structure materials:   ${report.worldMaterials.length}`);
+  console.log(`world layers:                ${report.worldLayers.length} (media: ${report.world_media.join(", ") || "none"})`);
   console.log(
     `handoff: materials=${report.handoff.materials} production_complete=${report.handoff.production_complete} handoff_complete=${report.handoff.handoff_complete}`,
   );
@@ -38,10 +38,10 @@ if (gate) {
     for (const g of GLYPHS) {
       if (!report.glyphs[g].complete) why.push(`glyph ${g}: ${report.glyphs[g].count}/3`);
     }
-    if (!report.glyph_independent.length) why.push("axis B (glyph-independent materials): 0");
-    if (!report.world_materials.length) why.push("axis C (world-structure materials): 0");
-    if (!report.world_layers.length) why.push("axis D (independent world layers): 0");
-    if (report.world_layers.length && report.world_media.length < 2) {
+    if (!report.glyphIndependent.length) why.push("axis B (glyph-independent materials): 0");
+    if (!report.worldMaterials.length) why.push("axis C (world-structure materials): 0");
+    if (!report.worldLayers.length) why.push("axis D (independent world layers): 0");
+    if (report.worldLayers.length && report.world_media.length < 2) {
       why.push(`axis D spans one expression medium only (${report.world_media.join(", ")})`);
     }
     console.error("exploration-complete gate failed:");

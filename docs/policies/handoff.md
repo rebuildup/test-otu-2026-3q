@@ -44,7 +44,7 @@ Web 素材の再生成コマンドを実行すると、生成された still / m
 
 ### 証跡ログの置き場所
 
-取得の実証は **素材ごとの** `production/<env>/assets/<asset-id>/evidence/handoff.log` に置く。1素材1ファイルなので、並列レーンが同じファイルを競合して編集しない。共有設定（`production/shared/` など）には置かない。
+取得の実証は **素材ごとの** `production/<env>/<asset-id>/handoff.log` に置く。1素材1ファイルなので、並列レーンが同じファイルを競合して編集しない。共有設定（`production/shared/` など）には置かない。
 
 ## 4. AE 素材
 
@@ -59,7 +59,7 @@ Web 素材の再生成コマンドを実行すると、生成された still / m
 - `regenerate.command` は repository 内で実行できること。
 - **再生成コマンドは素材固有のスクリプトだけに基づく。共有設定（`mise.toml`）を編集してはならない。**
   - 理由: `mise.toml` は共有設定であり、素材ごとにタスクを追加すると，全素材の PR が同一ファイルを編集することになり，並列 PR の merge 競合の直接の原因になる。共通タスク（`validate` / `coverage` / `test` / `check:skills`）だけが `mise.toml` にあるべきである。
-  - 推奨形: 素材自身のパスに置くスクリプトを直接呼ぶ。例 `bun run production/web/assets/<asset-id>/render.ts` / `blender -b production/blender/assets/<asset-id>/scene.blend -P production/blender/assets/<asset-id>/render.py`。
+  - 推奨形: 素材自身のパスに置くスクリプトを直接呼ぶ。例 `bun run production/web/<asset-id>/render.ts` / `blender -b production/blender/<asset-id>/scene.blend -P production/blender/<asset-id>/render.py`。
   - 共通ランタイムが必要なら `production/shared/` または `production/web/tools/` に置く（読み取り専用の参照であり，素材 PR が編集しない）。
 - 別マシン再現を確認するまでは `regenerate.verified: false` を保持する。
 
