@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/blender/assets/address-slabs/build.py, sha256: "0206e37eada821992d8112e73f07b8ee0e4c2f916a509361fa3cc53338ec77ac"}
     - {path: production/blender/assets/address-slabs/render.py, sha256: "92b8397b95840f321ffc556fe0db189bbc5c3854d47a365efb0f5cb189f11e2d"}
-    - {path: production/blender/assets/address-slabs/scene.blend, sha256: "0d3b8580a14fb1981aaaf1bdabf67e8098059d127fa9351e7a4ec99e6b46dfcd"}
+    - {path: production/blender/assets/address-slabs/scene.blend, sha256: "662e5664e2df94d3a3b76cae33b1352e89139eff32a65989d8debd177968a65f"}
   spec:
-    - {path: assets/records/address-slabs.yaml, sha256: "3cfcb3950ea3776d07289b82c2a9c2cd21e1fbb92fc7cbb3f8f241309e75af01"}
+    - {path: assets/records/address-slabs.yaml, sha256: "c0cb8e22c2b55ae6e6319b159c8a75f9e8d896c88d8c550a46369c7c9d8d589d"}
   previews:
     - {path: assets/previews/address-slabs/still.png, sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}
     - {path: assets/previews/address-slabs/motion.mp4, sha256: "bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625"}
@@ -21,8 +21,9 @@ axes:
   "motif-embedding": {verdict: 成立, method: still, observation: "ページの確保・解放というメモリ管理の概念が、スラブの収まり・発光・滑り出し・暗転という形と運動そのもので表現されており、記号やラベルへの依存がない。", evidence: [{path: "assets/previews/address-slabs/still.png", sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}, {path: "assets/previews/address-slabs/motion.mp4", sha256: "bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625"}]}
   independence: {verdict: 成立, method: still, observation: "「板が列に収まって光り、抜けて暗くなる」循環だけで、説明なしに独立した映像素材として成立する。字形や文脈への依存が見られない。", evidence: [{path: "assets/previews/address-slabs/still.png", sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/blender/assets/address-slabs/evidence/handoff.log, sha256: "254b502e4d42071823767d3e2717a85b18acff8a535898336c3c4c966d101aed"}
