@@ -52,7 +52,7 @@ preview:
   video: assets/previews/materials/counter-stages/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/counter-stages
+    path: assets/previews/materials/counter-stages
     obtain:
       kind: regenerate
       location: "bun run production/web/counter-stages/render.ts"

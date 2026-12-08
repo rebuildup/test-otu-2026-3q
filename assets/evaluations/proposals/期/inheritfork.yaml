@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/inheritfork.yaml, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}
   previews:
-    - {path: assets/previews/proposals/期/inheritfork.png, sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
+    - {path: assets/previews/proposals/期/inheritfork.png, sha256: "f1e7f45576ca33f12085f90ef08da0f3d3a91922ce9597642fe770cc54145ef8"}
   materials:
     - {id: inheritance-fork, sha256: "c44d814e0fe3eaa8146e5af2ad8f0f21cd78f3c69db125a4a18c9261aa2adc82"}
   compared_with:

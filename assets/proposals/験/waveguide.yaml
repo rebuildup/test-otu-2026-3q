@@ -1,0 +1,28 @@
+id: proposal-験-waveguide
+kind: glyph-proposal
+name: 木に分岐する導波路としての「験」
+target_glyph: 験
+glyph_scope: whole
+abstraction: >-
+  「験」の右側「僉」は下部に「木」の分岐構造を含み、左側「馬」は密な横画と
+  四点のかたまりである。この字形全体を、分岐する導波路の束に抽象する。
+  僉の木に相当する画が枝分かれする導波路に、馬の画群が太い幹の導波路に
+  対応し、各導波路が節と腹の定在波を保つ。
+parts:
+  - asset: waveguide-bundle
+    region: "験の字形全体（馬偏10画＋僉8画）"
+    contribution: >-
+      全18画を導波路に置き換える。馬偏上部6画と四点4画が幹の導波路、
+      僉の人2画・口3画・木3画が分岐する導波路に対応する。
+    role: primary
+approach_key: tree-radical-as-branching-waveguides
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/験/waveguide.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形内の木の分岐構造を導波路の枝分かれに写す全体対応案。"

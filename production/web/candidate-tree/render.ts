@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/candidate-tree/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/candidate-tree/:
+// Produces, under assets/previews/materials/candidate-tree/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -30,7 +30,7 @@ const page = join(repoRoot, "production/web/candidate-tree/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/candidate-tree"),
+    : join(repoRoot, "assets/previews/materials/candidate-tree"),
 );
 const work = join(repoRoot, "tmp/capture-candidate-tree");
 

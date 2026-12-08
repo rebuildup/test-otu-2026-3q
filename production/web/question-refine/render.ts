@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/question-refine/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/question-refine/:
+// Produces, under assets/previews/materials/question-refine/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -30,7 +30,7 @@ const page = join(repoRoot, "production/web/question-refine/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/question-refine"),
+    : join(repoRoot, "assets/previews/materials/question-refine"),
 );
 const work = join(repoRoot, "tmp/capture-question-refine");
 

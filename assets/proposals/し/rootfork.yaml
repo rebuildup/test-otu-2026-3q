@@ -5,11 +5,11 @@ target_glyph: し
 glyph_scope: parts
 coverage_complete: true
 abstraction: >-
-  「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。
+  「し」の一筆が下端で横への払いとはねに分かれる流れを、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。
 parts:
   - asset: rooted-hierarchy
-    region: "しの二股の形"
-    contribution: 「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。
+    region: "しの一筆の流れ"
+    contribution: 「し」の一筆が下端で横への払いとはねに分かれる流れを、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。
     role: primary
 approach_key: stroke-as-root-fork
 status: prototyped

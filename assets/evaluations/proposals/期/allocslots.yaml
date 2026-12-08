@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/allocslots.yaml, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
   previews:
-    - {path: assets/previews/proposals/期/allocslots.png, sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
+    - {path: assets/previews/proposals/期/allocslots.png, sha256: "25b5bedc83d6bf47f5688d1cad092ac8fa7ba2c8f8c3ad3f19e46bbe88784234"}
   materials:
     - {id: allocator-slots, sha256: "f3c2bbe733fcdd28d86ff3dbd222c09f825de426d059068d475600a127199749"}
   compared_with:

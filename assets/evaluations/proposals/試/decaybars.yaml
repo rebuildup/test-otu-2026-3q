@@ -7,13 +7,13 @@ subject:
   spec:
     - {path: assets/proposals/試/decaybars.yaml, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}
   previews:
-    - {path: assets/previews/proposals/試/decaybars.png, sha256: "bfa7da3b6cc852421fffba6971be072fd27bccba4ba7b6c539f754295dc84a53"}
+    - {path: assets/previews/proposals/試/decaybars.png, sha256: "095635b3018eaaa2a25d9e766e3523894b068674f41847dfad2691fd758a99eb"}
   materials:
     - {id: decay-bar-stack, sha256: "f9684508ff804d21880061804335aacb7f65e6f50fdd1e0e536e3cb51e1f991d"}
   compared_with:
     - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
     - {proposal: proposal-試-nyquist, sha256: "94ef23e67c2de20db2b487f02aed7713f58db93ba32833250d0331d2febe4b02"}
-    - {proposal: proposal-試-rootglyph, sha256: "b7e312d25944eb209db9e35976f080ddaafc019e67cc8a91930c447d40c47304"}
+    - {proposal: proposal-試-rootglyph, sha256: "6bc58077b3e7737d1da54fa6fe20c7de2a7040dfd9f3a1c5c17982a793f4b125"}
     - {proposal: proposal-試-typefield, sha256: "af144168348a8688a78d9ccefcf55116a9996e0fc0b74ac34c1ad77f279df935"}
     - {proposal: proposal-試-valuesplit, sha256: "35627006a700d47148f2a7913475b5c7a3d05b6b1f665bc742bef7e83078e679"}
 axes:

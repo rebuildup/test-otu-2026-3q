@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/light-shaft-field/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/light-shaft-field/:
+// Produces, under assets/previews/materials/light-shaft-field/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -30,7 +30,7 @@ const page = join(repoRoot, "production/web/light-shaft-field/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/light-shaft-field"),
+    : join(repoRoot, "assets/previews/materials/light-shaft-field"),
 );
 const work = join(repoRoot, "tmp/capture-light-shaft-field");
 

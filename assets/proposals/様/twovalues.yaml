@@ -5,11 +5,11 @@ target_glyph: 様
 glyph_scope: parts
 coverage_complete: false
 abstraction: >-
-  「礻」と「羊」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。
+  「木偏（きへん）」と右側の「羊・氺」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。
 parts:
   - asset: two-value-transition
-    region: "礻と羊の二要素"
-    contribution: 「礻」と「羊」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。
+    region: "木偏と羊・氺の二要素"
+    contribution: 「木偏（きへん）」と右側の「羊・氺」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。
     role: primary
 approach_key: two-component-value-flip
 status: prototyped

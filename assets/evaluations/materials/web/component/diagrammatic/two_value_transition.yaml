@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/two-value-transition/index.html, sha256: "30ea6293e8f9976be0c6fcfc4b77718920897127ec5d0f1f7cb3182ed5fc1edd"}
-    - {path: production/web/two-value-transition/main.js, sha256: "73ff67f19f8adf342747d76c3c9233527b50050073a442643290702834f6182b"}
+    - {path: production/web/two-value-transition/main.js, sha256: "1eb66a14096f3e4994dda8f8eb3cdcf05e5454a50f91ca2136688c889dbff556"}
     - {path: production/web/two-value-transition/capture.ts, sha256: "39aaba4f6038f4c75cf4cc0e450038d2427c7008c943b17355673ba02c3e760a"}
   spec:
     - {path: production/web/two-value-transition/record.yaml, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}

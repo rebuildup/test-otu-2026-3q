@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/slabverify.yaml, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
   previews:
-    - {path: assets/previews/proposals/験/slabverify.png, sha256: "c8e83e7a38083f8c6c750df2946892d8018714cc372110e248a4d8c4aca167c1"}
+    - {path: assets/previews/proposals/験/slabverify.png, sha256: "e32002577f4c696073d2127d66f93a68ff047f644cc440cb5c8d82a6ee0b8c92"}
   materials:
     - {id: layer-plane-stack, sha256: "01c50c319bf869ffcf582b14d3bd18a72e53cd6e5cc0e26b8ca1b7b759b96d2b"}
   compared_with:

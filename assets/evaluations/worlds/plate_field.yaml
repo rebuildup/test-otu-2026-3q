@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/world-plate-field/index.html, sha256: "0636675789eed5269e0e2de2af8a0358dee337f10617645c14295c34809c0b6a"}
-    - {path: production/web/world-plate-field/render.ts, sha256: "6c614837168bffb9f358e43aaa432669d3c8cf0ff6debde4b48fca9b34361140"}
+    - {path: production/web/world-plate-field/render.ts, sha256: "eef2067e7f2246e44e12a27032abd08a35f30c51e99ed79ee27108a12532060c"}
     - {path: production/web/plate-field/index.html, sha256: "e49ab00a5167d54c961cd32426519036b9294feb8b72ea1188ed0a7d1d5fdede"}
     - {path: production/web/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
   spec:

@@ -183,3 +183,113 @@ function frame(now) {
 }
 render(ctx, layout, 0);
 requestAnimationFrame(frame);
+
+// ------------------------------------------------------------------
+// window.MATERIAL.reconstruct(ctx, boxes, phase)
+//
+// The material's own two orthogonal families placed on glyph stroke
+// boxes. The family running along the stroke gets `count` lines; the
+// orthogonal family is laid across the box at the material's pitch.
+// Vertical travellers shear with the same sinusoidal law, and where
+// they cross they consume the horizontals — the lines are drawn as
+// segments with real gaps around each traveller, not covered over.
+function inkOf(c, a) {
+  return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+}
+
+function reconstruct(ctx2, boxes, phase) {
+  try {
+    if (!boxes || !boxes.length) return;
+    const theta = ((phase || 0) % 1) * Math.PI * 2;
+    for (let b = 0; b < boxes.length; b++) {
+      const box = boxes[b];
+      if (!box) continue;
+      const n = Math.floor(box.count || 0);
+      const bw = box.w || 0;
+      const bh = box.h || 0;
+      if (n <= 0 || bw <= 0 || bh <= 0) continue;
+      const alongY = box.along === "y";
+
+      // ---- the travellers ------------------------------------------------
+      // along:"x" -> `count` vertical travellers spaced along the stroke;
+      // along:"y" -> a few vertical travellers, `count` horizontal lines.
+      const travellers = [];
+      if (!alongY) {
+        for (let i = 0; i < n; i++) {
+          const f = n === 1 ? 0.5 : i / (n - 1);
+          travellers.push({
+            x0: box.x + f * bw,
+            rate: 1 + (((i * 37) % 13) - 6) * 0.03,
+            ph: (i * 2.399) % (Math.PI * 2),
+            amp: Math.min(9, Math.max(2, (bw / n) * 0.3)),
+            stroke: 1.4 + ((i * 17) % 5) * 0.4,
+          });
+        }
+      } else {
+        const vn = Math.max(1, Math.min(5, Math.round(bw / 34)));
+        for (let j = 0; j < vn; j++) {
+          const fj = vn === 1 ? 0.5 : j / (vn - 1);
+          travellers.push({
+            x0: box.x + fj * bw,
+            rate: 1 + (((j * 53) % 11) - 5) * 0.04,
+            ph: (j * 1.7) % (Math.PI * 2),
+            amp: Math.min(8, Math.max(2, (bw / vn) * 0.25)),
+            stroke: 1.5 + ((j * 29) % 4) * 0.5,
+          });
+        }
+      }
+      const xs = travellers
+        .map(function (tv) {
+          return tv.x0 + tv.amp * Math.sin(theta * tv.rate + tv.ph);
+        })
+        .sort(function (a, c) {
+          return a - c;
+        });
+
+      // ---- the horizontal family, with the consumed gaps -----------------
+      const hcount = alongY ? n : Math.max(1, Math.round(bh / 22));
+      for (let hi = 0; hi < hcount; hi++) {
+        const hf = hcount === 1 ? 0.5 : hi / (hcount - 1);
+        const hy = box.y + hf * bh;
+        const alpha = 0.28 + hf * 0.32;
+        const weight = 0.7 + hf * 1.5;
+        const clear = 7;
+        ctx2.strokeStyle = inkOf(HORIZONTAL_INK, alpha);
+        ctx2.lineWidth = weight;
+        ctx2.beginPath();
+        let cursor = box.x;
+        const right = box.x + bw;
+        for (let xi = 0; xi < xs.length; xi++) {
+          const g0 = xs[xi] - clear, g1 = xs[xi] + clear;
+          if (g0 > cursor) {
+            ctx2.moveTo(cursor, hy);
+            ctx2.lineTo(Math.min(g0, right), hy);
+          }
+          cursor = Math.max(cursor, g1);
+        }
+        if (cursor < right) {
+          ctx2.moveTo(cursor, hy);
+          ctx2.lineTo(right, hy);
+        }
+        ctx2.stroke();
+      }
+
+      // ---- the vertical travellers, drawn over the cut horizontals --------
+      for (let ti = 0; ti < travellers.length; ti++) {
+        const tv = travellers[ti];
+        const tx = tv.x0 + tv.amp * Math.sin(theta * tv.rate + tv.ph);
+        const grad = ctx2.createLinearGradient(0, box.y, 0, box.y + bh);
+        grad.addColorStop(0, inkOf(VERTICAL_INK, 0.95));
+        grad.addColorStop(1, inkOf(VERTICAL_INK, 0.55));
+        ctx2.fillStyle = grad;
+        ctx2.fillRect(tx - tv.stroke / 2, box.y, tv.stroke, bh);
+      }
+    }
+  } catch {
+    /* reconstruct must never throw */
+  }
+}
+
+window.MATERIAL = window.MATERIAL || {};
+window.MATERIAL.id = "orthographic-grid";
+window.MATERIAL.reconstruct = reconstruct;

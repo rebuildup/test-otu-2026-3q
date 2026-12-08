@@ -139,6 +139,111 @@
     }
   }
 
+  // ---- reconstruct ---------------------------------------------------
+  // The material's own primitives placed on glyph stroke boxes: a field
+  // of dots, each carrying its own state, blinked by the same travelling
+  // wave — dark socket, lit bloom, hot core — with column phase offsets.
+  function reconDot(c2, x, y, cell, phase, col, row) {
+    var rad = Math.max(1.2, Math.min(7, cell * 0.24));
+    var inner = phase * CYCLES - col * COL_PHASE - (row / ROWS) * 0.5;
+    var e = Math.sin(2 * Math.PI * inner) * 0.5 + 0.5;
+    var v = Math.pow(e, 3.2);
+
+    // the socket in the panel
+    c2.fillStyle = rgba(DARK, 0.85);
+    c2.beginPath();
+    c2.arc(x, y, rad, 0, Math.PI * 2);
+    c2.fill();
+
+    if (v > 0.012) {
+      var col2 = v > 0.62 ? HOT : LIT;
+      var br = Math.max(3, rad * 2.6);
+      var gg = c2.createRadialGradient(x, y, 1, x, y, br);
+      gg.addColorStop(0, rgba(col2, 0.42 * v));
+      gg.addColorStop(1, rgba(col2, 0));
+      c2.fillStyle = gg;
+      c2.fillRect(x - br, y - br, br * 2, br * 2);
+
+      c2.fillStyle = rgba(col2, 0.35 + 0.65 * v);
+      c2.beginPath();
+      c2.arc(x, y, Math.max(0.8, rad * (0.33 + 0.58 * v)), 0, Math.PI * 2);
+      c2.fill();
+
+      // the filament core
+      c2.fillStyle = rgba([255, 246, 236], 0.55 * v * v);
+      c2.beginPath();
+      c2.arc(x, y, Math.max(0.5, rad * (0.15 + 0.2 * v)), 0, Math.PI * 2);
+      c2.fill();
+    }
+  }
+
+  function reconstruct(ctx2, boxes, phase) {
+    try {
+      if (!boxes || !boxes.length) return;
+      var ph = phase % 1;
+      for (var b = 0; b < boxes.length; b++) {
+        var box = boxes[b];
+        if (!box) continue;
+        var n = Math.floor(box.count || 0);
+        var bw = box.w || 0, bh = box.h || 0;
+        if (n <= 0 || bw <= 0 || bh <= 0) continue;
+        var alongY = box.along === "y";
+        var off = Math.floor(box.x * 3 + box.y * 5);
+
+        // lattice pitch follows the material's 36px cell, shrunk to fit
+        var pitch = 12;
+        var placed = 0;
+        if (!alongY) {
+          var rows = Math.max(1, Math.min(7, Math.round(bh / pitch)));
+          var cols = Math.max(1, Math.ceil(n / rows));
+          var dx = bw / cols, dy = bh / rows, cell = Math.min(dx, dy);
+          // the perforated sheet under the dots
+          ctx2.strokeStyle = "rgba(220,140,120,0.05)";
+          ctx2.lineWidth = 1;
+          for (var r = 0; r <= rows; r++) {
+            var gy = box.y + r * dy;
+            ctx2.beginPath(); ctx2.moveTo(box.x, gy); ctx2.lineTo(box.x + bw, gy); ctx2.stroke();
+          }
+          for (var c = 0; c <= cols; c++) {
+            var gx = box.x + c * dx;
+            ctx2.beginPath(); ctx2.moveTo(gx, box.y); ctx2.lineTo(gx, box.y + bh); ctx2.stroke();
+          }
+          for (var r2 = 0; r2 < rows && placed < n; r2++) {
+            for (var c2 = 0; c2 < cols && placed < n; c2++, placed++) {
+              reconDot(ctx2, box.x + (c2 + 0.5) * dx, box.y + (r2 + 0.5) * dy,
+                cell, ph, c2 + off, r2);
+            }
+          }
+        } else {
+          var colsY = Math.max(1, Math.min(7, Math.round(bw / pitch)));
+          var rowsY = Math.max(1, Math.ceil(n / colsY));
+          var dxY = bw / colsY, dyY = bh / rowsY, cellY = Math.min(dxY, dyY);
+          ctx2.strokeStyle = "rgba(220,140,120,0.05)";
+          ctx2.lineWidth = 1;
+          for (var r3 = 0; r3 <= rowsY; r3++) {
+            var gy2 = box.y + r3 * dyY;
+            ctx2.beginPath(); ctx2.moveTo(box.x, gy2); ctx2.lineTo(box.x + bw, gy2); ctx2.stroke();
+          }
+          for (var c3 = 0; c3 <= colsY; c3++) {
+            var gx2 = box.x + c3 * dxY;
+            ctx2.beginPath(); ctx2.moveTo(gx2, box.y); ctx2.lineTo(gx2, box.y + bh); ctx2.stroke();
+          }
+          // column-major so dots fill along the stroke first
+          for (var c4 = 0; c4 < colsY && placed < n; c4++) {
+            for (var r4 = 0; r4 < rowsY && placed < n; r4++, placed++) {
+              reconDot(ctx2, box.x + (c4 + 0.5) * dxY, box.y + (r4 + 0.5) * dyY,
+                cellY, ph, c4 + off, r4);
+            }
+          }
+        }
+      }
+    } catch (e) { /* reconstruct must never throw */ }
+  }
+
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.id = "dot-matrix-glyph";
+  window.MATERIAL.reconstruct = reconstruct;
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

@@ -273,3 +273,91 @@ function frame() {
 }
 render(ctx, layout, 0);
 requestAnimationFrame(frame);
+
+// ------------------------------------------------------------- reconstruct
+// window.MATERIAL hook for the correspondence diagram: rebuild a character
+// from this material's own vocabulary. Each stroke box is filled with
+// light shafts -- source, widening beam, hot core and the floor pool --
+// repeated along the stroke, their brightness running on the same
+// travelling pulse that sweeps the row of lamps. Colours are the beam's
+// warm ambers, deepened a step so they still read on the light panel.
+window.MATERIAL = window.MATERIAL || {};
+window.MATERIAL.reconstruct = function (ctx, boxes, phase) {
+  if (!ctx || !Array.isArray(boxes) || !boxes.length) return;
+  const ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+  // the same triangle sweep the lamp row uses
+  const sweep = ph < 0.5 ? ph * 2 : (1 - ph) * 2;
+  const rgba = (c, a) => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+  try {
+    for (let b = 0; b < boxes.length; b++) {
+      const bx = boxes[b];
+      if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+      const n = Math.max(1, Math.floor(bx.count || 1));
+      const horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+      const len = horiz ? bx.w : bx.h;
+      const th = horiz ? bx.h : bx.w;
+      const pitch = len / n;
+      for (let i = 0; i < n; i++) {
+        const f = n === 1 ? 0.5 : (i + 0.5) / n;
+        const lit = 0.22 + 0.78 * Math.exp(-Math.pow((f - sweep) / 0.16, 2));
+        const warm = 0.5 + (((i * 37 + b * 11) % 10) / 18);
+        const r0 = Math.round(150 + warm * 40);
+        const g0 = Math.round(92 + warm * 34);
+        const b0 = Math.round(38 + warm * 26);
+        const L = pitch * 0.78;
+        const w0 = Math.min(th * 0.10, L * 0.08);
+        const w1 = Math.min(th * 0.30, L * 0.26);
+        const cx = horiz ? bx.x + bx.w * f : bx.x + bx.w / 2;
+        const cy = horiz ? bx.y + bx.h / 2 : bx.y + bx.h * f;
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (!horiz) ctx.rotate(Math.PI / 2); // local +u runs along the stroke
+
+        // the beam: widens toward the landing end, fades downstream
+        const g = ctx.createLinearGradient(-L / 2, 0, L / 2, 0);
+        g.addColorStop(0, rgba([r0, g0, b0], (0.30 * lit).toFixed(3)));
+        g.addColorStop(0.55, rgba([r0, g0, b0], (0.16 * lit).toFixed(3)));
+        g.addColorStop(1, rgba([r0, g0, b0], (0.05 * lit).toFixed(3)));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(-L / 2, -w0);
+        ctx.lineTo(-L / 2, w0);
+        ctx.lineTo(L / 2, w1);
+        ctx.lineTo(L / 2, -w1);
+        ctx.closePath();
+        ctx.fill();
+
+        // the hot core of the beam
+        const core = ctx.createLinearGradient(-L / 2, 0, L / 2, 0);
+        core.addColorStop(0, "rgba(255,236,200," + (0.50 * lit).toFixed(3) + ")");
+        core.addColorStop(0.6, "rgba(255,226,180," + (0.22 * lit).toFixed(3) + ")");
+        core.addColorStop(1, "rgba(255,226,180,0)");
+        ctx.fillStyle = core;
+        ctx.beginPath();
+        ctx.moveTo(-L / 2, -w0 * 0.4);
+        ctx.lineTo(-L / 2, w0 * 0.4);
+        ctx.lineTo(L / 2, w1 * 0.4);
+        ctx.lineTo(L / 2, -w1 * 0.4);
+        ctx.closePath();
+        ctx.fill();
+
+        // the area source at the upstream end
+        ctx.fillStyle = "rgba(70,50,32,0.9)";
+        ctx.fillRect(-L / 2 - 1.5, -th * 0.20, 3, th * 0.40);
+
+        // the pool of light the beam throws at its landing point
+        const pr = Math.max(2, Math.min(w1 * 2.2, th * 0.40));
+        const pool = ctx.createLinearGradient(L / 2 - pr, 0, L / 2 + pr, 0);
+        pool.addColorStop(0, "rgba(255,214,150,0)");
+        pool.addColorStop(0.5, "rgba(255,214,150," + (0.50 * lit).toFixed(3) + ")");
+        pool.addColorStop(1, "rgba(255,214,150,0)");
+        ctx.fillStyle = pool;
+        ctx.fillRect(L / 2 - pr, -pr * 0.5, pr * 2, pr);
+
+        ctx.restore();
+      }
+    }
+  } catch {
+    // reconstruction is best-effort: never break the host frame
+  }
+};

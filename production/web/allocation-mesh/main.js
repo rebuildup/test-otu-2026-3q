@@ -209,3 +209,75 @@ function frame(now) {
 }
 draw(ctx, 0);
 requestAnimationFrame(frame);
+
+// ------------------------------------------------------------- reconstruct
+// window.MATERIAL hook for the correspondence diagram: rebuild a character
+// from this material's own vocabulary. Each stroke box becomes a strip of
+// mesh cells running the same alloc/hold/free cycle -- cells lit in scan
+// order behind a hot leading edge, freed cells sinking to hole grey --
+// repeated along the stroke. The cyans are deepened for the light panel.
+window.MATERIAL = window.MATERIAL || {};
+window.MATERIAL.reconstruct = function (ctx, boxes, phase) {
+  if (!ctx || !Array.isArray(boxes) || !boxes.length) return;
+  const ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+  const CELL_INK = [64, 158, 188];
+  const CELL_HOT = [38, 118, 158];
+  const HOLE_INK = [112, 122, 138];
+  const RULE_INK = [96, 112, 128];
+  const rgba = (c, a) => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+  try {
+    for (let b = 0; b < boxes.length; b++) {
+      const bx = boxes[b];
+      if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+      const n = Math.max(1, Math.floor(bx.count || 1));
+      const horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+      const len = horiz ? bx.w : bx.h;
+      const th = horiz ? bx.h : bx.w;
+      const pitch = len / n;
+      const cs = Math.min(pitch * 0.82, th * 0.82); // cell edge
+      for (let i = 0; i < n; i++) {
+        const f = n === 1 ? 0.5 : (i + 0.5) / n;
+        const u = -len / 2 + len * f;
+        const cx = horiz ? bx.x + bx.w / 2 + u : bx.x + bx.w / 2;
+        const cy = horiz ? bx.y + bx.h / 2 : bx.y + bx.h / 2 + u;
+        // the region's own cycle, golden-ratio spread like the real grid
+        const cyc = (((ph + i * 0.6180339887 + b * 0.31) % 1) + 1) % 1;
+        let fill;
+        if (cyc < 0.45) fill = smooth(0, 0.45, cyc);
+        else if (cyc < 0.7) fill = 1;
+        else fill = 1 - smooth(0.7, 1.0, cyc);
+        const litCount = fill * n;
+        const lit = i < litCount;
+        const isEdge = lit && i >= litCount - 1.5;
+        const freeing = cyc >= 0.7;
+        ctx.save();
+        ctx.translate(cx, cy);
+        const pad = Math.max(1, cs * 0.12);
+        const x0 = -cs / 2 + pad, y0 = -cs / 2 + pad;
+        const cw = cs - pad * 2, chh = cs - pad * 2;
+        if (lit) {
+          const ink = isEdge ? CELL_HOT : CELL_INK;
+          ctx.fillStyle = rgba(ink, isEdge ? 0.9 : 0.6);
+          ctx.fillRect(x0, y0, cw, chh);
+        } else if (freeing && fill > 0.001) {
+          const depth = clamp((litCount - i) / n, 0, 1);
+          ctx.fillStyle = rgba(HOLE_INK, 0.10 + depth * 0.16);
+          ctx.fillRect(x0, y0, cw, chh);
+        } else {
+          ctx.fillStyle = rgba(RULE_INK, 0.10);
+          ctx.fillRect(x0, y0, cw, chh);
+        }
+        ctx.strokeStyle = rgba(RULE_INK, 0.30);
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(-cs / 2 + 0.5, -cs / 2 + 0.5, cs - 1, cs - 1);
+        ctx.restore();
+      }
+      // region boundary around the strip, like the partition outlines
+      ctx.strokeStyle = rgba(CELL_INK, 0.35);
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(bx.x + 1, bx.y + 1, bx.w - 2, bx.h - 2);
+    }
+  } catch {
+    // reconstruction is best-effort: never break the host frame
+  }
+};

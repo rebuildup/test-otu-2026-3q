@@ -174,6 +174,102 @@
 
   }
 
+  // ------------------------------------------------------- reconstruct API
+  // window.MATERIAL.reconstruct(ctx, boxes, phase): rebuild a character
+  // from this material's own vocabulary -- here, conjugate point pairs on
+  // the squaring-map spiral. Each stroke box gets a dashed real axis and
+  // count mirrored pairs orbiting it; phase drives the same log-domain
+  // rotation the orbits use. Palette hues are kept but deepened so the
+  // pair still reads on the diagram's light panel.
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.reconstruct = function (rc, boxes, phase) {
+    if (!rc || !Array.isArray(boxes) || !boxes.length) return;
+    var ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+    var HOT = [172, 96, 48];    // the warm member, deepened from U
+    var GHO = [110, 92, 168];   // the ghost member, deepened from GHOST
+    function rr(c, a) {
+      return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+    }
+    function polar(a, rad) {
+      // one member of the pair at driving angle a; returns [x, y] offset
+      var k = a - PHI;
+      var r = Math.exp(0.105 * k);
+      var rw = rad * (0.25 + 0.75 * Math.min(1, r / 6));
+      return [Math.cos(a) * rw, -Math.sin(a) * rw];
+    }
+    try {
+      for (var b = 0; b < boxes.length; b++) {
+        var bx = boxes[b];
+        if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+        var n = Math.max(1, Math.floor(bx.count || 1));
+        var horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+        var len = horiz ? bx.w : bx.h;
+        var th = horiz ? bx.h : bx.w;
+        var pitch = len / n;
+        var mrad = Math.min(pitch * 0.36, th * 0.34);
+        for (var i = 0; i < n; i++) {
+          var f = n === 1 ? 0.5 : (i + 0.5) / n;
+          var cx = horiz ? bx.x + bx.w * f : bx.x + bx.w / 2;
+          var cy = horiz ? bx.y + bx.h / 2 : bx.y + bx.h * f;
+          // the real axis: the mirror the pair is reflected across
+          rc.save();
+          rc.strokeStyle = "rgba(140,120,190,0.30)";
+          rc.lineWidth = 1.1;
+          rc.setLineDash([4, 4]);
+          rc.beginPath();
+          rc.moveTo(cx - pitch * 0.42, cy);
+          rc.lineTo(cx + pitch * 0.42, cy);
+          rc.stroke();
+          rc.setLineDash([]);
+          rc.restore();
+          var a = PHI + ph * 2 * Math.PI * TURNS + i * 0.9 + b * 0.35;
+          // fading spiral trails for both members
+          for (var j = 1; j <= 9; j++) {
+            var pj = polar(a - j * 0.14, mrad);
+            var qj = polar(a - (j - 1) * 0.14, mrad);
+            var fade = 1 - j / 10;
+            rc.strokeStyle = rr(HOT, 0.05 + fade * fade * 0.5);
+            rc.lineWidth = 0.7 + fade * 2.0;
+            rc.lineCap = "round";
+            rc.beginPath();
+            rc.moveTo(cx + qj[0], cy + qj[1]);
+            rc.lineTo(cx + pj[0], cy + pj[1]);
+            rc.stroke();
+            rc.strokeStyle = rr(GHO, 0.05 + fade * fade * 0.4);
+            rc.beginPath();
+            rc.moveTo(cx + qj[0], cy - qj[1]);
+            rc.lineTo(cx + pj[0], cy - pj[1]);
+            rc.stroke();
+          }
+          var p = polar(a, mrad);
+          var zx = cx + p[0], zy = cy + p[1];
+          var gx = cx + p[0], gy = cy - p[1];
+          // the warm member: filled point with a small glow
+          var gl = rc.createRadialGradient(zx, zy, 1, zx, zy, mrad * 1.4);
+          gl.addColorStop(0, rr(HOT, 0.4));
+          gl.addColorStop(1, rr(HOT, 0));
+          rc.fillStyle = gl;
+          rc.fillRect(zx - mrad * 1.4, zy - mrad * 1.4, mrad * 2.8, mrad * 2.8);
+          rc.fillStyle = rr(HOT, 0.95);
+          rc.beginPath();
+          rc.arc(zx, zy, Math.max(1.8, mrad * 0.24), 0, Math.PI * 2);
+          rc.fill();
+          // the ghost member: an open ring, the conjugate reflection
+          var gg = rc.createRadialGradient(gx, gy, 1, gx, gy, mrad * 1.4);
+          gg.addColorStop(0, rr(GHO, 0.28));
+          gg.addColorStop(1, rr(GHO, 0));
+          rc.fillStyle = gg;
+          rc.fillRect(gx - mrad * 1.4, gy - mrad * 1.4, mrad * 2.8, mrad * 2.8);
+          rc.strokeStyle = rr(GHO, 0.95);
+          rc.lineWidth = 1.8;
+          rc.beginPath();
+          rc.arc(gx, gy, Math.max(1.8, mrad * 0.24), 0, Math.PI * 2);
+          rc.stroke();
+        }
+      }
+    } catch (e) { }
+  };
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

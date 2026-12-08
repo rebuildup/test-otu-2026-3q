@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/refineload.yaml, sha256: "91f99ee6c37e2c611d394b06beb936a7d1dee38ffe7bcbce224d2c30107765ea"}
   previews:
-    - {path: assets/previews/proposals/疲/refineload.png, sha256: "db937f66e573351c962637213667739f63507f360f026171139348e7299590b7"}
+    - {path: assets/previews/proposals/疲/refineload.png, sha256: "45aded5e8ddb5c4d807f6fdefa1fda7122f4cd11fe25d4c734044a4bfe7cdb61"}
   materials:
     - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
   compared_with:

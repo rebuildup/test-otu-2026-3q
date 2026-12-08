@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/taxonomy-levels/index.html, sha256: "8e1f290a7632f15eee4c252633b95abb2ea4ca17a5970642d0f6b88ed6818f2d"}
-    - {path: production/web/taxonomy-levels/main.js, sha256: "9c92ba6c35123834dc5f883811edf51d19f24956b82f17bd666c0dccc54418f2"}
+    - {path: production/web/taxonomy-levels/main.js, sha256: "97828461f5847799359b86f5abf17ca3ff564291c946a41860d6289d7a11a18d"}
     - {path: production/web/taxonomy-levels/capture.ts, sha256: "d5b7d459dc6ad511b20b157d57ecb45a17f178fd220e3b9898ff6ca83ad656ca"}
   spec:
     - {path: production/web/taxonomy-levels/record.yaml, sha256: "c04d53337f806594389618c8e86e073838642af3e04a5a6320aea82d95b3aea5"}

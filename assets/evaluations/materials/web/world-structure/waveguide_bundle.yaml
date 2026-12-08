@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/waveguide-bundle/index.html, sha256: "41b8cee45f10b1ef31ab52b0b7b51ada3f60774d1bf9e8e864cb9e2dfff00a07"}
-    - {path: production/web/waveguide-bundle/main.js, sha256: "b36a7757cb69cc2318d6ebac915ffa36fdf1e2b80dc707a2db8ee9f7ec2d6f29"}
+    - {path: production/web/waveguide-bundle/main.js, sha256: "123d37d6853edadbab55dfc70da366ce45532088cc4c0282e21e99f5c5d1f215"}
     - {path: production/web/waveguide-bundle/render.ts, sha256: "045dab746d71c79e037e7ee8a7cb911a9e7c2985739a5fe6c57305b21405e19a"}
   spec:
     - {path: production/web/waveguide-bundle/record.yaml, sha256: "18e694d0ee422fcb1ea1199b3109c521118ed234b78a651ebb8c5ce89f0908d6"}

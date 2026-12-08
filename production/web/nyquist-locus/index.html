@@ -242,6 +242,104 @@
     ctx.stroke();
   }
 
+  // ---- reconstruct ---------------------------------------------------
+  // The material's own primitives placed on glyph stroke boxes: each box
+  // receives `count` locus marks — a short swept piece of the Nyquist
+  // curve with the real-axis crossing it reports, dropped into a small
+  // level bar beneath it. Motion is the material's own sweep law: the
+  // trace is bright up to the sweep head and faint beyond it.
+  function reconstruct(ctx2, boxes, phase) {
+    try {
+      if (!boxes || !boxes.length) return;
+      var p = (phase * PASSES) % 1;
+      var wMax = p * 14;
+      for (var b = 0; b < boxes.length; b++) {
+        var box = boxes[b];
+        if (!box) continue;
+        var n = Math.floor(box.count || 0);
+        var bw = box.w || 0, bh = box.h || 0;
+        if (n <= 0 || bw <= 0 || bh <= 0) continue;
+        var alongY = box.along === "y";
+        var step = (alongY ? bh : bw) / n;
+        var rad = Math.min(step * 0.4, Math.min(bw, bh) * 0.42, 30);
+        if (!(rad > 2)) continue;
+        for (var i = 0; i < n; i++) {
+          var f = n === 1 ? 0.5 : i / (n - 1);
+          var ex = alongY ? box.x + bw * 0.5 : box.x + f * bw;
+          var ey = alongY ? box.y + f * bh : box.y + bh * 0.5;
+          var sc = rad * 0.5;
+
+          // the real axis the locus crosses
+          ctx2.strokeStyle = rgba(AXIS, 0.65);
+          ctx2.lineWidth = 1;
+          ctx2.beginPath();
+          ctx2.moveTo(ex - rad, ey + 0.5);
+          ctx2.lineTo(ex + rad, ey + 0.5);
+          ctx2.stroke();
+
+          // the locus over w in [0,14]; bright up to the sweep head,
+          // faint for the part not yet swept
+          var bright = [], faint = [], cross = null, prev = null;
+          for (var s = 0; s <= 110; s++) {
+            var w = (s / 110) * 14;
+            var lp = locus(w);
+            var lx = ex + lp.x * sc, ly = ey + lp.y * sc;
+            faint.push([lx, ly]);
+            if (w <= wMax) bright.push([lx, ly]);
+            if (prev && !cross && prev.y * lp.y < 0) {
+              var ff = prev.y / (prev.y - lp.y);
+              cross = { x: prev.x + (lp.x - prev.x) * ff };
+            }
+            prev = lp;
+          }
+          ctx2.lineWidth = 1.4;
+          ctx2.strokeStyle = rgba(LOCUS, 0.16);
+          ctx2.beginPath();
+          for (var q = 0; q < faint.length; q++) {
+            if (q === 0) ctx2.moveTo(faint[q][0], faint[q][1]);
+            else ctx2.lineTo(faint[q][0], faint[q][1]);
+          }
+          ctx2.stroke();
+          if (bright.length > 1) {
+            ctx2.strokeStyle = rgba(LOCUS, 0.9);
+            ctx2.lineWidth = 1.8;
+            ctx2.beginPath();
+            ctx2.moveTo(bright[0][0], bright[0][1]);
+            for (var q2 = 1; q2 < bright.length; q2++) ctx2.lineTo(bright[q2][0], bright[q2][1]);
+            ctx2.stroke();
+          }
+
+          // the crossing: a mark on the axis and the level it drops.
+          // This two-pole locus only meets the axis at w -> 0, so when no
+          // sign change is found the level is read at w = 0.55, where the
+          // locus carries its largest real excursion.
+          var levelX = cross ? cross.x : locus(0.55).x;
+          var cxp = ex + levelX * sc;
+          var dotR = Math.max(1.6, rad * 0.1);
+          ctx2.fillStyle = rgba(MARK, 0.95);
+          ctx2.beginPath();
+          ctx2.arc(cxp, ey, dotR, 0, Math.PI * 2);
+          ctx2.fill();
+          var room = Math.max(0, box.y + box.h - (ey + rad * 0.45));
+          var hgt = Math.min(rad * 1.6, Math.max(3, Math.abs(levelX) * sc * 1.6), room);
+          var byy = ey + rad * 0.45;
+          if (hgt > 0.5) {
+            var bwid = rad * 0.34;
+            ctx2.fillStyle = rgba(BAR, 0.85);
+            ctx2.fillRect(cxp - bwid / 2, byy, bwid, hgt);
+            ctx2.strokeStyle = rgba(BAR, 0.4);
+            ctx2.lineWidth = 1;
+            ctx2.strokeRect(cxp - bwid / 2 + 0.5, byy + 0.5, bwid - 1, Math.max(0, hgt - 1));
+          }
+        }
+      }
+    } catch (e) { /* reconstruct must never throw */ }
+  }
+
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.id = "nyquist-locus";
+  window.MATERIAL.reconstruct = reconstruct;
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

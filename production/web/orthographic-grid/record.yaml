@@ -58,7 +58,7 @@ preview:
   video: assets/previews/materials/orthographic-grid/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/orthographic-grid
+    path: assets/previews/materials/orthographic-grid
     obtain:
       kind: regenerate
       location: "bun run production/web/orthographic-grid/render.ts"
