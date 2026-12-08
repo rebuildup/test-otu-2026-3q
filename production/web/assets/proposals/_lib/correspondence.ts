@@ -172,7 +172,7 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
-    id: "proposal-试-decaybars",
+    id: "proposal-試-decaybars",
     glyph: "試",
     title: "過渡応答の減衰としての「試」",
     abstraction:
@@ -1244,9 +1244,9 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     }
     m2.globalCompositeOperation = "source-in";
     m2.drawImage(regionCv, 0, 0);
-    m2.globalCompositeOperation = "source-over";
     m2.fillStyle = "rgba(" + ACC + ",0.92)";
     m2.fillRect(0, 0, 520, 520);
+    m2.globalCompositeOperation = "source-over";
     ctx.drawImage(mask, 0, 0);
     ctx.restore();
 
