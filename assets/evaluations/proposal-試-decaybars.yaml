@@ -1,0 +1,52 @@
+unit: "proposal-試-decaybars"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-試-decaybars.yaml", sha256: "01b22c1b09cbe7f65c46fed97b214a4e7fe77ff2549183a1f56a3cbe1ab6515d"}
+  previews:
+    - {path: "assets/previews/proposal-試-decaybars/correspondence.png", sha256: "88e99d265c7f006e85a05885a81f86d93ee5965702fb0c2e1f3b00516895c9f0"}
+  materials:
+    - {id: "decay-bar-stack", sha256: "af00c656345bc647eb77ec7faa57a846ebe8a97fb578934eff621897ccc475fd"}
+  compared_with:
+    - {proposal: "proposal-試-bookspread", sha256: "4559486e913b244b1460f2d38effd1bad7a9ba9c8fb9300dd088d2d7453f6de0"}
+    - {proposal: "proposal-試-nyquist", sha256: "7aa8ee113d6cadcab9780289f7efe3231bdeff7bfaa9dc5f3238601eea1a0fb8"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      2点の不備がある。(1) 宣言領域は式の横棒に限定され字形インクの約4%しか覆わず、
+      parts 範囲で文字の一部にしか対応しない。(2) 対応図では字形がベタ塗りで
+      領域ハイライト(アクセント)が一切描画されておらず、どの部位が抽象されたかを
+      図から読み取れない。他案と異なる描画形式で対応の説明が成立しない。
+    evidence:
+      - {path: "assets/previews/proposal-試-decaybars/correspondence.png", sha256: "88e99d265c7f006e85a05885a81f86d93ee5965702fb0c2e1f3b00516895c9f0"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      「式」の横棒を応答曲線の断面バーに対応させる読みは、横画→縦バーの回転を伴い、
+      減衰・オーバーシュートという時間的性質に対応する字形特徴がない。
+      反復する印の位置対応に留まり、字形と素材の形が必然的に結びつくとは言えない。
+    evidence:
+      - {path: "assets/previews/proposal-試-decaybars/correspondence.png", sha256: "88e99d265c7f006e85a05885a81f86d93ee5965702fb0c2e1f3b00516895c9f0"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は book-spread(開いた本)と nyquist-locus(軌跡交差のレベル報告)で、
+      2次系過渡応答の減衰をバー高さで示す断面グラフという生成規則は明確に異なる。
+      (対応図の描画欠陥は distinctness の手法差の判断を変えない。)
+    evidence:
+      - {path: "assets/previews/proposal-試-decaybars/correspondence.png", sha256: "88e99d265c7f006e85a05885a81f86d93ee5965702fb0c2e1f3b00516895c9f0"}
+      - {path: "assets/previews/proposal-試-bookspread/correspondence.png", sha256: "12df96f68cf85b74118fbb5ef65815b6b65551cb1943ec867e359a293b514570"}
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

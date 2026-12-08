@@ -1,0 +1,28 @@
+unit: "plate-field"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:world-lane-8"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: "production/web/assets/plate-field/index.html", sha256: "ad1cb5abef834db0189e97088a22373bc23aee0ce625938f68acefb065cd0a48"}
+    - {path: "production/web/assets/plate-field/main.js", sha256: "0cf0308b37412ebac4716d47e0ce1bd12de51ac775021f761509cc5ef6f7a614"}
+    - {path: "production/web/assets/plate-field/render.ts", sha256: "a5cd5a579bf4a849a233bf6e52e1aa1889f6ccfb22d61de81b1252681ddfaffb"}
+  spec:
+    - {path: "assets/records/plate-field.yaml", sha256: "e1fb7014b330081a24fba427fe318148987dd1fb74c977ab8ba76f0128e1668a"}
+  previews:
+    - {path: "assets/previews/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}
+    - {path: "assets/previews/plate-field/motion.mp4", sha256: "b406c4bb1bffa2d26156a938e2df88c2c49b73d4006296db0390a6cf78bb6691"}
+axes:
+  form: {verdict: 成立, method: still, observation: "モジュール格子上に5つの版が組まれ、主版面・入れ子版・縦柱・网点ランプ・対重の各版と、下部の制御ストリップ・階段・罫線が確認できる。版の形状と入れ子関係に破綻は見えない。", evidence: [{path: "assets/previews/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+  composition: {verdict: 成立, method: still, observation: "版面が左上に重く右側に柱と階調版、下端にストリップと階段を配する構成で、重心と対重のバランスが取れている。主版面と入れ子版の交差が視覚の中心になっている。", evidence: [{path: "assets/previews/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+  motion: {verdict: 成立, method: video, observation: "フレーム群で版ごとの位相を持つ円運動による版ズレと、圧roller帯の往復が観測でき、重なり境界の開閉と帯の横断が区別して読める。周期的で説明可能な運動。", evidence: [{path: "assets/previews/plate-field/motion.mp4", sha256: "b406c4bb1bffa2d26156a938e2df88c2c49b73d4006296db0390a6cf78bb6691"}]}
+  design: {verdict: 成立, method: still, observation: "生成りの紙面に濃紺・朱・灰のインクと45度网点が一貫した印刷物のトーンで統一され、濃淡の階層と余白のリズムが保たれている。", evidence: [{path: "assets/previews/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+  "motif-embedding": {verdict: 該当なし, method: still, reason: "印刷物の版面という媒体構造素材であり、試験科目の概念モチーフを持たない"}
+  independence: {verdict: 成立, method: still, observation: "文字・説明なしでも版組みとインクの重なりが印刷物として独立に成立しており、一続きの映像表現として読める。", evidence: [{path: "assets/previews/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

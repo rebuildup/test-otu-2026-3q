@@ -1,0 +1,27 @@
+unit: "nyquist-locus"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: "production/web/assets/nyquist-locus/index.html", sha256: "1c83fc21c209e976bbd5565d0ac30a7d3d29a0a6e923f0f56971b14ccdbc3a1c"}
+    - {path: "production/web/assets/nyquist-locus/render.ts", sha256: "a18e0d47a28d24c474a1805818eae47c1ba7898bb9040d040fdf0c296470e0ea"}
+  spec:
+    - {path: "assets/records/nyquist-locus.yaml", sha256: "0ef06aa521d0ada4ea8864a61ac6d031de3b8760eb9d9bb673b64b4e417f8d02"}
+  previews:
+    - {path: "assets/previews/nyquist-locus/still.png", sha256: "7af3dea80e87127e6d92ff27632d20127790d5bbc29fbec4f552f00437d9c342"}
+    - {path: "assets/previews/nyquist-locus/motion.mp4", sha256: "07899b2cdc1c9c7b6c28cd61b521902eb16ba2ebc9ad33fc8cab2b122d26e2be"}
+axes:
+  form: {verdict: 成立, method: still, observation: "複素平面状の格子上にナイキスト軌跡の曲線が描かれ、実軸付近でループを描き、下部にレベルの棒列が並ぶ構造が確認できる。曲線と棒の対応関係に破綻は見えない。", evidence: [{path: "assets/previews/nyquist-locus/still.png", sha256: "7af3dea80e87127e6d92ff27632d20127790d5bbc29fbec4f552f00437d9c342"}]}
+  composition: {verdict: 成立, method: still, observation: "上部に平面と軌跡、下部にレベル棒の列という上下二層構成で、交差点から棒への垂直な対応が読みやすい配置になっている。", evidence: [{path: "assets/previews/nyquist-locus/still.png", sha256: "7af3dea80e87127e6d92ff27632d20127790d5bbc29fbec4f552f00437d9c342"}]}
+  motion: {verdict: 成立, method: video, observation: "フレーム差分が軌跡の領域に集中しており、掃引による曲線の描き直しと周期的な復帰が観測できる。掃引→保持→復帰の規則的な運動で、説明できない雑音は見えない。", evidence: [{path: "assets/previews/nyquist-locus/motion.mp4", sha256: "07899b2cdc1c9c7b6c28cd61b521902eb16ba2ebc9ad33fc8cab2b122d26e2be"}]}
+  design: {verdict: 成立, method: still, observation: "暗い青緑系の計器盤的な配色で、格子・曲線・棒の明度差が計測の階層を支えている。一貫したトーンで破綻は見えない。", evidence: [{path: "assets/previews/nyquist-locus/still.png", sha256: "7af3dea80e87127e6d92ff27632d20127790d5bbc29fbec4f552f00437d9c342"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "周波数掃引による実軸交差がレベルの棒として報告される構造が、曲線と棒列の幾何対応として埋め込まれており、制御工学の概念が形で読める。", evidence: [{path: "assets/previews/nyquist-locus/still.png", sha256: "7af3dea80e87127e6d92ff27632d20127790d5bbc29fbec4f552f00437d9c342"}]}
+  independence: {verdict: 成立, method: still, observation: "説明なしでも「曲線の交差が棒として報告される計測の構造」として独立に成立しており、意味不明とは言えない。", evidence: [{path: "assets/previews/nyquist-locus/still.png", sha256: "7af3dea80e87127e6d92ff27632d20127790d5bbc29fbec4f552f00437d9c342"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

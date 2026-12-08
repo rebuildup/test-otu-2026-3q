@@ -1,0 +1,49 @@
+unit: "proposal-期-allocslots"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-期-allocslots.yaml", sha256: "59dca5b827674a671995052e2b360f04eb8fa2510a186bbca4b1d6f9a437a2be"}
+  previews:
+    - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+  materials:
+    - {id: "allocator-slots", sha256: "344fbc81a9b6711407d9fd9275c1ed54cbc10f2bd34e6218433830111d2b531b"}
+  compared_with:
+    - {proposal: "proposal-期-inheritfork", sha256: "b0c8851fc7e67a9002c382f1ff66da647f4abe0558168ae5d867134538385ff7"}
+    - {proposal: "proposal-期-layerstack", sha256: "5b54bfd3bc74d2c5b160760b6ae01f4a207b33be0a3f4e788c13934c60ca4545"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      アクセント領域は「月」内部の横2本に限定され、字形インクの約6%しか覆わない。
+      「其」全体と「月」の外郭は未対応で、文字の一部にしか対応していない。
+    evidence:
+      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「月」内部を横に仕切る2本の棒が、内部を区画するスロット列(確保・解放で穴が残る)に
+      対応する読みは、内部の区画化という点で自然。ただし横棒→縦積みスロットの回転を伴うため、
+      対応としては部位レベルの妥当性に留まる。
+    evidence:
+      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は layer-plane-stack(積層面の固有モード振動)と inheritance-fork(相続二股分岐)で、
+      bump allocator の確保・解放・穴蓄積という状態遷移は独立した生成規則・運動法則を持つ。
+    evidence:
+      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "b7d33c12f2ede2ca4730dd97864424f00ea535f45c38067ebe57c75ad192bf3a"}
+      - {path: "assets/previews/proposal-期-layerstack/correspondence.png", sha256: "13808a29e08a47d3794deb3275e595895c13ad83668971a76299073e6ca216ab"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

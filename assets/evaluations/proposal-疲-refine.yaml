@@ -1,0 +1,42 @@
+unit: "proposal-疲-refine"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-疲-refine.yaml", sha256: "312bed85d81678ab35b9233bf2841ad295a99bbd565edf0be4c114947a4afaa4"}
+  previews:
+    - {path: "assets/previews/proposal-疲-refine/correspondence.png", sha256: "445f1ae71e0fc5ac9390ed7e66967a020592d15ae1504efc80fddd78782eb8ee"}
+  materials:
+    - {id: "question-refine", sha256: "897a09d9e9f90cae97265cc0b2f2b333798e858c86095ca240518e2da99cc32d"}
+  compared_with:
+    - {proposal: "proposal-疲-fliptower", sha256: "4163e4f8dcfb9407022fcd7e3e0c5b16b99d6a7b6d462e6eb7276161658dbced"}
+    - {proposal: "proposal-疲-heapfrag", sha256: "8474a13c452df5f9902974f6ea7fc03e4fd484fa1c02f3cdf6c5727ec9be071b"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: "強調領域は疲の右下の下部構成のみで疒は未対応（coverage_complete: false・notes「かな一部の抽象」）。さらに抽象文の「反復する画の構成」は疲の実形（疒＋密な右側構成）とずれており、部分対応に加えて抽象の説明自体が字形特徴と合わない。"
+    evidence:
+      - {path: "assets/previews/proposal-疲-refine/correspondence.png", sha256: "445f1ae71e0fc5ac9390ed7e66967a020592d15ae1504efc80fddd78782eb8ee"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: "疲の画構成を深さへ降りる螺旋の問い（question-refine）に対応させるのは「消耗=精緻化」という主題的メタファーであり、字形のどの特徴が螺旋のどの段に対応するかの形状的必然性がない。"
+    evidence:
+      - {path: "assets/previews/proposal-疲-refine/correspondence.png", sha256: "445f1ae71e0fc5ac9390ed7e66967a020592d15ae1504efc80fddd78782eb8ee"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "同字の他案と比較し、question-refineの6段収束螺旋という素材・運動法則は、fliptowerの3Dフリップフロップ塔・heapfragのページ格子断片化と明確に異なる表現手法。"
+    evidence:
+      - {path: "assets/previews/proposal-疲-refine/correspondence.png", sha256: "445f1ae71e0fc5ac9390ed7e66967a020592d15ae1504efc80fddd78782eb8ee"}
+      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "2be49af0cb615e70ae8d6fdd6791498092cde72fea5bee3e71cb15b105019b39"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

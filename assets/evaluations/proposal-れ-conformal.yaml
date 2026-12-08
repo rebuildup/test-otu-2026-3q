@@ -1,0 +1,42 @@
+unit: "proposal-れ-conformal"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-glyph-re"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-れ-conformal.yaml", sha256: "680ce4dbfa2b48a6d37ecd8e65aade41695e0c26c2c88774407662a2957ef771"}
+  previews:
+    - {path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2a87326ffd0d794488a9afd0f383e1e8b263058e10644a9c16f35b7f8db2bc5d"}
+  materials:
+    - {id: "complex-map-web", sha256: "f8077c71bb05efbcfea48a1180b6a36758c1f3bea07d32d7d43a3af69cf8fac9"}
+  compared_with:
+    - {proposal: "proposal-れ-refine", sha256: "e664ce464fbf7feb543a71c4d295eea20966dc2750a02050cb4cb4bd5d902379"}
+    - {proposal: "proposal-れ-rootedbranch", sha256: "5714e5dfc82e3be962dbdbfddc829c100555bf017c814d87714a85d19b441b29"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: "glyph_scope: whole で強調領域は字形ほぼ全体（0.15–0.85）を覆い、れの輪郭を複素平面の閉じた曲線に抽象して累乗写像 w=z^n を通す対応は、字形全体を対象とした説明可能な対応として成立する。れのループ状の特徴が次数による畳み込み・圧縮として読み替えられる構成になっている。"
+    evidence:
+      - {path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2a87326ffd0d794488a9afd0f383e1e8b263058e10644a9c16f35b7f8db2bc5d"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: "れの輪郭を極座標の網（複素写像の標準形）に対応させるのは、字形のどの特徴が網のどの構造に対応するかの必然的な結びつきがなく、写像という一般的な数学空間への置換に近い。対応図上も字形と素材の形の類似・構造的対応は読み取れない。"
+    evidence:
+      - {path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2a87326ffd0d794488a9afd0f383e1e8b263058e10644a9c16f35b7f8db2bc5d"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "同字の他案と比較し、本案は複素写像で歪む極座標網、refineはquestion-refineの収束螺旋、rootedbranchは和紙上の樹形成長であり、素材・生成規則・媒体がすべて異なる。"
+    evidence:
+      - {path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2a87326ffd0d794488a9afd0f383e1e8b263058e10644a9c16f35b7f8db2bc5d"}
+      - {path: "assets/previews/proposal-れ-refine/correspondence.png", sha256: "95d1ede683cd3f2e955d258c76c695c156667edb5177a29fa92e7d939bec32a4"}
+      - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "d61dfe9c806d81bc2dce5c1820f38bdfe24361a1952f803a4e41824d3bbcda5e"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,0 +1,56 @@
+unit: "proposal-た-twovalues"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-た-twovalues.yaml", sha256: "d44c2121fa171b08def13ffcebd1869a68ab2e3322c390de2e1140d876b752be"}
+  previews:
+    - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "157d37d4d6a409049b4a6da1158b8a2382d87cf1e4e98373e73da79632793995"}
+  materials:
+    - {id: "two-value-transition", sha256: "0450ad70dff170e60709dc2968fdeff647c31dba70d044b09aa5db176627d087"}
+  compared_with:
+    - {proposal: "proposal-た-levelstack", sha256: "60bef192c5ed0e0aea9d1e08b35f96c055410674ddb723877b70ab03703915a3"}
+    - {proposal: "proposal-た-typeunits", sha256: "24f89bf1658d302b330b8401831ff288c3ccad3865ccd324ae8c1195b1ee79e9"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      対応図は「た」の輪郭とアクセント領域、中央に円盤格子の two-value-field
+      抽象形、右に two-value-transition の素材フレームを矢印とラベルで結ぶ。
+      「たを上部の横画群と下部の縦画・払いの二領域に分け二値を取るセル集合に
+      抽象する」という宣言は、字形が実際に上下の構造を持つことと一致し、
+      対応図として読める。領域は字形の大部分を含むが parts 宣言と整合。
+    evidence:
+      - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "157d37d4d6a409049b4a6da1158b8a2382d87cf1e4e98373e73da79632793995"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「た」は上部に横画が連なり下部に縦画・払いが下りる二領域構造を持ち、
+      上下の領域の値を順に反転させる対応は字形の上下対比に即している。
+      二値という還元は単純だが、領域分割の根拠が字形の実構造にあるため自然。
+    evidence:
+      - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "157d37d4d6a409049b4a6da1158b8a2382d87cf1e4e98373e73da79632793995"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は taxonomy-levels(入れ子の箱)と experimental-type-field(字形単位列)で、
+      素材・抽象形・運動法則が異なる。上下領域の値を掃引で順に反転させる
+      二値遷移は独立した生成規則。なお同じ two-value-transition 素材を使う
+      「し-twovalues」「で-sweepfront」とは対象字形も領域設定(二画対比/掃引前線/
+      上下二領域)も異なり、distinctness は同一字形内の比較で成立する。
+      他案の対応図を確認済み。
+    evidence:
+      - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "157d37d4d6a409049b4a6da1158b8a2382d87cf1e4e98373e73da79632793995"}
+      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "87793857c43080eef52dd28b88b3221d51e4933c22b6f88c2023d1fed96ccf38"}
+      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "85e9375ee311f6592e5b6afc7f849812c999b2299668daeee7b5da37ae5af0f7"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

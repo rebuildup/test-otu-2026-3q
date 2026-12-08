@@ -1,0 +1,48 @@
+unit: "proposal-試-bookspread"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-試-bookspread.yaml", sha256: "4559486e913b244b1460f2d38effd1bad7a9ba9c8fb9300dd088d2d7453f6de0"}
+  previews:
+    - {path: "assets/previews/proposal-試-bookspread/correspondence.png", sha256: "12df96f68cf85b74118fbb5ef65815b6b65551cb1943ec867e359a293b514570"}
+  materials:
+    - {id: "book-spread", sha256: "4f05a27fc71d24f1f68a8312c144a7f80df48a6d02dc4159a216302f5415c40a"}
+  compared_with:
+    - {proposal: "proposal-試-decaybars", sha256: "01b22c1b09cbe7f65c46fed97b214a4e7fe77ff2549183a1f56a3cbe1ab6515d"}
+    - {proposal: "proposal-試-nyquist", sha256: "7aa8ee113d6cadcab9780289f7efe3231bdeff7bfaa9dc5f3238601eea1a0fb8"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      アクセント領域は言偏下の「口」に限定され、字形インクの約17%しか覆わない。
+      言偏の上部・点画と右側の「式」は未対応で、文字の一部にしか対応していない。
+    evidence:
+      - {path: "assets/previews/proposal-試-bookspread/correspondence.png", sha256: "12df96f68cf85b74118fbb5ef65815b6b65551cb1943ec867e359a293b514570"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「口」の矩形領域を開いた本の見開き(表紙の開閉・頁の捩れ)に置き換える対応は、
+      内部に頁を持つ閉じた領域という構造が共通しており、部位レベルでは自然に読める。
+    evidence:
+      - {path: "assets/previews/proposal-試-bookspread/correspondence.png", sha256: "12df96f68cf85b74118fbb5ef65815b6b65551cb1943ec867e359a293b514570"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は decay-bar-stack(減衰バーの断面グラフ)と nyquist-locus(軌跡交差のレベル報告)で、
+      具象オブジェクトとしての開いた本という表現媒体は明確に異なる。
+    evidence:
+      - {path: "assets/previews/proposal-試-bookspread/correspondence.png", sha256: "12df96f68cf85b74118fbb5ef65815b6b65551cb1943ec867e359a293b514570"}
+      - {path: "assets/previews/proposal-試-decaybars/correspondence.png", sha256: "88e99d265c7f006e85a05885a81f86d93ee5965702fb0c2e1f3b00516895c9f0"}
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

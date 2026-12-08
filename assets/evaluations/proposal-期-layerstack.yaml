@@ -1,0 +1,49 @@
+unit: "proposal-期-layerstack"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-期-layerstack.yaml", sha256: "5b54bfd3bc74d2c5b160760b6ae01f4a207b33be0a3f4e788c13934c60ca4545"}
+  previews:
+    - {path: "assets/previews/proposal-期-layerstack/correspondence.png", sha256: "13808a29e08a47d3794deb3275e595895c13ad83668971a76299073e6ca216ab"}
+  materials:
+    - {id: "layer-plane-stack", sha256: "2f9ceb719d2991c7d2bc37c87837e530b941ff06d853c0fb0afc9ae9f9712b6c"}
+  compared_with:
+    - {proposal: "proposal-期-allocslots", sha256: "59dca5b827674a671995052e2b360f04eb8fa2510a186bbca4b1d6f9a437a2be"}
+    - {proposal: "proposal-期-inheritfork", sha256: "b0c8851fc7e67a9002c382f1ff66da647f4abe0558168ae5d867134538385ff7"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      対応図のアクセント領域は「其」上部の横棒群に限定され、字形インクの約11%しか覆わない。
+      「其」下部と「月」は未対応のまま(record の coverage_complete: false と一致)で、
+      文字全体の特徴を保持する対応にはなっていない。
+    evidence:
+      - {path: "assets/previews/proposal-期-layerstack/correspondence.png", sha256: "13808a29e08a47d3794deb3275e595895c13ad83668971a76299073e6ca216ab"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「其」上部に反復する横棒群と、積層する水平面(等角投影の平面列)の対応は、
+      横方向の反復→奥行き方向の積層という形の類似が読み取れ、部位レベルでは自然な結びつきに見える。
+    evidence:
+      - {path: "assets/previews/proposal-期-layerstack/correspondence.png", sha256: "13808a29e08a47d3794deb3275e595895c13ad83668971a76299073e6ca216ab"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同一字形の他2案は allocator-slots(確保・解放スロット)と inheritance-fork(相続二股分岐)で、
+      素材・生成規則・運動法則がいずれも異なる。積層面の固有モード振動は独立した手法差として説明できる。
+    evidence:
+      - {path: "assets/previews/proposal-期-layerstack/correspondence.png", sha256: "13808a29e08a47d3794deb3275e595895c13ad83668971a76299073e6ca216ab"}
+      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "b7d33c12f2ede2ca4730dd97864424f00ea535f45c38067ebe57c75ad192bf3a"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

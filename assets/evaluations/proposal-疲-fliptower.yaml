@@ -1,0 +1,42 @@
+unit: "proposal-疲-fliptower"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-疲-fliptower.yaml", sha256: "4163e4f8dcfb9407022fcd7e3e0c5b16b99d6a7b6d462e6eb7276161658dbced"}
+  previews:
+    - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+  materials:
+    - {id: "flipflop-tower", sha256: "f83b8290e4a09ff94c5f7f26125fea745e0e2a0634883433659c7b0d6b21bcf2"}
+  compared_with:
+    - {proposal: "proposal-疲-heapfrag", sha256: "8474a13c452df5f9902974f6ea7fc03e4fd484fa1c02f3cdf6c5727ec9be071b"}
+    - {proposal: "proposal-疲-refine", sha256: "312bed85d81678ab35b9233bf2841ad295a99bbd565edf0be4c114947a4afaa4"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: "対応図で強調されるのは左上の疒（点と横画）の領域のみで、疲の右側にある複雑な下部構成は抽象・素材のいずれにも対応していない。coverage_complete: false・notes「下部は未対応」と一致し、素材集合は文字全体の特徴を保持しない。"
+    evidence:
+      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: "疒の点と横画を位相ずれの4段フリップフロップ塔に対応させる説明は、画の積層と段数の一致以上の形状的必然性を持たず、「疲労=消耗」という主題のメタファー貼付に近い。字形の特徴と素材の形が自然に結びついているとは言えない。"
+    evidence:
+      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "同字の他案と比較して、生成規則・運動法則・媒体が明確に異なる。疲-heapfragはヒープ断片化の2D格子運動、疲-refineはquestion-refineの収束螺旋であり、本案の3D機械模型フリップフロップタワーとは手法として別物。色違いや数値違いではない。"
+    evidence:
+      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "2be49af0cb615e70ae8d6fdd6791498092cde72fea5bee3e71cb15b105019b39"}
+      - {path: "assets/previews/proposal-疲-refine/correspondence.png", sha256: "445f1ae71e0fc5ac9390ed7e66967a020592d15ae1504efc80fddd78782eb8ee"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
