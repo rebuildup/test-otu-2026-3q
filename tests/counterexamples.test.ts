@@ -309,9 +309,16 @@ describe("E14 exploration-complete gate", () => {
         proposals[`proposal-${gi}-${i}`] = proposalRec(`proposal-${gi}-${i}`, GLYPHS[gi], [m]);
       }
     }
-    const repo = makeTestRepo({ records, proposals });
+    // Axis C/D fixtures: the gate requires world-structure material and a
+    // world layer spanning more than one expression medium.
+    records["world-mat"] = materialRec("world-mat", { role: ["world-structure"] });
+    const worlds = {
+      "world-test": worldRec("world-test", ["world-mat"], { media: ["2d", "print"] }),
+    };
+    const repo = makeTestRepo({ records, proposals, worlds });
     for (const id of Object.keys(records)) attachEvaluation(repo, buildEvaluation(repo, id, "material"));
     for (const id of Object.keys(proposals)) attachEvaluation(repo, buildEvaluation(repo, id, "glyph-proposal"));
+    for (const id of Object.keys(worlds)) attachEvaluation(repo, buildEvaluation(repo, id, "world-layer"));
     return repo;
   }
 

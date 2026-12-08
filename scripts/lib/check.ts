@@ -587,6 +587,7 @@ export interface CoverageReport {
   glyph_independent: string[];
   world_materials: string[];
   world_layers: string[];
+  world_media: string[];
   handoff: {
     materials: number;
     production_complete: number;
@@ -618,6 +619,15 @@ export function computeCoverage(repo: Repo): CoverageReport {
 
   const world_layers = Object.keys(repo.worlds).filter((id) => worldEstablished(repo, id));
 
+  // The world layers must not all sit in one expression medium: one world
+  // layer is not completion. The count itself is NOT fixed here — the owner
+  // has not set a minimum — so what is required is that the exploration does
+  // not collapse into a single medium.
+  const worldMedia = new Set<string>();
+  for (const id of world_layers) {
+    for (const m of (repo.worlds[id].media ?? []) as string[]) worldMedia.add(String(m));
+  }
+
   const items: CoverageReport["handoff"]["items"] = {};
   let pc = 0;
   let hc = 0;
@@ -643,8 +653,14 @@ export function computeCoverage(repo: Repo): CoverageReport {
     glyph_independent,
     world_materials,
     world_layers,
+    world_media: [...worldMedia].sort(),
     handoff: { materials: Object.keys(repo.records).length, production_complete: pc, handoff_complete: hc, items },
-    all_complete: GLYPHS.every((g) => glyphs[g].complete),
+    all_complete:
+      GLYPHS.every((g) => glyphs[g].complete) &&
+      glyph_independent.length > 0 &&
+      world_materials.length > 0 &&
+      world_layers.length > 0 &&
+      worldMedia.size > 1,
     warnings,
   };
 }
