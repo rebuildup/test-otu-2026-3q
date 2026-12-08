@@ -11,7 +11,7 @@ YouTube チャンネル `@TemacaWorks`（`UCzzSafL7AkbsPaFG-K6CQNA`）のフィ�
 | 作品 | video id | 取得 | フレーム列（証拠） |
 |---|---|---|---|
 | "Seed" \| motion graphics (4K) | `sbpnvcBLppg` | webm 480p | [`frames/seed.jpg`](./frames/seed.jpg) |
-| "BOW AND ARROW" • motion graphics (alight motion) | `GyGLiHbvBy4` | webm 480p | [`frames/bow-and-arrow.jpg`](./frames/bow-and-arrow.jpg) |
+| "BOW AND ARROW" • motion graphics (alight motion) | `GyGLiHbvBy4` | webm 480p | [`frames/bow-arrow.jpg`](./frames/bow-arrow.jpg) |
 | 괴도 F의 대본 ~Wireframe & Wip | `YPZ8yJB_xNI` | mkv 480p | [`frames/wireframe-wip.jpg`](./frames/wireframe-wip.jpg) |
 
 **未取得**: 上記以外の作品、M/V 本編、動きの連続的な全体。フレームは3秒間隔の抽出であり、**動きの時間発展は観察していない**。また映像の音声は確認していない。
