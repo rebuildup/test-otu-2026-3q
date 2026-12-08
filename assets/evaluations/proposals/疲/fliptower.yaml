@@ -1,15 +1,15 @@
 unit: "proposal-疲-fliptower"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-7"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/疲/fliptower.yaml, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
   previews:
-    - {path: assets/previews/proposals/疲/fliptower.png, sha256: "af1b94a1b19f57b3c98a2a02b05c3c96fb2aca3ac9e78d4bd62b833bdbbd343c"}
+    - {path: assets/previews/proposals/疲/fliptower.png, sha256: "8f0e96e70ad242c301c6f4bb7f3a83e3ea611b2eae8645c9e6be04dec5523dfd"}
   materials:
-    - {id: flipflop-tower, sha256: "d4f5f681ab46d57ddafbe2971eb9f6cb6f84d5410e763e4df298b92dec9e75f2"}
+    - {id: flipflop-tower, sha256: "b437744c91bcfcb852ab7015ee8701ddf3eb84c8f993e143d87a17eaba075606"}
   compared_with:
     - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
     - {proposal: proposal-疲-heapfrag, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      parts宣言(疒の点と横画、coverage_complete:false・下部未対応と一致)。アクセントは字形左上の疒領域(点々+横画)に正確に載る(acc約884px、region x0.02-0.50,y0.02-0.42相当)。shape/materialパネル非空白。
+      再構成面には、段の塊が疒の点と横画の位置に並ぶ。再構成の途中で例外で中断されていた時期があり、例外の文言を���示する改动と角半径のクランプで現在は最後まで描かれている。
     evidence:
-      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "8f0e96e70ad242c301c6f4bb7f3a83e3ea611b2eae8645c9e6be04dec5523dfd"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      疒の反復する点と横画を位相のずれた段構造に対応させるのは、複数の小さな状態要素という字形特徴と整合。疒=病の部首→疲労の階層という主題も自然。
+      強調部位は疒の点と横画。実測したその位置���段が載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "8f0e96e70ad242c301c6f4bb7f3a83e3ea611b2eae8645c9e6be04dec5523dfd"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他4案+whole2案はheap-fragment/question-refine/decay-bars/allocator-slots/two-valueで、分周フリップフロップ塔は別の生成規則。
+      同じ字の refineload は二値、refine は螺旋、heapfrag は断片。
     evidence:
-      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "8f0e96e70ad242c301c6f4bb7f3a83e3ea611b2eae8645c9e6be04dec5523dfd"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

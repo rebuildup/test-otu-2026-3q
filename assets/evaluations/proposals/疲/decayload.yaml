@@ -1,15 +1,15 @@
 unit: "proposal-疲-decayload"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/疲/decayload.yaml, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
   previews:
-    - {path: assets/previews/proposals/疲/decayload.png, sha256: "79fced39ef9661be70c4826f50b4095f86c6d10b82c65de8e6114ad8083506fe"}
+    - {path: assets/previews/proposals/疲/decayload.png, sha256: "3067d61629db66320d192ab1ef44d3777121e49dc0420ebd15b0336d99723df0"}
   materials:
-    - {id: decay-bar-stack, sha256: "f9684508ff804d21880061804335aacb7f65e6f50fdd1e0e536e3cb51e1f991d"}
+    - {id: decay-bar-stack, sha256: "097c035e2fe0dcba4afb9a782a46b0878153f7a7a24f7d49528cbb71e54fb9f0"}
   compared_with:
     - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
     - {proposal: proposal-疲-heapfrag, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      whole宣言。アクセントが疒(左の点・画)と皮(右の複雑な画)を含む字形全体をカバー(acc約4728px)。抽象は疒の垂れ→立ち上がり、皮の複雑な画→オーバーシュート・減衰尾と字形の部位別に対応を説明。shape/materialパネル非空白。
+      再構成面には、減衰の縦棒が疲の画の密度の位置に並ぶ。赤と黒の交互が画の密度の差として読めて、字形としても成立している。
     evidence:
-      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3067d61629db66320d192ab1ef44d3777121e49dc0420ebd15b0336d99723df0"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「疲」=疲労という字義そのものが減衰応答と強く結びつき、疒/皮の画密度差→過渡応答の形という対応は字形特徴に根ざす。
+      実測した疲の画の上に棒が載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3067d61629db66320d192ab1ef44d3777121e49dc0420ebd15b0336d99723df0"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他案はflipflop塔・断片化・螺旋・slots・two-valueで、2次系過渡応答のバー積層は別手法。
+      同じ字の heapfrag・heapload・refine・refineload と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3067d61629db66320d192ab1ef44d3777121e49dc0420ebd15b0336d99723df0"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

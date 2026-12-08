@@ -1,15 +1,15 @@
 unit: "proposal-期-stagecounter"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/期/stagecounter.yaml, sha256: "09be519396d22197510f058420c9961d464099d52065f3873e9d2606706dbdf9"}
   previews:
-    - {path: assets/previews/proposals/期/stagecounter.png, sha256: "a629c07e5be9849022f99ce0f5f305e563c866a8fa67a522746e2dccebea3b4f"}
+    - {path: assets/previews/proposals/期/stagecounter.png, sha256: "67513e275070449d647f11780cf487d9a2368a38cbc8bfce149b4cc5975548c2"}
   materials:
-    - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
     - {proposal: proposal-期-inheritfork, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。アクセント 4395px が x168-298 y262-408 に分布し、字形インクボックスほぼ全域をカバー(グリフ画素の約7割がアクセント、残りは輪郭線と宣言矩形の2%余白)。whole 宣言どおり字形全体が強調され、帯状の偏りはない。素材 iframe は4段カウンタの描画で非空白。其の横画群→下位段・月の外枠→上位出力段という記述どおり、横画帯と右側構造が別領域としてアクセント内に分かれている。
+      再構成面には、段の塊が其と月の位置に配置される。段の計器のかたまりが霞んで、其の横棒と月の枠の位置は分かるが、字形としては輪郭が読めない。
     evidence:
-      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
+      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "67513e275070449d647f11780cf487d9a2368a38cbc8bfce149b4cc5975548c2"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still。字形全体を単一の生成規則に写す whole 案であり、「横画の連なりと縦構造→周期の異なる4段」という写像は字形の反復構造を利用するが、カウンタ段の概念自体は字形からはやや恣意的。ただし宣言された写像(其の横画群=下位段、月の外枠=出力段)は一貫しており、対応図上も破綻なく読めるため成立とする。
+      宣言部位が「字形全体」なのに再構成は断片的に見える。実測した画の上に載っていることは確かだが、塊の単位が字の画の単位と一致していない。
     evidence:
-      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
+      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "67513e275070449d647f11780cf487d9a2368a38cbc8bfce149b4cc5975548c2"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他5案の素材(積層面・スロット・相続分岐・ナイキスト軌跡・領域メッシュ)とは異なり、周期の異なる非同期カウンタ段という独自の生成規則・媒体。counter-stages 素材は末-counterstages と共有するが、比較対象は同字案のみで本案は独立。
+      同じ字の memmesh（格子）、locusfield（交点）と違い、抽象図は段積みの計器。
     evidence:
-      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
+      - {path: "assets/previews/proposals/期/stagecounter.png", sha256: "67513e275070449d647f11780cf487d9a2368a38cbc8bfce149b4cc5975548c2"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

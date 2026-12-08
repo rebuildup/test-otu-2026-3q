@@ -1,15 +1,15 @@
 unit: "proposal-末-counterstages"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-6"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/末/counterstages.yaml, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}
   previews:
-    - {path: assets/previews/proposals/末/counterstages.png, sha256: "a941f45ec8858e21d5be3bce4ed90180092887c4c3945fab208747c9a3784a73"}
+    - {path: assets/previews/proposals/末/counterstages.png, sha256: "37312a7ada59080e1b7d393ae77af0b2adf92ead0001dd2160e4c16f894b1d9c"}
   materials:
-    - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
     - {proposal: proposal-末-conjugate, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
     - {proposal: proposal-末-dotmatrix, sha256: "8a3e86d6bd3732bffd9f12fbce5593f613bb1e379d9201358f5ddfa308bd60c5"}
@@ -20,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。parts・coverage_complete=false 宣言どおり、アクセント約450pxが x162-302 y266-408 に分布し、縦の幹と横棒の領域を強調。下部二点の未対応は notes で明示。shape/materialパネル非空白(中約2460・右約4270)。4段の非同期カウンタとしての対応は宣言内で一貫。
+      再構成面には、段の塊が縦の幹と横棒の位置に並ぶ。宣言部位が「縦の幹と横棒」なので払いが含まれないのは意図どおりだが、字全体としては末に見えない。
     evidence:
-      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
+      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "37312a7ada59080e1b7d393ae77af0b2adf92ead0001dd2160e4c16f894b1d9c"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still。縦の幹→段の積層、横棒の反復→段ごとの波形トレースという写像は字形の上下構造を利用するが、4段という段数自体は字形からはやや恣意的。ただし宣言された対応(幹=積層、横棒=反復波形)は一貫しており、parts 範囲で破綻はない。期-stagecounter と同種の緩い対応として成立とする。
+      強調部位は縦の幹と横棒。実測したその位置に段が載っている。
     evidence:
-      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
+      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "37312a7ada59080e1b7d393ae77af0b2adf92ead0001dd2160e4c16f894b1d9c"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他4案は共役螺旋・ドットマトリクス・ナイキスト軌跡・波導束で、非同期カウンタ段という生成規則は独立。counter-stages 素材はし-stagetwin と共有するが比較対象は同字案のみで本案は独立。
+      同じ字の dotmatrix と同じ counter-stages 素材だが、部位が局所で全体ではない。
     evidence:
-      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
+      - {path: "assets/previews/proposals/末/counterstages.png", sha256: "37312a7ada59080e1b7d393ae77af0b2adf92ead0001dd2160e4c16f894b1d9c"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

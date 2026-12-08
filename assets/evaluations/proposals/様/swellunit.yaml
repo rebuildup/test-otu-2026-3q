@@ -1,15 +1,15 @@
 unit: "proposal-様-swellunit"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/様/swellunit.yaml, sha256: "a98a8767817003c741e8a4bb21d06495240e690e3b71b4b3e69c2ec692b4d25c"}
   previews:
-    - {path: assets/previews/proposals/様/swellunit.png, sha256: "30d7f9349be646222bdedd90e418030e5fb7d3129a4f5900f2685adc5afcb19d"}
+    - {path: assets/previews/proposals/様/swellunit.png, sha256: "a02194c28b61b51369bd45aedf5c33844b0129fba45f3b9c09bdf1df03c2e707"}
   materials:
-    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
     - {proposal: proposal-様-nestinglevels, sha256: "07db84deb46486d47c67216f9bdf79e9e84e0e4e48307eae86980f1017172ffd"}
     - {proposal: proposal-様-shaftwhole, sha256: "a1ed6a38445ee05f8ca493cffe0e47a18b23870f699b47cf1c0f9bdc11ff5149"}
@@ -17,9 +17,27 @@ subject:
     - {proposal: proposal-様-twovalues, sha256: "97d8a4b5642f31df252cd20597aa7d2aedcdda8004e35bc0f65eb12fbbb9e374"}
     - {proposal: proposal-様-wavewhole, sha256: "08cb1213bc4877ca7546c7bda5c3bb9de2cbf7ede77b296144d50347b52765a5"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言（羊の横画の連なり）に対し、反復する横画をベースライン上の等間隔単位に対応させ、一単位の膨張を加える。反復→反復の対応は宣言範囲内で一貫。", evidence: [{path: "assets/previews/proposals/様/swellunit.png", sha256: "5784fce809acd853547cbe6a8ef4c7ce3427c3f4ab9aaae058fab011da5485f3"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "等間隔に並ぶ横画群をベースライン上の字形単位列に写すのは形の必然性がある。膨張する単位の選択はやや恣意的だが、全体の対応構造は保たれる。", evidence: [{path: "assets/previews/proposals/様/swellunit.png", sha256: "5784fce809acd853547cbe6a8ef4c7ce3427c3f4ab9aaae058fab011da5485f3"}]}
-  distinctness: {verdict: 成立, method: still, observation: "nestinglevels・twovalues・whole系とは対象部位・素材・運動意味が異なる。", evidence: [{path: "assets/previews/proposals/様/swellunit.png", sha256: "5784fce809acd853547cbe6a8ef4c7ce3427c3f4ab9aaae058fab011da5485f3"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、字形単位が羊の横画の位置に並ぶ。横の並びが抽象図の行と一致するが、単位が小さく、羊のまとまりは出ない。
+    evidence:
+      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "a02194c28b61b51369bd45aedf5c33844b0129fba45f3b9c09bdf1df03c2e707"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      強調部位は羊の横画の連なり。実測した横画の位置に単位が重なっている。
+    evidence:
+      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "a02194c28b61b51369bd45aedf5c33844b0129fba45f3b9c09bdf1df03c2e707"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の typeunits に相当する案で、他字でも同じ素材を使うが、抽出部位は局所。
+    evidence:
+      - {path: "assets/previews/proposals/様/swellunit.png", sha256: "a02194c28b61b51369bd45aedf5c33844b0129fba45f3b9c09bdf1df03c2e707"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

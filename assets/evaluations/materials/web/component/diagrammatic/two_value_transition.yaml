@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/two-value-transition/index.html, sha256: "30ea6293e8f9976be0c6fcfc4b77718920897127ec5d0f1f7cb3182ed5fc1edd"}
     - {path: production/web/two-value-transition/main.js, sha256: "1eb66a14096f3e4994dda8f8eb3cdcf05e5454a50f91ca2136688c889dbff556"}
-    - {path: production/web/two-value-transition/capture.ts, sha256: "39aaba4f6038f4c75cf4cc0e450038d2427c7008c943b17355673ba02c3e760a"}
+    - {path: production/web/two-value-transition/capture.ts, sha256: "ca7d9d79146c035e7f3942228fabeb61843e9519187faefbefe768d9ec87fb48"}
   spec:
-    - {path: production/web/two-value-transition/record.yaml, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+    - {path: production/web/two-value-transition/record.yaml, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   previews:
     - {path: assets/previews/materials/two-value-transition/still.png, sha256: "6204fcf8bb30b4fa8a44f40d13c7add0314a680daf6f13bc26ee605d0064a847"}
     - {path: assets/previews/materials/two-value-transition/motion.mp4, sha256: "fbca4bf51b6550a3728037234bd7249cde3d4089308d4491a80246f3ef8420a2"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/two-value-transition/handoff.log, sha256: "aa5841a1e27dc7401141a47e67674b1fae46d50d2783edd55a3f250ff1c43d8f"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

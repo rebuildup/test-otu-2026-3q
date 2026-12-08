@@ -9,7 +9,7 @@ subject:
     - {path: production/blender/flipflop-tower/render.py, sha256: "6c38548655be0c39fef46aeee12282b149638878f19d4fb5ee9a7e0ebca4927c"}
     - {path: production/blender/flipflop-tower/scene.blend, sha256: "4e2960cf1361c8a4d6b6abeac602477c19756fe1dfebba06319063ef03aa63e9"}
   spec:
-    - {path: production/blender/flipflop-tower/record.yaml, sha256: "d4f5f681ab46d57ddafbe2971eb9f6cb6f84d5410e763e4df298b92dec9e75f2"}
+    - {path: production/blender/flipflop-tower/record.yaml, sha256: "b437744c91bcfcb852ab7015ee8701ddf3eb84c8f993e143d87a17eaba075606"}
   previews:
     - {path: assets/previews/materials/flipflop-tower/still.png, sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}
     - {path: assets/previews/materials/flipflop-tower/motion.mp4, sha256: "86b1e90f0c8e04c23f92aea1a6519d58b9964e8153c006fa4975c4d7a54a831d"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/blender/flipflop-tower/handoff.log, sha256: "79a12ee22cdeffeba65c23bf5792442e5e5889c82ffe42158a9f786c2e5bdffc"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/waveguide-bundle/index.html, sha256: "41b8cee45f10b1ef31ab52b0b7b51ada3f60774d1bf9e8e864cb9e2dfff00a07"}
     - {path: production/web/waveguide-bundle/main.js, sha256: "123d37d6853edadbab55dfc70da366ce45532088cc4c0282e21e99f5c5d1f215"}
-    - {path: production/web/waveguide-bundle/render.ts, sha256: "045dab746d71c79e037e7ee8a7cb911a9e7c2985739a5fe6c57305b21405e19a"}
+    - {path: production/web/waveguide-bundle/render.ts, sha256: "9926566b2146a53e188b5d40e4d8de6657d29332e34ba247e6b9799cb598892c"}
   spec:
-    - {path: production/web/waveguide-bundle/record.yaml, sha256: "18e694d0ee422fcb1ea1199b3109c521118ed234b78a651ebb8c5ce89f0908d6"}
+    - {path: production/web/waveguide-bundle/record.yaml, sha256: "d8a939f4f22ca283d2afab13ad241154b693abd4e20d3843e87318f8b7527c5e"}
   previews:
     - {path: assets/previews/materials/waveguide-bundle/still.png, sha256: "58a6ce29f4097f5dd31b423f31e4d5f547c7a59da652d1f7cda4362fb4d51a2e"}
     - {path: assets/previews/materials/waveguide-bundle/motion.mp4, sha256: "cabce8a459dad323a9900c0057b91fd64ec80845b3fb92804cfdfe9ad2c666e2"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/waveguide-bundle/handoff.log, sha256: "990317039d0cb6a5f92ce96d13b98af6208476e728237414f12e8e79c7d41af5"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

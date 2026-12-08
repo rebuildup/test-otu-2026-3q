@@ -1,15 +1,15 @@
 unit: "proposal-お-slabs"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-7"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/お/slabs.yaml, sha256: "92198aadf8b9778888277943e793959211080d26e14bd69d3003ca93bcfb9da5"}
   previews:
-    - {path: assets/previews/proposals/お/slabs.png, sha256: "716f6189c8236a91dab23b7aa1f4c1540e6437aa784559ac2bc1f12473b1973f"}
+    - {path: assets/previews/proposals/お/slabs.png, sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
   materials:
-    - {id: address-slabs, sha256: "9bbcf3b5ca7add45832404f8b3456ffd12dc086d522dd19d67e4f4b3ade91f00"}
+    - {id: address-slabs, sha256: "cad825136fc2877df845e2894d7c294e5bbd36a72cbdb95ff2fa60c49afb280b"}
   compared_with:
     - {proposal: proposal-お-ortho, sha256: "75c976c0ef808c83b2d36ad456503d3edc300291a7168ea6fcc45a98a1abf435"}
     - {proposal: proposal-お-rooted, sha256: "32e71cfec66f65adab45a70e13754e765d9e12322790d14cf152aacd58a012ef"}
@@ -19,23 +19,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole 宣言どおりアクセント約319pxが x188-272 y290-380 の字形領域をカバー(「お」の一画の輪郭に対応)。shape/materialパネル非空白(中約2570・右約4240)。輪の内外→確保・解放の二状態、独立リズム→輪の呼吸という対応は宣言内で一貫。
+      再構成面には、スラブがおの円弧と縦の位置に積層して並ぶ。スラブの脫出が輪の内外を二状態にしており、「確保と解放の輪」という主張と絵が合う。以前は「丸みの輪郭を横に並べただけ」で字形への配置がなかったが、実測画への配置で解消している。
     evidence:
-      - {path: "assets/previews/proposals/お/slabs.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。閉じた輪郭が作る内外二領域をスロットへの収まり・抜けの二状態に写す対応は、字形が実際に持つ閉曲線の内外構造を使っており必然性がある。輪の呼吸=独立リズムも形の連続性と整合。
+      実測したおの丸みの弧と縦の上にスラブが重なっている。
     evidence:
-      - {path: "assets/previews/proposals/お/slabs.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は直交格子のシアー・根付き樹形・光の筋場で、スロット収容と確保解放という生成規則・媒体は独立。
+      同じ字の ortho・rooted・shaftloop と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/お/slabs.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
+      - {path: "assets/previews/proposals/お/slabs.png", sha256: "50368c5d0cf612604821d8601740815c91109a696f7c7933fbe1a3e49c9db634"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

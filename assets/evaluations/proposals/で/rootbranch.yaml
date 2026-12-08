@@ -1,15 +1,15 @@
 unit: "proposal-で-rootbranch"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/で/rootbranch.yaml, sha256: "3b7f8f4699a039ce18b8874461b1141cc0897f8b4b9ddf881d176f88674510de"}
   previews:
-    - {path: assets/previews/proposals/で/rootbranch.png, sha256: "8bbb017fc8697c61c79f1a6d1290f6dc378c1c7d58b4fadc3ea65e0699d515eb"}
+    - {path: assets/previews/proposals/で/rootbranch.png, sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
   materials:
-    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+    - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
     - {proposal: proposal-で-sweepfront, sha256: "71bb97908d6ca5eed2f28fb8cd2d4f66a62be484cabf55c8e7a25ce7d1cb3e6a"}
     - {proposal: proposal-で-typeunits, sha256: "9bedc909f0969b452f3b5549c5c772548326ce93020575c0e57db86fd3a1f93d"}
@@ -18,23 +18,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      whole-glyph宣言。アクセントが「で」全体をカバー(acc約2049px)。抽象は払い出しを主幹、濁点二画を根元の短い二股に対応させ、濁点の扱いを明示。字形全体の特徴を素材集合が保持。shape/materialパネル非空白。
+      再構成面には、枝がでの上の横と、下降する曲線の位置に立つ。横から曲線へという進行が保たれていて、でとして読める。以前は曲線の一本が一列の縦の柱に化けていたが、画の分割の直しで解消している。
     evidence:
-      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      払いの流れ→主幹は自然。濁点→根元の二股は位置的には字形右上の濁点を根元に置く点でやや弱いが、二画→二股という構造対応としては説明可能で、完全な恣意ではない。
+      実測したでの上の横と曲線の位置に枝が載っている。
     evidence:
-      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他2案は掃引前線と組版単位で、根からの分岐樹形という生成規則が異なる。
+      同じ字の sweepfront は二値の前線、typeunits は字形単位で、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -1,15 +1,15 @@
 unit: "proposal-期-layerstack"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-6"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/期/layerstack.yaml, sha256: "2f060fd73f0d8bd1fba6bbb9d2f304e0e76258c7ac53b322c9d31b590d1a08ea"}
   previews:
-    - {path: assets/previews/proposals/期/layerstack.png, sha256: "1f9bf53e7c66da1cf3cb220b3d784cde67c9a876dfca8db31c2de1df85981c8d"}
+    - {path: assets/previews/proposals/期/layerstack.png, sha256: "24af39d9204467093e37209af45d1ceb59e3f0b05c0de68963c6f337b9ad9c2e"}
   materials:
-    - {id: layer-plane-stack, sha256: "01c50c319bf869ffcf582b14d3bd18a72e53cd6e5cc0e26b8ca1b7b759b96d2b"}
+    - {id: layer-plane-stack, sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
     - {proposal: proposal-期-inheritfork, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。correspondence.png を RGB 分解し、アクセント rgb(184,69,47) の分布を確認。アクセント 458px が x168-237 y262-288(字形インクボックス上端・左半分の帯)に限定され、宣言領域「其の上部の横棒群」(インクボックス比 x0.02-0.52, y0.02-0.20)と一致。parts・coverage_complete:false の宣言どおり部分対応で、其上部の横棒だけが強調され其下部と月は輪郭のまま残る。素材 iframe は等角投影の積層面レンダリングで非空白(iframe 内非紙色ほぼ100%)。
+      再構成面には、其の上部の横棒群の位置に水平の面が積層する。面の厚みの違いが段数として読めるが、面の影に字の輪郭が埋もれて「其の上の横棒群」としては断片的にしか読めない。
     evidence:
-      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "11eb9bb9e813ec4ff638399aa0d95e0a009961007a1513f9907fdafa60e75cce"}
+      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "24af39d9204467093e37209af45d1ceb59e3f0b05c0de68963c6f337b9ad9c2e"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still。其の上部の横棒群はもともと水平・平行・反復する画であり、それを等角投影の積層水平面に置き換える読みは画の方向性をそのまま使うためほぼ必然的。面の厚みの減衰振動が横棒の密集リズムに重なる点も字形特徴と整合。
+      強調部位は其の上部の横画群。実測した横画の位置に面が積まれている。面が面であることを優先したため、字の画そのものは残っていない。
     evidence:
-      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "11eb9bb9e813ec4ff638399aa0d95e0a009961007a1513f9907fdafa60e75cce"}
+      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "24af39d9204467093e37209af45d1ceb59e3f0b05c0de68963c6f337b9ad9c2e"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他5案(allocator-slots のバンプ確保、inheritance-fork の二股相続、counter-stages の段カウンタ、nyquist-locus の軌跡交差、allocation-mesh の領域確保)とは生成規則・媒体・運動法則がすべて異なり、積層面の固有モード振動という独立した素材。
+      同じ字の slabverify 相当（levelstack は期のみ）は段の計器ではなく水平面を使う。期と末で同じ plane-stack の抽象図を使うが、抽象部位と字形が違う。
     evidence:
-      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "11eb9bb9e813ec4ff638399aa0d95e0a009961007a1513f9907fdafa60e75cce"}
+      - {path: "assets/previews/proposals/期/layerstack.png", sha256: "24af39d9204467093e37209af45d1ceb59e3f0b05c0de68963c6f337b9ad9c2e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

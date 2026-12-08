@@ -1,16 +1,17 @@
 unit: "proposal-し-rootfork"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/し/rootfork.yaml, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
   previews:
-    - {path: assets/previews/proposals/し/rootfork.png, sha256: "766241088e58aeb2ccabb061add6a547617ad3539a0980ff02b6af287cfb70e7"}
+    - {path: assets/previews/proposals/し/rootfork.png, sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
   materials:
-    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+    - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
+    - {proposal: proposal-し-ribbon, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
     - {proposal: proposal-し-stagetwin, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
     - {proposal: proposal-し-twovalues, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
     - {proposal: proposal-し-typeunits, sha256: "3669e23b190448a096a49288ec17527d122ba54b35d8f9b3796ec0ef3b3d22fe"}
@@ -19,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、二画領域をカバー。shape/materialパネル非空白(中約2400・右約4190)。主画→根・払い→二股という写像は対応図上では読めるが、宣言された「二股の形」「分岐点の節」は字形に実在しない接続を前提としている点に注意。
+      再構成面には、枝が縦と底の位置に立つ。分岐点が底の折れ目にあり、枝の太さが縦の途中から根元へ変わっている。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      手法: still。しの二画は同字他案(し-twovalues / し-typeunits)が明記する通り「離れて置かれた」非接続の画であり、主画から払いへ「分かれる」分岐点・接続は字形に存在しない。分岐点の節が残る樹形への写像は、字形が持たない接続構造を輸入する恣意的な対応であり、glyph-fit の必然性を満たさない。
+      実測した縦と底の画の上に枝が載っている。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は二値遷移・組版単位・二段カウンタで、根分岐樹形という生成規則・媒体は独立(お-rooted と素材共有だが比較対象は同字案のみ)。
+      同じ字の stagetwin は段の塊、twovalues は二値の点で、同じ読み方の別の素材。
     evidence:
-      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fa74c1d4df3fdbcfd6a334c7bc5fb5cbd5b75c8540497d6042b91ad10612f70f"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

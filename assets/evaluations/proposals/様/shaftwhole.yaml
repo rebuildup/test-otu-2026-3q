@@ -1,15 +1,15 @@
 unit: "proposal-様-shaftwhole"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/様/shaftwhole.yaml, sha256: "a1ed6a38445ee05f8ca493cffe0e47a18b23870f699b47cf1c0f9bdc11ff5149"}
   previews:
-    - {path: assets/previews/proposals/様/shaftwhole.png, sha256: "3bcdc4d5b8e2f1021cccfa01e877674202b081a6298b19c80e5bbb6922c52ca6"}
+    - {path: assets/previews/proposals/様/shaftwhole.png, sha256: "1bdff9b25780f792c4728f91daebf1b64c63d17b87ffcdc1c0a3ad537011312b"}
   materials:
-    - {id: light-shaft-field, sha256: "2fd7b308579c7780f021d2790ff26a8af6b161df8a7fed50ef0686d4c2ea36bb"}
+    - {id: light-shaft-field, sha256: "ce85afcee273066af21ebbb7bfec0163a338f9ba50ae12550149f6833b9f1726"}
   compared_with:
     - {proposal: proposal-様-nestinglevels, sha256: "07db84deb46486d47c67216f9bdf79e9e84e0e4e48307eae86980f1017172ffd"}
     - {proposal: proposal-様-swellunit, sha256: "a98a8767817003c741e8a4bb21d06495240e690e3b71b4b3e69c2ec692b4d25c"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。correspondence.png を RGB 分解し画素分類。アクセントが「様」字形領域(x154-309,y262-411)をほぼ全面に塗り、whole宣言どおり字形全体が強調される。画の流れを光の筋の場に対応させる全体対応が図上で確認できる。
+      再構成面には、光の筋が木偏の縦と右側の横画・払いの位置に走り、縦横の筋が保たれていて、字形として読める。木偏が右の構造から分離して見える。
     evidence:
-      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "60549b4f8b5df7a67ad5350d719fcfc2dc8a20692e0643905ec857a034acb86d"}
+      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "1bdff9b25780f792c4728f91daebf1b64c63d17b87ffcdc1c0a3ad537011312b"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。「様」は水平に反復する画が多く、木偏の縦画を主光源・ヨと水の反復画を平行に走る副次筋とする読みは画の方向性をそのまま使い自然。字形特徴と光筋の配向がよく結びつく。
+      実測した全画の位置に筋が載っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "60549b4f8b5df7a67ad5350d719fcfc2dc8a20692e0643905ec857a034acb86d"}
+      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "1bdff9b25780f792c4728f91daebf1b64c63d17b87ffcdc1c0a3ad537011312b"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他案と素材 light-shaft-field(平行光筋の場)は他の5案にない媒体・生成規則で、光の筋としての独立した表現。
+      同じ字の wavewhole も全体だが、素材が導波路の束、光の筋ではない。
     evidence:
-      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "60549b4f8b5df7a67ad5350d719fcfc2dc8a20692e0643905ec857a034acb86d"}
+      - {path: "assets/previews/proposals/様/shaftwhole.png", sha256: "1bdff9b25780f792c4728f91daebf1b64c63d17b87ffcdc1c0a3ad537011312b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

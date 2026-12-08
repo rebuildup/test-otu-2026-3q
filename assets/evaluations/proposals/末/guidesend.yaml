@@ -1,15 +1,15 @@
 unit: "proposal-末-guidesend"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/末/guidesend.yaml, sha256: "1e27b3c97bdf478ddc23e7f4460c3e8b8377e6e8d9669db551236f77f4cc7f00"}
   previews:
-    - {path: assets/previews/proposals/末/guidesend.png, sha256: "526ba5fade28dcfdad2a73582842c978c5d2b0f1e65f4157d9925cf92a8032cd"}
+    - {path: assets/previews/proposals/末/guidesend.png, sha256: "b2af66324d1db5b3b1b38de136f1bd3f3c10553807cb0ee978232d5df7761445"}
   materials:
-    - {id: waveguide-bundle, sha256: "18e694d0ee422fcb1ea1199b3109c521118ed234b78a651ebb8c5ce89f0908d6"}
+    - {id: waveguide-bundle, sha256: "d8a939f4f22ca283d2afab13ad241154b693abd4e20d3843e87318f8b7527c5e"}
   compared_with:
     - {proposal: proposal-末-conjugate, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
     - {proposal: proposal-末-counterstages, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}
@@ -20,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole 宣言どおりアクセント約785pxが x154-308 y262-410 の字形全域をカバー。shape/materialパネル非空白(中約2370・右約4210)。上部の画→細い導波路、下部の大きな画→太い導波路、節と腹で定在波という対応は字形の画の大小差と整合。
+      再構成面には、導波路の束が末の構文の線をなぞる。上の横画群が細い導波路に、下の木の形が太い導波路に対応している。
     evidence:
-      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "b2af66324d1db5b3b1b38de136f1bd3f3c10553807cb0ee978232d5df7761445"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。末の下部の木状の分岐構造を分岐する波導の束に写す対応は、字形が実際に持つ分岐・太さの差を利用しており必然性が比較的高い。上部細・下部太の導波路太さ対応も画の太さ差と一致。
+      実測した末の画の上に導波路が載っている。
     evidence:
-      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "b2af66324d1db5b3b1b38de136f1bd3f3c10553807cb0ee978232d5df7761445"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他4案は共役螺旋・段カウンタ・ドットマトリクス・ナイキスト軌跡で、分岐導波路と定在波という独自の波動媒体・生成規則。locusend とは軌跡描画が近いが導波路の分岐構造と定在波則が異なる。
+      同じ字の dotmatrix・locusend と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+      - {path: "assets/previews/proposals/末/guidesend.png", sha256: "b2af66324d1db5b3b1b38de136f1bd3f3c10553807cb0ee978232d5df7761445"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -1,15 +1,15 @@
 unit: "proposal-試-valuesplit"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/試/valuesplit.yaml, sha256: "35627006a700d47148f2a7913475b5c7a3d05b6b1f665bc742bef7e83078e679"}
   previews:
-    - {path: assets/previews/proposals/試/valuesplit.png, sha256: "19b02126fea6a24cac5ebd98c80d4273c045c1bfb9d588aea8b320be4ad282c8"}
+    - {path: assets/previews/proposals/試/valuesplit.png, sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
   materials:
-    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+    - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
     - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
     - {proposal: proposal-試-decaybars, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole宣言に対しアクセントが「試」全体を広く覆う(acc約3700px)。二領域(言偏/式)への分割は字形の左右二構造と一致し、ハイライトも字形全域に分布。素材iframeは暗色のセル集合レンダリングで非空白(stddev 107.5)。
+      再構成面には、二値のセルが言偏と式に分かれて並ぶ。二領域の境が字形の偏の境と一致していて、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "08093a0a079ad9c3a58c1e6e416983d3a3b8e4fcd74911f55966fa6a3b385156"}
+      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「試」は言偏と式という明確な二領域構造を持ち、二値セル集合への対応は字形特徴からほぼ必然的に読める。掃引ごとの値反転=偏旁の対比遷移も構造的に自然。
+      実測した試の全画の上にセルが載っている。
     evidence:
-      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "08093a0a079ad9c3a58c1e6e416983d3a3b8e4fcd74911f55966fa6a3b385156"}
+      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他案のうち two-value-transition 素材は本案のみ。bookspread(開帳)/decaybars(減衰棒)/nyquist(軌跡)/rootglyph(樹形)/typefield(字形単位)とは生成規則も媒体も別。
+      同じ字の typefield・rootglyph と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "08093a0a079ad9c3a58c1e6e416983d3a3b8e4fcd74911f55966fa6a3b385156"}
+      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -1,25 +1,44 @@
 unit: "proposal-験-orthoverify"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/験/orthoverify.yaml, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
   previews:
-    - {path: assets/previews/proposals/験/orthoverify.png, sha256: "b4b533ee96d2097580aa785d9b8bd2abf44fe81aacf75f6e3146853a13182488"}
+    - {path: assets/previews/proposals/験/orthoverify.png, sha256: "eba8b3ee889d50ba4d3e7237a2028980f98a1694edae68a3fb1ab9781a97c6e9"}
   materials:
-    - {id: orthographic-grid, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
+    - {id: orthographic-grid, sha256: "ac5e2bfdf069de9c859c946c9b4216f2d5e34676df75dfcf4adf8d5ec6593508"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
     - {proposal: proposal-験-flipverify, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
     - {proposal: proposal-験-mapweb, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
     - {proposal: proposal-験-slabs, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
     - {proposal: proposal-験-slabverify, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
+    - {proposal: proposal-験-waveguide, sha256: "32e0867d9bd8ccb4623e4d7b1b2c32e855969e9ddf740bf511441abf3944ea50"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言に対し字形全体が強調され、僉の複雑な画構成→交差する経路群、馬の四画→大きなトラベラー帯という二部構成の対応が字形の上下構造と一致する。広いカバレッジを伴う全体対応として成立。", evidence: [{path: "assets/previews/proposals/験/orthoverify.png", sha256: "51fbae1741d15ccb5d7dbb8376ac70e550fb8ec2de4f12ed7e27294e1cfd7cd9"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "密度勾配の格子は画の密な僉と疎な馬の対比を密度差として読ませる構造で、字形の情報密度分布と形が対応する。", evidence: [{path: "assets/previews/proposals/験/orthoverify.png", sha256: "51fbae1741d15ccb5d7dbb8376ac70e550fb8ec2de4f12ed7e27294e1cfd7cd9"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他の験5案とは素材・生成規則・対応構造がすべて異なる。", evidence: [{path: "assets/previews/proposals/験/orthoverify.png", sha256: "51fbae1741d15ccb5d7dbb8376ac70e550fb8ec2de4f12ed7e27294e1cfd7cd9"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、方眼の旅人が験の構文の位置を横切る。縦長の構造が旅人帯として読めて、馬の四画の位置に太い帯が出ている。
+    evidence:
+      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "eba8b3ee889d50ba4d3e7237a2028980f98a1694edae68a3fb1ab9781a97c6e9"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      実測した験の全画の上に格子が載っている。
+    evidence:
+      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "eba8b3ee889d50ba4d3e7237a2028980f98a1694edae68a3fb1ab9781a97c6e9"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の mapweb は点対で、素材が別。
+    evidence:
+      - {path: "assets/previews/proposals/験/orthoverify.png", sha256: "eba8b3ee889d50ba4d3e7237a2028980f98a1694edae68a3fb1ab9781a97c6e9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

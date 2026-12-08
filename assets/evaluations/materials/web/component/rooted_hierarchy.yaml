@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/rooted-hierarchy/index.html, sha256: "4736c282a72504426bed9610f5918463313cac897e735e95df1f04634b00820c"}
     - {path: production/web/rooted-hierarchy/main.js, sha256: "8011cab9d052cfa40abdd08298f932b6aeb31d54fe9d677068c9c82b6988b4ba"}
-    - {path: production/web/rooted-hierarchy/capture.ts, sha256: "e0f2dd26fad5e411ec25a9da65c88c0deb5294e9a9be5968835701500e689187"}
+    - {path: production/web/rooted-hierarchy/capture.ts, sha256: "8c9024fe06f9deb31fb98446bd1f7878261619f5ce2f9180c28e1a276ff53302"}
   spec:
-    - {path: production/web/rooted-hierarchy/record.yaml, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+    - {path: production/web/rooted-hierarchy/record.yaml, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   previews:
     - {path: assets/previews/materials/rooted-hierarchy/still.png, sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}
     - {path: assets/previews/materials/rooted-hierarchy/motion.mp4, sha256: "4c1eea1ec1cb05df344bf1dc0b73385044d72593cd77b2f29237bd742a59de4f"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/rooted-hierarchy/handoff.log, sha256: "3140feb301ee1c62d1f18e04747b9b0c4d3a4e67d7d47eddcd2404e710a398fd"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

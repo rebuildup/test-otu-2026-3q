@@ -1,16 +1,17 @@
 unit: "proposal-し-stagetwin"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/し/stagetwin.yaml, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
   previews:
-    - {path: assets/previews/proposals/し/stagetwin.png, sha256: "c6c4b900c9328c8ace3cf88cff48f656af0624fd07ea8fa653fafc0458dcdcdc"}
+    - {path: assets/previews/proposals/し/stagetwin.png, sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
   materials:
-    - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
+    - {proposal: proposal-し-ribbon, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
     - {proposal: proposal-し-rootfork, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
     - {proposal: proposal-し-twovalues, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
     - {proposal: proposal-し-typeunits, sha256: "3669e23b190448a096a49288ec17527d122ba54b35d8f9b3796ec0ef3b3d22fe"}
@@ -19,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画全体をカバー。shape/materialパネル非空白(中約2420・右約4230)。縦に流れる主画→下位段、短い払い→上位段、段ごとに独立周期という対応は宣言内で一貫。
+      再構成面には、段の塊が縦と底の位置に並ぶ。位置は正しいが、塊が太すぎて縦と底の連続が読めず、「二段カウンタ」という主張の「段之间的关系」までは見えない。
     evidence:
-      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "aa091e4dcc0cc62df81cc4766bbe9853f8fbc1a17689d1c5cd9f2a782904bf43"}
+      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。しの離れた二画を周期の異なる二段に写す対応は、字形の分離した二単位構造と各画の独立性を使っており説明可能。ただしカウンタ段という概念自体は字形からやや恣意的(末-counterstages / 期-stagecounter と同種の緩い対応)で、破綻ではないため成立とする。
+      実測した縦と底の位置に段が載っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "aa091e4dcc0cc62df81cc4766bbe9853f8fbc1a17689d1c5cd9f2a782904bf43"}
+      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は二値遷移・組版単位・根分岐樹形で、周期の異なる二段カウンタという生成規則は独立。counter-stages 素材は末-counterstages と共有するが比較対象は同字案のみ。
+      同じ字の rootfork は枝、twovalues は二値、typeunits は字形単位で、素材が別。同じ「二区間」の読み方の上に立っている。
     evidence:
-      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "aa091e4dcc0cc62df81cc4766bbe9853f8fbc1a17689d1c5cd9f2a782904bf43"}
+      - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "c2aa60ea6a77abb19bb1479b0627dc6ab952d86f961ac8869fddb9d6187bef4c"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

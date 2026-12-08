@@ -1,25 +1,44 @@
 unit: "proposal-験-slabs"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-7"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/験/slabs.yaml, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
   previews:
-    - {path: assets/previews/proposals/験/slabs.png, sha256: "50c8c0b4c80cfd44e580349e0cd2c29039074c9d3ca569b46f832918c6a4b8b7"}
+    - {path: assets/previews/proposals/験/slabs.png, sha256: "016158142952b57e92112cf8bcb87ad255daa138c70be765db9e2d447faec53c"}
   materials:
-    - {id: address-slabs, sha256: "9bbcf3b5ca7add45832404f8b3456ffd12dc086d522dd19d67e4f4b3ade91f00"}
+    - {id: address-slabs, sha256: "cad825136fc2877df845e2894d7c294e5bbd36a72cbdb95ff2fa60c49afb280b"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
     - {proposal: proposal-験-flipverify, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
     - {proposal: proposal-験-mapweb, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
     - {proposal: proposal-験-orthoverify, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
     - {proposal: proposal-験-slabverify, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
+    - {proposal: proposal-験-waveguide, sha256: "32e0867d9bd8ccb4623e4d7b1b2c32e855969e9ddf740bf511441abf3944ea50"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言どおりアクセントが字形上部（僉側の横画群）に集中し、馬側は強調されていない。横画の各段が独立リズムで光るスラブ柱という対応は、積層する横画という宣言部位に対して一貫している。", evidence: [{path: "assets/previews/proposals/験/slabs.png", sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "横画の積層をそのままスラブの積層に写す対応は形の必然性が高く、同期しない共有空間という意味づけも等間隔だが独立な横画群と整合する。", evidence: [{path: "assets/previews/proposals/験/slabs.png", sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}]}
-  distinctness: {verdict: 成立, method: still, observation: "slabverify は字形全体の水平構造を等角投影の固有モード面に対応させる別素材・別スコープの案で、対象範囲と運動意味（確保/解放 vs 固有モード減衰）が異なる。他案とも重複しない。", evidence: [{path: "assets/previews/proposals/験/slabs.png", sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、スラブが僉の横画群の位置に積層して並ぶ。各段が独立したリズムで光っている。
+    evidence:
+      - {path: "assets/previews/proposals/験/slabs.png", sha256: "016158142952b57e92112cf8bcb87ad255daa138c70be765db9e2d447faec53c"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      強調部位は僉の横画群。実測した横画群の位置にスラブが重なっている。
+    evidence:
+      - {path: "assets/previews/proposals/験/slabs.png", sha256: "016158142952b57e92112cf8bcb87ad255daa138c70be765db9e2d447faec53c"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の slabverify は同じ積層だが全体を抽象して、素材も部位も別。
+    evidence:
+      - {path: "assets/previews/proposals/験/slabs.png", sha256: "016158142952b57e92112cf8bcb87ad255daa138c70be765db9e2d447faec53c"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

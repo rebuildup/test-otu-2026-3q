@@ -1,15 +1,15 @@
 unit: "proposal-疲-heapfrag"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-7"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/疲/heapfrag.yaml, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
   previews:
-    - {path: assets/previews/proposals/疲/heapfrag.png, sha256: "0cef565d7da242aa1b95d3a279161228cfb7b7f54468419dc24c5b74ba2c8aaa"}
+    - {path: assets/previews/proposals/疲/heapfrag.png, sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
   materials:
-    - {id: heap-fragment, sha256: "55879d6a9a927c7e967217434fe963718f64c375e2e746483438052cc6370591"}
+    - {id: heap-fragment, sha256: "4180919a78a2ca704e31b75530925741a0e25bcfdb3b35c3a1e1062a7528eb71"}
   compared_with:
     - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
     - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      parts宣言(疲の下部構成、疒未対応と一致)。アクセントは右下の皮の密な領域に載る(acc約1577px、region x0.45-0.98,y0.35-0.98相当)。密な画→断片化・穴という対応が宣言領域に一致。shape/materialパネル非空白。
+      再構成面には、持ち上がり・沈下・穴のある断片が疲の下部の構成の位置に並ぶ。下部の密集が「断片」の密度として読めて、字形としても成立。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      画が密に集まる下部構成を連続空間の喪失・穴の散在に対応させるのは、密度→断片化という構造的に説明可能な対応。
+      強調部位は疲の下部構成。実測したその画の上に断片が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他案はflipflop塔・螺旋問い・decay・slots・two-valueで、ヒープ断片化の持ち上がり沈下運動は別手法。
+      同じ字の heapload も同じ「割当」の考えだが、素材が断片とスロットで別。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "f471dca76837b93623a20023a534ad3f8c5bd7b2ee2a2a136e192e79ad733ad9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -1,16 +1,17 @@
 unit: "proposal-し-typeunits"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/し/typeunits.yaml, sha256: "3669e23b190448a096a49288ec17527d122ba54b35d8f9b3796ec0ef3b3d22fe"}
   previews:
-    - {path: assets/previews/proposals/し/typeunits.png, sha256: "d310ac2c80ae0bc40e0731bc7a61d8f38b53c1b01f227eb1040187ed81c98ab4"}
+    - {path: assets/previews/proposals/し/typeunits.png, sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
   materials:
-    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
+    - {proposal: proposal-し-ribbon, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
     - {proposal: proposal-し-rootfork, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
     - {proposal: proposal-し-stagetwin, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}
     - {proposal: proposal-し-twovalues, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
@@ -19,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画をカバー。shape/materialパネル非空白(中約2400・右約2290とやや小さいが空白ではない)。二画→ベースライン上の二つの字形単位、ピッチ保持という対応は宣言内で一貫。
+      再構成面には、字形単位が縦と底の位置に並ぶ。単位の形が縦には横向きで、単位の向きが縦の画と合っておらず、縦の画として読めない。
     evidence:
-      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。しの離れて置かれた二画を、読める文字ではなく輪郭と接続関係だけを残す二つの字形単位に写す対応は、字形の分離した二単位構造をそのまま使い必然性が高い。
+      実測した縦と底の上に単位が載っているが、単位の向きが画の向きと合っていない。
     evidence:
-      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は二値遷移・根分岐樹形・二段カウンタで、実験的組版フィールド上の単位配置という生成規則・媒体は独立。た-typeunits と同系だが対象字形と比較集合は別。
+      同じ字の stagetwin・twovalues と同じ読み方の別の素材。
     evidence:
-      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
+      - {path: "assets/previews/proposals/し/typeunits.png", sha256: "45c00dd82061a460ca73361d758a52beb307f95f8b5c43b2c60312d1a272c33c"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

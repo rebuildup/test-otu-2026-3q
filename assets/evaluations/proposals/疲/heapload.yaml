@@ -1,15 +1,15 @@
 unit: "proposal-疲-heapload"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/疲/heapload.yaml, sha256: "ba3c0ba73ac900d09794aad0a1b3d28753380d8f33ef2fe8a28be24cdd0fab78"}
   previews:
-    - {path: assets/previews/proposals/疲/heapload.png, sha256: "3d1d6572171cd0e14d13f21dac0e6c99a6d76b21f4844143635dc3d1101752c1"}
+    - {path: assets/previews/proposals/疲/heapload.png, sha256: "601a4eef5bfc025cf9063fea0c49459d0e84316eceb5e656ff4ca8cdf5553d09"}
   materials:
-    - {id: allocator-slots, sha256: "f3c2bbe733fcdd28d86ff3dbd222c09f825de426d059068d475600a127199749"}
+    - {id: allocator-slots, sha256: "99082ba473eefc1dda38f43fb48d0c958b5c004d75f2f285a00003ffa91b328f"}
   compared_with:
     - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
     - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      whole宣言。アクセントが字形全体をカバー(acc約4728px)。抽象は疒の点々→小スロット、皮の密な画→大スロットと部位別に対応を説明し、確保・解放で穴が残る運動が画密度の偏りと整合。shape/materialパネル非空白。
+      再構成面には、スロットが疲全体の位置にある。大きいスロットと小さいスロットの別が、疒の点々と皮の密画に対応している。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "4ba6ecce2484937d8a72799eac5e8ae8b21321e373576d5bcae5f0788365faae"}
+      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "601a4eef5bfc025cf9063fea0c49459d0e84316eceb5e656ff4ca8cdf5553d09"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      疒の小さな点々と皮の密な画というサイズ差をスロットサイズ差に対応させるのは字形の実際の密度分布に沿い自然。
+      実測した疲の全画の上にスロットが載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "4ba6ecce2484937d8a72799eac5e8ae8b21321e373576d5bcae5f0788365faae"}
+      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "601a4eef5bfc025cf9063fea0c49459d0e84316eceb5e656ff4ca8cdf5553d09"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      heap-fragment(断片化運動)とは素材も範囲(parts vs whole)も異なり、allocator-slotsの確保・解放列は別の生成規則。
+      同じ字の heapfrag は断片で、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "4ba6ecce2484937d8a72799eac5e8ae8b21321e373576d5bcae5f0788365faae"}
+      - {path: "assets/previews/proposals/疲/heapload.png", sha256: "601a4eef5bfc025cf9063fea0c49459d0e84316eceb5e656ff4ca8cdf5553d09"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

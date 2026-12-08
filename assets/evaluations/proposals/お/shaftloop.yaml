@@ -1,15 +1,15 @@
 unit: "proposal-お-shaftloop"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/お/shaftloop.yaml, sha256: "46560db3b93b01d3ee6965e677a07d873dca999e3b0b8c3d6903c5203c09d9fb"}
   previews:
-    - {path: assets/previews/proposals/お/shaftloop.png, sha256: "e3550489959e4bd7ebc9f88f0bec7dc252f4e84460795e33d2471f04c42267df"}
+    - {path: assets/previews/proposals/お/shaftloop.png, sha256: "4cc51a07216d6b570c2da60fc480b9686253401d3cf6271d9634c9028378b439"}
   materials:
-    - {id: light-shaft-field, sha256: "2fd7b308579c7780f021d2790ff26a8af6b161df8a7fed50ef0686d4c2ea36bb"}
+    - {id: light-shaft-field, sha256: "ce85afcee273066af21ebbb7bfec0163a338f9ba50ae12550149f6833b9f1726"}
   compared_with:
     - {proposal: proposal-お-ortho, sha256: "75c976c0ef808c83b2d36ad456503d3edc300291a7168ea6fcc45a98a1abf435"}
     - {proposal: proposal-お-rooted, sha256: "32e71cfec66f65adab45a70e13754e765d9e12322790d14cf152aacd58a012ef"}
@@ -19,23 +19,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole 宣言どおりアクセント約668pxが x162-298 y272-398 と字形領域を広くカバーし、輪郭とその内外を含む。shape/materialパネル非空白(中約2380・右約4190)。輪の内外二領域→光の出入りという対応は宣言内で一貫。
+      再構成面には、光の筋がおの三画の位置を走る。縦の筋が縦画の、左下へ走る筋が払いに一致する。輪の内と外が光の入り方で見分けられる。
     evidence:
-      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "4cc51a07216d6b570c2da60fc480b9686253401d3cf6271d9634c9028378b439"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。閉曲線の内外という二領域を持つ字形の構造を、その内外へ入る光と抜ける光の場に写す対応は字形の実在の特徴を直接使っており必然性が高い。
+      実測した三画の位置に筋が載っている。
     evidence:
-      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "4cc51a07216d6b570c2da60fc480b9686253401d3cf6271d9634c9028378b439"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案はスロット確保解放・直交格子・根付き樹形で、光の筋の場という独自の媒体・生成規則。お-slabs の内外二状態と主題は近いが媒体と運動則が異なる。
+      同じ字の ortho・rooted・slabs と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+      - {path: "assets/previews/proposals/お/shaftloop.png", sha256: "4cc51a07216d6b570c2da60fc480b9686253401d3cf6271d9634c9028378b439"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

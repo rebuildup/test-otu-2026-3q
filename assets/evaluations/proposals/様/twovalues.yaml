@@ -1,15 +1,15 @@
 unit: "proposal-様-twovalues"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/様/twovalues.yaml, sha256: "97d8a4b5642f31df252cd20597aa7d2aedcdda8004e35bc0f65eb12fbbb9e374"}
   previews:
-    - {path: assets/previews/proposals/様/twovalues.png, sha256: "10057bafdb974fe4c690e50a0cb8c0fb74a3c4691443164ae3c5dc237b8b1810"}
+    - {path: assets/previews/proposals/様/twovalues.png, sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
   materials:
-    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+    - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
     - {proposal: proposal-様-nestinglevels, sha256: "07db84deb46486d47c67216f9bdf79e9e84e0e4e48307eae86980f1017172ffd"}
     - {proposal: proposal-様-shaftwhole, sha256: "a1ed6a38445ee05f8ca493cffe0e47a18b23870f699b47cf1c0f9bdc11ff5149"}
@@ -17,9 +17,27 @@ subject:
     - {proposal: proposal-様-taxwhole, sha256: "f81cd66a9687682438c5141dccf40b40dd67b6135966604b74ef65f3164391f0"}
     - {proposal: proposal-様-wavewhole, sha256: "08cb1213bc4877ca7546c7bda5c3bb9de2cbf7ede77b296144d50347b52765a5"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言（礻と羊の二要素）に対し、二構成要素を二値セルの集合に対応させ、掃引波で両者の値が反転する。要素数2→値2の対応が明快で、宣言範囲内で一貫。", evidence: [{path: "assets/previews/proposals/様/twovalues.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "左右二要素の対比を二値の状態遷移に写すのは、構成要素の対立構造を持つ字形部分に対して自然。", evidence: [{path: "assets/previews/proposals/様/twovalues.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他の様5案とは対象部位・素材・運動意味が異なる。", evidence: [{path: "assets/previews/proposals/様/twovalues.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、二値のセルが木偏と右側に分かれて並ぶ。二値の色分けが偏の境目を示していて、字形として読める。
+    evidence:
+      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      実測した全画の上にセルが載っている。
+    evidence:
+      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の shaftwhole・wavewhole・taxwhole と同じ全体抽象だが、素材も抽象図も別。
+    evidence:
+      - {path: "assets/previews/proposals/様/twovalues.png", sha256: "a60184d177e17ee9a52815c1000079139f66d31baf609c4cad06cc5fb8432eb2"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

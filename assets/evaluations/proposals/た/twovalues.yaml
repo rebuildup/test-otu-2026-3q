@@ -1,40 +1,41 @@
 unit: "proposal-た-twovalues"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/た/twovalues.yaml, sha256: "9772527aca00d9a0269ba8e036e4aea9eb1aecd8a52288792587dc0b90728689"}
   previews:
-    - {path: assets/previews/proposals/た/twovalues.png, sha256: "c23ea18e84324c52a6564b33881c0a51dff7900cb4d4620b30e48b844a199887"}
+    - {path: assets/previews/proposals/た/twovalues.png, sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
   materials:
-    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+    - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
     - {proposal: proposal-た-levelstack, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
     - {proposal: proposal-た-typeunits, sha256: "df8c2a04b843a5de25c2461c52eaca4b99c79a76554dc936b291e7978d2201ab"}
+    - {proposal: proposal-た-waveguide, sha256: "04202783b56e772044355f760117cb23e88e2df0f6b4666d03deb1570c245c0e"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      whole-glyph宣言。アクセントが「た」全画(上部横画群+下部縦画・払い)をカバー(acc約2076px)。抽象は上下二領域への分割を明示し、字形の上下構造を保持。shape/materialパネル非空白。
+      再構成面には、二値のセルがたの縦・横・払いの位置にある。縦の幹と横が別の値で分かれている。
     evidence:
-      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "cb17aeb5c45a65b32e4c07154b9e343f05d40e532a7bb5ee4d080281948a40d9"}
+      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「た」は上部の横画群と下部の縦・払という二領域構造を持ち、二値セル集合への対応は字形の実際の分割に沿う。
+      実測したたの画の上にセルが載っている。
     evidence:
-      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "cb17aeb5c45a65b32e4c07154b9e343f05d40e532a7bb5ee4d080281948a40d9"}
+      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      抽象形状パネルは3×6の環と円盤からなる二値セル格子。素材パネルは16×9の格子で、掃引前線が左から右へ進みセルを順に反転させ、中間で全反転を保持し、右から左へ戻る。運動法則は「値が波として伝播する」ことそのもので、levelstackの包含箱の構築→測定投影→撤収、typeunitsの走査位置の1単位だけが膨張する逸脱とは別の手法である。
+      同じ字の typeunits は字形単位、waveguide は導波路、levelstack は入れ子。
     evidence:
-      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "cb17aeb5c45a65b32e4c07154b9e343f05d40e532a7bb5ee4d080281948a40d9"}
+      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

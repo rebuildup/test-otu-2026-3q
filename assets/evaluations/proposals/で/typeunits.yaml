@@ -1,15 +1,15 @@
 unit: "proposal-で-typeunits"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/で/typeunits.yaml, sha256: "9bedc909f0969b452f3b5549c5c772548326ce93020575c0e57db86fd3a1f93d"}
   previews:
-    - {path: assets/previews/proposals/で/typeunits.png, sha256: "9b0bbb388c3b6885dbb86490aea8b4d5478730b527980ee4d1385491656ba678"}
+    - {path: assets/previews/proposals/で/typeunits.png, sha256: "4dea9823342f5b611a2de2d9601b6610e8974da03c5c4c8cd0edde444402304b"}
   materials:
-    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
     - {proposal: proposal-で-rootbranch, sha256: "3b7f8f4699a039ce18b8874461b1141cc0897f8b4b9ddf881d176f88674510de"}
     - {proposal: proposal-で-sweepfront, sha256: "71bb97908d6ca5eed2f28fb8cd2d4f66a62be484cabf55c8e7a25ce7d1cb3e6a"}
@@ -18,23 +18,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      whole-glyph宣言。アクセントが「で」全体(丸みの一画+濁点)を広くカバー(acc約2049px)。抽象は画をステム・ボウル・肩に還元し濁点二画を独立単位とする説明で、かながそもそも組版単位である字形特徴と整合。shape/materialパネル非空白。
+      再構成面には、字形単位がでの上の横と曲線の位置にある。濁点の二画も独立した単位として右上にある。
     evidence:
-      - {path: "assets/previews/proposals/で/typeunits.png", sha256: "55cea8fc75aca84f15a50552974eaba0d73e52067cee799e387895eadd3cdf7b"}
+      - {path: "assets/previews/proposals/で/typeunits.png", sha256: "4dea9823342f5b611a2de2d9601b6610e8974da03c5c4c8cd0edde444402304b"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      かなを組版の字形単位に還元する対応は字形と素材の形が自然に結びつく。濁点を独立単位として並べる扱いも字形構造に忠実。
+      実測したでの画の上に単位が載っている。
     evidence:
-      - {path: "assets/previews/proposals/で/typeunits.png", sha256: "55cea8fc75aca84f15a50552974eaba0d73e52067cee799e387895eadd3cdf7b"}
+      - {path: "assets/previews/proposals/で/typeunits.png", sha256: "4dea9823342f5b611a2de2d9601b6610e8974da03c5c4c8cd0edde444402304b"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他2案は掃引前線(two-value-transition)と樹形成長(rooted-hierarchy)で、等間隔単位+走査膨張という手法は別系統。
+      同じ字の rootbranch・sweepfront と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/で/typeunits.png", sha256: "55cea8fc75aca84f15a50552974eaba0d73e52067cee799e387895eadd3cdf7b"}
+      - {path: "assets/previews/proposals/で/typeunits.png", sha256: "4dea9823342f5b611a2de2d9601b6610e8974da03c5c4c8cd0edde444402304b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

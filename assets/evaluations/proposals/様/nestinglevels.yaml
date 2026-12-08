@@ -1,15 +1,15 @@
 unit: "proposal-様-nestinglevels"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/様/nestinglevels.yaml, sha256: "07db84deb46486d47c67216f9bdf79e9e84e0e4e48307eae86980f1017172ffd"}
   previews:
-    - {path: assets/previews/proposals/様/nestinglevels.png, sha256: "6e0f8fea3b42b6c11f0dfbf72b24e1e19b193dfacf9e69c30720648dc07e8683"}
+    - {path: assets/previews/proposals/様/nestinglevels.png, sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
   materials:
-    - {id: taxonomy-levels, sha256: "c04d53337f806594389618c8e86e073838642af3e04a5a6320aea82d95b3aea5"}
+    - {id: taxonomy-levels, sha256: "49836f23f9f8b7f6cee9539bab1aece1ea515af9d5d210dd4c291daa924f83e1"}
   compared_with:
     - {proposal: proposal-様-shaftwhole, sha256: "a1ed6a38445ee05f8ca493cffe0e47a18b23870f699b47cf1c0f9bdc11ff5149"}
     - {proposal: proposal-様-swellunit, sha256: "a98a8767817003c741e8a4bb21d06495240e690e3b71b4b3e69c2ec692b4d25c"}
@@ -17,9 +17,27 @@ subject:
     - {proposal: proposal-様-twovalues, sha256: "97d8a4b5642f31df252cd20597aa7d2aedcdda8004e35bc0f65eb12fbbb9e374"}
     - {proposal: proposal-様-wavewhole, sha256: "08cb1213bc4877ca7546c7bda5c3bb9de2cbf7ede77b296144d50347b52765a5"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言（羊の三段の横画）に対し、三段の積層を深さ=分類レベル・高さ=頻度の入れ子箱に対応させる。段数と階層数の対応が明快で、coverage_complete=false の宣言どおり全体主張はしていない。", evidence: [{path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "横に積み重なる三本の横画を包含の階層に写すのは、積層構造を持つ字形部分に対して自然な対応。", evidence: [{path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}]}
-  distinctness: {verdict: 成立, method: still, observation: "swellunit（ベースライン単位の膨張）・twovalues（二値セル反転）や whole 系3案とは対象部位も素材も異なる。", evidence: [{path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、羊の三段の横画の位置に横長の入れ子が並ぶ。三段の層として読めるが、羊の一部として他の画とのまとまりは残らない。
+    evidence:
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      強調部位は羊の三段の横画。実測した三本の横画の位置に箱が重なっている。
+    evidence:
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の taxwhole も同じ全体だが、抽象化の対象が局所か全体かで別。
+    evidence:
+      - {path: "assets/previews/proposals/様/nestinglevels.png", sha256: "e7f80b22d785dcd6126ba8d4b3edfa812eb931f012476aecbc5294e8b0a2e565"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

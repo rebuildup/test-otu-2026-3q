@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/heap-fragment/index.html, sha256: "a58bc356b5959e84135d70b92da572a7dd0c8df4cc7e371d88e640c6534750d8"}
     - {path: production/web/heap-fragment/main.js, sha256: "388c813d708483daafc1fd50d172cec9c6ab429d5add3c03f19e7a37bc6ef4d1"}
-    - {path: production/web/heap-fragment/render.ts, sha256: "dd99dc3133cf3ede46638b73d449cf86bb2d88aae9d14eaa26e85377f4c272b9"}
+    - {path: production/web/heap-fragment/render.ts, sha256: "4245938ea78a3f09c29665dd22e5636f05f8497d6169acaeef6ca337b879fbce"}
   spec:
-    - {path: production/web/heap-fragment/record.yaml, sha256: "55879d6a9a927c7e967217434fe963718f64c375e2e746483438052cc6370591"}
+    - {path: production/web/heap-fragment/record.yaml, sha256: "4180919a78a2ca704e31b75530925741a0e25bcfdb3b35c3a1e1062a7528eb71"}
   previews:
     - {path: assets/previews/materials/heap-fragment/still.png, sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}
     - {path: assets/previews/materials/heap-fragment/motion.mp4, sha256: "7dd46a00d2acfe36974e7f532b93bb4264576398bf3de25b549078203a4565a8"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/heap-fragment/handoff.log, sha256: "a2badb3fdf3f0761265f5b1fc38c5956d1256eee830d5347b31294d158983d0e"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

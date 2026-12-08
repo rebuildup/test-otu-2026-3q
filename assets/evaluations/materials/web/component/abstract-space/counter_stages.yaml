@@ -8,7 +8,7 @@ subject:
     - {path: production/web/counter-stages/index.html, sha256: "3400066c274aa9ed10a4afa6e5030d6450917021adee91730b866816353fe195"}
     - {path: production/web/counter-stages/render.ts, sha256: "89f6b54b33144623955a8c0c4ef0596824947bbf05db03c80c3a68484fb3894e"}
   spec:
-    - {path: production/web/counter-stages/record.yaml, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {path: production/web/counter-stages/record.yaml, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   previews:
     - {path: assets/previews/materials/counter-stages/still.png, sha256: "3455ce90f0c935aa3fd47db79e84e02cbb4a26149970bbfeeb9223b25701ec0d"}
     - {path: assets/previews/materials/counter-stages/motion.mp4, sha256: "b5d388c9b5ea2341e9caab86af10ced824665954c196fd0f81ebba1111fba1c9"}
@@ -26,4 +26,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/counter-stages/handoff.log, sha256: "da205d7a43b03364ab06b633992dc60dad82ffff3c637cf7d8b5ca3ee8403f1a"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}
