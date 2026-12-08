@@ -55,7 +55,7 @@ preview:
   video: assets/previews/materials/waveguide-bundle/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/waveguide-bundle
+    path: assets/previews/materials/waveguide-bundle
     obtain:
       kind: regenerate
       location: "bun run production/web/waveguide-bundle/render.ts"

@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/waveguide-bundle/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/waveguide-bundle/:
+// Produces, under assets/previews/materials/waveguide-bundle/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -30,7 +30,7 @@ const page = join(repoRoot, "production/web/waveguide-bundle/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/waveguide-bundle"),
+    : join(repoRoot, "assets/previews/materials/waveguide-bundle"),
 );
 const work = join(repoRoot, "tmp/capture-waveguide-bundle");
 

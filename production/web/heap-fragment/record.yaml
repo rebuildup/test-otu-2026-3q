@@ -60,7 +60,7 @@ preview:
   video: assets/previews/materials/heap-fragment/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/heap-fragment
+    path: assets/previews/materials/heap-fragment
     obtain:
       kind: regenerate
       location: "bun run production/web/heap-fragment/render.ts"

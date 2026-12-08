@@ -53,7 +53,7 @@ preview:
   video: assets/previews/materials/layer-plane-stack/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/layer-plane-stack
+    path: assets/previews/materials/layer-plane-stack
     obtain:
       kind: regenerate
       location: "bun run production/web/layer-plane-stack/render.ts"
