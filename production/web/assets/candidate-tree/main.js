@@ -6,8 +6,7 @@
 // genome.
 //
 // The instrument that judges them is a rotating sweep ray that makes one
-// full turn per "turn" and passes over every candidate exactly once per
-// turn.
+// full turn per turn and passes over every candidate exactly once per turn.
 //
 //   TURN 1  the ray sweeps the whole population. Each candidate is judged
 //           the instant the ray reaches its angle: a survivor brightens to
@@ -31,6 +30,11 @@
 // Motion law: everything is a pure function of elapsed time t (ms) within a
 // 1760 ms period, t = (performance.now() - t0) % PERIOD. CSS carries no
 // animation at all.
+//
+// The loop is seamless because the scene is painted twice — once as the
+// un-judged population and once as the judged population — and the two are
+// crossfaded over the last moments of the period. The un-judged painting is
+// exactly what t = 0 shows, so the period boundary is invisible.
 
 (function () {
   const W = 1280;
@@ -42,12 +46,13 @@
   const TURN = 880; // one sweep ray revolution
   const TAU = Math.PI * 2;
   const THRESH = 0.42; // candidates below this score are rejected
+  const GAUGE_R = 356;
 
   const cv = document.getElementById("stage");
   const ctx = cv.getContext("2d");
 
-  // An offscreen canvas carries the dynamic half of the scene, so the last
-  // moments of the period can dissolve it back into the opening state.
+  // The judged half of the scene is painted on an offscreen canvas so it
+  // can be crossfaded against the un-judged half.
   const off = document.createElement("canvas");
   off.width = W;
   off.height = H;
@@ -91,6 +96,7 @@
       jitter: [],
       score: rand(),
       te: 0,
+      te2: 0,
       kids: [],
       shadow: false,
     };
@@ -140,6 +146,7 @@
   }
   candidates.forEach(function (id) {
     nodes[id].te = judgeTime(nodes[id].angle, 0);
+    nodes[id].te2 = judgeTime(nodes[id].angle, 1);
   });
 
   // The winner is chosen among the candidates the first turn reaches late,
@@ -192,7 +199,7 @@
     const a = winner.angle + (i - 2) * 0.235 + (rand() * 0.1 - 0.05);
     const s = {
       angle: a,
-      radius: 366,
+      radius: 388,
       sides: i === 2 ? winner.sides + 1 : i === 3 ? winner.sides - 1 : winner.sides,
       aspect: winner.aspect * (0.93 + rand() * 0.18),
       spin: rand() * TAU,
@@ -210,20 +217,18 @@
   });
 
   // Each anchor owns a wedge of the field. The wedge is the branch's
-  // territory: it fills with light in proportion to how many of its
-  // candidates were judged and survived, so the wedge that produced the
-  // winner floods warm while a failed wedge stays cold. Membership is by
-  // nearest anchor (never by boundary arithmetic, which would drop or
-  // double-count the candidates between two wedges).
+  // territory: a bar on the outer ring fills in proportion to how many of
+  // its candidates survived. Membership is by nearest anchor, never by
+  // boundary arithmetic, which would drop or double-count candidates.
   const sectors = ANCHORS.map(function (a, i) {
-    return { anchor: g1[i], members: [], span: 0 };
+    return { anchor: g1[i], members: [], a0: 0, a1: 0 };
   });
   candidates.forEach(function (id) {
     const ang = nodes[id].angle;
     let best = 0;
     let bestD = 1e9;
     ANCHORS.forEach(function (a, i) {
-      const d = Math.abs(rel(ang - (a * Math.PI) / 180));
+      const d = rel(ang - (a * Math.PI) / 180);
       const dd = Math.min(d, TAU - d);
       if (dd < bestD) {
         bestD = dd;
@@ -233,13 +238,17 @@
     sectors[best].members.push(id);
   });
   // The drawn wedge spans the anchor's own descendants, so the four wedges
-  // leave visible gaps between them instead of tiling the disc.
+  // leave visible gaps between them instead of tiling the disc. The angular
+  // difference must be SIGNED, or a member just clockwise of the anchor
+  // would land nearly a full turn away and the wedges would overlap.
   sectors.forEach(function (s) {
     const base = nodes[s.anchor].angle;
     let lo = 0;
     let hi = 0;
     s.members.forEach(function (id, k) {
-      const d = rel(nodes[id].angle - base) - Math.PI;
+      let d = nodes[id].angle - base;
+      while (d > Math.PI) d -= TAU;
+      while (d < -Math.PI) d += TAU;
       if (k === 0) {
         lo = hi = d;
       } else {
@@ -247,9 +256,8 @@
         hi = Math.max(hi, d);
       }
     });
-    const pad = 0.1;
-    s.a0 = base + lo - pad;
-    s.a1 = base + hi + pad;
+    s.a0 = base + lo - 0.09;
+    s.a1 = base + hi + 0.09;
   });
 
   // -------------------------------------------------------------- drawing
@@ -280,132 +288,143 @@
     return SWEEP0 + (tt / TURN) * TAU;
   }
 
-  // ---------------------------------------------------------------- base
-  // Everything that does not change with the judgement: ground, rings,
-  // spokes, the sweep ray itself, the root, the anchors, and the branches
-  // at their undjudged shape.
-  function drawBase(t) {
-    const bg = ctx.createRadialGradient(CX, CY - 20, 30, CX, CY, 620);
+  // ------------------------------------------------------------ the paint
+  // One function paints the whole scene. `judged` selects the un-judged
+  // population (what the loop returns to) or the judged population.
+  function paint(c, t, judged) {
+    // --- ground: a soft pool of light so the dark is not flat
+    const bg = c.createRadialGradient(CX, CY - 20, 30, CX, CY, 620);
     bg.addColorStop(0, "rgba(28,42,74,0.98)");
     bg.addColorStop(0.42, "rgba(13,20,38,0.98)");
     bg.addColorStop(1, "rgba(4,6,12,1)");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
 
-    // generation rings
-    ctx.lineWidth = 1;
+    // --- generation rings
+    c.lineWidth = 1;
     [128, 226, 322].forEach(function (r, i) {
-      ctx.strokeStyle = "rgba(120,152,205," + (0.055 + i * 0.018) + ")";
-      ctx.beginPath();
-      ctx.ellipse(CX, CY, r, r * EY, 0, 0, TAU);
-      ctx.stroke();
+      c.strokeStyle = "rgba(120,152,205," + (0.055 + i * 0.018) + ")";
+      c.beginPath();
+      c.ellipse(CX, CY, r, r * EY, 0, 0, TAU);
+      c.stroke();
     });
 
-    // sector spokes: the boundaries of each branch's wedge
-    ctx.strokeStyle = "rgba(110,142,196,0.09)";
+    // --- sector spokes: the boundaries of each branch's wedge
+    c.strokeStyle = "rgba(110,142,196,0.09)";
     sectors.forEach(function (s) {
       [s.a0, s.a1].forEach(function (a) {
         const aa = a + rot;
-        ctx.beginPath();
-        ctx.moveTo(CX, CY);
-        ctx.lineTo(CX + Math.cos(aa) * 352, CY + Math.sin(aa) * 352 * EY);
-        ctx.stroke();
+        c.beginPath();
+        c.moveTo(CX, CY);
+        c.lineTo(CX + Math.cos(aa) * GAUGE_R, CY + Math.sin(aa) * GAUGE_R * EY);
+        c.stroke();
       });
     });
 
-    // the sweep ray
+    // --- the sweep ray: a bright leading edge with a fading wake behind it
     const sweepA = rayAngle(t);
-    ctx.save();
-    ctx.translate(CX, CY);
-    ctx.scale(1, EY);
-    const wg = ctx.createRadialGradient(0, 0, 30, 0, 0, 392);
-    wg.addColorStop(0, "rgba(150,200,255,0.26)");
+    c.save();
+    c.translate(CX, CY);
+    c.scale(1, EY);
+    const wg = c.createRadialGradient(0, 0, 24, 0, 0, 392);
+    wg.addColorStop(0, "rgba(150,200,255,0.34)");
+    wg.addColorStop(0.55, "rgba(150,200,255,0.12)");
     wg.addColorStop(1, "rgba(150,200,255,0)");
-    ctx.fillStyle = wg;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, 392, sweepA - 0.5, sweepA);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = "rgba(200,230,255,0.62)";
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(sweepA) * 392, Math.sin(sweepA) * 392);
-    ctx.stroke();
-    ctx.restore();
+    c.fillStyle = wg;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.arc(0, 0, 392, sweepA - 0.62, sweepA);
+    c.closePath();
+    c.fill();
+    // the wake's trailing edge
+    c.strokeStyle = "rgba(150,200,255,0.16)";
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(Math.cos(sweepA - 0.62) * 392, Math.sin(sweepA - 0.62) * 392);
+    c.stroke();
+    // the leading edge
+    c.strokeStyle = "rgba(206,234,255,0.7)";
+    c.lineWidth = 1.8;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(Math.cos(sweepA) * 392, Math.sin(sweepA) * 392);
+    c.stroke();
+    c.restore();
 
-    // root
+    // --- root
     const rootPulse = 0.5 + 0.5 * Math.sin((t / PERIOD) * TAU);
-    ctx.save();
-    ctx.shadowColor = "rgba(160,205,255,0.9)";
-    ctx.shadowBlur = 20 + 12 * rootPulse;
-    ctx.fillStyle = "rgba(210,232,255,0.97)";
-    ctx.beginPath();
-    ctx.arc(CX, CY, 7.5 + 1.6 * rootPulse, 0, TAU);
-    ctx.fill();
-    ctx.restore();
+    c.save();
+    c.shadowColor = "rgba(160,205,255,0.9)";
+    c.shadowBlur = 20 + 12 * rootPulse;
+    c.fillStyle = "rgba(210,232,255,0.97)";
+    c.beginPath();
+    c.arc(CX, CY, 7.5 + 1.6 * rootPulse, 0, TAU);
+    c.fill();
+    c.restore();
 
-    // anchors
+    // --- anchors
     g1.forEach(function (id) {
       const n = nodes[id];
       const x = px(n);
       const y = py(n);
-      ctx.fillStyle = "rgba(132,166,220,0.75)";
-      ctx.beginPath();
-      ctx.moveTo(x, y - 4.5);
-      ctx.lineTo(x + 4.5, y);
-      ctx.lineTo(x, y + 4.5);
-      ctx.lineTo(x - 4.5, y);
-      ctx.closePath();
-      ctx.fill();
-    });
-  }
-
-  // -------------------------------------------------------------- dynamic
-  function drawActive(t) {
-    const c = octx;
-    c.clearRect(0, 0, W, H);
-
-    // --- sector result gauges: a bar on the outer ring for each wedge,
-    // filled in proportion to how many of its candidates survived. The
-    // wedge that produced the winner is drawn in warm gold.
-    sectors.forEach(function (s) {
-      const lo = s.a0 + rot;
-      const hi = s.a1 + rot;
-      let judged = 0;
-      let alive = 0;
-      s.members.forEach(function (id) {
-        const n = nodes[id];
-        if (t < n.te) return;
-        judged++;
-        if (n.score >= THRESH) alive++;
-      });
-      if (judged === 0) return;
-      const ratio = alive / s.members.length;
-      const warm = s.members.indexOf(winnerId) >= 0;
-      const amt = Math.min(1, judged / Math.max(1, s.members.length * 0.7));
-
+      const lit =
+        judged && lineage.has(id)
+          ? smoothstep(880, 1040, t) * (1 - smoothstep(1560, 1680, t))
+          : 0;
       c.save();
-      c.translate(CX, CY);
-      c.scale(1, EY);
-      // the unfilled part of the bar
-      c.strokeStyle = "rgba(104,128,176," + (0.3 * amt) + ")";
-      c.lineWidth = 7;
-      c.lineCap = "butt";
+      if (lit > 0.02) {
+        c.shadowColor = "rgba(255,206,132,0.85)";
+        c.shadowBlur = 16 * lit;
+      }
+      c.fillStyle = lit > 0.02 ? "rgba(255,214,140,0.95)" : "rgba(138,172,226,0.8)";
       c.beginPath();
-      c.arc(0, 0, 352, lo, hi);
-      c.stroke();
-      // the filled part: the survivors
-      c.strokeStyle = warm
-        ? "rgba(255,200,116," + (0.9 * amt) + ")"
-        : "rgba(96,146,222," + (0.72 * amt) + ")";
-      c.lineWidth = 7;
-      c.beginPath();
-      c.arc(0, 0, 352, lo, lo + (hi - lo) * ratio);
-      c.stroke();
+      c.moveTo(x, y - 4.8);
+      c.lineTo(x + 4.8, y);
+      c.lineTo(x, y + 4.8);
+      c.lineTo(x - 4.8, y);
+      c.closePath();
+      c.fill();
       c.restore();
     });
+
+    // --- sector result bars on the outer ring
+    if (judged) {
+      sectors.forEach(function (s) {
+        const lo = s.a0 + rot;
+        const hi = s.a1 + rot;
+        let judgedCount = 0;
+        let alive = 0;
+        s.members.forEach(function (id) {
+          const n = nodes[id];
+          if (t < n.te) return;
+          judgedCount++;
+          if (n.score >= THRESH) alive++;
+        });
+        if (judgedCount === 0) return;
+        const ratio = alive / s.members.length;
+        const warm = s.members.indexOf(winnerId) >= 0;
+        const amt = Math.min(1, judgedCount / Math.max(1, s.members.length * 0.7));
+
+        c.save();
+        c.translate(CX, CY);
+        c.scale(1, EY);
+        c.strokeStyle = "rgba(104,128,176," + (0.22 * amt) + ")";
+        c.lineWidth = 5;
+        c.lineCap = "butt";
+        c.beginPath();
+        c.arc(0, 0, GAUGE_R, lo, hi);
+        c.stroke();
+        c.strokeStyle = warm
+          ? "rgba(255,200,116," + (0.92 * amt) + ")"
+          : "rgba(96,146,222," + (0.6 * amt) + ")";
+        c.lineWidth = 5;
+        c.beginPath();
+        c.arc(0, 0, GAUGE_R, lo, lo + (hi - lo) * ratio);
+        c.stroke();
+        c.restore();
+      });
+    }
 
     // --- edges
     nodes.forEach(function (n) {
@@ -415,12 +434,12 @@
       const ay = py(p);
       let bx = px(n);
       let by = py(n);
-      let alpha = 0.24;
+      let alpha = 0.26;
       let width = 1.9 - p.depth * 0.35;
       let col = [104, 128, 176];
       let lit = 0;
 
-      if (n.gen >= 2) {
+      if (judged && n.gen >= 2) {
         const ev = t >= n.te;
         const pass = n.score >= THRESH;
         if (!ev) {
@@ -446,14 +465,14 @@
           width = 2.2 - p.depth * 0.4 + 1.2 * amt;
           col = [180, 204, 248];
         }
-      } else {
-        alpha = 0.36;
-        width = 2.5 - p.depth * 0.45;
-        col = [126, 156, 212];
+      } else if (n.gen < 2) {
+        alpha = 0.38;
+        width = 2.6 - p.depth * 0.45;
+        col = [130, 160, 216];
       }
 
       // the winning lineage glows from the root outward
-      if (lineage.has(n.id) && n.gen >= 1) {
+      if (judged && lineage.has(n.id) && n.gen >= 1) {
         const g = smoothstep(880, 1040, t) * (1 - smoothstep(1560, 1680, t));
         lit = g;
         if (g > 0) {
@@ -489,7 +508,7 @@
       const x = px(n);
       const y = py(n);
       const spin = n.spin + t * 0.0005 * n.spinDir;
-      const evaluated = t >= n.te;
+      const evaluated = judged && t >= n.te;
       const pass = n.score >= THRESH;
 
       let rad = 6.4 + n.sides * 1.5;
@@ -499,10 +518,10 @@
       const squash = n.aspect;
 
       if (!evaluated) {
-        alpha = 0.34 + 0.16 * Math.sin(t * 0.003 + n.id * 1.7);
-        rad = rad * 0.88;
-        stroke = [122, 148, 198];
-        fill = "rgba(110,140,200,0.08)";
+        alpha = 0.5 + 0.14 * Math.sin(t * 0.003 + n.id * 1.7);
+        rad = rad * 0.94;
+        stroke = [140, 168, 220];
+        fill = "rgba(118,150,212,0.12)";
       } else if (!pass) {
         const cc = smoothstep(n.te + 120, n.te + 340, t);
         rad = rad * (1 - 0.58 * cc);
@@ -533,27 +552,34 @@
         alpha = 0.42;
       }
 
-      // the winner is crowned: a second outline plus an expanding halo
-      if (n.id === winnerId) {
-        const crown = smoothstep(880, 980, t) * (1 - smoothstep(1540, 1660, t));
+      // the winner is crowned: a bright second outline, a steady halo and
+      // an expanding one
+      if (judged && n.id === winnerId) {
+        const crown = smoothstep(880, 980, t) * (1 - smoothstep(1560, 1680, t));
         if (crown > 0.01) {
-          const wr = rad * (1 + 0.2 * crown);
+          const wr = rad * (1 + 0.24 * crown);
+          const pulse = 0.5 + 0.5 * Math.sin(t * 0.006);
           c.save();
           c.shadowColor = "rgba(255,214,140,0.95)";
-          c.shadowBlur = 32 * crown;
-          c.strokeStyle = "rgba(255,232,178," + (0.95 * crown) + ")";
-          c.lineWidth = 2.6;
-          polyPath(c, x, y, wr + 6, n.sides, spin, n.jitter, squash);
+          c.shadowBlur = 36 * crown;
+          c.strokeStyle = "rgba(255,244,214," + (0.98 * crown) + ")";
+          c.lineWidth = 3;
+          polyPath(c, x, y, wr + 7, n.sides, spin, n.jitter, squash);
           c.stroke();
           c.restore();
-          const rr = wr + 8 + 32 * crown;
-          c.strokeStyle = "rgba(255,214,140," + (0.55 * crown * (1 - crown * 0.35)) + ")";
+          c.strokeStyle = "rgba(255,214,140," + (0.7 * crown) + ")";
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.arc(x, y, wr + 13 + 2.5 * pulse, 0, TAU);
+          c.stroke();
+          const rr = wr + 10 + 34 * crown;
+          c.strokeStyle = "rgba(255,214,140," + (0.5 * crown * (1 - crown * 0.3)) + ")";
           c.lineWidth = 1.5;
           c.beginPath();
           c.arc(x, y, rr, 0, TAU);
           c.stroke();
-          stroke = [255, 240, 208];
-          fill = "rgba(255,214,140," + (0.24 + 0.34 * crown) + ")";
+          stroke = [255, 246, 226];
+          fill = "rgba(255,222,158," + (0.34 + 0.4 * crown) + ")";
           alpha = 1;
           rad = wr;
         }
@@ -572,12 +598,14 @@
       c.stroke();
       c.restore();
 
-      // score gauge: an arc outside a judged survivor
+      // score gauge: an arc outside a judged survivor. In the second turn
+      // the ray re-confirms it, and the arc flashes as it is passed.
       if (evaluated && pass && !n.shadow) {
         const g = smoothstep(n.te + 50, n.te + 250, t);
+        const flash = t >= n.te2 ? Math.max(0, 1 - (t - n.te2) / 260) : 0;
         if (g > 0.01) {
-          c.strokeStyle = "rgba(255,205,120," + (0.62 * g) + ")";
-          c.lineWidth = 1.4;
+          c.strokeStyle = "rgba(255,205,120," + (0.62 * g + 0.38 * flash) + ")";
+          c.lineWidth = 1.4 + 1.6 * flash;
           c.beginPath();
           c.arc(x, y, rad + 6, -Math.PI / 2, -Math.PI / 2 + TAU * n.score * g);
           c.stroke();
@@ -586,62 +614,70 @@
     });
 
     // --- the new generation sprouting from the winner
-    const grow = smoothstep(1060, 1340, t);
-    const retract = 1 - smoothstep(1600, 1710, t);
-    const sproutAmt = grow * retract;
-    if (sproutAmt > 0.01) {
-      const wx = px(winner);
-      const wy = py(winner);
-      sprouts.forEach(function (s, i) {
-        const sx = CX + Math.cos(s.angle + rot) * s.radius;
-        const sy = CY + Math.sin(s.angle + rot) * s.radius * EY;
-        const e = sproutAmt * smoothstep(1040 + i * 60, 1040 + i * 60 + 380, t);
-        const ex = wx + (sx - wx) * e;
-        const ey = wy + (sy - wy) * e;
+    if (judged) {
+      const grow = smoothstep(1060, 1340, t);
+      const retract = 1 - smoothstep(1600, 1730, t);
+      const sproutAmt = grow * retract;
+      if (sproutAmt > 0.01) {
+        const wx = px(winner);
+        const wy = py(winner);
+        sprouts.forEach(function (s, i) {
+          const sx = CX + Math.cos(s.angle + rot) * s.radius;
+          const sy = CY + Math.sin(s.angle + rot) * s.radius * EY;
+          const e = sproutAmt * smoothstep(1040 + i * 60, 1040 + i * 60 + 380, t);
+          const ex = wx + (sx - wx) * e;
+          const ey = wy + (sy - wy) * e;
 
-        c.strokeStyle = "rgba(255,206,132," + (0.52 * e) + ")";
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(wx, wy);
-        c.quadraticCurveTo(
-          (wx + ex) / 2 - (ey - wy) * 0.1,
-          (wy + ey) / 2 + (ex - wx) * 0.1,
-          ex,
-          ey,
-        );
-        c.stroke();
+          c.strokeStyle = "rgba(255,206,132," + (0.52 * e) + ")";
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(wx, wy);
+          c.quadraticCurveTo(
+            (wx + ex) / 2 - (ey - wy) * 0.1,
+            (wy + ey) / 2 + (ex - wx) * 0.1,
+            ex,
+            ey,
+          );
+          c.stroke();
 
-        const judged = t >= s.te;
-        const pass = s.score >= THRESH;
-        const cc = judged && !pass ? smoothstep(s.te + 120, s.te + 320, t) : 0;
-        const rad = (6.6 + s.sides * 1.45) * e * (1 - 0.55 * cc);
+          const isJudged = t >= s.te;
+          const pass = s.score >= THRESH;
+          const cc = isJudged && !pass ? smoothstep(s.te + 120, s.te + 320, t) : 0;
+          const rad = (9 + s.sides * 2.0) * e * (1 - 0.55 * cc);
 
-        c.save();
-        c.shadowColor = "rgba(255,206,132,0.95)";
-        c.shadowBlur = 22 * e;
-        polyPath(c, ex, ey, rad, s.sides, s.spin + t * 0.0011, s.jitter, s.aspect);
-        c.fillStyle = "rgba(255,206,132," + (0.24 * e) + ")";
-        c.fill();
-        c.strokeStyle = "rgba(255,236,196," + (0.95 * e) + ")";
-        c.lineWidth = 1.7;
-        c.stroke();
-        c.restore();
+          c.save();
+          c.shadowColor = "rgba(255,206,132,0.95)";
+          c.shadowBlur = 22 * e;
+          polyPath(c, ex, ey, rad, s.sides, s.spin + t * 0.0011, s.jitter, s.aspect);
+          c.fillStyle = "rgba(255,206,132," + (0.24 * e) + ")";
+          c.fill();
+          c.strokeStyle = "rgba(255,236,196," + (0.95 * e) + ")";
+          c.lineWidth = 1.7;
+          c.stroke();
+          c.restore();
 
-        // the best of the new generation is crowned in turn two
-        if (i === sproutBest) {
-          const crown = smoothstep(1660, 1720, t) * (1 - smoothstep(1740, 1760, t));
-          if (crown > 0.01) {
-            c.save();
-            c.shadowColor = "rgba(255,224,160,0.95)";
-            c.shadowBlur = 26 * crown;
-            c.strokeStyle = "rgba(255,244,214," + (0.95 * crown) + ")";
-            c.lineWidth = 2.4;
-            polyPath(c, ex, ey, rad + 6, s.sides, s.spin + t * 0.0011, s.jitter, s.aspect);
-            c.stroke();
-            c.restore();
+          // the best of the new generation is crowned at the end of turn two
+          if (i === sproutBest) {
+            const crown = smoothstep(1620, 1700, t);
+            if (crown > 0.01) {
+              c.save();
+              c.shadowColor = "rgba(255,224,160,0.95)";
+              c.shadowBlur = 28 * crown;
+              c.strokeStyle = "rgba(255,246,220," + (0.98 * crown) + ")";
+              c.lineWidth = 2.6;
+              polyPath(c, ex, ey, rad + 7, s.sides, s.spin + t * 0.0011, s.jitter, s.aspect);
+              c.stroke();
+              c.restore();
+              const rr = rad + 14 + 18 * crown;
+              c.strokeStyle = "rgba(255,224,160," + (0.6 * crown) + ")";
+              c.lineWidth = 1.4;
+              c.beginPath();
+              c.arc(ex, ey, rr, 0, TAU);
+              c.stroke();
+            }
           }
-        }
-      });
+        });
+      }
     }
   }
 
@@ -649,19 +685,15 @@
     rot = YAW * Math.sin((t / PERIOD) * TAU);
 
     ctx.clearRect(0, 0, W, H);
-    drawBase(t);
-    drawActive(t);
-
-    // dissolve the dynamic half away over the last moments of the period,
-    // so the loop returns to exactly the opening state
-    const fade = 1 - smoothstep(1690, 1755, t);
-    if (fade < 1) {
-      ctx.globalAlpha = fade;
-      ctx.drawImage(off, 0, 0);
-      ctx.globalAlpha = 1;
-    } else {
-      ctx.drawImage(off, 0, 0);
-    }
+    // the un-judged population: what the loop returns to
+    paint(ctx, t, false);
+    // the judged population, crossfaded in over the tail of the period
+    octx.clearRect(0, 0, W, H);
+    paint(octx, t, true);
+    const fade = 1 - smoothstep(1580, 1755, t);
+    ctx.globalAlpha = fade;
+    ctx.drawImage(off, 0, 0);
+    ctx.globalAlpha = 1;
   }
 
   const t0 = performance.now();
