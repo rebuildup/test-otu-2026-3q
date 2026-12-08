@@ -20,8 +20,10 @@ axes:
   "motif-embedding": {verdict: 該当なし, method: still, reason: "After Effects実行経路の実証が主題の素材であり、試験科目の概念モチーフを持たない（字形はフォーカス場の被写体として使われるのみ）"}
   independence: {verdict: 成立, method: still, observation: "字形の意味を抜きにしても、位相のずれたぼけと合焦が伝わる光の場として独立した映像表現が成立する。文字としての可読性に依存していない。", evidence: [{path: "assets/previews/aefield-soft-focus/still.png", sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-01
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/ae/assets/aefield-soft-focus/evidence/build.log, sha256: "fd831b508c06e55c01e8909eee694b515574dcc870fae629e18f8217a3dbed71"}
+    - {path: production/ae/assets/aefield-soft-focus/evidence/handoff.log, sha256: "f45b36e155906e2245a7312321256c9c251ac5eb67e51cf00c18adbc01a56984"}
