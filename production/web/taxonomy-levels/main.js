@@ -299,11 +299,106 @@
     }
   }
 
+  // ------------------------------------------------------------- reconstruct
+  // Rebuilds a character stroke as a run of the material's own level
+  // boxes: each element is a nested-frame box whose extent is its
+  // frequency share, built from the stroke's baseline with the same
+  // staggered wave, measured by the same late-cycle sweep, and drained by
+  // the same retract.
+  function hash01(a, b) {
+    const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  function reconstruct(ctx, boxes, phase) {
+    if (!boxes || !boxes.length) return;
+    const p = clamp(phase, 0, 1);
+    const drain = smooth(0.84, 1.0, p);
+    const sweepT = p > 0.52 && p < 0.9 ? (p - 0.52) / 0.38 : -1;
+
+    for (let bi = 0; bi < boxes.length; bi++) {
+      const b = boxes[bi];
+      if (!b || !isFinite(b.x) || !isFinite(b.y) || !(b.w > 0) || !(b.h > 0)) continue;
+      const n = Math.max(1, Math.min(48, Math.floor(b.count) || 1));
+      // vertical bars on a horizontal stroke, horizontal bars on a
+      // vertical one; ambiguous boxes pick by aspect
+      const alongX = b.along === "x" || (b.along !== "y" && b.w >= b.h);
+
+      for (let i = 0; i < n; i++) {
+        const freq = 0.3 + 0.7 * hash01(bi + 4, i + 9);
+        // the build wave: each box starts a beat after the previous one
+        const start = 0.02 + (n > 1 ? (i / (n - 1)) * 0.34 : 0);
+        const prog = outCubic((p - start) / 0.2);
+        if (prog <= 0.002) continue;
+        const a = prog * (1 - drain * 0.9);
+        const shareW = clamp(freq * 1.5, 0.15, 1);
+
+        // the element's box, grown from the stroke's baseline edge
+        let gx, gy, drawnW, drawnH;
+        if (alongX) {
+          const slot = b.w / n;
+          const ew = slot * 0.6;
+          const eh = b.h * (0.3 + 0.65 * freq);
+          gx = b.x + i * slot + (slot - ew) * 0.5;
+          drawnW = ew;
+          drawnH = eh * prog;                 // grows upward from the base
+          gy = b.y + b.h - drawnH;
+        } else {
+          const slot = b.h / n;
+          const eh = slot * 0.6;
+          const ew = b.w * (0.3 + 0.65 * freq);
+          gx = b.x;                            // grows rightward from the edge
+          drawnW = ew * prog;
+          drawnH = eh;
+          gy = b.y + i * slot + (slot - eh) * 0.5;
+        }
+
+        // faint level fill + luminous rule, exactly the material's pair
+        ctx.globalAlpha = 0.10 * a;
+        ctx.fillStyle = CYAN;
+        ctx.fillRect(gx, gy, drawnW, drawnH);
+        ctx.globalAlpha = 0.9 * a;
+        ctx.strokeStyle = CYAN;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(gx + 0.5, gy + 0.5, drawnW - 1, drawnH - 1);
+
+        // redundant header mark: its extent is this element's share
+        const headLen = (alongX ? drawnW : drawnH) * shareW;
+        ctx.globalAlpha = 0.85 * a;
+        ctx.fillStyle = CYAN;
+        if (alongX) {
+          const hh = clamp(drawnH * 0.14, 2, 6);
+          ctx.fillRect(gx + 2, gy + 2, Math.max(1, headLen - 4), hh);
+        } else {
+          const hw = clamp(drawnW * 0.14, 2, 6);
+          ctx.fillRect(gx + 2, gy + 2, hw, Math.max(1, headLen - 4));
+        }
+        ctx.globalAlpha = 1;
+
+        // the measurement sweep accent-washes one element at a time
+        if (sweepT >= 0) {
+          const idx = Math.min(n - 1, Math.floor(sweepT * n));
+          if (idx === i) {
+            ctx.globalAlpha = 0.9 * (1 - drain);
+            ctx.strokeStyle = ACCENT;
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(gx - 3.5, gy - 3.5, drawnW + 7, drawnH + 7);
+            ctx.globalAlpha = 0.13 * (1 - drain);
+            ctx.fillStyle = ACCENT;
+            ctx.fillRect(gx - 3, gy - 3, drawnW + 6, drawnH + 6);
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+    }
+  }
+
   window.MATERIAL = {
     id: "taxonomy-levels",
     width: W,
     height: H,
     palette: { ground: GROUND, rule: RULE, accent: ACCENT, cyan: CYAN },
     draw,
+    reconstruct,
   };
 })();
