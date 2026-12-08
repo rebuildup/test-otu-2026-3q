@@ -366,6 +366,111 @@
     ctx.restore();
   }
 
+  // ---- reconstruct ----------------------------------------------------
+  // window.MATERIAL.reconstruct(ctx, boxes, phase): page tiles placed on
+  // glyph stroke boxes. Each element is one page of the slab — raised
+  // while allocated, sunk into a hatched pit once released — on the same
+  // allocate/release/coalesce/reset cycle, with per-tile timing hashed
+  // from its index so holes scatter deterministically.
+  function hash01(i, salt) {
+    const s = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  function drawReconTile(c2, x, y, w, h, freedom) {
+    const ins = Math.min(2, Math.min(w, h) * 0.12);
+    const iw = Math.max(0.5, w - ins * 2), ih = Math.max(0.5, h - ins * 2);
+    const lift = (1 - freedom) * 4;
+    if (freedom > 0.99) {
+      // the pit: recessed free pages
+      const g = c2.createLinearGradient(0, y, 0, y + h);
+      g.addColorStop(0, "#05080a");
+      g.addColorStop(0.6, "#0a1014");
+      g.addColorStop(1, "#101a20");
+      c2.fillStyle = g;
+      c2.fillRect(x + ins, y + ins, iw, ih);
+      // the far wall catches a little light on the lower edge
+      c2.fillStyle = "rgba(90,150,168,0.1)";
+      c2.fillRect(x + ins, y + h - ins - 1.5, iw, 1.5);
+      // the near lip is in shadow
+      c2.fillStyle = "rgba(0,0,0,0.55)";
+      c2.fillRect(x + ins, y + ins, iw, 2.5);
+      // hatching marks the free space
+      c2.save();
+      c2.strokeStyle = "rgba(120,190,205,0.14)";
+      c2.lineWidth = 1;
+      const hn = Math.max(2, Math.floor(w / 10));
+      for (let k = 0; k < hn; k++) {
+        const hx = x + ins + 4 + (k * (iw - 8)) / Math.max(1, hn - 1);
+        c2.beginPath();
+        c2.moveTo(hx, y + h - ins - 5);
+        c2.lineTo(hx + 7, y + ins + 5);
+        c2.stroke();
+      }
+      c2.restore();
+      return;
+    }
+    // the raised tile, with a bevelled top face
+    const ty = y - lift;
+    const g2 = c2.createLinearGradient(0, ty, 0, ty + h);
+    g2.addColorStop(0, "#7d8a92");
+    g2.addColorStop(0.28, "#5f6b73");
+    g2.addColorStop(1, "#454f56");
+    c2.fillStyle = g2;
+    c2.fillRect(x + ins, ty + ins, iw, ih);
+    c2.fillStyle = "rgba(228,236,240,0.42)";
+    c2.fillRect(x + ins, ty + ins, iw, 2);
+    c2.fillStyle = "rgba(0,0,0,0.35)";
+    c2.fillRect(x + ins, ty + h - ins - 2, iw, 2);
+    // while sinking the tile goes cold and dark
+    if (freedom > 0.02) {
+      c2.fillStyle = "rgba(8,14,18," + freedom * 0.7 + ")";
+      c2.fillRect(x + ins, ty + ins, iw, ih);
+    }
+  }
+
+  function reconstruct(ctx2, boxes, phase) {
+    try {
+      if (!boxes || !boxes.length) return;
+      const p = (((phase || 0) % 1) + 1) % 1;
+      for (let b = 0; b < boxes.length; b++) {
+        const box = boxes[b];
+        if (!box) continue;
+        const n = Math.floor(box.count || 0);
+        const bw = box.w || 0;
+        const bh = box.h || 0;
+        if (n <= 0 || bw <= 0 || bh <= 0) continue;
+        const alongY = box.along === "y";
+        const span = alongY ? bh : bw;
+        const thick = alongY ? bw : bh;
+        const step = span / n;
+        const tileLen = Math.max(2, step * 0.8);
+        const tileTh = thick * 0.72;
+        for (let i = 0; i < n; i++) {
+          const f = n === 1 ? 0.5 : i / (n - 1);
+          const tw = alongY ? tileTh : tileLen;
+          const th = alongY ? tileLen : tileTh;
+          const cx = alongY ? box.x + bw * 0.5 : box.x + f * bw;
+          const cy = alongY ? box.y + f * bh : box.y + bh * 0.5;
+          // per-tile timing, hashed so the holes scatter like the heap's
+          const allocAt = 0.03 + hash01(i, 1) * 0.13;
+          const freeAt = 0.24 + hash01(i, 2) * 0.36;
+          const a = smoothstep(allocAt, allocAt + 0.045, p);
+          const fr = smoothstep(freeAt, freeAt + 0.05, p);
+          const reset = smoothstep(0.9 + f * 0.07, 0.94 + f * 0.07, p);
+          const freedom = clamp01(Math.max(fr * (1 - reset), 0) * a);
+          drawReconTile(ctx2, cx - tw / 2, cy - th / 2, tw, th, freedom);
+        }
+      }
+    } catch {
+      /* reconstruct must never throw */
+    }
+  }
+
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.id = "heap-fragment";
+  window.MATERIAL.reconstruct = reconstruct;
+
   const t0 = performance.now();
   function frame() {
     render((performance.now() - t0) % PERIOD);

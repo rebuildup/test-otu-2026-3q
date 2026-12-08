@@ -300,6 +300,98 @@
     ctx.restore();
   }
 
+  // ---- reconstruct ----------------------------------------------------
+  // window.MATERIAL.reconstruct(ctx, boxes, phase): mini mapped webs
+  // placed on glyph stroke boxes. Each element is a small polar web
+  // pushed through w = z^n — the degree follows the material's own
+  // schedule from the loop phase, spokes fold n-fold, circles bunch by
+  // r^n, and a probe winds n times as fast around the rim.
+  function reconstruct(ctx2, boxes, phase) {
+    try {
+      if (!boxes || !boxes.length) return;
+      const nDeg = degreeAt(phase);
+      const theta = phase * TAU;
+      const ink = function (a) {
+        return "rgba(38,44,72," + a + ")";
+      };
+      for (let b = 0; b < boxes.length; b++) {
+        const box = boxes[b];
+        if (!box) continue;
+        const n = Math.floor(box.count || 0);
+        const bw = box.w || 0;
+        const bh = box.h || 0;
+        if (n <= 0 || bw <= 0 || bh <= 0) continue;
+        const alongY = box.along === "y";
+        const step = (alongY ? bh : bw) / n;
+        const rad = Math.min(step * 0.44, Math.min(bw, bh) * 0.44, 26);
+        if (!(rad > 3)) continue;
+        for (let i = 0; i < n; i++) {
+          const f = n === 1 ? 0.5 : i / (n - 1);
+          const ex = alongY ? box.x + bw * 0.5 : box.x + f * bw;
+          const ey = alongY ? box.y + f * bh : box.y + bh * 0.5;
+
+          // concentric contours: r -> r^n
+          [0.55, 1.0].forEach(function (cf) {
+            const rr = rad * Math.pow(cf, nDeg);
+            ctx2.strokeStyle = ink(cf === 1.0 ? 0.6 : 0.32);
+            ctx2.lineWidth = cf === 1.0 ? 1.5 : 1;
+            ctx2.beginPath();
+            ctx2.arc(ex, ey, rr, 0, TAU);
+            ctx2.stroke();
+          });
+
+          // spokes: theta -> n*theta, profile r -> r^n
+          for (let k = 0; k < 6; k++) {
+            const ang = (k / 6) * TAU * nDeg;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            ctx2.strokeStyle = ink(0.38);
+            ctx2.lineWidth = 1;
+            ctx2.beginPath();
+            for (let s = 0; s <= 12; s++) {
+              const ff = s / 12;
+              const rr2 = rad * Math.pow(ff, nDeg);
+              const px = ex + ca * rr2, py = ey + sa * rr2;
+              if (s === 0) ctx2.moveTo(px, py);
+              else ctx2.lineTo(px, py);
+            }
+            ctx2.stroke();
+          }
+
+          // the probe: source angle theta, image angle n*theta, with a
+          // short winding trail like the material's
+          const pa = theta * nDeg + i * 1.7;
+          ctx2.strokeStyle = "rgba(198,58,38,0.45)";
+          ctx2.lineWidth = 1.6;
+          ctx2.lineCap = "round";
+          ctx2.beginPath();
+          for (let tr = 5; tr >= 0; tr--) {
+            const ta = (theta - tr * 0.06) * nDeg + i * 1.7;
+            const tx = ex + Math.cos(ta) * rad, ty = ey + Math.sin(ta) * rad;
+            if (tr === 5) ctx2.moveTo(tx, ty);
+            else ctx2.lineTo(tx, ty);
+          }
+          ctx2.stroke();
+          const ppx = ex + Math.cos(pa) * rad, ppy = ey + Math.sin(pa) * rad;
+          ctx2.fillStyle = "#c63a26";
+          ctx2.beginPath();
+          ctx2.arc(ppx, ppy, 2.6, 0, TAU);
+          ctx2.fill();
+          ctx2.strokeStyle = "rgba(255,255,255,0.85)";
+          ctx2.lineWidth = 1;
+          ctx2.beginPath();
+          ctx2.arc(ppx, ppy, 2.6, 0, TAU);
+          ctx2.stroke();
+        }
+      }
+    } catch {
+      /* reconstruct must never throw */
+    }
+  }
+
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.id = "complex-map";
+  window.MATERIAL.reconstruct = reconstruct;
+
   const t0 = performance.now();
   function frame() {
     render((performance.now() - t0) % PERIOD);

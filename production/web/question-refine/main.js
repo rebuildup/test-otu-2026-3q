@@ -315,6 +315,106 @@
     });
   }
 
+  // ---- reconstruct ----------------------------------------------------
+  // window.MATERIAL.reconstruct(ctx, boxes, phase): the material's own
+  // primitives placed on glyph stroke boxes. Each box receives `count`
+  // spiral marks — the same thinned spiral the levels carry — and each
+  // mark resolves from scribble to warm figure on a wave that travels
+  // along the stroke, on the drill's own cycle.
+  function reconstruct(ctx2, boxes, phase) {
+    try {
+      if (!boxes || !boxes.length) return;
+      const t = phase * PERIOD;
+      for (let b = 0; b < boxes.length; b++) {
+        const box = boxes[b];
+        if (!box) continue;
+        const n = Math.floor(box.count || 0);
+        const bw = box.w || 0;
+        const bh = box.h || 0;
+        if (n <= 0 || bw <= 0 || bh <= 0) continue;
+        const alongY = box.along === "y";
+        const step = (alongY ? bh : bw) / n;
+        const rad = Math.min(step * 0.44, Math.min(bw, bh) * 0.44, 30);
+        if (!(rad > 3)) continue;
+        for (let i = 0; i < n; i++) {
+          const f = n === 1 ? 0.5 : i / (n - 1);
+          const ex = alongY ? box.x + bw * 0.5 : box.x + f * bw;
+          const ey = alongY ? box.y + f * bh : box.y + bh * 0.5;
+          // the mark resolves on a wave travelling along the stroke
+          const u = (((phase - i * 0.085) % 1) + 1) % 1;
+          const lk = smoothstep(0.08, 0.55, u);
+          const mag = 6 * (1 - lk);
+          const base = spiral(0.95, rad * 0.12, rad * 0.85, 1.1, 6, 2.0 + i * 0.9, 64);
+          const stroke =
+            lk > 0.03
+              ? "rgba(" +
+                Math.round(lerp(126, 252, lk)) +
+                "," +
+                Math.round(lerp(140, 186, lk)) +
+                "," +
+                Math.round(lerp(154, 108, lk)) +
+                "," +
+                (0.4 + 0.6 * lk) +
+                ")"
+              : "rgba(126,140,154,0.6)";
+
+          // the scratchy ghost layer while unresolved
+          if (lk < 0.92) {
+            ctx2.save();
+            ctx2.globalAlpha = 0.3 * (1 - lk);
+            ctx2.strokeStyle = "#78838e";
+            ctx2.lineWidth = 1;
+            ctx2.beginPath();
+            for (let k = 0; k < base.length; k++) {
+              const w2 = wobble(i, k + 91, t * 1.6);
+              const px = ex + base[k].x + w2 * 8;
+              const py = ey + base[k].y + w2 * 6;
+              if (k === 0) ctx2.moveTo(px, py);
+              else ctx2.lineTo(px, py);
+            }
+            ctx2.stroke();
+            ctx2.restore();
+          }
+
+          // the figure itself
+          ctx2.save();
+          if (lk > 0.03) {
+            ctx2.shadowColor = "rgba(244,166,76,0.85)";
+            ctx2.shadowBlur = 12 * lk;
+          }
+          ctx2.strokeStyle = stroke;
+          ctx2.lineWidth = 1.5 + 1.4 * lk;
+          ctx2.lineJoin = "round";
+          ctx2.lineCap = "round";
+          ctx2.beginPath();
+          for (let k2 = 0; k2 < base.length; k2++) {
+            const ww = wobble(i, k2, t);
+            const qx = ex + base[k2].x + ww * mag;
+            const qy = ey + base[k2].y + Math.sin(t * 0.017 + k2 * 2.7 + i) * mag * 0.7;
+            if (k2 === 0) ctx2.moveTo(qx, qy);
+            else ctx2.lineTo(qx, qy);
+          }
+          ctx2.stroke();
+          ctx2.restore();
+
+          // a small terminal dot where the spiral ends
+          const last = base[base.length - 1];
+          ctx2.fillStyle =
+            lk > 0.03 ? "rgba(244,180,104," + 0.9 * lk + ")" : "rgba(88,70,52,0.7)";
+          ctx2.beginPath();
+          ctx2.arc(ex + last.x, ey + last.y, 1.8 + 1.2 * lk, 0, TAU);
+          ctx2.fill();
+        }
+      }
+    } catch {
+      /* reconstruct must never throw */
+    }
+  }
+
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.id = "question-refine";
+  window.MATERIAL.reconstruct = reconstruct;
+
   const t0 = performance.now();
   function frame() {
     render((performance.now() - t0) % PERIOD);
