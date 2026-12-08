@@ -23,6 +23,24 @@
 // Determinism: Chrome's --virtual-time-budget advances the page's clock
 // without waiting in real time, so the same --url/--step/--frames always
 // yields the same frames. That is what makes the preview reproducible.
+//
+// MOTION MUST BE AUTHORED IN JS, NOT IN CSS @keyframes.
+//
+// --virtual-time-budget controls the page clock. It does NOT drive CSS
+// keyframe animations: a CSS-animated element renders at nearly the same
+// position in every captured frame, so the video does not advance.
+// Measured on this machine, 8 frames at --step 41:
+//   JS-driven (transform derived from performance.now()):
+//     x-centroid 64 86 110 126 149 170 187 211  -> +21px/frame, as expected
+//   CSS @keyframes:
+//     x-centroid 80 75 80 85 85 80 90 85        -> wobbles, does not advance
+//
+// So derive every moving value from an explicit elapsed time, e.g.
+//   const t = performance.now() - t0;  element.style.transform = `translateX(${t * 0.5}px)`
+// and drive it from requestAnimationFrame. CSS is fine for static styling.
+//
+// Use production/web/tools/check-frames.ts <frames-dir> to confirm a capture
+// really advances; it exits non-zero when the sequence does not.
 
 import { mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { join, resolve } from "node:path";
