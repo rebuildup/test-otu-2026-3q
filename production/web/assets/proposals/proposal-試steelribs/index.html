@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>proposal-試-steelribs</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f7f4ee; overflow: hidden; }
+  canvas { display: block; }
+  .frame { position: absolute; overflow: hidden; border: 1px solid rgba(34,32,29,0.18); border-radius: 3px; }
+  iframe { border: 0; display: block; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="mount"></div>
+<script>
+(function () {
+  "use strict";
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  var INK = "34,32,29";
+  var SOFT = "150,144,132";
+  var ACC = "184,69,47";
+  // One colour per class of stroke: the primary element, the secondary
+  // element, and the free strokes.
+  var TONE_COLOURS = ["184,69,47", "56,112,146", "176,128,38"];
+
+  var PARTS = [{"label":"字形全体（縦横=リブ、払=溝、点=貫通穴）","shape":"steel-ribs","regions":[{"x0":0.085,"y0":0.072,"x1":0.365,"y1":0.118,"tone":0},{"x0":0.055,"y0":0.222,"x1":0.385,"y1":0.272,"tone":0},{"x0":0.093,"y0":0.373,"x1":0.34,"y1":0.418,"tone":0},{"x0":0.098,"y0":0.513,"x1":0.345,"y1":0.558,"tone":0},{"x0":0.085,"y0":0.663,"x1":0.365,"y1":0.712,"tone":0},{"x0":0.085,"y0":0.663,"x1":0.125,"y1":1,"tone":0},{"x0":0.318,"y0":0.663,"x1":0.365,"y1":1,"tone":0},{"x0":0.085,"y0":0.905,"x1":0.365,"y1":0.95,"tone":0},{"x0":0.415,"y0":0.242,"x1":1,"y1":0.278,"tone":0},{"x0":0.735,"y0":0,"x1":1,"y1":0.955,"tone":1},{"x0":0.822,"y0":0.04,"x1":0.928,"y1":0.208,"tone":2},{"x0":0.415,"y0":0.443,"x1":0.71,"y1":0.487,"tone":0},{"x0":0.548,"y0":0.455,"x1":0.588,"y1":0.79,"tone":0},{"x0":0.398,"y0":0.712,"x1":0.722,"y1":0.858,"tone":0}],"strokes":[{"region":{"x0":0.085,"y0":0.072,"x1":0.365,"y1":0.118,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.055,"y0":0.222,"x1":0.385,"y1":0.272,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.093,"y0":0.373,"x1":0.34,"y1":0.418,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.098,"y0":0.513,"x1":0.345,"y1":0.558,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.085,"y0":0.663,"x1":0.365,"y1":0.712,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.085,"y0":0.663,"x1":0.125,"y1":1,"tone":0},"kind":"rib-v","tone":0},{"region":{"x0":0.318,"y0":0.663,"x1":0.365,"y1":1,"tone":0},"kind":"rib-v","tone":0},{"region":{"x0":0.085,"y0":0.905,"x1":0.365,"y1":0.95,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.415,"y0":0.242,"x1":1,"y1":0.278,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.735,"y0":0,"x1":1,"y1":0.955,"tone":1},"kind":"crease","tone":1},{"region":{"x0":0.822,"y0":0.04,"x1":0.928,"y1":0.208,"tone":2},"kind":"hole","tone":2,"slope":1.67},{"region":{"x0":0.415,"y0":0.443,"x1":0.71,"y1":0.487,"tone":0},"kind":"rib","tone":0},{"region":{"x0":0.548,"y0":0.455,"x1":0.588,"y1":0.79,"tone":0},"kind":"rib-v","tone":0},{"region":{"x0":0.398,"y0":0.712,"x1":0.722,"y1":0.858,"tone":0},"kind":"diag","tone":0,"slope":-0.45}]}];
+  var TRIAL_STROKES = [{"kind":"h","tone":0,"region":{"x0":0.085,"y0":0.072,"x1":0.365,"y1":0.118}},{"kind":"h","tone":0,"region":{"x0":0.055,"y0":0.222,"x1":0.385,"y1":0.272}},{"kind":"h","tone":0,"region":{"x0":0.093,"y0":0.373,"x1":0.34,"y1":0.418}},{"kind":"h","tone":0,"region":{"x0":0.098,"y0":0.513,"x1":0.345,"y1":0.558}},{"kind":"h","tone":0,"region":{"x0":0.085,"y0":0.663,"x1":0.365,"y1":0.712}},{"kind":"v","tone":1,"region":{"x0":0.085,"y0":0.663,"x1":0.125,"y1":1}},{"kind":"v","tone":1,"region":{"x0":0.318,"y0":0.663,"x1":0.365,"y1":1}},{"kind":"h","tone":0,"region":{"x0":0.085,"y0":0.905,"x1":0.365,"y1":0.95}},{"kind":"h","tone":0,"region":{"x0":0.415,"y0":0.242,"x1":1,"y1":0.278}},{"kind":"curve","tone":2,"region":{"x0":0.735,"y0":0,"x1":1,"y1":0.955}},{"kind":"tick","tone":2,"slope":1.67,"region":{"x0":0.822,"y0":0.04,"x1":0.928,"y1":0.208}},{"kind":"h","tone":0,"region":{"x0":0.415,"y0":0.443,"x1":0.71,"y1":0.487}},{"kind":"v","tone":1,"region":{"x0":0.548,"y0":0.455,"x1":0.588,"y1":0.79}},{"kind":"diag","tone":0,"slope":-0.45,"region":{"x0":0.398,"y0":0.712,"x1":0.722,"y1":0.858}}];
+  var SOURCES = ["../../embossed-steel/index.html"];
+  var GLYPH = "試";
+
+  var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
+
+  // ---- 2x2 layout ----------------------------------------------------
+  // A 原形        B 抽象形状
+  // C 素材の運動   D 再構成
+  var CELL = { x: 60, y: 130, w: 580, h: 250 };
+  var COL2 = 660;
+  var ROW2 = 400;
+
+  var GLYPH_CX = CELL.x + CELL.w / 2, GLYPH_CY = CELL.y + CELL.h / 2 - 6, GLYPH_SIZE = 216;
+  var SHAPE_CX = COL2 + 290, SHAPE_CY = CELL.y + CELL.h / 2 - 6;
+  var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 250 };
+  var REC = { x: COL2, y: ROW2, w: 580, h: 250 };
+  var MAT_W = 1280, MAT_H = 720;
+
+  var mount = document.getElementById("mount");
+
+  function embedFrame(src, box, scale) {
+    var wrap = document.createElement("div");
+    wrap.className = "frame";
+    wrap.style.left = box.x + "px";
+    wrap.style.top = box.y + "px";
+    wrap.style.width = box.w + "px";
+    wrap.style.height = box.h + "px";
+    var f = document.createElement("iframe");
+    f.src = src;
+    f.width = MAT_W;
+    f.height = MAT_H;
+    f.style.transform = "scale(" + scale + ")";
+    wrap.appendChild(f);
+    mount.appendChild(wrap);
+    return f;
+  }
+
+  var matFrame = embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
+
+  // One hidden frame per part, used only to call the material's own
+  // reconstruct() into the reconstruction panel. The material draws with its
+  // OWN primitives, so the reconstruction cannot drift from the material.
+  var partFrames = [];
+  for (var i = 0; i < SOURCES.length; i++) {
+    var f = document.createElement("iframe");
+    f.src = SOURCES[i];
+    f.width = 4; f.height = 4;
+    f.style.position = "absolute";
+    f.style.left = "-10px";
+    f.style.top = "-10px";
+    mount.appendChild(f);
+    partFrames.push(f);
+  }
+
+  var glyphCv = document.createElement("canvas");
+  glyphCv.width = 520; glyphCv.height = 520;
+  var gx = glyphCv.getContext("2d");
+
+  function paintGlyph() {
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    gx.clearRect(0, 0, 520, 520);
+    gx.font = FONT;
+    gx.textAlign = "center";
+    gx.textBaseline = "middle";
+    gx.fillStyle = "#000";
+    gx.fillText(GLYPH, 260, 260);
+  }
+  paintGlyph();
+
+  var inkBox = { x: 0, y: 0, w: 1, h: 1 };
+  function measureGlyph() {
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    var m = gx.measureText(GLYPH);
+    var l = m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight;
+    var a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
+    inkBox = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
+  }
+  measureGlyph();
+
+  function regionPath(g, region) {
+    g.beginPath();
+    g.rect(
+      inkBox.x + region.x0 * inkBox.w,
+      inkBox.y + region.y0 * inkBox.h,
+      (region.x1 - region.x0) * inkBox.w,
+      (region.y1 - region.y0) * inkBox.h
+    );
+  }
+
+  // Where a stroke sits in the reconstruction panel, in panel pixels.
+  // The glyph's ink box is fitted into the reconstruction cell, so the
+  // rebuild sits where the character would and is large enough to read.
+  function recScale() {
+    return Math.min((REC.h - 44) / inkBox.h, (REC.w - 90) / inkBox.w);
+  }
+  function recOrigin() {
+    var sc = recScale();
+    return {
+      x: REC.x + REC.w / 2 - (inkBox.x + inkBox.w / 2) * sc,
+      y: REC.y + REC.h / 2 - (inkBox.y + inkBox.h / 2) * sc
+    };
+  }
+
+  function strokeBoxes(part) {
+    var out = [];
+    var sc = recScale();
+    var o = recOrigin();
+    for (var s = 0; s < part.strokes.length; s++) {
+      var st = part.strokes[s];
+      out.push({
+        x: o.x + (inkBox.x + st.region.x0 * inkBox.w) * sc,
+        y: o.y + (inkBox.y + st.region.y0 * inkBox.h) * sc,
+        w: (st.region.x1 - st.region.x0) * inkBox.w * sc,
+        h: (st.region.y1 - st.region.y0) * inkBox.h * sc,
+        count: st.count,
+        along: st.along,
+        note: st.note,
+        kind: st.kind,
+        tone: st.tone,
+        slope: st.slope
+      });
+    }
+    return out;
+  }
+
+  var framesReady = false;
+  var loaded = 0;
+  function onFrame() {
+    loaded += 1;
+    if (loaded >= partFrames.length) framesReady = true;
+  }
+  for (var k = 0; k < partFrames.length; k++) partFrames[k].onload = onFrame;
+
+  var reconstructed = false;
+
+  function drawReconstruction(phase) {
+    // panel ground
+    ctx.save();
+    ctx.fillStyle = "#fbf9f5";
+    ctx.fillRect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
+
+    if (!framesReady) {
+      ctx.restore();
+      return;
+    }
+
+    var drew = false;
+    for (var p = 0; p < partFrames.length; p++) {
+      var mat = partFrames[p].contentWindow && partFrames[p].contentWindow.MATERIAL;
+      if (!mat || typeof mat.reconstruct !== "function") continue;
+      var boxes = strokeBoxes(PARTS[p]);
+      if (!boxes.length) continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
+      ctx.clip();
+      try {
+        mat.reconstruct(ctx, boxes, phase);
+        drew = true;
+      } catch (e) { }
+      ctx.restore();
+    }
+    reconstructed = drew;
+
+    if (!drew) {
+      ctx.fillStyle = "rgba(" + SOFT + ",1)";
+      ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("再構成なし（素材に reconstruct がない）", REC.x + REC.w / 2, REC.y + REC.h / 2);
+    }
+    ctx.restore();
+  }
+
+  function draw(t) {
+    ctx.fillStyle = "#f7f4ee";
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- A. the original character: outline only, region filled
+    ctx.save();
+    ctx.translate(GLYPH_CX, GLYPH_CY);
+    var scale = GLYPH_SIZE / 520;
+    ctx.scale(scale, scale);
+    ctx.translate(-260, -260);
+
+    ctx.lineWidth = 2.4 / scale;
+    ctx.strokeStyle = "rgba(" + INK + ",0.34)";
+    ctx.font = FONT;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.strokeText(GLYPH, 260, 260);
+
+    // The highlighted region is coloured BY CLASS: the strokes that take the
+    // material's primary element, the ones that take its secondary element
+    // and the free strokes each get their own colour, so panel 1 states
+    // which stroke gets which element.
+    for (var tn = 0; tn < TONE_COLOURS.length; tn++) {
+      var regionCv = document.createElement("canvas");
+      regionCv.width = 520; regionCv.height = 520;
+      var rc = regionCv.getContext("2d");
+      rc.fillStyle = "#000";
+      var any = false;
+      for (var q = 0; q < PARTS.length; q++) {
+        for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
+          var rg = PARTS[q].regions[q2];
+          if ((rg.tone === undefined ? 0 : rg.tone) !== tn) continue;
+          regionPath(rc, rg);
+          rc.fill();
+          any = true;
+        }
+      }
+      if (!any) continue;
+      var toneCv = document.createElement("canvas");
+      toneCv.width = 520; toneCv.height = 520;
+      var t2 = toneCv.getContext("2d");
+      t2.drawImage(glyphCv, 0, 0);
+      t2.globalCompositeOperation = "source-in";
+      t2.drawImage(regionCv, 0, 0);
+      t2.fillStyle = "rgba(" + TONE_COLOURS[tn] + ",0.92)";
+      t2.fillRect(0, 0, 520, 520);
+      t2.globalCompositeOperation = "source-over";
+      ctx.drawImage(toneCv, 0, 0);
+    }
+    ctx.restore();
+
+    // ---- B. the abstract shape
+    for (var i = 0; i < PARTS.length; i++) {
+      drawShape(ctx, PARTS[i].shape, SHAPE_CX, SHAPE_CY, "rgba(" + INK + ",0.66)");
+    }
+
+    // ---- D. the reconstruction
+    drawReconstruction(((t % 2000) + 2000) % 2000 / 2000);
+
+    // ---- panel headings
+    ctx.fillStyle = "rgba(" + SOFT + ",1)";
+    ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 14);
+    ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 14);
+    ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 14);
+    ctx.fillText("4 再構成（実素材を字形へ局所配置）", REC.x + REC.w / 2, REC.y - 14);
+
+    // ---- the part label under the material
+    ctx.fillStyle = "rgba(" + INK + ",0.86)";
+    ctx.font = "600 18px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText(PARTS[0].label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 26);
+
+    // ---- the title and the abstraction
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(" + INK + ",0.94)";
+    ctx.font = "600 26px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText("打ち出しの金属板としての「試」", 60, 50);
+    ctx.fillStyle = "rgba(" + SOFT + ",1)";
+    ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    wrapText(ctx, "「試」の全画を打ち出しの鋼板に抽象する。横画と縦画は板から立ち上がるリブ、口の囲いは四本のリブで囲まれた矩形、弋の払いは板に刻まれた溝、点の小さな払いは貫通された丸穴になる。鋼板の語彙で字形が組み上がる。", 60, 78, 1160, 24);
+
+    ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
+    ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillText("proposal-試-steelribs  /  embossed-steel", 60, 700);
+  }
+
+  function arrow(c, x, y, dir) {
+    c.beginPath();
+    c.moveTo(x, y - 6);
+    c.lineTo(x + 11 * dir, y);
+    c.lineTo(x, y + 6);
+    c.closePath();
+    c.fill();
+  }
+
+  function wrapText(c, text, x, y, maxW, lh) {
+    var chars = text.split("");
+    var line = "";
+    var yy = y;
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (c.measureText(test).width > maxW && line.length > 0) {
+        c.fillText(line, x, yy);
+        line = chars[i];
+        yy += lh;
+      } else {
+        line = test;
+      }
+    }
+    if (line.length > 0) c.fillText(line, x, yy);
+  }
+
+  function drawShape(ctx, shape, cx, cy, ink) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = ink;
+  ctx.fillStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  switch (shape) {
+    case "horizontal-plane-stack": {
+      for (let i = 0;i < 4; i++) {
+        const py = -52 + i * 34, half = 62 - i * 6;
+        ctx.globalAlpha = 1 - i * 0.14;
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(half, py);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(-half + 11, py + 11);
+        ctx.moveTo(half, py);
+        ctx.lineTo(half + 11, py + 11);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "allocated-slots": {
+      for (let i = 0;i < 6; i++) {
+        const py = -72 + i * 26;
+        if (i === 1 || i === 4) {
+          ctx.setLineDash([5, 4]);
+          ctx.globalAlpha = 0.9;
+        } else
+          ctx.globalAlpha = 1;
+        ctx.strokeRect(-66, py, 132, 20);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
+    case "inheritance-fork": {
+      ctx.beginPath();
+      ctx.moveTo(0, 66);
+      ctx.lineTo(0, -6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -6);
+      ctx.lineTo(-52, -60);
+      ctx.moveTo(0, -6);
+      ctx.lineTo(58, -50);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-52, -60, 6, 0, Math.PI * 2);
+      ctx.arc(58, -50, 6, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "stacked-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = 54 - i * 34;
+        ctx.globalAlpha = 0.34 + i * 0.2;
+        ctx.strokeRect(-52 + i * 7, py - 26, 104 - i * 14, 22);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "conjugate-pair": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-74, 0);
+      ctx.lineTo(74, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(-24, s * 34, 12, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(42, s * 24, 9, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      break;
+    }
+    case "dot-matrix": {
+      for (let r = 0;r < 4; r++)
+        for (let c = 0;c < 10; c++) {
+          const on = (r * 10 + c) % 3 !== 1;
+          ctx.globalAlpha = on ? 0.92 : 0.26;
+          ctx.beginPath();
+          ctx.arc(-66 + c * 15, -42 + r * 28, 5.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "nyquist-locus": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-74, -14);
+      ctx.lineTo(74, -14);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(-68, 40);
+      ctx.bezierCurveTo(-26, -56, 22, 52, 70, -30);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-8, 4, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-8, 9);
+      ctx.lineTo(-8, 56);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.strokeRect(-14, 56, 12, 40);
+      break;
+    }
+    case "book-spread": {
+      ctx.beginPath();
+      ctx.moveTo(0, -46);
+      ctx.lineTo(-66, -28);
+      ctx.lineTo(-66, 40);
+      ctx.lineTo(0, 54);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -46);
+      ctx.lineTo(66, -28);
+      ctx.lineTo(66, 40);
+      ctx.lineTo(0, 54);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+    }
+    case "decay-bars": {
+      const hs = [22, 40, 58, 66, 58, 44, 32];
+      for (let i = 0;i < hs.length; i++) {
+        const bx = -70 + i * 21;
+        ctx.globalAlpha = i === 3 ? 1 : 0.72;
+        ctx.strokeRect(bx, 44 - hs[i], 14, hs[i]);
+      }
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-78, -14);
+      ctx.lineTo(78, -14);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      break;
+    }
+    case "nested-levels": {
+      for (let i = 0;i < 4; i++) {
+        const w = 132 - (8 + i * 15) * 2, h = 96 - i * 20, y = 40 - i * 6;
+        ctx.globalAlpha = 0.35 + i * 0.18;
+        ctx.strokeRect(-w / 2, y - h / 2 + 44, w, h);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "type-units": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-78, 44);
+      ctx.lineTo(78, 44);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(-78, -44);
+      ctx.lineTo(78, -44);
+      ctx.stroke();
+      for (let i = 0;i < 5; i++) {
+        const ux = -56 + i * 28, swell = i === 2 ? 16 : 0;
+        ctx.globalAlpha = i === 2 ? 1 : 0.6;
+        ctx.strokeRect(ux - 8, -30 - swell, 16, 58 + swell * 2);
+        ctx.beginPath();
+        ctx.arc(ux, 22 + swell, 5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "two-value-field": {
+      for (let r = 0;r < 3; r++)
+        for (let c = 0;c < 6; c++) {
+          const cx = -62 + c * 25, cy = -32 + r * 32, disc = (r * 6 + c) % 3 === 0;
+          ctx.globalAlpha = disc ? 0.9 : 0.55;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+          ctx.stroke();
+          if (disc) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "rooted-branch": {
+      ctx.beginPath();
+      ctx.moveTo(0, 62);
+      ctx.lineTo(0, -10);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -10);
+      ctx.lineTo(-46, -52);
+      ctx.moveTo(0, -10);
+      ctx.lineTo(14, -58);
+      ctx.moveTo(14, -58);
+      ctx.lineTo(48, -44);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -10, 4, 0, Math.PI * 2);
+      ctx.arc(14, -58, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-46, -52, 5, 0, Math.PI * 2);
+      ctx.arc(48, -44, 5, 0, Math.PI * 2);
+      ctx.stroke();
+      break;
+    }
+    case "conformal-loop": {
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0;i < 8; i++) {
+        const a = i / 8 * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16);
+        ctx.lineTo(Math.cos(a * 3) * 62, Math.sin(a * 3) * 62);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "refine-spiral": {
+      for (let i = 0;i < 4; i++) {
+        const r0 = 14 + i * 16;
+        ctx.globalAlpha = 0.3 + i * 0.2;
+        ctx.setLineDash(i === 0 ? [3, 5] : []);
+        ctx.beginPath();
+        for (let a = 0;a <= Math.PI * 4.4; a += 0.22) {
+          const rr = r0 + Math.sin(a * 3 + i) * (6 - i), x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.82;
+          if (a === 0)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "cloth-weave": {
+      const m = (v) => (v - 0.5) * 214;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0), x1 = m(st.region.x1), y0 = m(st.region.y0), y1 = m(st.region.y1);
+        if (st.kind === "curve") {
+          ctx.beginPath();
+          [
+            [0.05, 0],
+            [0.12, 0.16],
+            [0.17, 0.34],
+            [0.22, 0.5],
+            [0.28, 0.64],
+            [0.4, 0.76],
+            [0.55, 0.85],
+            [0.72, 0.91],
+            [0.86, 0.92],
+            [0.94, 0.86],
+            [0.96, 0.76],
+            [0.93, 0.68],
+            [0.87, 0.67]
+          ].forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0);
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.45)";
+          ctx.setLineDash([3, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.ellipse((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * 0.42, (y1 - y0) * 0.42, 0.6, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          const w = x1 - x0, h = y1 - y0, r = Math.min(w, h) * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x0 + r, y0);
+          ctx.lineTo(x1 - r, y0);
+          ctx.quadraticCurveTo(x1, y0, x1, y0 + r);
+          ctx.lineTo(x1, y1 - r);
+          ctx.quadraticCurveTo(x1, y1, x1 - r, y1);
+          ctx.lineTo(x0 + r, y1);
+          ctx.quadraticCurveTo(x0, y1, x0, y1 - r);
+          ctx.lineTo(x0, y0 + r);
+          ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+          ctx.stroke();
+        }
+      }
+      break;
+    }
+    case "steel-ribs": {
+      const m = (v) => (v - 0.5) * 214;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0), x1 = m(st.region.x1), y0 = m(st.region.y0), y1 = m(st.region.y1);
+        if (st.kind === "curve") {
+          const pts = [
+            [0.05, 0],
+            [0.12, 0.16],
+            [0.17, 0.34],
+            [0.22, 0.5],
+            [0.28, 0.64],
+            [0.4, 0.76],
+            [0.55, 0.85],
+            [0.72, 0.91],
+            [0.86, 0.92],
+            [0.94, 0.86],
+            [0.96, 0.76],
+            [0.93, 0.68],
+            [0.87, 0.67]
+          ];
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0);
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.45)";
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0) + 3, py = y0 + p[1] * (y1 - y0) + 3;
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = ink;
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, Math.min(x1 - x0, y1 - y0) * 0.36, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, Math.min(x1 - x0, y1 - y0) * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+          ctx.strokeStyle = "rgba(" + ink + ",0.55)";
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, y0 + (y1 - y0) * 0.42);
+            ctx.lineTo(x1, y0 + (y1 - y0) * 0.42);
+          } else {
+            ctx.moveTo(x0 + (x1 - x0) * 0.42, y0);
+            ctx.lineTo(x0 + (x1 - x0) * 0.42, y1);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = ink;
+        }
+      }
+      break;
+    }
+    case "sand-crests": {
+      const m = (v) => (v - 0.5) * 214;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0), x1 = m(st.region.x1), y0 = m(st.region.y0), y1 = m(st.region.y1), cy = (y0 + y1) / 2, cx = (x0 + x1) / 2;
+        if (st.kind === "curve") {
+          const pts = [
+            [0.05, 0],
+            [0.12, 0.16],
+            [0.17, 0.34],
+            [0.22, 0.5],
+            [0.28, 0.64],
+            [0.4, 0.76],
+            [0.55, 0.85],
+            [0.72, 0.91],
+            [0.86, 0.92],
+            [0.94, 0.86],
+            [0.96, 0.76],
+            [0.93, 0.68],
+            [0.87, 0.67]
+          ];
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0);
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.5)";
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0) + 5;
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = ink;
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(x1 - x0, y1 - y0) * 0.34, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(x1 - x0, y1 - y0) * 0.13, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, cy);
+            for (let i = 1;i <= 12; i++) {
+              const t = i / 12;
+              ctx.lineTo(x0 + (x1 - x0) * t, cy + Math.sin(t * 11) * 2.4);
+            }
+          } else {
+            ctx.moveTo(cx, y0);
+            ctx.lineTo(cx, y1);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.5)";
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, cy + 4);
+            ctx.lineTo(x1, cy + 4);
+          } else {
+            ctx.moveTo(cx + 4, y0);
+            ctx.lineTo(cx + 4, y1);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = ink;
+        }
+      }
+      break;
+    }
+    case "grid-lines": {
+      ctx.setLineDash([4, 4]);
+      for (let i = -3;i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 26, -72);
+        ctx.lineTo(i * 26, 72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-84, i * 22);
+        ctx.lineTo(84, i * 22);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(-84, -9, 168, 18);
+      ctx.globalAlpha = 1;
+      break;
+    }
+  }
+  ctx.restore();
+}
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

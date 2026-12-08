@@ -30,7 +30,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 /** A region of the character, in fractions of the glyph's ink box. */
-type Region = { x0: number; y0: number; x1: number; y1: number };
+type Region = { x0: number; y0: number; x1: number; y1: number; tone?: number };
 
 interface Part {
   label: string;
@@ -49,6 +49,12 @@ interface Part {
     count?: number;
     along?: "x" | "y";
     note?: string;
+    /** which primitive of the material is laid on this stroke */
+    kind?: string;
+    /** which of the material's own colours the element is drawn in */
+    tone?: number;
+    /** dy/dx of a diagonal stroke, in box coordinates */
+    slope?: number;
   }[];
 }
 
@@ -59,6 +65,76 @@ interface Proposal {
   abstraction: string;
   parts: Part[];
 }
+
+/**
+ * The strokes of 「試」, read off the real font.
+ *
+ * 「試」 is 言 beside 式.
+ *   言 = a short top bar, a long bar, two shorter bars, and a small 口 whose
+ *        two verticals run on past its bottom bar.
+ *   式 = a long top bar, a long stroke that falls and hooks to the right, a
+ *        small diagonal tick, and 工 (a bar, a vertical, and a bar that rises).
+ *
+ * Coordinates are fractions of the glyph's ink box.
+ */
+const TRIAL_STROKES: {
+  kind: "h" | "v" | "curve" | "tick" | "diag";
+  tone: number;
+  slope?: number;
+  region: Region;
+}[] = [
+  { kind: "h", tone: 0, region: { x0: 0.085, y0: 0.072, x1: 0.365, y1: 0.118 } },
+  { kind: "h", tone: 0, region: { x0: 0.055, y0: 0.222, x1: 0.385, y1: 0.272 } },
+  { kind: "h", tone: 0, region: { x0: 0.093, y0: 0.373, x1: 0.340, y1: 0.418 } },
+  { kind: "h", tone: 0, region: { x0: 0.098, y0: 0.513, x1: 0.345, y1: 0.558 } },
+  { kind: "h", tone: 0, region: { x0: 0.085, y0: 0.663, x1: 0.365, y1: 0.712 } },
+  { kind: "v", tone: 1, region: { x0: 0.085, y0: 0.663, x1: 0.125, y1: 1.0 } },
+  { kind: "v", tone: 1, region: { x0: 0.318, y0: 0.663, x1: 0.365, y1: 1.0 } },
+  { kind: "h", tone: 0, region: { x0: 0.085, y0: 0.905, x1: 0.365, y1: 0.950 } },
+  { kind: "h", tone: 0, region: { x0: 0.415, y0: 0.242, x1: 1.0, y1: 0.278 } },
+  { kind: "curve", tone: 2, region: { x0: 0.735, y0: 0.0, x1: 1.0, y1: 0.955 } },
+  { kind: "tick", tone: 2, slope: 1.67, region: { x0: 0.822, y0: 0.04, x1: 0.928, y1: 0.208 } },
+  { kind: "h", tone: 0, region: { x0: 0.415, y0: 0.443, x1: 0.710, y1: 0.487 } },
+  { kind: "v", tone: 1, region: { x0: 0.548, y0: 0.455, x1: 0.588, y1: 0.79 } },
+  { kind: "diag", tone: 0, slope: -0.45, region: { x0: 0.398, y0: 0.712, x1: 0.722, y1: 0.858 } },
+];
+
+/** Map each class of stroke onto the material's own element for it. */
+function trialStrokes(map: Record<string, { kind: string; tone: number }>) {
+  return TRIAL_STROKES.map((s) => ({
+    region: { ...s.region, tone: map[s.kind].tone },
+    kind: map[s.kind].kind,
+    tone: map[s.kind].tone,
+    slope: s.slope,
+  }));
+}
+
+/** The regions panel 1 highlights, one per stroke, coloured by class. */
+function trialRegions(map: Record<string, { kind: string; tone: number }>) {
+  return TRIAL_STROKES.map((s) => ({ ...s.region, tone: map[s.kind].tone }));
+}
+
+const CLOTH_MAP = {
+  h: { kind: "pick", tone: 0 },
+  v: { kind: "warp", tone: 1 },
+  curve: { kind: "slip", tone: 2 },
+  tick: { kind: "knot", tone: 2 },
+  diag: { kind: "diag", tone: 0 },
+};
+const STEEL_MAP = {
+  h: { kind: "rib", tone: 0 },
+  v: { kind: "rib-v", tone: 0 },
+  curve: { kind: "crease", tone: 1 },
+  tick: { kind: "hole", tone: 2 },
+  diag: { kind: "diag", tone: 0 },
+};
+const SAND_MAP = {
+  h: { kind: "crest", tone: 0 },
+  v: { kind: "scarp", tone: 1 },
+  curve: { kind: "dune", tone: 2 },
+  tick: { kind: "mound", tone: 2 },
+  diag: { kind: "diag", tone: 0 },
+};
 
 const PROPOSALS: Proposal[] = [
   {
@@ -157,54 +233,6 @@ const PROPOSALS: Proposal[] = [
         asset: "dot-matrix-glyph",
         assetPage: "production/web/assets/dot-matrix-glyph/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-nyquist",
-    glyph: "試",
-    title: "ナイキスト線図の軌跡群としての「試」",
-    abstraction:
-      "「試」の言偏の横棒群を、ナイキスト線図の軌跡群に抽象する。軌跡が実軸を横切る点を level として縦の棒に落とす。",
-    parts: [
-      {
-        label: "言偏の横棒群",
-        shape: "nyquist-locus",
-        asset: "nyquist-locus",
-        assetPage: "production/web/assets/nyquist-locus/index.html",
-        regions: [{ x0: 0.02, y0: 0.04, x1: 0.44, y1: 0.42 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-bookspread",
-    glyph: "試",
-    title: "開いた本としての「試」",
-    abstraction:
-      "「試」の言偏下の口を、開いた本に抽象する。表紙が開閉し、頁が捩れて舞う。矩形の代用ではなく本そのものを造形する。",
-    parts: [
-      {
-        label: "言偏下の口",
-        shape: "book-spread",
-        asset: "book-spread",
-        assetPage: "production/web/assets/book-spread/index.html",
-        regions: [{ x0: 0.06, y0: 0.50, x1: 0.42, y1: 0.86 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-decaybars",
-    glyph: "試",
-    title: "過渡応答の減衰としての「試」",
-    abstraction:
-      "「試」の式の横棒を、2次系の過渡応答の減衰に抽象する。棒長が変化し、オーバーシュートする。",
-    parts: [
-      {
-        label: "式の横棒",
-        shape: "decay-bars",
-        asset: "decay-bar-stack",
-        assetPage: "production/web/assets/decay-bar-stack/index.html",
-        regions: [{ x0: 0.56, y0: 0.52, x1: 0.98, y1: 0.70 }],
       },
     ],
   },
@@ -641,54 +669,6 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
-    id: "proposal-試-typefield",
-    glyph: "試",
-    title: "字形単位の集合としての「試」",
-    abstraction:
-      "「試」全体をベースライン上の等間隔の字形単位に抽象する。言偏の点と式の画が単位の連なりになり、スキャンが通ると一つだけが規格を破って膨張する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "type-units",
-        asset: "experimental-type-field",
-        assetPage: "production/web/assets/experimental-type-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-valuesplit",
-    glyph: "試",
-    title: "二要素の値対比としての「試」",
-    abstraction:
-      "「試」を言偏と式の二領域に分け、二値を取るセル集合に抽象する。掃引が通るたびに二領域の値が反転し、偏旁の対比が状態遷移になる。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "two-value-field",
-        asset: "two-value-transition",
-        assetPage: "production/web/assets/two-value-transition/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-rootglyph",
-    glyph: "試",
-    title: "筆順の樹形としての「試」",
-    abstraction:
-      "「試」の書き順の流れを、根から分岐して伸びる樹形に抽象する。言偏の点の連打が短い枝に、式の横画が主幹に対応する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/assets/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
     id: "proposal-験-orthoverify",
     glyph: "験",
     title: "方眼トラベラーとしての「験」",
@@ -893,6 +873,57 @@ const PROPOSALS: Proposal[] = [
         asset: "counter-stages",
         assetPage: "production/web/assets/counter-stages/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-試clothweave",
+    glyph: "試",
+    title: "織り目の布としての「試」",
+    abstraction:
+      "「試」の全画を平織の布に抽象する。言偏の四本の横画と工の横一本は緯糸の筬打ち、口の二本の縦と工の縦は経糸、式の長い横は布を横切る一本の緯、弋の鉤れた払いは布面から緩んだ緯糸の端、点の小さな払いは糸の玉になる。布の語彙で字形が組み上がる。",
+    parts: [
+      {
+        label: "字形全体（横画=緯糸、縦画=経糸、払=緩んだ緯糸）",
+        shape: "cloth-weave",
+        asset: "woven-cloth",
+        assetPage: "production/web/assets/woven-cloth/index.html",
+        regions: trialRegions(CLOTH_MAP),
+        strokes: trialStrokes(CLOTH_MAP),
+      },
+    ],
+  },
+  {
+    id: "proposal-試steelribs",
+    glyph: "試",
+    title: "打ち出しの金属板としての「試」",
+    abstraction:
+      "「試」の全画を打ち出しの鋼板に抽象する。横画と縦画は板から立ち上がるリブ、口の囲いは四本のリブで囲まれた矩形、弋の払いは板に刻まれた溝、点の小さな払いは貫通された丸穴になる。鋼板の語彙で字形が組み上がる。",
+    parts: [
+      {
+        label: "字形全体（縦横=リブ、払=溝、点=貫通穴）",
+        shape: "steel-ribs",
+        asset: "embossed-steel",
+        assetPage: "production/web/assets/embossed-steel/index.html",
+        regions: trialRegions(STEEL_MAP),
+        strokes: trialStrokes(STEEL_MAP),
+      },
+    ],
+  },
+  {
+    id: "proposal-試sandcrests",
+    glyph: "試",
+    title: "砂の波紋としての「試」",
+    abstraction:
+      "「試」の全画を風で刻まれた砂紋に抽象する。横画は砂の稜線、縦画は砂が切り立った段、弋の払いは砂堆の滑落面、点の小さな払いは砂の粒の山になる。砂の語彙で字形が組み上がる。",
+    parts: [
+      {
+        label: "字形全体（横画=砂の稜線、縦画=段、払=滑落面）",
+        shape: "sand-crests",
+        asset: "sand-ripple",
+        assetPage: "production/web/assets/sand-ripple/index.html",
+        regions: trialRegions(SAND_MAP),
+        strokes: trialStrokes(SAND_MAP),
       },
     ],
   }
@@ -1177,6 +1208,189 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.globalAlpha = 1;
       break;
     }
+    case "cloth-weave": {
+      // 「試」 reduced to the vocabulary of a plain weave: a bar becomes a
+      // ribbon (two edges), a vertical becomes a ribbon, the falling stroke
+      // becomes a loose weft end, the small tick becomes a knot.
+      const S = 214;
+      const m = (v) => (v - 0.5) * S;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0);
+        const x1 = m(st.region.x1);
+        const y0 = m(st.region.y0);
+        const y1 = m(st.region.y1);
+        if (st.kind === "curve") {
+          ctx.beginPath();
+          const pts = [
+            [0.05, 0.0], [0.12, 0.16], [0.17, 0.34], [0.22, 0.5], [0.28, 0.64],
+            [0.4, 0.76], [0.55, 0.85], [0.72, 0.91], [0.86, 0.92], [0.94, 0.86],
+            [0.96, 0.76], [0.93, 0.68], [0.87, 0.67],
+          ];
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0);
+            const py = y0 + p[1] * (y1 - y0);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.45)";
+          ctx.setLineDash([3, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.ellipse((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * 0.42, (y1 - y0) * 0.42, 0.6, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          const w = x1 - x0;
+          const h = y1 - y0;
+          const r = Math.min(w, h) * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x0 + r, y0);
+          ctx.lineTo(x1 - r, y0);
+          ctx.quadraticCurveTo(x1, y0, x1, y0 + r);
+          ctx.lineTo(x1, y1 - r);
+          ctx.quadraticCurveTo(x1, y1, x1 - r, y1);
+          ctx.lineTo(x0 + r, y1);
+          ctx.quadraticCurveTo(x0, y1, x0, y1 - r);
+          ctx.lineTo(x0, y0 + r);
+          ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+          ctx.stroke();
+        }
+      }
+      break;
+    }
+    case "steel-ribs": {
+      // 「試」 reduced to the vocabulary of an embossed plate: a bar becomes a
+      // rib (an edge with a doubled highlight along the top), the falling
+      // stroke becomes a scored groove, the small tick becomes a punched hole.
+      const S = 214;
+      const m = (v) => (v - 0.5) * S;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0);
+        const x1 = m(st.region.x1);
+        const y0 = m(st.region.y0);
+        const y1 = m(st.region.y1);
+        if (st.kind === "curve") {
+          const pts = [
+            [0.05, 0.0], [0.12, 0.16], [0.17, 0.34], [0.22, 0.5], [0.28, 0.64],
+            [0.4, 0.76], [0.55, 0.85], [0.72, 0.91], [0.86, 0.92], [0.94, 0.86],
+            [0.96, 0.76], [0.93, 0.68], [0.87, 0.67],
+          ];
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0);
+            const py = y0 + p[1] * (y1 - y0);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.45)";
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0) + 3;
+            const py = y0 + p[1] * (y1 - y0) + 3;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = ink;
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, Math.min(x1 - x0, y1 - y0) * 0.36, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, Math.min(x1 - x0, y1 - y0) * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+          ctx.strokeStyle = "rgba(" + ink + ",0.55)";
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, y0 + (y1 - y0) * 0.42);
+            ctx.lineTo(x1, y0 + (y1 - y0) * 0.42);
+          } else {
+            ctx.moveTo(x0 + (x1 - x0) * 0.42, y0);
+            ctx.lineTo(x0 + (x1 - x0) * 0.42, y1);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = ink;
+        }
+      }
+      break;
+    }
+    case "sand-crests": {
+      // 「試」 reduced to the vocabulary of wind-made sand: a bar becomes a
+      // crest (a lit ridge with a shadowed lee wall), a vertical becomes a
+      // scarp, the falling stroke becomes a dune's slip face, the small tick
+      // becomes a mound of grains.
+      const S = 214;
+      const m = (v) => (v - 0.5) * S;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0);
+        const x1 = m(st.region.x1);
+        const y0 = m(st.region.y0);
+        const y1 = m(st.region.y1);
+        const cy = (y0 + y1) / 2;
+        const cx = (x0 + x1) / 2;
+        if (st.kind === "curve") {
+          const pts = [
+            [0.05, 0.0], [0.12, 0.16], [0.17, 0.34], [0.22, 0.5], [0.28, 0.64],
+            [0.4, 0.76], [0.55, 0.85], [0.72, 0.91], [0.86, 0.92], [0.94, 0.86],
+            [0.96, 0.76], [0.93, 0.68], [0.87, 0.67],
+          ];
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0);
+            const py = y0 + p[1] * (y1 - y0);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.5)";
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0);
+            const py = y0 + p[1] * (y1 - y0) + 5;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = ink;
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(x1 - x0, y1 - y0) * 0.34, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(x1 - x0, y1 - y0) * 0.13, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, cy);
+            for (let i = 1; i <= 12; i++) {
+              const t = i / 12;
+              ctx.lineTo(x0 + (x1 - x0) * t, cy + Math.sin(t * 11) * 2.4);
+            }
+          } else {
+            ctx.moveTo(cx, y0);
+            ctx.lineTo(cx, y1);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.5)";
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, cy + 4);
+            ctx.lineTo(x1, cy + 4);
+          } else {
+            ctx.moveTo(cx + 4, y0);
+            ctx.lineTo(cx + 4, y1);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = ink;
+        }
+      }
+      break;
+    }
     case "grid-lines": {
       // a traveller grid: orthogonal lines plus one highlighted scan band
       ctx.setLineDash([4, 4]);
@@ -1226,8 +1440,12 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   var INK = "34,32,29";
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
+  // One colour per class of stroke: the primary element, the secondary
+  // element, and the free strokes.
+  var TONE_COLOURS = ["184,69,47", "56,112,146", "176,128,38"];
 
   var PARTS = ${JSON.stringify(p.parts.map((part) => ({ label: part.label, shape: part.shape, regions: part.regions, strokes: part.strokes ?? [] })))};
+  var TRIAL_STROKES = ${JSON.stringify(TRIAL_STROKES)};
   var SOURCES = ${JSON.stringify(p.parts.map((part) => "../../" + part.assetPage.replace("production/web/assets/", "")))};
   var GLYPH = ${JSON.stringify(p.glyph)};
 
@@ -1318,25 +1536,36 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   }
 
   // Where a stroke sits in the reconstruction panel, in panel pixels.
-  // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
-  // the glyph's ink box into the reconstruction cell, so the reconstruction
-  // sits where the character would.
-  var REC_SCALE = 150 / 520;
-  var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
-  var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
+  // The glyph's ink box is fitted into the reconstruction cell, so the
+  // rebuild sits where the character would and is large enough to read.
+  function recScale() {
+    return Math.min((REC.h - 44) / inkBox.h, (REC.w - 90) / inkBox.w);
+  }
+  function recOrigin() {
+    var sc = recScale();
+    return {
+      x: REC.x + REC.w / 2 - (inkBox.x + inkBox.w / 2) * sc,
+      y: REC.y + REC.h / 2 - (inkBox.y + inkBox.h / 2) * sc
+    };
+  }
 
   function strokeBoxes(part) {
     var out = [];
+    var sc = recScale();
+    var o = recOrigin();
     for (var s = 0; s < part.strokes.length; s++) {
       var st = part.strokes[s];
       out.push({
-        x: REC_GLYPH_X + (inkBox.x + st.region.x0 * inkBox.w) * REC_SCALE,
-        y: REC_GLYPH_Y + (inkBox.y + st.region.y0 * inkBox.h) * REC_SCALE,
-        w: (st.region.x1 - st.region.x0) * inkBox.w * REC_SCALE,
-        h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
+        x: o.x + (inkBox.x + st.region.x0 * inkBox.w) * sc,
+        y: o.y + (inkBox.y + st.region.y0 * inkBox.h) * sc,
+        w: (st.region.x1 - st.region.x0) * inkBox.w * sc,
+        h: (st.region.y1 - st.region.y0) * inkBox.h * sc,
         count: st.count,
         along: st.along,
-        note: st.note
+        note: st.note,
+        kind: st.kind,
+        tone: st.tone,
+        slope: st.slope
       });
     }
     return out;
@@ -1408,26 +1637,37 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     ctx.textBaseline = "middle";
     ctx.strokeText(GLYPH, 260, 260);
 
-    var mask = document.createElement("canvas");
-    mask.width = 520; mask.height = 520;
-    var m2 = mask.getContext("2d");
-    m2.drawImage(glyphCv, 0, 0);
-    var regionCv = document.createElement("canvas");
-    regionCv.width = 520; regionCv.height = 520;
-    var rc = regionCv.getContext("2d");
-    rc.fillStyle = "#000";
-    for (var q = 0; q < PARTS.length; q++) {
-      for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
-        regionPath(rc, PARTS[q].regions[q2]);
-        rc.fill();
+    // The highlighted region is coloured BY CLASS: the strokes that take the
+    // material's primary element, the ones that take its secondary element
+    // and the free strokes each get their own colour, so panel 1 states
+    // which stroke gets which element.
+    for (var tn = 0; tn < TONE_COLOURS.length; tn++) {
+      var regionCv = document.createElement("canvas");
+      regionCv.width = 520; regionCv.height = 520;
+      var rc = regionCv.getContext("2d");
+      rc.fillStyle = "#000";
+      var any = false;
+      for (var q = 0; q < PARTS.length; q++) {
+        for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
+          var rg = PARTS[q].regions[q2];
+          if ((rg.tone === undefined ? 0 : rg.tone) !== tn) continue;
+          regionPath(rc, rg);
+          rc.fill();
+          any = true;
+        }
       }
+      if (!any) continue;
+      var toneCv = document.createElement("canvas");
+      toneCv.width = 520; toneCv.height = 520;
+      var t2 = toneCv.getContext("2d");
+      t2.drawImage(glyphCv, 0, 0);
+      t2.globalCompositeOperation = "source-in";
+      t2.drawImage(regionCv, 0, 0);
+      t2.fillStyle = "rgba(" + TONE_COLOURS[tn] + ",0.92)";
+      t2.fillRect(0, 0, 520, 520);
+      t2.globalCompositeOperation = "source-over";
+      ctx.drawImage(toneCv, 0, 0);
     }
-    m2.globalCompositeOperation = "source-in";
-    m2.drawImage(regionCv, 0, 0);
-    m2.fillStyle = "rgba(" + ACC + ",0.92)";
-    m2.fillRect(0, 0, 520, 520);
-    m2.globalCompositeOperation = "source-over";
-    ctx.drawImage(mask, 0, 0);
     ctx.restore();
 
     // ---- B. the abstract shape

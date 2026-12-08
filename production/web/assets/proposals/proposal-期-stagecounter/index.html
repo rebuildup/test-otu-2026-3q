@@ -24,8 +24,12 @@
   var INK = "34,32,29";
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
+  // One colour per class of stroke: the primary element, the secondary
+  // element, and the free strokes.
+  var TONE_COLOURS = ["184,69,47", "56,112,146", "176,128,38"];
 
   var PARTS = [{"label":"字形全体","shape":"stacked-stages","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[]}];
+  var TRIAL_STROKES = [{"kind":"h","tone":0,"region":{"x0":0.085,"y0":0.072,"x1":0.365,"y1":0.118}},{"kind":"h","tone":0,"region":{"x0":0.055,"y0":0.222,"x1":0.385,"y1":0.272}},{"kind":"h","tone":0,"region":{"x0":0.093,"y0":0.373,"x1":0.34,"y1":0.418}},{"kind":"h","tone":0,"region":{"x0":0.098,"y0":0.513,"x1":0.345,"y1":0.558}},{"kind":"h","tone":0,"region":{"x0":0.085,"y0":0.663,"x1":0.365,"y1":0.712}},{"kind":"v","tone":1,"region":{"x0":0.085,"y0":0.663,"x1":0.125,"y1":1}},{"kind":"v","tone":1,"region":{"x0":0.318,"y0":0.663,"x1":0.365,"y1":1}},{"kind":"h","tone":0,"region":{"x0":0.085,"y0":0.905,"x1":0.365,"y1":0.95}},{"kind":"h","tone":0,"region":{"x0":0.415,"y0":0.242,"x1":1,"y1":0.278}},{"kind":"curve","tone":2,"region":{"x0":0.735,"y0":0,"x1":1,"y1":0.955}},{"kind":"tick","tone":2,"slope":1.67,"region":{"x0":0.822,"y0":0.04,"x1":0.928,"y1":0.208}},{"kind":"h","tone":0,"region":{"x0":0.415,"y0":0.443,"x1":0.71,"y1":0.487}},{"kind":"v","tone":1,"region":{"x0":0.548,"y0":0.455,"x1":0.588,"y1":0.79}},{"kind":"diag","tone":0,"slope":-0.45,"region":{"x0":0.398,"y0":0.712,"x1":0.722,"y1":0.858}}];
   var SOURCES = ["../../counter-stages/index.html"];
   var GLYPH = "期";
 
@@ -116,25 +120,36 @@
   }
 
   // Where a stroke sits in the reconstruction panel, in panel pixels.
-  // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
-  // the glyph's ink box into the reconstruction cell, so the reconstruction
-  // sits where the character would.
-  var REC_SCALE = 150 / 520;
-  var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
-  var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
+  // The glyph's ink box is fitted into the reconstruction cell, so the
+  // rebuild sits where the character would and is large enough to read.
+  function recScale() {
+    return Math.min((REC.h - 44) / inkBox.h, (REC.w - 90) / inkBox.w);
+  }
+  function recOrigin() {
+    var sc = recScale();
+    return {
+      x: REC.x + REC.w / 2 - (inkBox.x + inkBox.w / 2) * sc,
+      y: REC.y + REC.h / 2 - (inkBox.y + inkBox.h / 2) * sc
+    };
+  }
 
   function strokeBoxes(part) {
     var out = [];
+    var sc = recScale();
+    var o = recOrigin();
     for (var s = 0; s < part.strokes.length; s++) {
       var st = part.strokes[s];
       out.push({
-        x: REC_GLYPH_X + (inkBox.x + st.region.x0 * inkBox.w) * REC_SCALE,
-        y: REC_GLYPH_Y + (inkBox.y + st.region.y0 * inkBox.h) * REC_SCALE,
-        w: (st.region.x1 - st.region.x0) * inkBox.w * REC_SCALE,
-        h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
+        x: o.x + (inkBox.x + st.region.x0 * inkBox.w) * sc,
+        y: o.y + (inkBox.y + st.region.y0 * inkBox.h) * sc,
+        w: (st.region.x1 - st.region.x0) * inkBox.w * sc,
+        h: (st.region.y1 - st.region.y0) * inkBox.h * sc,
         count: st.count,
         along: st.along,
-        note: st.note
+        note: st.note,
+        kind: st.kind,
+        tone: st.tone,
+        slope: st.slope
       });
     }
     return out;
@@ -206,26 +221,37 @@
     ctx.textBaseline = "middle";
     ctx.strokeText(GLYPH, 260, 260);
 
-    var mask = document.createElement("canvas");
-    mask.width = 520; mask.height = 520;
-    var m2 = mask.getContext("2d");
-    m2.drawImage(glyphCv, 0, 0);
-    var regionCv = document.createElement("canvas");
-    regionCv.width = 520; regionCv.height = 520;
-    var rc = regionCv.getContext("2d");
-    rc.fillStyle = "#000";
-    for (var q = 0; q < PARTS.length; q++) {
-      for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
-        regionPath(rc, PARTS[q].regions[q2]);
-        rc.fill();
+    // The highlighted region is coloured BY CLASS: the strokes that take the
+    // material's primary element, the ones that take its secondary element
+    // and the free strokes each get their own colour, so panel 1 states
+    // which stroke gets which element.
+    for (var tn = 0; tn < TONE_COLOURS.length; tn++) {
+      var regionCv = document.createElement("canvas");
+      regionCv.width = 520; regionCv.height = 520;
+      var rc = regionCv.getContext("2d");
+      rc.fillStyle = "#000";
+      var any = false;
+      for (var q = 0; q < PARTS.length; q++) {
+        for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
+          var rg = PARTS[q].regions[q2];
+          if ((rg.tone === undefined ? 0 : rg.tone) !== tn) continue;
+          regionPath(rc, rg);
+          rc.fill();
+          any = true;
+        }
       }
+      if (!any) continue;
+      var toneCv = document.createElement("canvas");
+      toneCv.width = 520; toneCv.height = 520;
+      var t2 = toneCv.getContext("2d");
+      t2.drawImage(glyphCv, 0, 0);
+      t2.globalCompositeOperation = "source-in";
+      t2.drawImage(regionCv, 0, 0);
+      t2.fillStyle = "rgba(" + TONE_COLOURS[tn] + ",0.92)";
+      t2.fillRect(0, 0, 520, 520);
+      t2.globalCompositeOperation = "source-over";
+      ctx.drawImage(toneCv, 0, 0);
     }
-    m2.globalCompositeOperation = "source-in";
-    m2.drawImage(regionCv, 0, 0);
-    m2.fillStyle = "rgba(" + ACC + ",0.92)";
-    m2.fillRect(0, 0, 520, 520);
-    m2.globalCompositeOperation = "source-over";
-    ctx.drawImage(mask, 0, 0);
     ctx.restore();
 
     // ---- B. the abstract shape
@@ -546,6 +572,202 @@
         ctx.setLineDash([]);
       }
       ctx.globalAlpha = 1;
+      break;
+    }
+    case "cloth-weave": {
+      const m = (v) => (v - 0.5) * 214;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0), x1 = m(st.region.x1), y0 = m(st.region.y0), y1 = m(st.region.y1);
+        if (st.kind === "curve") {
+          ctx.beginPath();
+          [
+            [0.05, 0],
+            [0.12, 0.16],
+            [0.17, 0.34],
+            [0.22, 0.5],
+            [0.28, 0.64],
+            [0.4, 0.76],
+            [0.55, 0.85],
+            [0.72, 0.91],
+            [0.86, 0.92],
+            [0.94, 0.86],
+            [0.96, 0.76],
+            [0.93, 0.68],
+            [0.87, 0.67]
+          ].forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0);
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.45)";
+          ctx.setLineDash([3, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.ellipse((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * 0.42, (y1 - y0) * 0.42, 0.6, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          const w = x1 - x0, h = y1 - y0, r = Math.min(w, h) * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x0 + r, y0);
+          ctx.lineTo(x1 - r, y0);
+          ctx.quadraticCurveTo(x1, y0, x1, y0 + r);
+          ctx.lineTo(x1, y1 - r);
+          ctx.quadraticCurveTo(x1, y1, x1 - r, y1);
+          ctx.lineTo(x0 + r, y1);
+          ctx.quadraticCurveTo(x0, y1, x0, y1 - r);
+          ctx.lineTo(x0, y0 + r);
+          ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+          ctx.stroke();
+        }
+      }
+      break;
+    }
+    case "steel-ribs": {
+      const m = (v) => (v - 0.5) * 214;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0), x1 = m(st.region.x1), y0 = m(st.region.y0), y1 = m(st.region.y1);
+        if (st.kind === "curve") {
+          const pts = [
+            [0.05, 0],
+            [0.12, 0.16],
+            [0.17, 0.34],
+            [0.22, 0.5],
+            [0.28, 0.64],
+            [0.4, 0.76],
+            [0.55, 0.85],
+            [0.72, 0.91],
+            [0.86, 0.92],
+            [0.94, 0.86],
+            [0.96, 0.76],
+            [0.93, 0.68],
+            [0.87, 0.67]
+          ];
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0);
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.45)";
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0) + 3, py = y0 + p[1] * (y1 - y0) + 3;
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = ink;
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, Math.min(x1 - x0, y1 - y0) * 0.36, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, Math.min(x1 - x0, y1 - y0) * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+          ctx.strokeStyle = "rgba(" + ink + ",0.55)";
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, y0 + (y1 - y0) * 0.42);
+            ctx.lineTo(x1, y0 + (y1 - y0) * 0.42);
+          } else {
+            ctx.moveTo(x0 + (x1 - x0) * 0.42, y0);
+            ctx.lineTo(x0 + (x1 - x0) * 0.42, y1);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = ink;
+        }
+      }
+      break;
+    }
+    case "sand-crests": {
+      const m = (v) => (v - 0.5) * 214;
+      for (const st of TRIAL_STROKES) {
+        const x0 = m(st.region.x0), x1 = m(st.region.x1), y0 = m(st.region.y0), y1 = m(st.region.y1), cy = (y0 + y1) / 2, cx = (x0 + x1) / 2;
+        if (st.kind === "curve") {
+          const pts = [
+            [0.05, 0],
+            [0.12, 0.16],
+            [0.17, 0.34],
+            [0.22, 0.5],
+            [0.28, 0.64],
+            [0.4, 0.76],
+            [0.55, 0.85],
+            [0.72, 0.91],
+            [0.86, 0.92],
+            [0.94, 0.86],
+            [0.96, 0.76],
+            [0.93, 0.68],
+            [0.87, 0.67]
+          ];
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0);
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.5)";
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const px = x0 + p[0] * (x1 - x0), py = y0 + p[1] * (y1 - y0) + 5;
+            if (i === 0)
+              ctx.moveTo(px, py);
+            else
+              ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = ink;
+        } else if (st.kind === "tick") {
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(x1 - x0, y1 - y0) * 0.34, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(x1 - x0, y1 - y0) * 0.13, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, cy);
+            for (let i = 1;i <= 12; i++) {
+              const t = i / 12;
+              ctx.lineTo(x0 + (x1 - x0) * t, cy + Math.sin(t * 11) * 2.4);
+            }
+          } else {
+            ctx.moveTo(cx, y0);
+            ctx.lineTo(cx, y1);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(" + ink + ",0.5)";
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          if (y1 - y0 <= x1 - x0) {
+            ctx.moveTo(x0, cy + 4);
+            ctx.lineTo(x1, cy + 4);
+          } else {
+            ctx.moveTo(cx + 4, y0);
+            ctx.lineTo(cx + 4, y1);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = ink;
+        }
+      }
       break;
     }
     case "grid-lines": {
