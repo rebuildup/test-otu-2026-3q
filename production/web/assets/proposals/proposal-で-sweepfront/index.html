@@ -470,6 +470,24 @@
       ctx.globalAlpha = 1;
       break;
     }
+    case "grid-lines": {
+      ctx.setLineDash([4, 4]);
+      for (let i = -3;i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 26, -72);
+        ctx.lineTo(i * 26, 72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-84, i * 22);
+        ctx.lineTo(84, i * 22);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(-84, -9, 168, 18);
+      ctx.globalAlpha = 1;
+      break;
+    }
   }
   ctx.restore();
 }

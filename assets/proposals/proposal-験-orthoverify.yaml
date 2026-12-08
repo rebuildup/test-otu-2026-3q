@@ -1,0 +1,23 @@
+id: proposal-験-orthoverify
+kind: glyph-proposal
+name: 方眼トラベラーとしての「験」
+target_glyph: 験
+glyph_scope: whole
+approach_key: whole-glyph-traveller-grid
+status: prototyped
+produced_by: agent:integrator-main
+created: 2026-12-08
+updated: 2026-12-08
+abstraction: >-
+  「験」全体を走査するトラベラーの方眼として抽象する。僉の複雑な画構成が交差する経路群に、馬の四画が大きなトラベラー帯に対応する。
+parts:
+  - asset: orthographic-grid
+    region: "字形全体"
+    contribution: 「験」全体を走査するトラベラーの方眼として抽象する。僉の複雑な画構成が交差する経路群に、馬の四画が大きなトラベラー帯に対応する。
+    role: primary
+preview:
+  still: assets/previews/proposal-験-orthoverify/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形全体を一つの素材の生成規則に対応させた案。"
