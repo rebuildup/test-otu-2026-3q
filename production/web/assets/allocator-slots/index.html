@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>allocator-slots</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #14100c; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  // ------------------------------------------------------------- motion law
+  // A bump allocator working down a column of slots.
+  //
+  // The column holds SLOTS cells. The allocator pointer descends and claims
+  // the lowest free cell it meets; a claimed cell becomes a solid block. At
+  // scheduled moments a block higher up is RELEASED: the cell keeps its size
+  // but becomes a HOLE. Holes are never merged with their neighbours, so the
+  // free space in the column gets progressively more fragmented -- the
+  // classic external-fragmentation picture. The pointer never backtracks, so
+  // holes accumulate behind it.
+  //
+  // The capture samples 48 frames over 47*41 = 1927ms; the allocator runs a
+  // whole number of sweeps across that span, so the sequence closes on itself.
+  var SPAN = 47 * 41;
+  var SLOTS = 16;
+  var CELL = 33;
+  var COL_X = 446, COL_Y = 62;
+  var COL_W = 388;
+  var DEP_X = 20, DEP_Y = -11;   // shallow axonometric recession of the rack depth
+  var TICKS = 30;               // allocator ticks per capture span
+
+  function hash(n) {
+    var x = (n * 2654435761) >>> 0;
+    x ^= x >>> 15; x = (x * 2246822519) >>> 0;
+    x ^= x >>> 13; x = (x * 3266489917) >>> 0;
+    return ((x ^= x >>> 16) >>> 0) / 4294967296;
+  }
+
+  var FILL = [222, 166, 80];
+  var FILL2 = [150, 96, 40];
+  var HOLE = [104, 138, 152];
+  var EDGE = [255, 214, 152];
+  var PTR = [122, 218, 194];
+
+  // Rebuild the whole allocation history from the tick index. Deterministic:
+  // the same tick always yields the same column.
+  function state(t) {
+    var prog = (t / SPAN) * TICKS;
+    var tick = Math.floor(prog);
+    if (tick > TICKS) tick = TICKS;
+
+    var cells = new Array(SLOTS);
+    for (var i = 0; i < SLOTS; i++) cells[i] = 0;   // 0 free, 1 block, 2 hole
+    var ages = new Array(SLOTS);
+    for (var j = 0; j < SLOTS; j++) ages[j] = 0;
+
+    var ptr = 0;
+    for (var k = 0; k < tick; k++) {
+      while (ptr < SLOTS && cells[ptr] !== 0) ptr++;
+      if (ptr < SLOTS) { cells[ptr] = 1; ages[ptr] = k; ptr++; }
+      // every 4th tick, release a block that lies above the pointer
+      if (k > 3 && k % 4 === 0) {
+        var span = Math.min(ptr, 8);
+        var cand = Math.floor(hash(k * 7 + 3) * span);
+        if (cand < ptr && cells[cand] === 1) { cells[cand] = 2; ages[cand] = k; }
+      }
+    }
+    var frac = prog - tick;
+    return { cells: cells, ages: ages, frac: frac, ptr: ptr, tick: tick };
+  }
+
+  function draw(t) {
+    var st = state(t);
+
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#181209");
+    g.addColorStop(0.5, "#120d07");
+    g.addColorStop(1, "#0a0805");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var warm = ctx.createRadialGradient(COL_X + COL_W / 2, 340, 30, COL_X + COL_W / 2, 340, 520);
+    warm.addColorStop(0, "rgba(196,120,48,0.22)");
+    warm.addColorStop(1, "rgba(196,120,48,0)");
+    ctx.fillStyle = warm;
+    ctx.fillRect(0, 0, W, H);
+
+    var CH = SLOTS * CELL;
+
+    // ---- column frame
+    ctx.fillStyle = "rgba(14,10,6,0.88)";
+    ctx.fillRect(COL_X - 22, COL_Y - 34, COL_W + 44, CH + 68);
+    ctx.strokeStyle = "rgba(200,154,98,0.32)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(COL_X - 21.5, COL_Y - 33.5, COL_W + 43, CH + 67);
+    // the recessed back wall of the rack
+    ctx.beginPath();
+    ctx.moveTo(COL_X + COL_W + 22, COL_Y - 34);
+    ctx.lineTo(COL_X + COL_W + 22 + DEP_X, COL_Y - 34 + DEP_Y);
+    ctx.lineTo(COL_X + COL_W + 22 + DEP_X, COL_Y + CH + 34 + DEP_Y);
+    ctx.lineTo(COL_X + COL_W + 22, COL_Y + CH + 34);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(28,19,11,0.92)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(200,154,98,0.22)";
+    ctx.stroke();
+
+    // ---- the ruler of slot boundaries on the left of the column
+    for (var i = 0; i <= SLOTS; i++) {
+      var y = COL_Y + i * CELL;
+      var major = i % 5 === 0;
+      ctx.strokeStyle = major ? "rgba(206,162,106,0.42)" : "rgba(206,162,106,0.15)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(COL_X - 22, y + 0.5);
+      ctx.lineTo(COL_X - (major ? 10 : 15), y + 0.5);
+      ctx.stroke();
+    }
+
+    // ---- cells
+    for (var j = 0; j < SLOTS; j++) {
+      var y0 = COL_Y + j * CELL;
+      var s = st.cells[j];
+      var inset = 4;
+
+      if (s === 1) {
+        var age = (st.tick - st.ages[j]) / TICKS;
+        var bx0 = COL_X + inset, by0 = y0 + inset, bw = COL_W - inset * 2, bh = CELL - inset * 2;
+
+        // receding side face: the block is a solid slab pushed into the slot
+        var sx0 = bx0 + bw, sy0 = by0, ex = DEP_X, ey = DEP_Y;
+        ctx.beginPath();
+        ctx.moveTo(sx0, sy0);
+        ctx.lineTo(sx0 + ex, sy0 + ey);
+        ctx.lineTo(sx0 + ex, sy0 + ey + bh);
+        ctx.lineTo(sx0, sy0 + bh);
+        ctx.closePath();
+        var sg = ctx.createLinearGradient(sx0, sy0, sx0 + ex, sy0 + ey);
+        sg.addColorStop(0, "rgb(" + (FILL2[0] - 26) + "," + (FILL2[1] - 22) + "," + (FILL2[2] - 14) + ")");
+        sg.addColorStop(1, "rgb(" + (FILL2[0] - 58) + "," + (FILL2[1] - 50) + "," + (FILL2[2] - 32) + ")");
+        ctx.fillStyle = sg;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(" + EDGE[0] + "," + EDGE[1] + "," + EDGE[2] + ",0.32)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+
+        var gr = ctx.createLinearGradient(bx0, by0, bx0 + bw * 0.92, by0 + bh);
+        gr.addColorStop(0, "rgb(" + (FILL2[0] + 20) + "," + (FILL2[1] + 22) + "," + (FILL2[2] + 16) + ")");
+        gr.addColorStop(0.30, "rgb(" + FILL[0] + "," + FILL[1] + "," + FILL[2] + ")");
+        gr.addColorStop(0.78, "rgb(" + (FILL2[0] + 22) + "," + (FILL2[1] + 24) + "," + (FILL2[2] + 18) + ")");
+        gr.addColorStop(1, "rgb(" + (FILL2[0] - 12) + "," + (FILL2[1] - 8) + "," + (FILL2[2] - 4) + ")");
+        ctx.fillStyle = gr;
+        ctx.fillRect(bx0, by0, bw, bh);
+
+        // grain inside the block
+        for (var q = 0; q < 14; q++) {
+          var r1 = hash(j * 41 + q * 11), r2 = hash(j * 23 + q * 37);
+          ctx.fillStyle = "rgba(60,32,10," + (0.05 + r1 * 0.10).toFixed(3) + ")";
+          ctx.fillRect(COL_X + inset + r1 * (COL_W - 10), y0 + inset + r2 * (CELL - 10), 3, 2);
+        }
+
+        // the rounded, lit top edge of the bar
+        ctx.strokeStyle = "rgba(" + EDGE[0] + "," + EDGE[1] + "," + EDGE[2] + ",0.92)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(bx0 + 3, by0 + 1.2);
+        ctx.lineTo(bx0 + bw - 3, by0 + 1.2);
+        ctx.stroke();
+
+        // a lit leading edge, brightest on the newest block
+        var fresh = Math.max(0, 1 - age * 3.2);
+        var sh = ctx.createLinearGradient(bx0 + bw, by0, bx0 + bw * 0.30, by0);
+        sh.addColorStop(0, "rgba(255,238,200," + (0.18 + fresh * 0.45).toFixed(3) + ")");
+        sh.addColorStop(1, "rgba(255,238,200,0)");
+        ctx.fillStyle = sh;
+        ctx.fillRect(bx0, by0, bw, bh);
+
+        // soft shadow under the bar, so the bar sits in a slot
+        var un = ctx.createLinearGradient(0, by0 + bh - 7, 0, by0 + bh);
+        un.addColorStop(0, "rgba(0,0,0,0)");
+        un.addColorStop(1, "rgba(0,0,0,0.42)");
+        ctx.fillStyle = un;
+        ctx.fillRect(bx0, by0 + bh - 7, bw, 7);
+      } else if (s === 2) {
+        // released: hollow, dashed, cool, speckled with unusable space
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = "rgba(" + HOLE[0] + "," + HOLE[1] + "," + HOLE[2] + ",0.90)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(COL_X + inset + 0.5, y0 + inset + 0.5, COL_W - inset * 2 - 1, CELL - inset * 2 - 1);
+        ctx.restore();
+        for (var k = 0; k < 22; k++) {
+          var s1 = hash(j * 31 + k * 13), s2 = hash(j * 17 + k * 29);
+          ctx.fillStyle = "rgba(" + HOLE[0] + "," + HOLE[1] + "," + HOLE[2] + "," + (0.10 + s1 * 0.22).toFixed(3) + ")";
+          ctx.fillRect(COL_X + inset + 3 + s1 * (COL_W - 14), y0 + inset + 3 + s2 * (CELL - 14), 2, 2);
+        }
+        // the release scar: a fading ghost of what used to be there
+        var fade = Math.max(0, 1 - (st.tick - st.ages[j]) / 8);
+        if (fade > 0) {
+          ctx.fillStyle = "rgba(255,200,140," + (fade * 0.16).toFixed(3) + ")";
+          ctx.fillRect(COL_X + inset, y0 + inset, COL_W - inset * 2, CELL - inset * 2);
+        }
+      } else {
+        ctx.fillStyle = "rgba(255,214,150,0.04)";
+        ctx.fillRect(COL_X + inset, y0 + inset, COL_W - inset * 2, CELL - inset * 2);
+      }
+    }
+
+    // ---- allocator pointer
+    var py = COL_Y + (st.ptr + st.frac) * CELL;
+    if (py > COL_Y + CH) py = COL_Y + CH;
+    ctx.strokeStyle = "rgba(" + PTR[0] + "," + PTR[1] + "," + PTR[2] + ",0.95)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(COL_X - 36, py + 0.5);
+    ctx.lineTo(COL_X + COL_W + 36 + DEP_X, py + 0.5 + DEP_Y);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(" + PTR[0] + "," + PTR[1] + "," + PTR[2] + ",0.95)";
+    ctx.beginPath();
+    ctx.moveTo(COL_X - 36, py - 6);
+    ctx.lineTo(COL_X - 21, py);
+    ctx.lineTo(COL_X - 36, py + 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(COL_X + COL_W + 30 + DEP_X, py - 6 + DEP_Y);
+    ctx.lineTo(COL_X + COL_W + 16 + DEP_X, py + DEP_Y);
+    ctx.lineTo(COL_X + COL_W + 30 + DEP_X, py + 6 + DEP_Y);
+    ctx.closePath();
+    ctx.fill();
+
+    // ---- the descent track the pointer has already travelled
+    ctx.strokeStyle = "rgba(" + PTR[0] + "," + PTR[1] + "," + PTR[2] + ",0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(COL_X - 36.5, COL_Y);
+    ctx.lineTo(COL_X - 36.5, COL_Y + CH);
+    ctx.stroke();
+
+    // ---- fragmentation band: the address space split into its parts,
+    //      laid out flat below the column so the holes read as a share
+    var bx = COL_X, by = COL_Y + CH + 34;
+    var nBlocks = 0, nHoles = 0;
+    for (var m = 0; m < SLOTS; m++) {
+      if (st.cells[m] === 1) nBlocks++;
+      else if (st.cells[m] === 2) nHoles++;
+    }
+    var segs = [];
+    for (var m2 = 0; m2 < SLOTS; m2++) {
+      if (st.cells[m2] === 0) continue;
+      segs.push(st.cells[m2]);
+    }
+    var sx = bx;
+    for (var m3 = 0; m3 < segs.length; m3++) {
+      var isHole = segs[m3] === 2;
+      var sw = (COL_W / SLOTS);
+      ctx.fillStyle = isHole
+        ? "rgba(" + HOLE[0] + "," + HOLE[1] + "," + HOLE[2] + ",0.85)"
+        : "rgba(" + FILL[0] + "," + FILL[1] + "," + FILL[2] + ",0.90)";
+      ctx.fillRect(sx, by, sw - 2, 11);
+      if (isHole) {
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = "rgba(190,222,236,0.75)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(sx + 0.5, by + 0.5, sw - 3, 10);
+        ctx.restore();
+      }
+      sx += sw;
+    }
+
+    // ---- warm dust
+    for (var d = 0; d < 52; d++) {
+      var q1 = hash(d * 91), q2 = hash(d * 57 + 5);
+      ctx.fillStyle = "rgba(255,206,150," + (0.04 + q1 * 0.10).toFixed(3) + ")";
+      ctx.fillRect(q1 * W, q2 * H, 1.6, 1.6);
+    }
+  }
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
