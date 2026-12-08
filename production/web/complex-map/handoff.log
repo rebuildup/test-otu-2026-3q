@@ -1,8 +1,8 @@
 # handoff verification — complex-map
-date: 2026-12-08T09:05:42.638Z
-command: bun run production/web/assets/complex-map/render.ts
+date: 2026-12-08T18:18:06.830Z
+command: bun run production/web/complex-map/render.ts
 exit: 0
-elapsed_s: 72.0
+elapsed_s: 72.9
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\complex-map\still.png sha256=5fe00b6512535c28a7db5dbf137b8b17d0befd37d093cad79cbb4aca97fe4ba2 size=567205
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\complex-map\motion.mp4 sha256=433009798f46a7ae9953c9c76521e74c253d19eca21eae8e210ee29dbc5eac01 size=141497
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\complex-map\still.png sha256=06fa21cb35363d1be0b46d4960c46dfefb8f3255b0ec1b35aae861d508d278a6 size=567398
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\complex-map\motion.mp4 sha256=1d1ae9e6e7d763f19b38f4613b086e447b666cc3b65efc6a5cfb5efafddb9307 size=134949

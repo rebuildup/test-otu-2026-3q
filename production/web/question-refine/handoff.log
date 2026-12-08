@@ -1,8 +1,8 @@
 # handoff verification — question-refine
-date: 2026-12-08T09:19:51.440Z
-command: bun run production/web/assets/question-refine/render.ts
+date: 2026-12-08T18:36:01.349Z
+command: bun run production/web/question-refine/render.ts
 exit: 0
-elapsed_s: 50.1
+elapsed_s: 63.1
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\question-refine\still.png sha256=2968872f438546f8b615b59180667c51508791b4650ee4c0d7aa8ac5c4fa744a size=352619
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\question-refine\motion.mp4 sha256=e76c1e18533d5bfe3faf92f9725dcbe57473fb135bae060e2341f43de56c3bdb size=86087
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\question-refine\still.png sha256=5255cc46f61f0b58f8436e804db5ab586447b7e5e2b3ecd877ce64d90886c4f6 size=354118
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\question-refine\motion.mp4 sha256=af780a0d61649a4c4fcc7863a347047dd4b5225cab45370eee00e9e1969dd6bc size=84879

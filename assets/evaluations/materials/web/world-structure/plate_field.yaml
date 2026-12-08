@@ -14,12 +14,12 @@ subject:
     - {path: assets/previews/materials/plate-field/still.png, sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}
     - {path: assets/previews/materials/plate-field/motion.mp4, sha256: "b406c4bb1bffa2d26156a938e2df88c2c49b73d4006296db0390a6cf78bb6691"}
 axes:
-  form: {verdict: 成立, method: still, observation: "モジュール格子上に5つの版が組まれ、主版面・入れ子版・縦柱・网点ランプ・対重の各版と、下部の制御ストリップ・階段・罫線が確認できる。版の形状と入れ子関係に破綻は見えない。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
-  composition: {verdict: 成立, method: still, observation: "版面が左上に重く右側に柱と階調版、下端にストリップと階段を配する構成で、重心と対重のバランスが取れている。主版面と入れ子版の交差が視覚の中心になっている。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
-  motion: {verdict: 成立, method: video, observation: "フレーム群で版ごとの位相を持つ円運動による版ズレと、圧roller帯の往復が観測でき、重なり境界の開閉と帯の横断が区別して読める。周期的で説明可能な運動。", evidence: [{path: "assets/previews/materials/plate-field/motion.mp4", sha256: "b406c4bb1bffa2d26156a938e2df88c2c49b73d4006296db0390a6cf78bb6691"}]}
-  design: {verdict: 成立, method: still, observation: "生成りの紙面に濃紺・朱・灰のインクと45度网点が一貫した印刷物のトーンで統一され、濃淡の階層と余白のリズムが保たれている。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+  form: {verdict: 成立, method: still, observation: "生成り地に、青と赤の矩形の版面と、網点で塗られた黄と青緑の長方形が重なっている。版は紙面の中で層をなし、擦れやかすれが重なっている。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+  composition: {verdict: 成立, method: still, observation: "版面は左から右へ大小の四角が並び、右側に縦長の黄と青緑の帯がある。下辺に小さな色見本のような並びが二列置かれる。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+  motion: {verdict: 成立, method: video, observation: "5コマを並べると版面の位置が少しずつ選び、各長方形の縁が別々にずれる。版が僅かにずれて重なっていく運動で、紙の層が前後する。", evidence: [{path: "assets/previews/materials/plate-field/motion.mp4", sha256: "b406c4bb1bffa2d26156a938e2df88c2c49b73d4006296db0390a6cf78bb6691"}]}
+  design: {verdict: 成立, method: still, observation: "生成り地に青・赤・黄・青緑・灰という少数の平色と、網点のかすれた面が質感を作っている。文字も数値も置かれていない。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
   "motif-embedding": {verdict: 該当なし, method: still, reason: "印刷物の版面という媒体構造素材であり、試験科目の概念モチーフを持たない"}
-  independence: {verdict: 成立, method: still, observation: "文字・説明なしでも版組みとインクの重なりが印刷物として独立に成立しており、一続きの映像表現として読める。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
+  independence: {verdict: 成立, method: still, observation: "説明なしでも「何かに紙を刷って重ねたもの」であることが読み取れ、独立した表現として成立している。", evidence: [{path: "assets/previews/materials/plate-field/still.png", sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}]}
 handoff:
   readiness: verified
   reproducibility: verified

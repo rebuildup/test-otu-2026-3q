@@ -1,8 +1,8 @@
 # handoff verification — allocator-slots
-date: 2026-12-08T09:00:25.363Z
-command: bun run production/web/assets/allocator-slots/render.ts
+date: 2026-12-08T18:12:03.057Z
+command: bun run production/web/allocator-slots/render.ts
 exit: 0
-elapsed_s: 52.0
+elapsed_s: 57.1
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\allocator-slots\still.png sha256=d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099 size=378264
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\allocator-slots\motion.mp4 sha256=39f2e10606287cbbeeaab5ec212ea4da9a29fbbd3427d30b5e8e49bb2166fb36 size=57167
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\allocator-slots\still.png sha256=d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099 size=378264
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\allocator-slots\motion.mp4 sha256=a9b8eda48d2dc238c479ad8a3db16440edee0a4b1830eac1dac2e669eb6cf137 size=57738

@@ -1,8 +1,8 @@
 # handoff verification — heap-fragment
-date: 2026-12-08T09:13:02.525Z
-command: bun run production/web/assets/heap-fragment/render.ts
+date: 2026-12-08T18:28:37.213Z
+command: bun run production/web/heap-fragment/render.ts
 exit: 0
-elapsed_s: 67.2
+elapsed_s: 83.0
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\heap-fragment\still.png sha256=944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a size=251873
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\heap-fragment\motion.mp4 sha256=f9280ead4ff1eb9dc66eb7d971f636cd800a8cf91876f95fdaa0ea96c03b2ae8 size=61537
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\heap-fragment\still.png sha256=944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a size=251873
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\heap-fragment\motion.mp4 sha256=18dbc28418238340a2bfea479cac3aa5eaa7299b20dbc9c6aee589a19edc8ae2 size=62985

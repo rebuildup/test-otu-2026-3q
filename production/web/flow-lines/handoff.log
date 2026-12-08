@@ -1,9 +1,8 @@
 # handoff verification — flow-lines
-date: 2026-12-08T13:47:59.000Z
-command: bun run production/web/assets/flow-lines/render.ts
+date: 2026-12-08T18:26:07.688Z
+command: bun run production/web/flow-lines/render.ts
 exit: 0
-elapsed_s: ~1200 (manual run; scripts/handoff-verify.ts 900s timeout was insufficient for this page's capture cost)
+elapsed_s: 149.5
 --- produced preview pair ---
-assets/previews/flow-lines/still.png sha256=039e7a8659e987628eb0d4f6eeee35d802b86df7fca7777a858b0bca9b5946b0 size=234066
-assets/previews/flow-lines/motion.mp4 sha256=d5c1d7298133f00904df72816bab063fdf8f16c1c8f98a4ba5f64a83467d846e size=323625
-note: regenerated previews differ from committed bytes by virtual-time capture jitter (mean absdiff ~0.006 per agent:eval-01 measurement); committed previews restored afterwards.
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\flow-lines\still.png sha256=48e3fd8b92fff9c5f82bf15206b9c05d2186cf08b6ed2b65fce44952fcfd090e size=234010
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\flow-lines\motion.mp4 sha256=7f362d8260f074bfce7ee3dd6352e73526a9434c1de8fdf8e97804dd1041852d size=328520

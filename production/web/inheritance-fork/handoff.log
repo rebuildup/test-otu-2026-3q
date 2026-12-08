@@ -1,8 +1,8 @@
 # handoff verification — inheritance-fork
-date: 2026-12-08T09:14:09.683Z
-command: bun run production/web/assets/inheritance-fork/render.ts
+date: 2026-12-08T18:30:00.208Z
+command: bun run production/web/inheritance-fork/render.ts
 exit: 0
-elapsed_s: 39.3
+elapsed_s: 38.6
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\inheritance-fork\still.png sha256=50e82b2468b83e4e54527c1f046ee05e4e0337dd0ceeda337eb302794097766a size=88037
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\inheritance-fork\motion.mp4 sha256=b16c89c2bd5b4e11be044bb2358676ab3a4121c26aa42e0aa4ac92c6be954180 size=92850
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\inheritance-fork\still.png sha256=a1c0bb2d598a6c0c16df8b20a60dd6f561e4aed8e3b49f94199f780bda3f70e8 size=88266
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\inheritance-fork\motion.mp4 sha256=7c7aa66d4ebb06d802ba59ebdea0803c75d021d936b6f4ff2ee1f222113bf497 size=93003
