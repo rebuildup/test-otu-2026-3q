@@ -1,0 +1,36 @@
+start
+launch:ok {"version":"27.0x78","build":"78"}
+comp:ok {"name":"aefield","width":960,"height":540,"duration":1,"frameRate":24,"layerCount":0}
+layer:ok glyph-a blurParam="ADBE Gaussian Blur 2-0001"
+layer:ok glyph-b blurParam="ADBE Gaussian Blur 2-0001"
+layer:ok glyph-c blurParam="ADBE Gaussian Blur 2-0001"
+frame0 {"path":"/var/folders/1l/fmlzfnk57zndv1pxwwkw6xrc0000gn/T/ae-a8n-Nbiui0/artifacts/aenative/af_.00000.png","frame":0,"width":960,"height":540}
+frame 0 10
+frame 1 26
+frame 2 49
+frame 3 75
+frame 4 102
+frame 5 133
+frame 6 163
+frame 7 198
+frame 8 228
+frame 9 252
+frame 10 277
+frame 11 300
+frame 12 325
+frame 13 347
+frame 14 370
+frame 15 387
+frame 16 410
+frame 17 431
+frame 18 452
+frame 19 471
+frame 20 493
+frame 21 515
+frame 22 532
+frame 23 549
+rendered 24
+artifactDir /var/folders/1l/fmlzfnk57zndv1pxwwkw6xrc0000gn/T/ae-a8n-Nbiui0/artifacts/aenative
+copied 24
+DONE
+closed

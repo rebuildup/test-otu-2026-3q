@@ -11,3 +11,4 @@
 *.toml text eol=lf
 *.ts text eol=lf
 *.js text eol=lf
+*.log text eol=lf
