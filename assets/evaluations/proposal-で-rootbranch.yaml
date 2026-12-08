@@ -5,14 +5,14 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-で-rootbranch.yaml", sha256: "1b095129c311f377a658eae3c8913407819b47635e7a0917b60cceb3b2ff5fe8"}
+    - {path: assets/proposals/proposal-で-rootbranch.yaml, sha256: "1b095129c311f377a658eae3c8913407819b47635e7a0917b60cceb3b2ff5fe8"}
   previews:
-    - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+    - {path: assets/previews/proposal-で-rootbranch/correspondence.png, sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
   materials:
-    - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
+    - {id: rooted-hierarchy, sha256: "6cddcbe8c88969d8ded54b4ce3688e9da553ef97ef7aa69d4adc39f041e5d93b"}
   compared_with:
-    - {proposal: "proposal-で-sweepfront", sha256: "0e1209a3988d6ef7f62b7049da6b0c0140822653018a48f89bb704f8bf52400e"}
-    - {proposal: "proposal-で-typeunits", sha256: "61c8c425c63bfcc8d2637445fc374d825cf75a9ec1d18e1b9c7ec71b125ca7b1"}
+    - {proposal: proposal-で-sweepfront, sha256: "0e1209a3988d6ef7f62b7049da6b0c0140822653018a48f89bb704f8bf52400e"}
+    - {proposal: proposal-で-typeunits, sha256: "61c8c425c63bfcc8d2637445fc374d825cf75a9ec1d18e1b9c7ec71b125ca7b1"}
 axes:
   correspondence:
     verdict: 成立

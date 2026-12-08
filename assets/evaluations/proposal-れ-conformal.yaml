@@ -5,14 +5,14 @@ produced_by: "agent:prod-glyph-re"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-れ-conformal.yaml", sha256: "680ce4dbfa2b48a6d37ecd8e65aade41695e0c26c2c88774407662a2957ef771"}
+    - {path: assets/proposals/proposal-れ-conformal.yaml, sha256: "680ce4dbfa2b48a6d37ecd8e65aade41695e0c26c2c88774407662a2957ef771"}
   previews:
-    - {path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}
+    - {path: assets/previews/proposal-れ-conformal/correspondence.png, sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}
   materials:
-    - {id: "complex-map-web", sha256: "f8077c71bb05efbcfea48a1180b6a36758c1f3bea07d32d7d43a3af69cf8fac9"}
+    - {id: complex-map-web, sha256: "ae65c68189cfd47202ea1c8aa3385642765055dc701a9500075cb06b12d2b89e"}
   compared_with:
-    - {proposal: "proposal-れ-refine", sha256: "e664ce464fbf7feb543a71c4d295eea20966dc2750a02050cb4cb4bd5d902379"}
-    - {proposal: "proposal-れ-rootedbranch", sha256: "5714e5dfc82e3be962dbdbfddc829c100555bf017c814d87714a85d19b441b29"}
+    - {proposal: proposal-れ-refine, sha256: "e664ce464fbf7feb543a71c4d295eea20966dc2750a02050cb4cb4bd5d902379"}
+    - {proposal: proposal-れ-rootedbranch, sha256: "5714e5dfc82e3be962dbdbfddc829c100555bf017c814d87714a85d19b441b29"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言どおり『れ』全体が強調され、一筆のループを複素平面の閉曲線に抽象して累乗写像に通す対応は、ループ字形の全体構造をそのまま扱う。位相と筆順往復の対応も宣言内で一貫。", evidence: [{path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "一つの閉ループで構成される『れ』を閉曲線→写像で畳む構造は、ループのある字形に対して形の必然性がある。次数による畳み込みがループの反復感と整合する。", evidence: [{path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}]}

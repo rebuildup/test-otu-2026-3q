@@ -5,14 +5,14 @@ produced_by: "agent:world-lane-8"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/web/assets/light-shaft-field/index.html", sha256: "375968b9e6f4b58bc46f1caf3c7ca2e1686d62d7ea36c093519507e73cfd5132"}
-    - {path: "production/web/assets/light-shaft-field/main.js", sha256: "9575e21644eabb5f7e4c77240fd685df5bd262d148dadeb228a00227e00a2ce4"}
-    - {path: "production/web/assets/light-shaft-field/render.ts", sha256: "2f760ccd7c51c4b08ff6a6cba41f3fa3576ef3385379798adb25815b6e0e6638"}
+    - {path: production/web/assets/light-shaft-field/index.html, sha256: "375968b9e6f4b58bc46f1caf3c7ca2e1686d62d7ea36c093519507e73cfd5132"}
+    - {path: production/web/assets/light-shaft-field/main.js, sha256: "9575e21644eabb5f7e4c77240fd685df5bd262d148dadeb228a00227e00a2ce4"}
+    - {path: production/web/assets/light-shaft-field/render.ts, sha256: "2f760ccd7c51c4b08ff6a6cba41f3fa3576ef3385379798adb25815b6e0e6638"}
   spec:
-    - {path: "assets/records/light-shaft-field.yaml", sha256: "05e72217e9c93ea517304e44b2032d086f0bed6a93a46cd5790b0ed380b4ad5e"}
+    - {path: assets/records/light-shaft-field.yaml, sha256: "02210ce814c1debc3c49c1eed891bb02f473e6be271fc4f4ef6f521161f0b289"}
   previews:
-    - {path: "assets/previews/light-shaft-field/still.png", sha256: "3dfcd620bfe212f70671046e87646bc41c95acf8f337da85cbd2eebb40df8042"}
-    - {path: "assets/previews/light-shaft-field/motion.mp4", sha256: "45b1e48dea87fe9396419c11a36f6d8bf5cc73a1d3c4de5221d743132920bcdd"}
+    - {path: assets/previews/light-shaft-field/still.png, sha256: "3dfcd620bfe212f70671046e87646bc41c95acf8f337da85cbd2eebb40df8042"}
+    - {path: assets/previews/light-shaft-field/motion.mp4, sha256: "45b1e48dea87fe9396419c11a36f6d8bf5cc73a1d3c4de5221d743132920bcdd"}
 axes:
   form: {verdict: 成立, method: still, observation: "上部に一列の矩形面光源が並び、それぞれが床へ四角錐状の光の帯を落とし、床に散らばった光だまりが確認できる。帯の形状と着地点の散らばりに破綻は見えない。", evidence: [{path: "assets/previews/light-shaft-field/still.png", sha256: "3dfcd620bfe212f70671046e87646bc41c95acf8f337da85cbd2eebb40df8042"}]}
   composition: {verdict: 成立, method: still, observation: "光源の列が画面上部〜中段に水平に配され、床面が下半分を占める奥行き構成。帯が対角方向へ抜け、視線の流れが空間として読める。", evidence: [{path: "assets/previews/light-shaft-field/still.png", sha256: "3dfcd620bfe212f70671046e87646bc41c95acf8f337da85cbd2eebb40df8042"}]}
@@ -21,8 +21,9 @@ axes:
   "motif-embedding": {verdict: 該当なし, method: still, reason: "光・空間の世界構造素材であり、試験科目の概念モチーフを持たない"}
   independence: {verdict: 成立, method: still, observation: "説明なしでも「光が空気中の帯となって床に届く」空間表現として独立に成立しており、一続きの映像として読める。", evidence: [{path: "assets/previews/light-shaft-field/still.png", sha256: "3dfcd620bfe212f70671046e87646bc41c95acf8f337da85cbd2eebb40df8042"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/assets/light-shaft-field/evidence/handoff.log, sha256: "116b242f06f0be0a996c8a1369de31110b5d809978dbd4be83ca401e1f03cd7f"}

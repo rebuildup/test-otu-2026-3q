@@ -5,14 +5,14 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-た-twovalues.yaml", sha256: "8917f353f85eafb8b2a3a5ae4c398950efd48f52f0faf251b1f1e5d3caae70ac"}
+    - {path: assets/proposals/proposal-た-twovalues.yaml, sha256: "8917f353f85eafb8b2a3a5ae4c398950efd48f52f0faf251b1f1e5d3caae70ac"}
   previews:
-    - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "cb17aeb5c45a65b32e4c07154b9e343f05d40e532a7bb5ee4d080281948a40d9"}
+    - {path: assets/previews/proposal-た-twovalues/correspondence.png, sha256: "cb17aeb5c45a65b32e4c07154b9e343f05d40e532a7bb5ee4d080281948a40d9"}
   materials:
-    - {id: "two-value-transition", sha256: "0450ad70dff170e60709dc2968fdeff647c31dba70d044b09aa5db176627d087"}
+    - {id: two-value-transition, sha256: "0c099cf4c3c06fb4423f57dde8711c64643aba1e9f9683ac405c27d77000e761"}
   compared_with:
-    - {proposal: "proposal-た-levelstack", sha256: "fc0a4a02c405e7f37c1a8ae1ecac5ccf35419b6f0786a540c6a65cb2fa99ef3b"}
-    - {proposal: "proposal-た-typeunits", sha256: "272ffa8f0764c2343f317630bda34ae9327513ceb972ca57c1b4e532996256f5"}
+    - {proposal: proposal-た-levelstack, sha256: "fc0a4a02c405e7f37c1a8ae1ecac5ccf35419b6f0786a540c6a65cb2fa99ef3b"}
+    - {proposal: proposal-た-typeunits, sha256: "272ffa8f0764c2343f317630bda34ae9327513ceb972ca57c1b4e532996256f5"}
 axes:
   correspondence:
     verdict: 成立

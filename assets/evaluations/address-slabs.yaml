@@ -5,14 +5,14 @@ produced_by: "agent:prod-lane-7"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/blender/assets/address-slabs/build.py", sha256: "0206e37eada821992d8112e73f07b8ee0e4c2f916a509361fa3cc53338ec77ac"}
-    - {path: "production/blender/assets/address-slabs/render.py", sha256: "92b8397b95840f321ffc556fe0db189bbc5c3854d47a365efb0f5cb189f11e2d"}
-    - {path: "production/blender/assets/address-slabs/scene.blend", sha256: "0d3b8580a14fb1981aaaf1bdabf67e8098059d127fa9351e7a4ec99e6b46dfcd"}
+    - {path: production/blender/assets/address-slabs/build.py, sha256: "0206e37eada821992d8112e73f07b8ee0e4c2f916a509361fa3cc53338ec77ac"}
+    - {path: production/blender/assets/address-slabs/render.py, sha256: "92b8397b95840f321ffc556fe0db189bbc5c3854d47a365efb0f5cb189f11e2d"}
+    - {path: production/blender/assets/address-slabs/scene.blend, sha256: "0d3b8580a14fb1981aaaf1bdabf67e8098059d127fa9351e7a4ec99e6b46dfcd"}
   spec:
-    - {path: "assets/records/address-slabs.yaml", sha256: "e9322819739dc035781b2c7ae97855add5e8a99b0c397cd2bd1e01dd3d714bde"}
+    - {path: assets/records/address-slabs.yaml, sha256: "3cfcb3950ea3776d07289b82c2a9c2cd21e1fbb92fc7cbb3f8f241309e75af01"}
   previews:
-    - {path: "assets/previews/address-slabs/still.png", sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}
-    - {path: "assets/previews/address-slabs/motion.mp4", sha256: "bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625"}
+    - {path: assets/previews/address-slabs/still.png, sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}
+    - {path: assets/previews/address-slabs/motion.mp4, sha256: "bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625"}
 axes:
   form: {verdict: 成立, method: still, observation: "画面上部に垂直なスロット柱があり、各段にガラス質のスラブが一枚ずつ収まる構造が確認できる。スラブは明確な矩形輪郭と内側発光を持ち、冷シアンの透明感が全段で一貫している。", evidence: [{path: "assets/previews/address-slabs/still.png", sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}]}
   composition: {verdict: 成立, method: still, observation: "スラブ柱が画面上部の中央やや左に垂直に配され、下方に広がる床面・待機領域との明暗差で主従が読める。柱の各段が等間隔で、視線が上から下へ段を追える。", evidence: [{path: "assets/previews/address-slabs/still.png", sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}]}

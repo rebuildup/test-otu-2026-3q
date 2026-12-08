@@ -5,14 +5,14 @@ produced_by: "agent:prod-lane-14"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/web/assets/complex-map-web/index.html", sha256: "b051e4be61445753468c41491747c286f77014cdacdb53b6d520d4f469652f29"}
-    - {path: "production/web/assets/complex-map-web/main.js", sha256: "d482edba727d21ed3170a4888f4610b8c45601b2fb4595419b93f5ce12646385"}
-    - {path: "production/web/assets/complex-map-web/render.ts", sha256: "cedef3d98c12d8d5c8f7cafeace7f8bb18ce6d19f1543fb6f2a7f67f3c42b4e9"}
+    - {path: production/web/assets/complex-map-web/index.html, sha256: "b051e4be61445753468c41491747c286f77014cdacdb53b6d520d4f469652f29"}
+    - {path: production/web/assets/complex-map-web/main.js, sha256: "d482edba727d21ed3170a4888f4610b8c45601b2fb4595419b93f5ce12646385"}
+    - {path: production/web/assets/complex-map-web/render.ts, sha256: "cedef3d98c12d8d5c8f7cafeace7f8bb18ce6d19f1543fb6f2a7f67f3c42b4e9"}
   spec:
-    - {path: "assets/records/complex-map-web.yaml", sha256: "f8077c71bb05efbcfea48a1180b6a36758c1f3bea07d32d7d43a3af69cf8fac9"}
+    - {path: assets/records/complex-map-web.yaml, sha256: "ae65c68189cfd47202ea1c8aa3385642765055dc701a9500075cb06b12d2b89e"}
   previews:
-    - {path: "assets/previews/complex-map-web/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}
-    - {path: "assets/previews/complex-map-web/motion.mp4", sha256: "0c84dc2db4cc797084f472c40891602b1ca428008eb8796c5d69d83eba5e0fb3"}
+    - {path: assets/previews/complex-map-web/still.png, sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}
+    - {path: assets/previews/complex-map-web/motion.mp4, sha256: "0c84dc2db4cc797084f472c40891602b1ca428008eb8796c5d69d83eba5e0fb3"}
 axes:
   form: {verdict: 成立, method: still, observation: "極座標の網（放射状のスポークと同心円状のリング構造）が画面上に大きく展開され、写像による歪みが対称性の変化として形に表れている。原点まわりの放射構造と、左下の小さな原面円盤との対応が幾何学的に読み取れる。", evidence: [{path: "assets/previews/complex-map-web/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}]}
   composition: {verdict: 成立, method: still, observation: "大きな像の面が画面右上寄りに、原面の小さな円盤が左下に置かれる対角構成で、二つの面の対応関係が画面の対角線上で読める。探針を示す橙色のマーカーが両面に配置されている。", evidence: [{path: "assets/previews/complex-map-web/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}]}
@@ -21,8 +21,9 @@ axes:
   "motif-embedding": {verdict: 成立, method: still, observation: "複素写像と次数変換という概念が、網の畳まれ方・円の圧縮・探針の巻き数という幾何学的変化として表現され、次数の数値表示なしに構造で読める。", evidence: [{path: "assets/previews/complex-map-web/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}, {path: "assets/previews/complex-map-web/motion.mp4", sha256: "0c84dc2db4cc797084f472c40891602b1ca428008eb8796c5d69d83eba5e0fb3"}]}
   independence: {verdict: 成立, method: still, observation: "歪み続ける幾何学的な網として、説明なしに独立した映像表現が成立する。写像の数学的背景を知らなくても、変形する放射構造の美しさが読める。", evidence: [{path: "assets/previews/complex-map-web/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/assets/complex-map-web/evidence/handoff.log, sha256: "80aed22bbe3dca802efc333e70b5dc8d68fa5516f6a4495709491a946b76d43d"}

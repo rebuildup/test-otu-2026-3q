@@ -5,14 +5,14 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-た-levelstack.yaml", sha256: "fc0a4a02c405e7f37c1a8ae1ecac5ccf35419b6f0786a540c6a65cb2fa99ef3b"}
+    - {path: assets/proposals/proposal-た-levelstack.yaml, sha256: "fc0a4a02c405e7f37c1a8ae1ecac5ccf35419b6f0786a540c6a65cb2fa99ef3b"}
   previews:
-    - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+    - {path: assets/previews/proposal-た-levelstack/correspondence.png, sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
   materials:
-    - {id: "taxonomy-levels", sha256: "3a38e239c943f563619de6651e3118c83e182a367c2911d2e6bfdf98e6adb6d7"}
+    - {id: taxonomy-levels, sha256: "b2d2e413292f8f1ee7c57a6a013c260822874cefd85d21850d749742d911a959"}
   compared_with:
-    - {proposal: "proposal-た-twovalues", sha256: "8917f353f85eafb8b2a3a5ae4c398950efd48f52f0faf251b1f1e5d3caae70ac"}
-    - {proposal: "proposal-た-typeunits", sha256: "272ffa8f0764c2343f317630bda34ae9327513ceb972ca57c1b4e532996256f5"}
+    - {proposal: proposal-た-twovalues, sha256: "8917f353f85eafb8b2a3a5ae4c398950efd48f52f0faf251b1f1e5d3caae70ac"}
+    - {proposal: proposal-た-typeunits, sha256: "272ffa8f0764c2343f317630bda34ae9327513ceb972ca57c1b4e532996256f5"}
 axes:
   correspondence:
     verdict: 成立

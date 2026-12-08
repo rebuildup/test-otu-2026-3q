@@ -18,11 +18,21 @@
 
 ### 1.2 結果
 
-各素材の結果は `production/<env>/assets/<asset-id>/evidence/handoff.log` に残っている。サマリ:
+各素材の結果は `production/<env>/assets/<asset-id>/evidence/handoff.log` に残っている。サマリ: **23 / 25 成功**。
 
 - Web 素材（`bun run production/web/assets/<id>/render.ts`）: **成功**。静止画と動画が生成され、プレビューとして commit されている。
-- Blender 素材（`bun run production/blender/lib/blender.ts -- ...`）: 実行時に **Blender が見つからない** という問題があり、解決済み（§3.4）。
+- Blender 素材: 初回は **Blender が PATH に無く** 記録どおりには実行できなかった（§3.4）。`production/blender/lib/blender.ts` で解決し、**再検証で成功**した。
 - AE ネイティブ素材: **再検証はモーダルにより失敗**（§2.2）。初回の24フレーム描画は成功しており、その証跡が commit されている。
+
+反映後の集計（`bun run coverage`）:
+
+| 指標 | 値 |
+|---|---|
+| `production_complete` | **24 / 25** |
+| `handoff_complete` | **23 / 25** |
+| `glyph-independent materials` | 4 |
+| `world-structure materials` | 4 |
+| world layers | 1（評価は成立。構成素材の hash 変更により stale だったものを再束縛して算入する） |
 
 ### 1.3 再生成は「等価」であって「同一」ではない（実測）
 

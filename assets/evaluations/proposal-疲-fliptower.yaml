@@ -5,17 +5,17 @@ produced_by: "agent:prod-lane-7"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-疲-fliptower.yaml", sha256: "4163e4f8dcfb9407022fcd7e3e0c5b16b99d6a7b6d462e6eb7276161658dbced"}
+    - {path: assets/proposals/proposal-疲-fliptower.yaml, sha256: "4163e4f8dcfb9407022fcd7e3e0c5b16b99d6a7b6d462e6eb7276161658dbced"}
   previews:
-    - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+    - {path: assets/previews/proposal-疲-fliptower/correspondence.png, sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
   materials:
-    - {id: "flipflop-tower", sha256: "f83b8290e4a09ff94c5f7f26125fea745e0e2a0634883433659c7b0d6b21bcf2"}
+    - {id: flipflop-tower, sha256: "223cc0bf4823d1fac0e6844532c2e84091a183281cf98eb0740cbe021716df3d"}
   compared_with:
-    - {proposal: "proposal-疲-decayload", sha256: "55ef295b32637a2120f3cb19356b1540b2b5630ed463f8bea439462ad5541ded"}
-    - {proposal: "proposal-疲-heapfrag", sha256: "8474a13c452df5f9902974f6ea7fc03e4fd484fa1c02f3cdf6c5727ec9be071b"}
-    - {proposal: "proposal-疲-heapload", sha256: "a030936ff4781ff04ab13f489a8bdf723f724ba25e39d8d396bcafa2fd644c13"}
-    - {proposal: "proposal-疲-refine", sha256: "312bed85d81678ab35b9233bf2841ad295a99bbd565edf0be4c114947a4afaa4"}
-    - {proposal: "proposal-疲-refineload", sha256: "b366188b06195979ca6e2551ecf24382d4f110be73ed23dcef649c7aa1486831"}
+    - {proposal: proposal-疲-decayload, sha256: "55ef295b32637a2120f3cb19356b1540b2b5630ed463f8bea439462ad5541ded"}
+    - {proposal: proposal-疲-heapfrag, sha256: "8474a13c452df5f9902974f6ea7fc03e4fd484fa1c02f3cdf6c5727ec9be071b"}
+    - {proposal: proposal-疲-heapload, sha256: "a030936ff4781ff04ab13f489a8bdf723f724ba25e39d8d396bcafa2fd644c13"}
+    - {proposal: proposal-疲-refine, sha256: "312bed85d81678ab35b9233bf2841ad295a99bbd565edf0be4c114947a4afaa4"}
+    - {proposal: proposal-疲-refineload, sha256: "b366188b06195979ca6e2551ecf24382d4f110be73ed23dcef649c7aa1486831"}
 axes:
   correspondence:
     verdict: 成立

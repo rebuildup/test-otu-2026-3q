@@ -5,13 +5,13 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/ae/assets/aefield-soft-focus/build.mjs", sha256: "f3afabb605858fe24fe25aa3b8781410c67a4b34500bb7b1025cd0ef3dc5fefb"}
-    - {path: "production/ae/assets/aefield-soft-focus/render.sh", sha256: "3d03dc787b0b3116ad62107e38a8f464277ac23b9473b35536d76fafa91901ad"}
+    - {path: production/ae/assets/aefield-soft-focus/build.mjs, sha256: "19ce573d9bdb9dc4599457a7214e1f464c91e5bafe76b22b89e9133e50bd9a41"}
+    - {path: production/ae/assets/aefield-soft-focus/render.sh, sha256: "3d03dc787b0b3116ad62107e38a8f464277ac23b9473b35536d76fafa91901ad"}
   spec:
-    - {path: "assets/records/aefield-soft-focus.yaml", sha256: "a3dd1df898db5009f26a11158d27d53be2599e7757669c4a83465ef6c1edd101"}
+    - {path: assets/records/aefield-soft-focus.yaml, sha256: "f094c3cebacccb5404fd40adb2e9d870b55f377af8aa7bea4d4774136ac2f027"}
   previews:
-    - {path: "assets/previews/aefield-soft-focus/still.png", sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}
-    - {path: "assets/previews/aefield-soft-focus/motion.mp4", sha256: "5c17132d8fbc559bf835f6b67352296269df19e70536b76ebf93dcbeefd9567e"}
+    - {path: assets/previews/aefield-soft-focus/still.png, sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}
+    - {path: assets/previews/aefield-soft-focus/motion.mp4, sha256: "5c17132d8fbc559bf835f6b67352296269df19e70536b76ebf93dcbeefd9567e"}
 axes:
   form: {verdict: 成立, method: still, observation: "暗いコンポジション上に3つの大きな文字字形がレイヤとして配置され、それぞれ異なるブラー量・位相のフォーカス状態が輪郭の解像度差として形に出ている。", evidence: [{path: "assets/previews/aefield-soft-focus/still.png", sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}]}
   composition: {verdict: 成立, method: still, observation: "3つの字形が左上・右上・右下に分散配置され、中央を焦点が通過する空間として残す構成が読める。各字形の大きさと位置に主従の偏りがなく、画面全体が一つのフォーカス場として機能する。", evidence: [{path: "assets/previews/aefield-soft-focus/still.png", sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}]}

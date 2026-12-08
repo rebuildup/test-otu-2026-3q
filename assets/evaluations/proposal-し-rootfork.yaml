@@ -5,15 +5,15 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-し-rootfork.yaml", sha256: "1034b2144b13ae67320fc065b5c250d618adc075d7e53018bbaf4dbe9e8ae9a5"}
+    - {path: assets/proposals/proposal-し-rootfork.yaml, sha256: "1034b2144b13ae67320fc065b5c250d618adc075d7e53018bbaf4dbe9e8ae9a5"}
   previews:
-    - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+    - {path: assets/previews/proposal-し-rootfork/correspondence.png, sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   materials:
-    - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
+    - {id: rooted-hierarchy, sha256: "6cddcbe8c88969d8ded54b4ce3688e9da553ef97ef7aa69d4adc39f041e5d93b"}
   compared_with:
-    - {proposal: "proposal-し-stagetwin", sha256: "203db7f0dc67363d8c0eb0d6fe7513d2e3912c791c412db7d39f1b401a3d759b"}
-    - {proposal: "proposal-し-twovalues", sha256: "7e975d188b05e694764c093fc431e1564fb37a05e9657c38f02b31d445e111fe"}
-    - {proposal: "proposal-し-typeunits", sha256: "c5dab5e68d6523a0d83b7c475942c514d138d95b2425e01baf067b904099ac98"}
+    - {proposal: proposal-し-stagetwin, sha256: "203db7f0dc67363d8c0eb0d6fe7513d2e3912c791c412db7d39f1b401a3d759b"}
+    - {proposal: proposal-し-twovalues, sha256: "7e975d188b05e694764c093fc431e1564fb37a05e9657c38f02b31d445e111fe"}
+    - {proposal: proposal-し-typeunits, sha256: "c5dab5e68d6523a0d83b7c475942c514d138d95b2425e01baf067b904099ac98"}
 axes:
   correspondence:
     verdict: 成立

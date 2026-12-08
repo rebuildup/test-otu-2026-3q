@@ -5,13 +5,13 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/web/assets/dot-matrix-glyph/index.html", sha256: "fa84039a963cd24b824cb2f61db808e95ef6c2a11dd49ed5e163f1d2791f9eeb"}
-    - {path: "production/web/assets/dot-matrix-glyph/render.ts", sha256: "775d8f1dd3246e831dda6a2ad223d5432d240b9c7afe8d3c0d14a074f655f3e7"}
+    - {path: production/web/assets/dot-matrix-glyph/index.html, sha256: "fa84039a963cd24b824cb2f61db808e95ef6c2a11dd49ed5e163f1d2791f9eeb"}
+    - {path: production/web/assets/dot-matrix-glyph/render.ts, sha256: "775d8f1dd3246e831dda6a2ad223d5432d240b9c7afe8d3c0d14a074f655f3e7"}
   spec:
-    - {path: "assets/records/dot-matrix-glyph.yaml", sha256: "29f0edc1ef3656fda0166ae24833b9ad6181591392db979c15f4a9b1ac7e238e"}
+    - {path: assets/records/dot-matrix-glyph.yaml, sha256: "462a8e3bbebfb30891504724b8c9e574e8931322fe4b7cff107300ef62b98496"}
   previews:
-    - {path: "assets/previews/dot-matrix-glyph/still.png", sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}
-    - {path: "assets/previews/dot-matrix-glyph/motion.mp4", sha256: "f2ef8f7c91c6f04977ef3ed402d461233bd4bda7fd391245d1cca4ed29ed8a20"}
+    - {path: assets/previews/dot-matrix-glyph/still.png, sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}
+    - {path: assets/previews/dot-matrix-glyph/motion.mp4, sha256: "f2ef8f7c91c6f04977ef3ed402d461233bd4bda7fd391245d1cca4ed29ed8a20"}
 axes:
   form: {verdict: 成立, method: still, observation: "規則的なドット格子が画面中央に配され、各ドットが独立した輝度状態（暗・点灯・高輝）を持つ。格子が一つの表示フィールドとして機能し、ドットの明滅パターンに説明できない破綻がない。", evidence: [{path: "assets/previews/dot-matrix-glyph/still.png", sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}]}
   composition: {verdict: 成立, method: still, observation: "ドット格子が画面中央に据えられ、周囲に暗い背景が残って輝度の対比が強められている。格子の外周に余白があり、フィールドとしての輪郭が明確。", evidence: [{path: "assets/previews/dot-matrix-glyph/still.png", sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}]}
@@ -20,8 +20,9 @@ axes:
   "motif-embedding": {verdict: 成立, method: still, observation: "ドットマトリクス表示の位相走査という構造が、そのまま位相差の進行波として運動に埋め込まれている。記号やラベルを介さず、表示装置の原理が形と運動で表現されている。", evidence: [{path: "assets/previews/dot-matrix-glyph/still.png", sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}, {path: "assets/previews/dot-matrix-glyph/motion.mp4", sha256: "f2ef8f7c91c6f04977ef3ed402d461233bd4bda7fd391245d1cca4ed29ed8a20"}]}
   independence: {verdict: 成立, method: still, observation: "位相のずれた点滅が作る斜めの帯として、説明なしに独立した映像表現が成立する。文字や文脈への依存がない。", evidence: [{path: "assets/previews/dot-matrix-glyph/still.png", sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/assets/dot-matrix-glyph/evidence/handoff.log, sha256: "bf64ffd88437c177fbc7d41316c10d3a5341ed46835bcbb354d98491f9ced13f"}

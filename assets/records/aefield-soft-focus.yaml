@@ -32,7 +32,7 @@ motion: >-
   各フレームの PNG は After Effects がレンダした。
 local_composition: >-
   960×540。3つの字形を左上・右上・右下に配置し、
-  中央を焦点が通過する空間として残す。背景は黒に近い暗色。
+  中央を焦点が通過する空間として残す。地は無地の透明（AE レンダは RGBA で背景のない裁ち抜き）。
 standalone_criteria:
   - 字形の意味を抜きにしても、ぼけと合焦が位相差で伝わる光の場として成立する
   - 動画で3つの焦点が順に合う波が観測できる
@@ -45,7 +45,7 @@ parameters:
 output_conditions:
   fps: 24
   resolution: 960x540
-  alpha: opaque
+  alpha: straight (transparent ground; the AE render is RGBA, PNG colour type 6)
   colorspace: sRGB
 sources:
   - {env: ae, path: production/ae/assets/aefield-soft-focus/build.mjs}

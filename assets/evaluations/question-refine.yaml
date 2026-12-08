@@ -5,14 +5,14 @@ produced_by: "agent:prod-lane-14"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/web/assets/question-refine/index.html", sha256: "ba8b86ec82018e55c770e4e3f1cca73698073ef847d25f7d5bb0944503618870"}
-    - {path: "production/web/assets/question-refine/main.js", sha256: "0bf4ab3bedaaebe9f90f0579ec702175bcc5152d499d15e17edc820df9095fb7"}
-    - {path: "production/web/assets/question-refine/render.ts", sha256: "8c984f1fd05d97767cba777183b1a2b83c3dc07671aeb1c1fd267ab1e43a43c4"}
+    - {path: production/web/assets/question-refine/index.html, sha256: "ba8b86ec82018e55c770e4e3f1cca73698073ef847d25f7d5bb0944503618870"}
+    - {path: production/web/assets/question-refine/main.js, sha256: "0bf4ab3bedaaebe9f90f0579ec702175bcc5152d499d15e17edc820df9095fb7"}
+    - {path: production/web/assets/question-refine/render.ts, sha256: "8c984f1fd05d97767cba777183b1a2b83c3dc07671aeb1c1fd267ab1e43a43c4"}
   spec:
-    - {path: "assets/records/question-refine.yaml", sha256: "897a09d9e9f90cae97265cc0b2f2b333798e858c86095ca240518e2da99cc32d"}
+    - {path: assets/records/question-refine.yaml, sha256: "dd24c7bcd791f5c9cff0be2da9f08f0d34630f6be9858c280cd0fd447d02150f"}
   previews:
-    - {path: "assets/previews/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}
-    - {path: "assets/previews/question-refine/motion.mp4", sha256: "f1300a9b4a83b930c6c35e7a32a5c9bed5f840dc1433647333a78098032f424d"}
+    - {path: assets/previews/question-refine/still.png, sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}
+    - {path: assets/previews/question-refine/motion.mp4, sha256: "f1300a9b4a83b930c6c35e7a32a5c9bed5f840dc1433647333a78098032f424d"}
 axes:
   form: {verdict: 成立, method: still, observation: "縦に6段の問いの列が同一螺旋の解像度違いとして並び、上位は波打つ密な螺旋・下位は短い印へと連続的に薄れていく形態が確認できる。左右の参照弧も破綻なく描かれている。", evidence: [{path: "assets/previews/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
   composition: {verdict: 成立, method: still, observation: "中央に6段の列を縦に配し左右へ参照弧の族を開く構成で、深い段ほど弧が外側へ大きく膨らみ「深さ=文脈の量」が空間として読める。上下の余白も整っている。", evidence: [{path: "assets/previews/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
@@ -21,8 +21,9 @@ axes:
   "motif-embedding": {verdict: 成立, method: still, observation: "質問と再質問・文脈参照による抽象化が、形の薄れと参照弧の積層という構造と運動として埋め込まれており、ラベルへの依存がない。", evidence: [{path: "assets/previews/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
   independence: {verdict: 成立, method: still, observation: "説明や題字なしでも、上から下へ形が薄れていく列が「問いの精錬・抽象化」として読み取れ、独立した映像表現として成立している。", evidence: [{path: "assets/previews/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/assets/question-refine/evidence/handoff.log, sha256: "404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8"}
