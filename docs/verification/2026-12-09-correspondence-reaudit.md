@@ -233,3 +233,35 @@ litdots の臨界点、fracture の破断）で、coverage の 4/3 はこの数�
 media は 2d / 3d / architecture / math / print になった。印刷世界・闇の
 ボリューム・数式が作る風景・建物の中に吊り灯が落ちる光のあいだに、
 .register の異なる空間がそろった。
+
+### 7.5 全11字の対応差分の再監査
+
+「し」で見つかった「同じ読み方のうえに複数案が立っている」状態が、他の字にも
+あるかを、対応図の索引を1字ずつ閲覧して調べた。
+
+手順は二段。先に、各案が抽象している部位（`label`）を字ごとに並べ、同じ部位を
+対象とする案のグループを 후보として出した。そのうえで各字の対応図を直接閲覧し、
+グループ内の再構成が視覚的に実質的に異なるかを見た。
+
+| 字 | 全体抽象の案 | 再構成に見えるもの | 判定 |
+|---|---|---|---|
+| 期 | locusfield / memmesh / stagecounter / waveguide | 交差する小さな十字 / 灰青のセル / 計器のカード / 細い曲線 | 実質的に異なる |
+| 末 | dotmatrix / locusend / guidesend | 点の格子 / 交点 / 細線 | 実質的に異なる |
+| 試 | typefield / valuesplit / rootglyph | 細い単位の輪郭 / 二値の点 / 枝 | 実質的に異なる |
+| 様 | taxwhole / shaftwhole / wavewhole | 枝 / 斜めの筋 / 導波路 | 実質的に異なる |
+| 疲 | decayload / heapload / refineload / refine | 縦の棒 / セル / 点 / 螺旋 | 実質的に異なる |
+| 験 | waveguide / orthoverify / slabverify / flipverify / mapweb | 曲線 / 方眼のダッシュ / 面の破片 / カード / 点対 | 実質的に異なる |
+| れ | rootedbranch / conformal / refine | 枝 / 点対 / 螺旋 | 実質的に異なる |
+| お | shaftloop / ortho / rooted / slabs | 筋 / 縦線 / 枝 / スラブ | 実質的に異なる |
+| た | waveguide / twovalues / typeunits / levelstack | 導波路 / 点 / 単位 / 入れ子 | 実質的に異なる |
+| で | sweepfront / typeunits / rootbranch | 前線 / 単位 / 枝 | 実質的に異なる |
+| し | ribbon / rootfork / litdots / fracture | 帯 / 枝 / 点 / 破断のブロック | 実質的に異なる |
+
+「し」以外の10字では、同じ部位を抽象する案のグループがあっても、素材:element
+の形も抽象図も別で、再構成は視覚的に実質的に異なった。共有されていたのは「し」
+の stagetwin・twovalues・typeunits だけであり、これは §7.2 のとおり不成立にして
+いる。
+
+なお `locusend`（ナイキスト線図の軌跡群）と `guidesend`（波導の束）はどちらも
+「曲線をつたう字」という類似した読み方に見えたが、再構成の一方は点：他方は
+導波路の束で、要素の形と抽象図が別だった。境界線上の例として記録する。
