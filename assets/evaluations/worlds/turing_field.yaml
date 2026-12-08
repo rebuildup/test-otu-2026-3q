@@ -6,10 +6,10 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/world-turing-field/index.html, sha256: "0410e5187cf9ca3cbb0529ee16e9a9190dc247a4f0f0d844402579dec14f1ff6"}
-    - {path: production/web/world-turing-field/main.js, sha256: "8a641f790cd99181a4b8ae2ccc60ecf2cec520c73fda745cb9f86bd968b8f039"}
-    - {path: production/web/world-turing-field/render.ts, sha256: "c8c43ca84109efda7f0ae12deeb2acd187f55a562a3fb1843ddaedb86022df5d"}
+    - {path: production/web/world-turing-field/main.js, sha256: "0ba66ff85a9df4f818df4611679127d0a78858a1654dc8b571aefab2b215fe48"}
+    - {path: production/web/world-turing-field/render.ts, sha256: "dece601737020b89c049f1225e54ad85e9af4f44588e17d9f046de2a1eff03af"}
   spec:
-    - {path: production/web/world-turing-field/record.yaml, sha256: "31d0edb135cbf6502f2713a6778fa1dfde7d1914798062090d1e77da08cf6480"}
+    - {path: production/web/world-turing-field/record.yaml, sha256: "379131c7f824064c9d534c2bc9357b396ab239bce840548dc2ec36ca996f4259"}
   previews:
     - {path: assets/previews/worlds/world-turing-field/still.png, sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
     - {path: assets/previews/worlds/world-turing-field/motion.mp4, sha256: "ac372d1ee539d515c120420c50373b423294d9338e36e8a638b889c16277a4f7"}
