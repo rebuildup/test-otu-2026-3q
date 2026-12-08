@@ -8,7 +8,7 @@ subject:
     - {path: production/web/assets/layer-plane-stack/index.html, sha256: "21f5a0285aaee84eedea15d64804ce6feabd45a26ad6dc8028ab4fbf68714bee"}
     - {path: production/web/assets/layer-plane-stack/render.ts, sha256: "885f11538b31d1230cd154a9ce64915c06e3a540e1ed56b6b24b758c54483979"}
   spec:
-    - {path: assets/records/layer-plane-stack.yaml, sha256: "be1a5fdfe69baaeeaa92ac25361fded7581de552cf00e83d0f120c27f0a9b4d7"}
+    - {path: assets/records/layer-plane-stack.yaml, sha256: "55e542525e5f47f38f793cbc9664cb397bd00322d761d74af9d9c9ca057d5414"}
   previews:
     - {path: assets/previews/layer-plane-stack/still.png, sha256: "b52a0081113ad54c3ff6f91d66f6e11363af619766247f27f78bae8c9690e7e1"}
     - {path: assets/previews/layer-plane-stack/motion.mp4, sha256: "cd259eab964e71a0fb2043f461b5187d7482fafec383be14aa79afbae1d7dff0"}

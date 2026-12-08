@@ -9,7 +9,7 @@ subject:
     - {path: production/web/assets/two-value-transition/main.js, sha256: "73ff67f19f8adf342747d76c3c9233527b50050073a442643290702834f6182b"}
     - {path: production/web/assets/two-value-transition/capture.ts, sha256: "747ef534a63b4f4de7a12795eb5b671ab6872acdc7978780e77b13ca724edf41"}
   spec:
-    - {path: assets/records/two-value-transition.yaml, sha256: "0c099cf4c3c06fb4423f57dde8711c64643aba1e9f9683ac405c27d77000e761"}
+    - {path: assets/records/two-value-transition.yaml, sha256: "f2a7cd02bead448d807fcfcd067fa9ac434c11432af5799b7a82d2c8c0b46663"}
   previews:
     - {path: assets/previews/two-value-transition/still.png, sha256: "6204fcf8bb30b4fa8a44f40d13c7add0314a680daf6f13bc26ee605d0064a847"}
     - {path: assets/previews/two-value-transition/motion.mp4, sha256: "fbca4bf51b6550a3728037234bd7249cde3d4089308d4491a80246f3ef8420a2"}

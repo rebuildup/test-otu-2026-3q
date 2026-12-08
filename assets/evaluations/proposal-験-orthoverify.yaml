@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-験-orthoverify/correspondence.png, sha256: "51fbae1741d15ccb5d7dbb8376ac70e550fb8ec2de4f12ed7e27294e1cfd7cd9"}
   materials:
-    - {id: orthographic-grid, sha256: "ef2b0edd6699482a031d9c29251a40a11d054d22cf8fd48f7245e01d0393a055"}
+    - {id: orthographic-grid, sha256: "24fac2b44e06b6e53c6ce2e90ef434118fb0a3119af5a72cb929aa02e0dfb0ea"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "5fe6806bd04f811d1e98357fe163258d4c47407e008c7454dba7159632aad225"}
     - {proposal: proposal-験-flipverify, sha256: "b6aae6af858927f00bdcbcc92a0ed68cf50c7e3d59276f47aef17a755e0aaa5e"}

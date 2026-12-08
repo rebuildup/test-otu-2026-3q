@@ -8,7 +8,7 @@ subject:
     - {path: production/web/assets/inheritance-fork/index.html, sha256: "7a72368f7fbcc9801b425dcc129f22602350bb02b0b37d7873b20aaf73d6d199"}
     - {path: production/web/assets/inheritance-fork/render.ts, sha256: "e2992149fa96c2b843383a3a6ed2b77ffb1c1e9f37dfb037839e6966971c39e3"}
   spec:
-    - {path: assets/records/inheritance-fork.yaml, sha256: "f66ccf632f3918f362e450f98d89faf7ad9db933cf987753eb94baa5f901a2e7"}
+    - {path: assets/records/inheritance-fork.yaml, sha256: "cad84b92656144a3daf8eb7981be1b74094ad104c19d09114be3592c5d653559"}
   previews:
     - {path: assets/previews/inheritance-fork/still.png, sha256: "712c15354a693596cdf4ac794b195da9ab9f2d20c0a3e55ea3fd2bd0beb6c129"}
     - {path: assets/previews/inheritance-fork/motion.mp4, sha256: "4b892bb0d7f5a6b393008453babd5b0ff8b8d3962f5da79b6a61e272c3ffee5e"}

@@ -8,7 +8,7 @@ subject:
     - {path: production/web/assets/decay-bar-stack/index.html, sha256: "f2e139e4389f42bed198525b04ce278f597690cfa0e4586e23b328f4111e37ff"}
     - {path: production/web/assets/decay-bar-stack/render.ts, sha256: "d3ef055d51e181b3888ef24ba30c9b7083fe9e7fb8da1dd36d0ae6e49c5a8608"}
   spec:
-    - {path: assets/records/decay-bar-stack.yaml, sha256: "6d613a4ec4adb5d3edb0419ebfdb4f44e90dac56de684aff71ed3f719474b509"}
+    - {path: assets/records/decay-bar-stack.yaml, sha256: "f1c29f701b9d575be9d457afd7554dad8437bf1d31dca06b00ca8bd14acf1073"}
   previews:
     - {path: assets/previews/decay-bar-stack/still.png, sha256: "b1d4fce36363325de90fd47654de24d95c98fa4c42fff93b9d39c9be7783884e"}
     - {path: assets/previews/decay-bar-stack/motion.mp4, sha256: "483d592f3f1c25d92052c0721bb587b07cc03a0a9ec7970d679efd4ce38bcb8d"}

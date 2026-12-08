@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-で-rootbranch/correspondence.png, sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
   materials:
-    - {id: rooted-hierarchy, sha256: "6cddcbe8c88969d8ded54b4ce3688e9da553ef97ef7aa69d4adc39f041e5d93b"}
+    - {id: rooted-hierarchy, sha256: "f6b3c0298c97b98144d5f3dcac9cd433759504a7cc5678208449b240500d5747"}
   compared_with:
     - {proposal: proposal-で-sweepfront, sha256: "0e1209a3988d6ef7f62b7049da6b0c0140822653018a48f89bb704f8bf52400e"}
     - {proposal: proposal-で-typeunits, sha256: "61c8c425c63bfcc8d2637445fc374d825cf75a9ec1d18e1b9c7ec71b125ca7b1"}

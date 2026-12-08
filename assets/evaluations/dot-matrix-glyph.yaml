@@ -8,7 +8,7 @@ subject:
     - {path: production/web/assets/dot-matrix-glyph/index.html, sha256: "fa84039a963cd24b824cb2f61db808e95ef6c2a11dd49ed5e163f1d2791f9eeb"}
     - {path: production/web/assets/dot-matrix-glyph/render.ts, sha256: "775d8f1dd3246e831dda6a2ad223d5432d240b9c7afe8d3c0d14a074f655f3e7"}
   spec:
-    - {path: assets/records/dot-matrix-glyph.yaml, sha256: "462a8e3bbebfb30891504724b8c9e574e8931322fe4b7cff107300ef62b98496"}
+    - {path: assets/records/dot-matrix-glyph.yaml, sha256: "fd54054b0b859c7aa62c1da4c4816f4d663cd6a3bd5d0d54f15383ef3af14c93"}
   previews:
     - {path: assets/previews/dot-matrix-glyph/still.png, sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}
     - {path: assets/previews/dot-matrix-glyph/motion.mp4, sha256: "f2ef8f7c91c6f04977ef3ed402d461233bd4bda7fd391245d1cca4ed29ed8a20"}

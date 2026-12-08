@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-様-wavewhole/correspondence.png, sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
   materials:
-    - {id: waveguide-bundle, sha256: "82629fa2d2769e83c9550d62f9321628480a70ab3646db988ec626e6a23cc21f"}
+    - {id: waveguide-bundle, sha256: "b4451be486c1e7421926fe01ff089644ae107958b47740cabc9f780996f2837a"}
   compared_with:
     - {proposal: proposal-様-nestinglevels, sha256: "0e2915a2f59505f088a480abba7e5ccabce1c7e82eb8687ac707af38fc54bdd3"}
     - {proposal: proposal-様-shaftwhole, sha256: "677eed256a6c0abfa05218930e954a8184cfe139bb36744fdab3b25defd0bf7f"}

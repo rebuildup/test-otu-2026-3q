@@ -9,7 +9,7 @@ subject:
     - {path: production/web/assets/plate-field/main.js, sha256: "0cf0308b37412ebac4716d47e0ce1bd12de51ac775021f761509cc5ef6f7a614"}
     - {path: production/web/assets/plate-field/render.ts, sha256: "a5cd5a579bf4a849a233bf6e52e1aa1889f6ccfb22d61de81b1252681ddfaffb"}
   spec:
-    - {path: assets/records/plate-field.yaml, sha256: "aea5677af68bd691f2e2a02922a0423b8e5234c8ad908109f49a980afba9c05f"}
+    - {path: assets/records/plate-field.yaml, sha256: "d45795404fe9aeda0102fa27eec56e310a41b2183caad4eb8209b3f4f66a6ad1"}
   previews:
     - {path: assets/previews/plate-field/still.png, sha256: "1b6505e10a14685f98948287b517af24d620ea7754d0fefda4edefefce3982e4"}
     - {path: assets/previews/plate-field/motion.mp4, sha256: "b406c4bb1bffa2d26156a938e2df88c2c49b73d4006296db0390a6cf78bb6691"}

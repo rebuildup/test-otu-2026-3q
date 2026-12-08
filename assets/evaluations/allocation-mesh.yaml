@@ -9,7 +9,7 @@ subject:
     - {path: production/web/assets/allocation-mesh/main.js, sha256: "beee8e50e659b52decc66f901f3f24010a37e391239530c423e67887be2467f7"}
     - {path: production/web/assets/allocation-mesh/render.ts, sha256: "67e6dae48039cf39b1b38721890931e05328055939b9ec50755b8a6a7bb60f75"}
   spec:
-    - {path: assets/records/allocation-mesh.yaml, sha256: "c5758cc24f507fb5030c2d1c855b301affa9bce2abdde612b718ae14db97fc7d"}
+    - {path: assets/records/allocation-mesh.yaml, sha256: "7afe3e3a1ee12ce638c1e8d189c7c0e6554e8e8e8653c934226566aa875122ce"}
   previews:
     - {path: assets/previews/allocation-mesh/still.png, sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}
     - {path: assets/previews/allocation-mesh/motion.mp4, sha256: "8a1f072dcb57517536dc6a0d5e1c3f97e851cf6fa6b8daee8ff212c3c2bede00"}

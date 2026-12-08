@@ -9,7 +9,7 @@ subject:
     - {path: production/web/assets/rooted-hierarchy/main.js, sha256: "860cae3f60cebf42dd0605897cc94f6b571e8e7410f8090801db0788eaa24005"}
     - {path: production/web/assets/rooted-hierarchy/capture.ts, sha256: "297139522293cd424856ea65e7e0e4b3df580f1426ca46be99b7bf9fb0b6f266"}
   spec:
-    - {path: assets/records/rooted-hierarchy.yaml, sha256: "6cddcbe8c88969d8ded54b4ce3688e9da553ef97ef7aa69d4adc39f041e5d93b"}
+    - {path: assets/records/rooted-hierarchy.yaml, sha256: "f6b3c0298c97b98144d5f3dcac9cd433759504a7cc5678208449b240500d5747"}
   previews:
     - {path: assets/previews/rooted-hierarchy/still.png, sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}
     - {path: assets/previews/rooted-hierarchy/motion.mp4, sha256: "4c1eea1ec1cb05df344bf1dc0b73385044d72593cd77b2f29237bd742a59de4f"}

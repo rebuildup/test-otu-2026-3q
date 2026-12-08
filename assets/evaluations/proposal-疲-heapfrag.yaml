@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-疲-heapfrag/correspondence.png, sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
   materials:
-    - {id: heap-fragment, sha256: "9f0934a8c041f59ab484892bed574a75ae6da7a39af37792aca5daa2c24ef560"}
+    - {id: heap-fragment, sha256: "a4cdef75d49b812f0d61b56bf98cbb9fb9e5b10e6436002f1f5a67f23d98a4c2"}
   compared_with:
     - {proposal: proposal-疲-decayload, sha256: "55ef295b32637a2120f3cb19356b1540b2b5630ed463f8bea439462ad5541ded"}
     - {proposal: proposal-疲-fliptower, sha256: "4163e4f8dcfb9407022fcd7e3e0c5b16b99d6a7b6d462e6eb7276161658dbced"}

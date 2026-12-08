@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-様-taxwhole/correspondence.png, sha256: "c039dbd2c5baeec0c79e5ee1e6b77d751918f19af4834b020c59b362d1df8254"}
   materials:
-    - {id: rooted-hierarchy, sha256: "6cddcbe8c88969d8ded54b4ce3688e9da553ef97ef7aa69d4adc39f041e5d93b"}
+    - {id: rooted-hierarchy, sha256: "f6b3c0298c97b98144d5f3dcac9cd433759504a7cc5678208449b240500d5747"}
   compared_with:
     - {proposal: proposal-様-nestinglevels, sha256: "0e2915a2f59505f088a480abba7e5ccabce1c7e82eb8687ac707af38fc54bdd3"}
     - {proposal: proposal-様-shaftwhole, sha256: "677eed256a6c0abfa05218930e954a8184cfe139bb36744fdab3b25defd0bf7f"}

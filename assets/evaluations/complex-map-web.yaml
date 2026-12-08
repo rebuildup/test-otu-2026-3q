@@ -9,7 +9,7 @@ subject:
     - {path: production/web/assets/complex-map-web/main.js, sha256: "d482edba727d21ed3170a4888f4610b8c45601b2fb4595419b93f5ce12646385"}
     - {path: production/web/assets/complex-map-web/render.ts, sha256: "cedef3d98c12d8d5c8f7cafeace7f8bb18ce6d19f1543fb6f2a7f67f3c42b4e9"}
   spec:
-    - {path: assets/records/complex-map-web.yaml, sha256: "ae65c68189cfd47202ea1c8aa3385642765055dc701a9500075cb06b12d2b89e"}
+    - {path: assets/records/complex-map-web.yaml, sha256: "72a65703db36df6fee80856984afd242e731e7e86f74c0ef0b407b343cc04382"}
   previews:
     - {path: assets/previews/complex-map-web/still.png, sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}
     - {path: assets/previews/complex-map-web/motion.mp4, sha256: "0c84dc2db4cc797084f472c40891602b1ca428008eb8796c5d69d83eba5e0fb3"}

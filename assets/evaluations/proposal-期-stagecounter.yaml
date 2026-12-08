@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-期-stagecounter/correspondence.png, sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
   materials:
-    - {id: counter-stages, sha256: "6ee8faad6a10166ca1944e44ee0b09fb16bc5cc62a8ee17ed4ce81746c7f304c"}
+    - {id: counter-stages, sha256: "877ea9ebc609a5232fff55ede7af71a844dbc177a61cb4276f5f81f8ade1c71d"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "59dca5b827674a671995052e2b360f04eb8fa2510a186bbca4b1d6f9a437a2be"}
     - {proposal: proposal-期-inheritfork, sha256: "b0c8851fc7e67a9002c382f1ff66da647f4abe0558168ae5d867134538385ff7"}

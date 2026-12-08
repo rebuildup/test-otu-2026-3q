@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-試-valuesplit/correspondence.png, sha256: "08093a0a079ad9c3a58c1e6e416983d3a3b8e4fcd74911f55966fa6a3b385156"}
   materials:
-    - {id: two-value-transition, sha256: "0c099cf4c3c06fb4423f57dde8711c64643aba1e9f9683ac405c27d77000e761"}
+    - {id: two-value-transition, sha256: "f2a7cd02bead448d807fcfcd067fa9ac434c11432af5799b7a82d2c8c0b46663"}
   compared_with:
     - {proposal: proposal-試-bookspread, sha256: "4559486e913b244b1460f2d38effd1bad7a9ba9c8fb9300dd088d2d7453f6de0"}
     - {proposal: proposal-試-decaybars, sha256: "01b22c1b09cbe7f65c46fed97b214a4e7fe77ff2549183a1f56a3cbe1ab6515d"}

@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-様-nestinglevels/correspondence.png, sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}
   materials:
-    - {id: taxonomy-levels, sha256: "b2d2e413292f8f1ee7c57a6a013c260822874cefd85d21850d749742d911a959"}
+    - {id: taxonomy-levels, sha256: "52e8636345a577ab04d047444b23c4297098f509c5d843047b832b5987faf8c9"}
   compared_with:
     - {proposal: proposal-様-shaftwhole, sha256: "677eed256a6c0abfa05218930e954a8184cfe139bb36744fdab3b25defd0bf7f"}
     - {proposal: proposal-様-swellunit, sha256: "e3667dfd8aa47df8492d7bbc95b41b242656d78a576a034c5d6da452794ee2fd"}

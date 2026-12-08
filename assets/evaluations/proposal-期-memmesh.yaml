@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-期-memmesh/correspondence.png, sha256: "f7af84b35d90630cbaf37abfb85131d1117be4a94599eb679ccdc8ee90991e47"}
   materials:
-    - {id: allocation-mesh, sha256: "c5758cc24f507fb5030c2d1c855b301affa9bce2abdde612b718ae14db97fc7d"}
+    - {id: allocation-mesh, sha256: "7afe3e3a1ee12ce638c1e8d189c7c0e6554e8e8e8653c934226566aa875122ce"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "59dca5b827674a671995052e2b360f04eb8fa2510a186bbca4b1d6f9a437a2be"}
     - {proposal: proposal-期-inheritfork, sha256: "b0c8851fc7e67a9002c382f1ff66da647f4abe0558168ae5d867134538385ff7"}

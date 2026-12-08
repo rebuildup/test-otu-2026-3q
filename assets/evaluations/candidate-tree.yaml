@@ -9,7 +9,7 @@ subject:
     - {path: production/web/assets/candidate-tree/main.js, sha256: "3463dbcb03f58fcb573610d82e236cb7a6dc80ec44ecbf918a5a391f906c7afa"}
     - {path: production/web/assets/candidate-tree/render.ts, sha256: "49df22b5cb87751540d73b4d51e1263afb9f620c62b326d6a2310d5d144f506f"}
   spec:
-    - {path: assets/records/candidate-tree.yaml, sha256: "a2417a59de7492e346956972dc3d914fd3de83bb0a421d39fb93d4680bc00b21"}
+    - {path: assets/records/candidate-tree.yaml, sha256: "31eb4a67106ced642b6424971d280c33abecf56779ea9403bcb2061c9861e652"}
   previews:
     - {path: assets/previews/candidate-tree/still.png, sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}
     - {path: assets/previews/candidate-tree/motion.mp4, sha256: "70f7d4d110af8248bf3bc324c1224666701df6b4291b8009b79cb6c9afc8984a"}

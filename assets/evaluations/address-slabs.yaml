@@ -9,7 +9,7 @@ subject:
     - {path: production/blender/assets/address-slabs/render.py, sha256: "92b8397b95840f321ffc556fe0db189bbc5c3854d47a365efb0f5cb189f11e2d"}
     - {path: production/blender/assets/address-slabs/scene.blend, sha256: "662e5664e2df94d3a3b76cae33b1352e89139eff32a65989d8debd177968a65f"}
   spec:
-    - {path: assets/records/address-slabs.yaml, sha256: "c0cb8e22c2b55ae6e6319b159c8a75f9e8d896c88d8c550a46369c7c9d8d589d"}
+    - {path: assets/records/address-slabs.yaml, sha256: "ddd9190960653a840f94011c31d3098725888ef6405c230c1d9ecae448bdd1f3"}
   previews:
     - {path: assets/previews/address-slabs/still.png, sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}
     - {path: assets/previews/address-slabs/motion.mp4, sha256: "bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625"}

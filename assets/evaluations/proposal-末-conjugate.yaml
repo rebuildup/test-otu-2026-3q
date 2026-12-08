@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-末-conjugate/correspondence.png, sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
   materials:
-    - {id: complex-conjugate-pair, sha256: "4f20c23f5208d9d1aedf61ab6c2605a7c9597afe8cb34c47e0cbfa91730c9ecc"}
+    - {id: complex-conjugate-pair, sha256: "8678cc61f9c61ef3573459cf0cb213b7e8e4b415edf2b596241ddeb7d1e0f56f"}
   compared_with:
     - {proposal: proposal-末-counterstages, sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
     - {proposal: proposal-末-dotmatrix, sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}

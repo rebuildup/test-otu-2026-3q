@@ -9,7 +9,7 @@ subject:
     - {path: production/web/assets/question-refine/main.js, sha256: "0bf4ab3bedaaebe9f90f0579ec702175bcc5152d499d15e17edc820df9095fb7"}
     - {path: production/web/assets/question-refine/render.ts, sha256: "8c984f1fd05d97767cba777183b1a2b83c3dc07671aeb1c1fd267ab1e43a43c4"}
   spec:
-    - {path: assets/records/question-refine.yaml, sha256: "dd24c7bcd791f5c9cff0be2da9f08f0d34630f6be9858c280cd0fd447d02150f"}
+    - {path: assets/records/question-refine.yaml, sha256: "b9bc9cf1302bd1cca3135337f6c66c2d67ec1c8a4731a887469c58685b788b10"}
   previews:
     - {path: assets/previews/question-refine/still.png, sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}
     - {path: assets/previews/question-refine/motion.mp4, sha256: "f1300a9b4a83b930c6c35e7a32a5c9bed5f840dc1433647333a78098032f424d"}

@@ -10,82 +10,100 @@ subject:
     - {path: production/web/assets/plate-field/index.html, sha256: "ad1cb5abef834db0189e97088a22373bc23aee0ce625938f68acefb065cd0a48"}
     - {path: production/web/assets/orthographic-grid/index.html, sha256: "66531cbeba77a845ec21643b320e3e0a14a44ac49e5d4c7802e41ce4a5ff853c"}
   spec:
-    - {path: assets/worlds/world-plate-field.yaml, sha256: "e3cf364f3b83f16ce15c1ee47bb5511ea8db7f4875ff301c14060af8cbb2a2a7"}
+    - {path: assets/worlds/world-plate-field.yaml, sha256: "ec4071d9ba7b6a4327701fed21ef66dd5da2c90a805370b16144ffa58c1b74c0"}
   previews:
-    - {path: assets/previews/world-plate-field/still.png, sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
-    - {path: assets/previews/world-plate-field/motion.mp4, sha256: "9e290e0e32ab4623208f127c554ddc96c43f36b500438a3caad3030c1af6a554"}
+    - {path: assets/previews/world-plate-field/still.png, sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+    - {path: assets/previews/world-plate-field/motion.mp4, sha256: "9dbc7c8663e4ade4f85ee8c191b746fa1fb42040e49df9d27d989db90e4086d5"}
   materials:
-    - {id: plate-field, sha256: "aea5677af68bd691f2e2a02922a0423b8e5234c8ad908109f49a980afba9c05f"}
-    - {id: orthographic-grid, sha256: "ef2b0edd6699482a031d9c29251a40a11d054d22cf8fd48f7245e01d0393a055"}
+    - {id: plate-field, sha256: "d45795404fe9aeda0102fa27eec56e310a41b2183caad4eb8209b3f4f66a6ad1"}
+    - {id: orthographic-grid, sha256: "24fac2b44e06b6e53c6ce2e90ef434118fb0a3119af5a72cb929aa02e0dfb0ea"}
 axes:
   "visual-hierarchy":
     verdict: 成立
     method: still
     observation: >-
-      still.png では暖色の紙面を下地に、濃い墨版(プレート)の面、
-      その上にスクリーン合成で重なった明るい格子線・トラベラー帯が読み取れる。
-      紙<墨<光のインクという三層の重み差が明確で、主導は刷り面の版構成、
-      従属は走る格子光という階層が成立している。全面が同列に見える破綻はない。
+      再評価(現行 still.png, 1280x720)。全面が紙色 #e8e1d2 系
+      (実測 232-233,225-227,211-214)で、版面左上に濃い墨版
+      (輝度 65-95、藍・青緑・朱のインク)が主版として載り、
+      右側・下側にハーフトーンのトーンブロックと格子線の領域が続く。
+      暗い墨の内側にはスクリーン合成で明るい線群が透けて見える
+      (墨領域内で輝度の高い縦線群 x≈102-564、横線群 y≈161-398 を画素走査で確認)。
+      紙 < 墨 < 光のインクという三層の重み差が読め、主導は刷り面の版構成、
+      従属は走る格子光。全面同列の破綻はない。
     evidence:
-      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
   "information-density":
     verdict: 成立
     method: still
     observation: >-
-      12x8モジュール格子上の五つの墨版・ハーフトーンのドット面・
-      直交二線族(左上疎→右下密の勾配)・罫線とステップスケールが重なり、
-      密度は高いが版面の単位と勾配規則で秩序づけられている。
-      周縁の余白と紙面の縁が空白として機能し、全面均等のノイズにはなっていない。
+      ソースと画素の両面で確認。版は 12x8 モジュール格子上の五版
+      (主版・重なり境界を持つ入れ子版・縦柱・トーンブロック・錘)に、
+      幾何級数で疎密が変わる直交二線族(横30本・縦34本、左上疎→右下密)、
+      ステップスケールとヘアラインが重なる高密度の版面。
+      輝度の粗いマップ(24x14)では大きな墨版・構造化された右側領域・
+      周縁の紙面が別領域として分かれ、全面均等のノイズではない。
+      トリム84pxの余白と紙の縁が空白として機能している。
     evidence:
-      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
   "scale-relations":
     verdict: 成立
     method: still
     observation: >-
-      全要素が一枚の紙面上の同一縮尺で、版はモジュール格子(CW/RH)の整数単位、
-      格子線は幾何級数の間隔、トラベラーの帯は線ピッチに対して一定のクリアランスで
-      描かれる。大きさ比が偶然ではなく版面・格子の規則から導かれており、
+      全要素が一枚の紙面上の同一縮尺。版の寸法はモジュール格子
+      (CW≈93px, RH≈69px)の整数単位で、トーンブロックのドット半径も
+      同一軸上の規則で増減する。格子線は幾何級数の間隔
+      (ソース: 横 ratio 0.966・縦 ratio 0.983)で、実測でも下側の
+      横線群は約24-29px間隔の規則的な並びとして読める。
+      トラベラーの帯幅は線ピッチに対し一定のクリアランス。
+      大きさ比は偶然ではなく版面・格子の規則から導かれ、
       不釣り合いな跳躍は見えない。
     evidence:
-      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
   "motion-relation":
     verdict: 成立
     method: video
     observation: >-
-      フレーム抽出(n=0,12,24,36,47)と画素差分で確認。下層 plate-field は
-      各墨版が位相の異なる登録ドリフト(最大6px)とローラー通過の濃度変化を持ち、
-      上層 orthographic-grid は垂直トラベラー族が水平方向にせん断しながら
-      水平線を消費(クリアランス帯で切断)する。二つの層は異なる運動法則・位相で
-      動き、格子の切れ目が揺れる墨版の上を掃く相対運動として読める。
-      フレーム間平均絶対差は約0.07-0.09で、全面が同一運動ではない。
+      motion.mp4(960x540, 24fps, 2.0s, 48フレーム)をフレーム抽出して
+      連続フレーム差分を計測。隣接フレームの平均絶対差は約5.3-11.3
+      (0-255スケール)、変化画素(差>20)は全体の約6-13%。
+      変化は画面右上〜中央に集中し(6x4ブロック平均 5.6-49.5)、
+      左下はほぼ静止で、全面が同一運動の平行移動ではない。
+      ソース上も下層 plate-field は各版の登録ドリフト(最大6px、位相各異)
+      とローラー帯の通過、上層 orthographic-grid は垂直トラベラー族の
+      水平せん断と水平線の消費で、運動法則・周期(1926ms/1928ms)・位相が
+      別物。二層の相対運動として読める。
     evidence:
-      - {path: "assets/previews/world-plate-field/motion.mp4", sha256: "9e290e0e32ab4623208f127c554ddc96c43f36b500438a3caad3030c1af6a554"}
+      - {path: "assets/previews/world-plate-field/motion.mp4", sha256: "9dbc7c8663e4ade4f85ee8c191b746fa1fb42040e49df9d27d989db90e4086d5"}
   independence:
     verdict: 成立
     method: still
     observation: >-
-      字形素材を置かなくても「刷られた紙面の上を情報(格子の光)が走る」
-      一つの情景として still だけで成立する。二層の iframe 合成だが、
-      スクリーン合成により暗い地が紙面に溶け、別レイヤーの貼り合わせではなく
-      一枚の刷り物に見える。部品の羅列や背景一枚にはなっていない。
+      字形素材なしで「刷られた紙面の上を情報(格子の光)が走る」
+      一つの情景として still の時点で成立する。上層 orthographic-grid の
+      地はほぼ黒(#0d0f12)だが mix-blend-mode: screen・opacity 0.9 により
+      暗部が紙面に溶け、明るい線だけが刷り重ねとして残る。
+      別レイヤーの貼り合わせではなく一枚の刷り物に見える。
+      両素材の main.js に fillText/strokeText 等の文字描画はなく、
+      ラベル・数値テキストは存在しない。部品の羅列や背景一枚ではない。
     evidence:
-      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
   "spatial-composition":
     verdict: 成立
     method: still
     observation: >-
-      印刷物の基準で判定。版面はトリム84pxの余白を持つ一枚の紙、
-      グリッドは12x8モジュールと直交二線族、インクの重なりは版同士の境界
-      (朱と墨の重なり)とスクリーン合成の刷り重ね、紙面の縁は周囲より暗い
-      #d8d2c6 の地に対する紙の輪郭として読める。見当(レジスタ)は
-      登録ドリフトそのものが題材化されている。遠近・視差の不在は2D印刷物として
-      欠陥ではない。
+      印刷物の基準で判定。版面は紙全面(#e8e1d2)の上にトリム84pxの
+      ヘアライン矩形として置かれ(実測 y≈81-87 に罫線を確認)、
+      グリッドは幾何級数の直交二線族で左上疎→右下密の密度勾配を持つ。
+      インクの重なりは入れ子版が主版の下縁を横切る境界(墨の上の朱)と、
+      スクリーン合成による格子光の刷り重ね。紙面の縁は全面 bleed の
+      紙そのもので、見当(レジスタ)は登録ドリフトとして題材化されている。
+      2D印刷物であり遠近・視差の不在は欠陥ではない。
     evidence:
-      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
 handoff:
   readiness: incomplete
   reproducibility: verified
-  checked_by: null
-  checked_at: null
+  checked_by: agent:eval-01
+  checked_at: 2026-12-08
   evidence:
     - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-た-levelstack/correspondence.png, sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
   materials:
-    - {id: taxonomy-levels, sha256: "b2d2e413292f8f1ee7c57a6a013c260822874cefd85d21850d749742d911a959"}
+    - {id: taxonomy-levels, sha256: "52e8636345a577ab04d047444b23c4297098f509c5d843047b832b5987faf8c9"}
   compared_with:
     - {proposal: proposal-た-twovalues, sha256: "8917f353f85eafb8b2a3a5ae4c398950efd48f52f0faf251b1f1e5d3caae70ac"}
     - {proposal: proposal-た-typeunits, sha256: "272ffa8f0764c2343f317630bda34ae9327513ceb972ca57c1b4e532996256f5"}

@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-末-locusend/correspondence.png, sha256: "438c7e0341058ab781858effda97ebbbaa00222fa4caf5d26be378abe2a1ff59"}
   materials:
-    - {id: nyquist-locus, sha256: "872fb17e407208432dd4d3b6a24a404f4f8cc3f20bf0df4bf861faeadb553993"}
+    - {id: nyquist-locus, sha256: "82b14cf26a8b966008cc70c9fe45d71fb8a4a3a15a8c7408f2d1173533d63241"}
   compared_with:
     - {proposal: proposal-末-conjugate, sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
     - {proposal: proposal-末-counterstages, sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}

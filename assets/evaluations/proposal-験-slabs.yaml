@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposal-験-slabs/correspondence.png, sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}
   materials:
-    - {id: address-slabs, sha256: "c0cb8e22c2b55ae6e6319b159c8a75f9e8d896c88d8c550a46369c7c9d8d589d"}
+    - {id: address-slabs, sha256: "ddd9190960653a840f94011c31d3098725888ef6405c230c1d9ecae448bdd1f3"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "5fe6806bd04f811d1e98357fe163258d4c47407e008c7454dba7159632aad225"}
     - {proposal: proposal-験-flipverify, sha256: "b6aae6af858927f00bdcbcc92a0ed68cf50c7e3d59276f47aef17a755e0aaa5e"}
