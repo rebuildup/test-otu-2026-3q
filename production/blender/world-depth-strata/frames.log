@@ -1,0 +1,10 @@
+# deliverable obtain verification — world-depth-strata
+date: 2026-12-08T15:05:17.144Z
+deliverable: preview-pair assets/previews/worlds/world-depth-strata
+command: bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/worlds/world-depth-strata
+exit: 0  elapsed_s: 5.5  files_under_path: 2
+deliverable: frame-sequence deliverables/world-depth-strata/frames
+command: bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out deliverables/world-depth-strata --deliverables deliverables/world-depth-strata
+exit: 0  elapsed_s: 2.3  files_under_path: -1
+regenerate.command: bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/worlds/world-depth-strata
+exit: 0  elapsed_s: 2.6

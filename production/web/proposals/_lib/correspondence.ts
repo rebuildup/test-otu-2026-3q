@@ -75,6 +75,22 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
+    id: "proposal-期-waveguide",
+    glyph: "期",
+    title: "並走する導波路としての「期」",
+    abstraction:
+      "「期」は二つの偏が並走する構造である。左の「其」は縦二本と横の連なりが結ばれた骨格、右の「月」は縦二本と横二本で囲まれた枠である。この並走を、二本の導波路の束に抽象する。横画は縦波路を横切る分岐として現れ、節と腹が交点に生まれる。",
+    parts: [
+      {
+        label: "期全体の導波路の束",
+        shape: "waveguide-bundle",
+        asset: "waveguide-bundle",
+        assetPage: "production/web/waveguide-bundle/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
     id: "proposal-期-allocslots",
     glyph: "期",
     title: "確保スロットとしての「期」",

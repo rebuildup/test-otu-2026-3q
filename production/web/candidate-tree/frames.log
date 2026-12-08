@@ -1,0 +1,5 @@
+# deliverable obtain verification — candidate-tree
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/candidate-tree/frames
+command: bun run production/web/tools/capture.ts --url production/web/candidate-tree/index.html --out deliverables/candidate-tree --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 582.6  files_under_path: 48

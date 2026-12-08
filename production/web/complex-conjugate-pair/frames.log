@@ -1,0 +1,5 @@
+# deliverable obtain verification — complex-conjugate-pair
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/complex-conjugate-pair/frames
+command: bun run production/web/tools/capture.ts --url production/web/complex-conjugate-pair/index.html --out deliverables/complex-conjugate-pair --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 56.8  files_under_path: 48

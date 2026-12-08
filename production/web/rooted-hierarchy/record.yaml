@@ -64,8 +64,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/rooted-hierarchy/index.html --out deliverables/rooted-hierarchy --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/rooted-hierarchy/frames.log (sha256=5b1edcd0c358f091a01d4f286ec455a89225f3cf9df0af019c4c88f8c35090e5)"
 regenerate:
   command: "bun run production/web/rooted-hierarchy/capture.ts"
   verified: true

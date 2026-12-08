@@ -1,0 +1,10 @@
+# deliverable obtain verification — ribbon-sweep
+date: 2026-12-08T17:03:35.876Z
+deliverable: preview-pair assets/previews/materials/ribbon-sweep
+command: bun run production/web/ribbon-sweep/capture.ts
+exit: 0  elapsed_s: 578.1  files_under_path: 2
+deliverable: frame-sequence deliverables/ribbon-sweep/frames
+command: bun run production/web/tools/capture.ts --url production/web/ribbon-sweep/index.html --out deliverables/ribbon-sweep --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 254.9  files_under_path: 48
+regenerate.command: bun run production/web/ribbon-sweep/capture.ts
+exit: 0  elapsed_s: 155.2

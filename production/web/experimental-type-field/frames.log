@@ -1,0 +1,5 @@
+# deliverable obtain verification — experimental-type-field
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/experimental-type-field/frames
+command: bun run production/web/tools/capture.ts --url production/web/experimental-type-field/index.html --out deliverables/experimental-type-field --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 183.4  files_under_path: 48

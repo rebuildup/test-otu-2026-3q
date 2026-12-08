@@ -1,0 +1,5 @@
+# deliverable obtain verification — address-slabs
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/address-slabs/frames
+command: bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/materials/address-slabs --out deliverables/address-slabs
+exit: 0  elapsed_s: 5.8  files_under_path: -1

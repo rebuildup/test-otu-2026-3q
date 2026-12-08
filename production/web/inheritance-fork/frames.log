@@ -1,0 +1,5 @@
+# deliverable obtain verification — inheritance-fork
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/inheritance-fork/frames
+command: bun run production/web/tools/capture.ts --url production/web/inheritance-fork/index.html --out deliverables/inheritance-fork --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 116.1  files_under_path: 48

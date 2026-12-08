@@ -71,8 +71,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/question-refine/index.html --out deliverables/question-refine --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/question-refine/frames.log (sha256=02960f2ec93c5fc58617c731b253953532845a24af337113608b24a2c6861087)"
 regenerate:
   command: "bun run production/web/question-refine/render.ts"
   verified: true

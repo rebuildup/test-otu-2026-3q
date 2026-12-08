@@ -1,0 +1,33 @@
+id: proposal-期-waveguide
+kind: glyph-proposal
+name: 並走する導波路としての「期」
+target_glyph: 期
+glyph_scope: whole
+abstraction: >-
+  「期」は二つの偏が並走する構造である。左の「其」は縦二本と横の連なりが
+  結ばれた骨格、右の「月」は縦二本と横二本で囲まれた枠である。
+  この並走を、二本の導波路の束に抽象する。横画は縦波路を横切る分岐として
+  現れ、節と腹が交点に生まれる。
+parts:
+  - asset: waveguide-bundle
+    region: "期全体の導波路の束（其と月の縦波路＋横の分岐）"
+    contribution: >-
+      其と月の縦を二本ずつ主導波路に、横画群をそれを横切る分岐導波路に
+      置き換える。交点に定在波の節と腹が生まれ、二つの偏が並走しながら
+      干渉する樣になる。
+    role: primary
+approach_key: parallel-bundles-as-waveguides
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/期/waveguide.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面が「期」の二偏の並走を字形として読み取らせる
+notes: >-
+  「期」の全体対応として、既存の網目（memmesh）と軌跡（locusfield）と
+  素材が重複しない第三の対応を追加するため。導波路の束は、縦波路を
+  横切る分岐の交点で節と腹を生むため、二偏の並走がそのまま干渉に読める。

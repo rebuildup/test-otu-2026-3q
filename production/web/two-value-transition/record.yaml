@@ -64,8 +64,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/two-value-transition/index.html --out deliverables/two-value-transition --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/two-value-transition/frames.log (sha256=8a446166a15f485b106be19978bbdf9bda3cfbb7b7d0689a47af5cc31784d29f)"
 regenerate:
   command: "bun run production/web/two-value-transition/capture.ts"
   verified: true

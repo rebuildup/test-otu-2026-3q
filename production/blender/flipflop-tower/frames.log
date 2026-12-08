@@ -1,0 +1,5 @@
+# deliverable obtain verification — flipflop-tower
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/flipflop-tower/frames
+command: bun run production/blender/lib/blender.ts -- -b -P production/blender/flipflop-tower/build.py -- --save production/blender/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out assets/previews/materials/flipflop-tower --out deliverables/flipflop-tower
+exit: 0  elapsed_s: 2.4  files_under_path: -1

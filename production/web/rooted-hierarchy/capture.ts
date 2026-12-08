@@ -15,7 +15,7 @@ const ASSET = "rooted-hierarchy";
 // moment of the generative rule (the fully grown structure).
 const STILL_PHASE = "0.52";
 
-const repoRoot = resolve(import.meta.dir, "../../../..");
+const repoRoot = resolve(import.meta.dir, "../../..");
 const work = join(repoRoot, "tmp", `capture-${ASSET}`);
 const out = join(repoRoot, "assets", "previews", "materials", ASSET);
 const tool = join(repoRoot, "production", "web", "tools", "capture.ts");

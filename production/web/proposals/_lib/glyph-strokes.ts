@@ -75,7 +75,7 @@ export function loadMeasurement(char: string): Measurement {
 export const FIT = 212;
 
 /** The target spacing, in panel pixels, between two elements of one stroke. */
-const ELEMENT_SPACING = 15;
+const ELEMENT_SPACING = 26;
 
 function overlap(a: [number, number], b: [number, number]): number {
   return Math.min(a[1], b[1]) - Math.max(a[0], b[0]);

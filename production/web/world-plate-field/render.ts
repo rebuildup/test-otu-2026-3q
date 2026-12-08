@@ -24,7 +24,7 @@ const SIZE = "1280x720";
 const VIDEO_SIZE = "960x540";
 
 const here = resolve(import.meta.dir);
-const repoRoot = resolve(here, "../../../..");
+const repoRoot = resolve(here, "../../..");
 const tool = join(repoRoot, "production/web/tools/capture.ts");
 const page = join(repoRoot, "production/web/world-plate-field/index.html");
 const outDir = resolve(

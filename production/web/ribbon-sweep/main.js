@@ -21,7 +21,6 @@
 
   const W = 1280;
   const H = 720;
-  const PERIOD = 1968; // one loop
 
   const CYAN = [96, 226, 255];
   const MAGENTA = [255, 92, 186];
