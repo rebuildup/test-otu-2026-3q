@@ -42,8 +42,9 @@
 // Use production/web/tools/check-frames.ts <frames-dir> to confirm a capture
 // really advances; it exits non-zero when the sequence does not.
 
-import { mkdirSync, existsSync, copyFileSync } from "node:fs";
+import { mkdirSync, existsSync, copyFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 
 interface Options {
@@ -128,28 +129,53 @@ function main(): void {
     // write nowhere (and hang on a zero budget).
     const screenshotArg = file.replace(/\\/g, "/");
     const budget = Math.max(1, index * options.step);
-    const result = spawnSync(
-      chrome,
-      [
-        "--headless",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--force-device-scale-factor=1",
-        // Chrome expects WIDTH,HEIGHT with a comma; the CLI accepts WxH.
-        `--window-size=${options.size.replace(/x/i, ",")}`,
-        `--virtual-time-budget=${budget}`,
-        `--screenshot=${screenshotArg}`,
-        target,
-      ],
-      { encoding: "utf8", timeout: 120_000 },
-    );
-    // Chrome writes benign notices (e.g. the TFLite delegate line) to stderr and
-    // may exit non-zero while still having written the image. The image is the
-    // artefact that matters, so its presence is the pass condition.
-    if (!existsSync(file)) {
-      throw new Error(
-        `frame ${index} failed: ${result.stderr ?? result.stdout ?? "unknown error"}`,
-      );
+
+    // Each Chrome launch gets a virgin profile. Without this a capture can
+    // fail intermittently — with no error message — while another Chrome is
+    // running with the default profile, because the new launch hands itself to
+    // the running instance instead of taking the screenshot. That happens
+    // exactly when several asset lanes capture at once, so the capture path
+    // has to be safe under parallel use.
+    let lastError = "unknown error";
+    let captured = false;
+    for (let attempt = 0; attempt < 3 && !captured; attempt += 1) {
+      const profile = mkdtempSync(join(tmpdir(), "capture-"));
+      try {
+        const result = spawnSync(
+          chrome,
+          [
+            "--headless",
+            "--disable-gpu",
+            "--hide-scrollbars",
+            "--force-device-scale-factor=1",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--disable-extensions",
+            "--disable-background-networking",
+            `--user-data-dir=${profile.replace(/\\/g, "/")}`,
+            // Chrome expects WIDTH,HEIGHT with a comma; the CLI accepts WxH.
+            `--window-size=${options.size.replace(/x/i, ",")}`,
+            `--virtual-time-budget=${budget}`,
+            `--screenshot=${screenshotArg}`,
+            target,
+          ],
+          { encoding: "utf8", timeout: 120_000 },
+        );
+        // Chrome writes benign notices (e.g. the TFLite delegate line) to
+        // stderr and may exit non-zero while still having written the image.
+        // The image is the artefact that matters, so its presence is the pass
+        // condition; absence is a real failure worth one more attempt.
+        if (existsSync(file)) {
+          captured = true;
+        } else {
+          lastError = result.stderr ?? result.stdout ?? "no image written";
+        }
+      } finally {
+        rmSync(profile, { recursive: true, force: true });
+      }
+    }
+    if (!captured) {
+      throw new Error(`frame ${index} failed after 3 attempts: ${lastError}`);
     }
     process.stdout.write(`captured ${file}\n`);
   }
