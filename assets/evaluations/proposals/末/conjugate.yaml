@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/conjugate.yaml, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
   previews:
-    - {path: assets/previews/proposals/末/conjugate.png, sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
+    - {path: assets/previews/proposals/末/conjugate.png, sha256: "2ee5a9e211c27e44c47b10e7d877f390b19a19506bba11a776239b25508428f4"}
   materials:
     - {id: complex-conjugate-pair, sha256: "f7baa85e3bc7df630a2e53508d204dc6ff3e900bfa51c2bb45c2eb9a47bf815b"}
   compared_with:
@@ -20,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、共役点対が左右の払の位置に並ぶ。上下対称の点対が払の左右の対称性に対応し、字形の一部として読める。
+      再構成面には、共役の点対が左右の払の位置に並ぶ。上下対称の点対が払の左右の対称性に対応し、末の下半が字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
+      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "2ee5a9e211c27e44c47b10e7d877f390b19a19506bba11a776239b25508428f4"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       強調部位は左右の払。実測した払の位置に点対が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
+      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "2ee5a9e211c27e44c47b10e7d877f390b19a19506bba11a776239b25508428f4"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の dotmatrix・guidesend・locusend と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
+      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "2ee5a9e211c27e44c47b10e7d877f390b19a19506bba11a776239b25508428f4"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/ortho.yaml, sha256: "75c976c0ef808c83b2d36ad456503d3edc300291a7168ea6fcc45a98a1abf435"}
   previews:
-    - {path: assets/previews/proposals/お/ortho.png, sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
+    - {path: assets/previews/proposals/お/ortho.png, sha256: "0a8669896f823989b4109d2abd3c8f1c79559a5cd0ae5774edede75e37ba4f36"}
   materials:
     - {id: orthographic-grid, sha256: "ac5e2bfdf069de9c859c946c9b4216f2d5e34676df75dfcf4adf8d5ec6593508"}
   compared_with:
@@ -21,21 +21,21 @@ axes:
     observation: >-
       再構成面には、格子の旅人がおの三画の位置を横切る。縦の格子が縦画の位置に、斜めの旅人が払いの位置に_対応する。
     evidence:
-      - {path: "assets/previews/proposals/お/ortho.png", sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "0a8669896f823989b4109d2abd3c8f1c79559a5cd0ae5774edede75e37ba4f36"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した三画の位置に格子が載っている。
     evidence:
-      - {path: "assets/previews/proposals/お/ortho.png", sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "0a8669896f823989b4109d2abd3c8f1c79559a5cd0ae5774edede75e37ba4f36"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の rooted（枝）、shaftloop（光の筋）、slabs（スラブ）と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/お/ortho.png", sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "0a8669896f823989b4109d2abd3c8f1c79559a5cd0ae5774edede75e37ba4f36"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

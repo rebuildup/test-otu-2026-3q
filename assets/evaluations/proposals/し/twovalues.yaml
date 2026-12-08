@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/twovalues.yaml, sha256: "9e6e1ebbeae318c0120662448d9f21ed06dd5d2dacec8536e4d1a743b540ff1f"}
   previews:
-    - {path: assets/previews/proposals/し/twovalues.png, sha256: "7a33c8e0ee8f57284f2f4de5daa7ae03cbe4316e28c28d56129584a54c6ea99e"}
+    - {path: assets/previews/proposals/し/twovalues.png, sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
   materials:
     - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
@@ -20,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、二値の点が縦と底の位置に並ぶ。上部と下部で値が変わっていることは色分けで読み取れるが、点の連続が細く、字形としては細い。
+      再構成面には、二値の点が縦に並び、下端で右へ掃き上がって先の位置まで続く。上部と下部で値が変わっていることが色分けで読み取れる。
     evidence:
-      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "7a33c8e0ee8f57284f2f4de5daa7ae03cbe4316e28c28d56129584a54c6ea99e"}
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した縦と底の画の上に点が載っている。
     evidence:
-      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "7a33c8e0ee8f57284f2f4de5daa7ae03cbe4316e28c28d56129584a54c6ea99e"}
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の stagetwin・typeunits・rootfork と同じ「二区間」の読み方の上に立つ別の素材。
     evidence:
-      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "7a33c8e0ee8f57284f2f4de5daa7ae03cbe4316e28c28d56129584a54c6ea99e"}
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "5c120ea6e48c822b0d95604755e89adcb6d0f38f2687e4ee0e97245ef0e5f2ac"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

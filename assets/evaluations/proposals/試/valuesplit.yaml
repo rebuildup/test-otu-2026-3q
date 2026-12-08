@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/valuesplit.yaml, sha256: "35627006a700d47148f2a7913475b5c7a3d05b6b1f665bc742bef7e83078e679"}
   previews:
-    - {path: assets/previews/proposals/試/valuesplit.png, sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
+    - {path: assets/previews/proposals/試/valuesplit.png, sha256: "c946b9603a03a7d4abdd76b1beae29f189a18b905655970f3ecca5ddebd20797"}
   materials:
     - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、二値のセルが言偏と式に分かれて並ぶ。二領域の境が字形の偏の境と一致していて、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
+      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "c946b9603a03a7d4abdd76b1beae29f189a18b905655970f3ecca5ddebd20797"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した試の全画の上にセルが載っている。
     evidence:
-      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
+      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "c946b9603a03a7d4abdd76b1beae29f189a18b905655970f3ecca5ddebd20797"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の typefield・rootglyph と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "fb923ef6a5ec5c2b79e206b6391d47bc35e2287e69aa6e940e662581fe11eb52"}
+      - {path: "assets/previews/proposals/試/valuesplit.png", sha256: "c946b9603a03a7d4abdd76b1beae29f189a18b905655970f3ecca5ddebd20797"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/た/twovalues.yaml, sha256: "9772527aca00d9a0269ba8e036e4aea9eb1aecd8a52288792587dc0b90728689"}
   previews:
-    - {path: assets/previews/proposals/た/twovalues.png, sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
+    - {path: assets/previews/proposals/た/twovalues.png, sha256: "419868a6550260074e6942348e6be7b052f139457d641c64dfcedf122f6ddeac"}
   materials:
     - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
@@ -21,21 +21,21 @@ axes:
     observation: >-
       再構成面には、二値のセルがたの縦・横・払いの位置にある。縦の幹と横が別の値で分かれている。
     evidence:
-      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
+      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "419868a6550260074e6942348e6be7b052f139457d641c64dfcedf122f6ddeac"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したたの画の上にセルが載っている。
     evidence:
-      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
+      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "419868a6550260074e6942348e6be7b052f139457d641c64dfcedf122f6ddeac"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の typeunits は字形単位、waveguide は導波路、levelstack は入れ子。
     evidence:
-      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "8b1edfa45eb3cd63a13f785b381a8f9ee0a2bb7383886693f0202cc0b3f292d6"}
+      - {path: "assets/previews/proposals/た/twovalues.png", sha256: "419868a6550260074e6942348e6be7b052f139457d641c64dfcedf122f6ddeac"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

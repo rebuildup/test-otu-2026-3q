@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/refineload.yaml, sha256: "91f99ee6c37e2c611d394b06beb936a7d1dee38ffe7bcbce224d2c30107765ea"}
   previews:
-    - {path: assets/previews/proposals/疲/refineload.png, sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
+    - {path: assets/previews/proposals/疲/refineload.png, sha256: "a5387b3190cc3cb3876665b99ed4aefb7ea157497d704e0c2fe89a5fc9632cf9"}
   materials:
     - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
@@ -23,21 +23,21 @@ axes:
     observation: >-
       再構成面には、二値のセルが疲全体の位置にある。疒側と皮側で値が変わっていて、二領域の対比が字形の上でも読める。
     evidence:
-      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
+      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "a5387b3190cc3cb3876665b99ed4aefb7ea157497d704e0c2fe89a5fc9632cf9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した疲の全画の上にセルが載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
+      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "a5387b3190cc3cb3876665b99ed4aefb7ea157497d704e0c2fe89a5fc9632cf9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の decayload・heapfrag・heapload・refine と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
+      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "a5387b3190cc3cb3876665b99ed4aefb7ea157497d704e0c2fe89a5fc9632cf9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

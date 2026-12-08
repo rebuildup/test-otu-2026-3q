@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/ribbon.yaml, sha256: "e6fbc96ecf97b83cdf9daff5bc2c9d512f5c2b1610a218b701623b7bc375f109"}
   previews:
-    - {path: assets/previews/proposals/し/ribbon.png, sha256: "c2b4c55af0c23e5ca1aac8305718decfa1ecd08ef70ef3efc93fcebebf92788b"}
+    - {path: assets/previews/proposals/し/ribbon.png, sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
   materials:
     - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
@@ -22,21 +22,21 @@ axes:
     observation: >-
       再構成面には、発光する一本の帯が、上端の縦から下降し、底を回って右へ持ち上がる経路をそのままなぞっている。位相が帯の長さに沿ってずれていて、帯が一本の連続として字形をなしている。実測した「し」の形（底が水平でなく右上へ持ち上がる）と一致する。
     evidence:
-      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "c2b4c55af0c23e5ca1aac8305718decfa1ecd08ef70ef3efc93fcebebf92788b"}
+      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       帯は実測した縦・底・右への持ち上がりの3区間をつないで一筆の経路としてなぞる。字に無い構造の持ち込みはない。
     evidence:
-      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "c2b4c55af0c23e5ca1aac8305718decfa1ecd08ef70ef3efc93fcebebf92788b"}
+      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の四案（twovalues / typeunits / stagetwin / rootfork）はいずれも「縦と底の二区間」という読み方の上に立っている。ribbon だけが「一筆の連続」という読み方であり、媒体も発光帯で独立。
     evidence:
-      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "c2b4c55af0c23e5ca1aac8305718decfa1ecd08ef70ef3efc93fcebebf92788b"}
+      - {path: "assets/previews/proposals/し/ribbon.png", sha256: "78b415c8e8f27a0f066752eec9a0f7f904b4111a5ff9513d02220805da04c929"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

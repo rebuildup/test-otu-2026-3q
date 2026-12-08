@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/で/rootbranch.yaml, sha256: "3b7f8f4699a039ce18b8874461b1141cc0897f8b4b9ddf881d176f88674510de"}
   previews:
-    - {path: assets/previews/proposals/で/rootbranch.png, sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
+    - {path: assets/previews/proposals/で/rootbranch.png, sha256: "ec8633a3ee84f433e64f6cb3016e35acccd2c6eee3871b1e6b501c4c478066e9"}
   materials:
     - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、枝がでの上の横と、下降する曲線の位置に立つ。横から曲線へという進行が保たれていて、でとして読める。以前は曲線の一本が一列の縦の柱に化けていたが、画の分割の直しで解消している。
     evidence:
-      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "ec8633a3ee84f433e64f6cb3016e35acccd2c6eee3871b1e6b501c4c478066e9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したでの上の横と曲線の位置に枝が載っている。
     evidence:
-      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "ec8633a3ee84f433e64f6cb3016e35acccd2c6eee3871b1e6b501c4c478066e9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の sweepfront は二値の前線、typeunits は字形単位で、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "3f958cdaa522f5e621904c5f996e4ff50713fb7d0325f441c645c9bb78f63f8c"}
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "ec8633a3ee84f433e64f6cb3016e35acccd2c6eee3871b1e6b501c4c478066e9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

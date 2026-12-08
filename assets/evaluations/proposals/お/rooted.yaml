@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/rooted.yaml, sha256: "32e71cfec66f65adab45a70e13754e765d9e12322790d14cf152aacd58a012ef"}
   previews:
-    - {path: assets/previews/proposals/お/rooted.png, sha256: "fbe44e8784816c2589fecc689de9cc769341a36fc8f84734ce01793a09dfa0e7"}
+    - {path: assets/previews/proposals/お/rooted.png, sha256: "a09fd5915299ccb0de4eb46f77839d7a3cd0ff8debb79912beae9f3481169577"}
   materials:
     - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
@@ -21,21 +21,21 @@ axes:
     observation: >-
       再構成面には、根から伸びる枝がおの一筆の連なりをなぞる。枝分かれがおの丸みの位置で起こり、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/お/rooted.png", sha256: "fbe44e8784816c2589fecc689de9cc769341a36fc8f84734ce01793a09dfa0e7"}
+      - {path: "assets/previews/proposals/お/rooted.png", sha256: "a09fd5915299ccb0de4eb46f77839d7a3cd0ff8debb79912beae9f3481169577"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測したおの画の上に枝が載っている。
     evidence:
-      - {path: "assets/previews/proposals/お/rooted.png", sha256: "fbe44e8784816c2589fecc689de9cc769341a36fc8f84734ce01793a09dfa0e7"}
+      - {path: "assets/previews/proposals/お/rooted.png", sha256: "a09fd5915299ccb0de4eb46f77839d7a3cd0ff8debb79912beae9f3481169577"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の ortho・shaftloop・slabs と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/お/rooted.png", sha256: "fbe44e8784816c2589fecc689de9cc769341a36fc8f84734ce01793a09dfa0e7"}
+      - {path: "assets/previews/proposals/お/rooted.png", sha256: "a09fd5915299ccb0de4eb46f77839d7a3cd0ff8debb79912beae9f3481169577"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

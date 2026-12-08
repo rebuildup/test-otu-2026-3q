@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/waveguide.yaml, sha256: "32e0867d9bd8ccb4623e4d7b1b2c32e855969e9ddf740bf511441abf3944ea50"}
   previews:
-    - {path: assets/previews/proposals/験/waveguide.png, sha256: "d8fb3a0342725239daada9470869b049d2f02d7de95cf16f704155fac5ed5ce7"}
+    - {path: assets/previews/proposals/験/waveguide.png, sha256: "988eb50facbca9b675ef190d828a6418ca57b6b78cf147b639ca8497fc8ae997"}
   materials:
     - {id: waveguide-bundle, sha256: "d8a939f4f22ca283d2afab13ad241154b693abd4e20d3843e87318f8b7527c5e"}
   compared_with:
@@ -24,21 +24,21 @@ axes:
     observation: >-
       再構成面には、導波路の束が験の構文の位置になぞられる。馬の四画が最初の分岐点、僉の横画群が枝分かれする導波路に対応する。
     evidence:
-      - {path: "assets/previews/proposals/験/waveguide.png", sha256: "d8fb3a0342725239daada9470869b049d2f02d7de95cf16f704155fac5ed5ce7"}
+      - {path: "assets/previews/proposals/験/waveguide.png", sha256: "988eb50facbca9b675ef190d828a6418ca57b6b78cf147b639ca8497fc8ae997"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       実測した験の全画の上に導波路が載っている。
     evidence:
-      - {path: "assets/previews/proposals/験/waveguide.png", sha256: "d8fb3a0342725239daada9470869b049d2f02d7de95cf16f704155fac5ed5ce7"}
+      - {path: "assets/previews/proposals/験/waveguide.png", sha256: "988eb50facbca9b675ef190d828a6418ca57b6b78cf147b639ca8497fc8ae997"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の他の案と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/験/waveguide.png", sha256: "d8fb3a0342725239daada9470869b049d2f02d7de95cf16f704155fac5ed5ce7"}
+      - {path: "assets/previews/proposals/験/waveguide.png", sha256: "988eb50facbca9b675ef190d828a6418ca57b6b78cf147b639ca8497fc8ae997"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

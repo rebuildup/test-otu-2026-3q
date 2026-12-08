@@ -32,50 +32,18 @@ const root = resolve(process.cwd());
 const repo = loadRepo(root);
 
 /** The audit's verdict per proposal: does the reconstruction read as the character? */
-const READS_AS_CHARACTER = new Set<string>([
-  "proposal-期-inheritfork",
-  "proposal-期-locusfield",
-  "proposal-期-memmesh",
-  "proposal-様-shaftwhole",
-  "proposal-様-taxwhole",
-  "proposal-様-twovalues",
-  "proposal-様-wavewhole",
-  "proposal-し-ribbon",
-  "proposal-し-rootfork",
-  "proposal-し-stagetwin",
-  "proposal-し-twovalues",
-  "proposal-し-typeunits",
-  "proposal-れ-rootedbranch",
-  "proposal-お-ortho",
-  "proposal-お-rooted",
-  "proposal-お-shaftloop",
-  "proposal-お-slabs",
-  "proposal-た-twovalues",
-  "proposal-た-typeunits",
-  "proposal-た-waveguide",
-  "proposal-で-rootbranch",
-  "proposal-で-sweepfront",
-  "proposal-で-typeunits",
-  "proposal-疲-decayload",
-  "proposal-疲-heapfrag",
-  "proposal-疲-heapload",
-  "proposal-疲-refineload",
-  "proposal-末-conjugate",
-  "proposal-末-dotmatrix",
-  "proposal-末-guidesend",
-  "proposal-末-locusend",
-  "proposal-試-nyquist",
-  "proposal-試-rootglyph",
-  "proposal-試-typefield",
-  "proposal-試-valuesplit",
-  "proposal-験-fliptower",
-  "proposal-験-flipverify",
-  "proposal-験-mapweb",
-  "proposal-験-orthoverify",
-  "proposal-験-slabs",
-  "proposal-験-slabverify",
-  "proposal-験-waveguide",
+const NOT_READING_AS_CHARACTER = new Set<string>([
+  // The reconstruction cannot be verified: the counter-stages' dark modules
+  // disappear into the light panel (末/counterstages), and the cards do not
+  // trace the strokes (期/stagecounter).
+  "proposal-末-counterstages",
+  "proposal-期-stagecounter",
 ]);
+
+/** Everything the re-audit found to read as the character. */
+const READS_AS_CHARACTER = new Set<string>(
+  Object.keys(VISUAL_OBSERVATIONS).filter((id) => !NOT_READING_AS_CHARACTER.has(id)),
+);
 
 function yamlBlock(text: string): string {
   // A folded scalar: every line indented under the key.
@@ -132,13 +100,15 @@ for (const [unit, observation] of Object.entries(VISUAL_OBSERVATIONS)) {
     const vIdx = text.indexOf("verdict:", axisStart);
     const vEnd = text.indexOf("\n", vIdx);
     text = `${text.slice(0, vIdx)}verdict: ${verdict}${text.slice(vEnd)}`;
-    // rewrite the evidence hash to the current preview
+    // rewrite the evidence hash to the current preview. The hash is on the
+    // line AFTER the `evidence:` key, not on the key's own line.
     if (previewHash) {
       const evIdx = text.indexOf("evidence:", text.indexOf(marker));
-      const evEnd = text.indexOf("\n", evIdx);
-      const evLine = text.slice(evIdx, evEnd);
-      const newEv = evLine.replace(/sha256: "[0-9a-f]*"/, `sha256: "${previewHash}"`);
-      text = `${text.slice(0, evIdx)}${newEv}${text.slice(evEnd)}`;
+      const hashAt = text.indexOf('sha256: "', evIdx);
+      if (hashAt >= 0) {
+        const hashEnd = text.indexOf('"', hashAt + 9) + 1;
+        text = `${text.slice(0, hashAt)}sha256: "${previewHash}"${text.slice(hashEnd)}`;
+      }
     }
   }
   // refresh the material and comparison hashes: the previews and the proposal
