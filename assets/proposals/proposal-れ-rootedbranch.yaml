@@ -1,0 +1,23 @@
+id: proposal-れ-rootedbranch
+kind: glyph-proposal
+name: 根から伸びる一筆としての「れ」
+target_glyph: れ
+glyph_scope: whole
+abstraction: >-
+  「れ」の一筆で流れる曲線を、根元から分岐して伸びる樹形の枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。
+parts:
+  - asset: rooted-hierarchy
+    region: "れの一筆の曲線"
+    contribution: 「れ」の一筆で流れる曲線を、根元から分岐して伸びる樹形の枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。
+    role: primary
+approach_key: stroke-as-rooted-branch
+status: prototyped
+produced_by: agent:prod-glyph-re
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-れ-rootedbranch/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"
