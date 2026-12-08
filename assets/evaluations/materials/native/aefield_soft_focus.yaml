@@ -8,7 +8,7 @@ subject:
     - {path: production/ae/aefield-soft-focus/build.mjs, sha256: "1b4757ac3dc856d320fcd69cb0b42691bbfc3ee2fae5b53a0f76ed20cb6b50f2"}
     - {path: production/ae/aefield-soft-focus/render.sh, sha256: "558a085de1f87b3bd6f7f63b566532ce959da6e31d4be42264a043e4744aa347"}
   spec:
-    - {path: production/ae/aefield-soft-focus/record.yaml, sha256: "4abbaca53f677bb9c20316100a4ce6eb8104533505224be154f49458366eb7ec"}
+    - {path: production/ae/aefield-soft-focus/record.yaml, sha256: "67e32dffad9f4573a58a5380119b29af053e0b43aa10d44a719a3cdde46627e5"}
   previews:
     - {path: assets/previews/materials/aefield-soft-focus/still.png, sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}
     - {path: assets/previews/materials/aefield-soft-focus/motion.mp4, sha256: "5c17132d8fbc559bf835f6b67352296269df19e70536b76ebf93dcbeefd9567e"}
