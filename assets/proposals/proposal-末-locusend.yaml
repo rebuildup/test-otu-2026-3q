@@ -1,0 +1,23 @@
+id: proposal-末-locusend
+kind: glyph-proposal
+name: 筆の軌跡群としての「末」
+target_glyph: 末
+glyph_scope: whole
+approach_key: whole-glyph-suet-loci
+status: prototyped
+produced_by: agent:integrator-main
+created: 2026-12-08
+updated: 2026-12-08
+abstraction: >-
+  「末」全体の画の流れをナイキスト線図の軌跡群に抽象する。上部の横画群が密な交差として、下部の木の形が実軸を大きく横切る軌跡として現れる。
+parts:
+  - asset: nyquist-locus
+    region: "字形全体"
+    contribution: 「末」全体の画の流れをナイキスト線図の軌跡群に抽象する。上部の横画群が密な交差として、下部の木の形が実軸を大きく横切る軌跡として現れる。
+    role: primary
+preview:
+  still: assets/previews/proposal-末-locusend/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形全体を一つの素材の生成規則に対応させた案。"

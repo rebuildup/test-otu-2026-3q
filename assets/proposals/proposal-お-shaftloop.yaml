@@ -1,0 +1,23 @@
+id: proposal-お-shaftloop
+kind: glyph-proposal
+name: 光の筋としての「お」
+target_glyph: お
+glyph_scope: whole
+approach_key: whole-glyph-loop-shafts
+status: prototyped
+produced_by: agent:integrator-main
+created: 2026-12-08
+updated: 2026-12-08
+abstraction: >-
+  「お」の一筆の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。
+parts:
+  - asset: light-shaft-field
+    region: "字形全体"
+    contribution: 「お」の一筆の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。
+    role: primary
+preview:
+  still: assets/previews/proposal-お-shaftloop/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形全体を一つの素材の生成規則に対応させた案。"

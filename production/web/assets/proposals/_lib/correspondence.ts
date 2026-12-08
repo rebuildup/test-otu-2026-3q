@@ -810,6 +810,70 @@ const PROPOSALS: Proposal[] = [
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
       },
     ],
+  },
+  {
+    id: "proposal-末-locusend",
+    glyph: "末",
+    title: "筆の軌跡群としての「末」",
+    abstraction:
+      "「末」全体の画の流れをナイキスト線図の軌跡群に抽象する。上部の横画群が密な交差として、下部の木の形が実軸を大きく横切る軌跡として現れる。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "nyquist-locus",
+        asset: "nyquist-locus",
+        assetPage: "production/web/assets/nyquist-locus/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-末-guidesend",
+    glyph: "末",
+    title: "波導の束としての「末」",
+    abstraction:
+      "「末」全体を分岐する波導の束に抽象する。上部の画が細い導波路に、下部の大きな画が太い導波路に対応し、節と腹で定在波を保つ。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "rooted-branch",
+        asset: "waveguide-bundle",
+        assetPage: "production/web/assets/waveguide-bundle/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-お-shaftloop",
+    glyph: "お",
+    title: "光の筋としての「お」",
+    abstraction:
+      "「お」の一筆の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "horizontal-plane-stack",
+        asset: "light-shaft-field",
+        assetPage: "production/web/assets/light-shaft-field/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-し-stagetwin",
+    glyph: "し",
+    title: "二段カウンタとしての「し」",
+    abstraction:
+      "「し」の離れた二画を周期の異なる二段のカウンタに抽象する。縦に流れる主画が下位段に、短い払いが上位段に対応し、段ごとに独立した周期で反転する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "stacked-stages",
+        asset: "counter-stages",
+        assetPage: "production/web/assets/counter-stages/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
   }
 ];
 
