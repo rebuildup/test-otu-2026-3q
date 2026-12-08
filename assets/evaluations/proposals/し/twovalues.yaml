@@ -33,10 +33,12 @@ axes:
     evidence:
       - {path: "assets/previews/proposals/し/twovalues.png", sha256: "39f81ed76fb91d40ff6ae084e7eca606b4e13f5c503c8dd77862f7301e4f3856"}
   distinctness:
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      同じ字の ribbon・rootfork・litdots・fracture とは素材が別。ただし stagetwin・typeunits とは「縦の区間と底の掃引」という抽象の読み方が同じで、この三案は相互に実質的に異なる対応ではない。
+      同じ字の ribbon・rootfork・litdots・fracture とは素材が別。
+      ただし stagetwin・twovalues・typeunits の三案は「縦の区間と底の掃引」という抽象の読み方が同じで、この三案は相互に実質的に異なる対応ではない。
+      判定は不成立：件数を保つための成立ではない。
     evidence:
       - {path: "assets/previews/proposals/し/twovalues.png", sha256: "39f81ed76fb91d40ff6ae084e7eca606b4e13f5c503c8dd77862f7301e4f3856"}
 handoff:
