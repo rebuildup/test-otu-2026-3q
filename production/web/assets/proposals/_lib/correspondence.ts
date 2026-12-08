@@ -43,12 +43,20 @@ interface Part {
    * Each stroke is a box on the character's strokes; the material draws its own
    * vocabulary into it, so the reconstruction is made OF the material rather
    * than of the character.
+   *
+   * `path` is the centre-line of the character's own stroke, in ink-box
+   * fractions. It is what makes the placement LOCAL: the material's elements
+   * are laid along the actual笔 of the character, not sprayed over the whole
+   * glyph. `width` is the thickness of that stroke, in ink-box-width
+   * fractions, so the material can size its elements to the stroke it fills.
    */
   strokes?: {
     region: Region;
     count?: number;
     along?: "x" | "y";
     note?: string;
+    path?: [number, number][];
+    width?: number;
   }[];
 }
 
@@ -59,6 +67,89 @@ interface Proposal {
   abstraction: string;
   parts: Part[];
 }
+
+/**
+ * 「お」の筆画構造を実測した値。
+ *
+ * 観察した形（,Yu Gothic 実フォント, ink box = 248.4 × 229.7 単位）:
+ *   1) 縦の幹   x 0.33–0.38, y 0.00 → 0.90. 上端でわずかに細く、下へ straight.
+ *   2) 横の交差 x 0.07 → 0.59, 右へ上る斜めの横棒（交差点は y ≈ 0.25）.
+ *   3) 下の折れ 幹の y 0.60 から左下へ (0.03, 0.79) まで下がり、 allíから
+ *      右下へ戻って幹の下端 (0.35, 0.90) へ着く、折れ.
+ *   4) 大きな輪 幹の (0.37, 0.60) から右上へ (0.66, 0.49) を越え、右へ (0.90, 0.67)、
+ *      下へ (0.79, 0.89) を回り、左へ (0.58, 0.85) で小さな上向きのterminalに終わる.
+ *      閉じていない。
+ *   5) 右上の弧 独立した一画。 (0.77, 0.19) から右へ (0.98, 0.31) へ下りる弧.
+ *
+ * これらの5本を「局所の線」として素材に渡し、素材自身の語彙で埋めさせる。
+ * 文字全体→全体の比喩にはしない。
+ */
+const O_STROKE_SPECS = [
+  {
+    note: "stem",
+    region: { x0: 0.305, y0: 0.0, x1: 0.405, y1: 0.92 },
+    width: 0.055,
+    count: 9,
+    path: [
+      [0.337, 0.004], [0.348, 0.22], [0.354, 0.46], [0.358, 0.68], [0.361, 0.905],
+    ] as [number, number][],
+  },
+  {
+    note: "bar",
+    region: { x0: 0.05, y0: 0.175, x1: 0.6, y1: 0.325 },
+    width: 0.05,
+    count: 6,
+    path: [
+      [0.072, 0.29], [0.2, 0.274], [0.33, 0.257], [0.46, 0.238], [0.575, 0.207],
+    ] as [number, number][],
+  },
+  {
+    note: "wedge",
+    region: { x0: 0.0, y0: 0.565, x1: 0.4, y1: 0.935 },
+    width: 0.05,
+    count: 8,
+    path: [
+      [0.358, 0.596], [0.322, 0.638], [0.276, 0.678], [0.226, 0.712],
+      [0.172, 0.745], [0.116, 0.77], [0.062, 0.79], [0.048, 0.815],
+      [0.098, 0.824], [0.146, 0.838], [0.19, 0.854], [0.23, 0.869],
+      [0.272, 0.884], [0.32, 0.896], [0.348, 0.902],
+    ] as [number, number][],
+  },
+  {
+    note: "loop",
+    region: { x0: 0.34, y0: 0.465, x1: 0.93, y1: 0.935 },
+    width: 0.05,
+    count: 11,
+    path: [
+      [0.368, 0.598], [0.432, 0.553], [0.505, 0.52], [0.585, 0.499],
+      [0.665, 0.489], [0.742, 0.491], [0.806, 0.51], [0.86, 0.545],
+      [0.892, 0.6], [0.903, 0.668], [0.895, 0.742], [0.872, 0.804],
+      [0.836, 0.852], [0.788, 0.88], [0.727, 0.894], [0.662, 0.888],
+      [0.612, 0.868], [0.582, 0.849],
+    ] as [number, number][],
+  },
+  {
+    note: "dash",
+    region: { x0: 0.745, y0: 0.155, x1: 1.0, y1: 0.335 },
+    width: 0.05,
+    count: 3,
+    path: [
+      [0.77, 0.187], [0.832, 0.185], [0.882, 0.2], [0.919, 0.227],
+      [0.946, 0.258], [0.966, 0.289], [0.978, 0.313],
+    ] as [number, number][],
+  },
+];
+
+const O_STROKES = O_STROKE_SPECS.map((s) => ({
+  region: s.region,
+  count: s.count,
+  along: "x" as const,
+  note: s.note,
+  path: s.path,
+  width: s.width,
+}));
+
+const O_REGIONS = O_STROKE_SPECS.map((s) => s.region);
 
 const PROPOSALS: Proposal[] = [
   {
@@ -449,54 +540,6 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
-    id: "proposal-お-slabs",
-    glyph: "お",
-    title: "確保と解放の輪としての「お」",
-    abstraction:
-      "「お」の丸みを帯びた輪郭を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。",
-    parts: [
-      {
-        label: "おの輪郭",
-        shape: "allocated-slots",
-        asset: "address-slabs",
-        assetPage: "production/web/assets/address-slabs-preview/index.html",
-        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-お-ortho",
-    glyph: "お",
-    title: "消費される格子としての「お」",
-    abstraction:
-      "「お」の単純な一筆の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。",
-    parts: [
-      {
-        label: "おの一筆",
-        shape: "conjugate-pair",
-        asset: "orthographic-grid",
-        assetPage: "production/web/assets/orthographic-grid/index.html",
-        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-お-rooted",
-    glyph: "お",
-    title: "根から伸びるかなとしての「お」",
-    abstraction:
-      "「お」の丸みを帯びた一筆を、根元から伸びて分岐する樹形に抽象する。運筆の連続したカーブが枝の成長曲線になり、太さの強弱が配分を担う。",
-    parts: [
-      {
-        label: "おの一筆",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/assets/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
-      },
-    ],
-  },
-  {
     id: "proposal-疲-fliptower",
     glyph: "疲",
     title: "分周する疲労としての「疲」",
@@ -865,22 +908,6 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
-    id: "proposal-お-shaftloop",
-    glyph: "お",
-    title: "光の筋としての「お」",
-    abstraction:
-      "「お」の一筆の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "horizontal-plane-stack",
-        asset: "light-shaft-field",
-        assetPage: "production/web/assets/light-shaft-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
     id: "proposal-し-stagetwin",
     glyph: "し",
     title: "二段カウンタとしての「し」",
@@ -895,7 +922,75 @@ const PROPOSALS: Proposal[] = [
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
       },
     ],
-  }
+  },
+  {
+    id: "proposal-おpress",
+    glyph: "お",
+    title: "版刷りの帯としての「お」",
+    abstraction:
+      "「お」の五本の線を、版刷りで引かれた帯に抽象する。縦の幹は縦に走る版、横の交差する横棒は横に走る版、下の折れは版が折れ曲がった縁、輪は円に巻かれた版、右上の弧は独立した小さな版になる。帯の縁は版ごとに固有の位相で波打ち、版の刻みが帯に沿って流れる。",
+    parts: [
+      {
+        label: "おの五本の線",
+        shape: "press-ribbon",
+        asset: "press-ribbon",
+        assetPage: "production/web/assets/press-ribbon/index.html",
+        regions: O_REGIONS,
+        strokes: O_STROKES,
+      },
+    ],
+  },
+  {
+    id: "proposal-おgrainlock",
+    glyph: "お",
+    title: "凝集する粒の帯としての「お」",
+    abstraction:
+      "「お」の五本の線を、流れの中で互いに捕獲されて固まる粒の塊に抽象する。塊は粒の集まった帯として各線の上を走り、輪は捕獲の進んだ弧の帯になり、右上の弧は捕獲されないまま流れる粒の帯として残る。",
+    parts: [
+      {
+        label: "おの五本の線",
+        shape: "grain-lock",
+        asset: "grain-lock",
+        assetPage: "production/web/assets/grain-lock/index.html",
+        regions: O_REGIONS,
+        strokes: O_STROKES,
+      },
+    ],
+  },
+  {
+    id: "proposal-おdyebloom",
+    glyph: "お",
+    title: "滲む染料の塊としての「お」",
+    abstraction:
+      "「お」の五本の線を、液体の中に落ちた染料の塊に抽象する。塊は滲んで縁が溶けて隣の塊と混ざり、縦の幹は一本の滲みの柱、下の折れは滲んだ折れ、輪は一周して重なる染めの輪になる。",
+    parts: [
+      {
+        label: "おの五本の線",
+        shape: "dye-bloom",
+        asset: "dye-bloom",
+        assetPage: "production/web/assets/dye-bloom/index.html",
+        regions: O_REGIONS,
+        strokes: O_STROKES,
+      },
+    ],
+  },
+  {
+    id: "proposal-おfacetfold",
+    glyph: "お",
+    title: "折り開かれる板の連なりとしての「お」",
+    abstraction:
+      "「お」の五本の線を、蝶番で留められて開閉する小さな板の連なり（折れ面）に抽象する。板は閉じると一枚の面に、開くと隙間から光が入る。縦の幹は縦に積まれた板、横の交差する横棒は横に積まれた板、下の折れは折り返した二枚、輪は曲線をなぞる板の列になる。",
+    parts: [
+      {
+        label: "おの五本の線",
+        shape: "facet-fold",
+        asset: "hinged-facet-fold",
+        assetPage: "production/web/assets/hinged-facet-fold/index.html",
+        regions: O_REGIONS,
+        strokes: O_STROKES,
+      },
+    ],
+  },
 ];
 
 /** The abstract shape each region is reduced to, drawn as line art. */
@@ -1196,6 +1291,91 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.globalAlpha = 1;
       break;
     }
+    case "press-ribbon": {
+      // printed bands: long strips with wavy edges and a plate tooth
+      for (let i = 0; i < 4; i++) {
+        const y = -62 + i * 40;
+        ctx.globalAlpha = i === 1 ? 0.85 : 0.5;
+        ctx.beginPath();
+        ctx.moveTo(-88, y);
+        for (let s = -88; s <= 88; s += 8) {
+          ctx.lineTo(s, y + 3 * Math.sin(s / 26 + i));
+        }
+        ctx.lineTo(88, y + 22);
+        for (let s = 88; s >= -88; s -= 8) {
+          ctx.lineTo(s, y + 22 + 3 * Math.sin(s / 26 + i));
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "grain-lock": {
+      // grains that gather into clusters; the clusters are the locked state
+      for (let c = 0; c < 3; c++) {
+        const cx = -52 + c * 52;
+        const cy = -26 + (c % 2) * 46;
+        for (let i = 0; i < 22; i++) {
+          const a = i * 2.399;
+          const r = 5 + 12 * Math.sqrt(i / 22);
+          const x = cx + Math.cos(a) * r * 1.25;
+          const y = cy + Math.sin(a) * r * 0.8;
+          ctx.globalAlpha = 0.35 + (i / 22) * 0.6;
+          ctx.beginPath();
+          ctx.arc(x, y, 2.4 + (i / 22) * 1.6, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "dye-bloom": {
+      // soft dye blooms whose edges dissolve into each other
+      const blooms: [number, number, number][] = [
+        [-34, -18, 40], [26, 14, 46], [-6, 40, 34],
+      ];
+      for (const [bx, by, br] of blooms) {
+        ctx.globalAlpha = 0.35;
+        for (let i = 0; i < 5; i++) {
+          const rr = br * (0.45 + i * 0.16);
+          ctx.beginPath();
+          for (let a = 0; a <= Math.PI * 2 + 0.01; a += 0.2) {
+            const wob = 1 + 0.11 * Math.sin(a * 3 + i) + 0.06 * Math.sin(a * 5 + 1.3);
+            const x = bx + Math.cos(a) * rr * wob;
+            const y = by + Math.sin(a) * rr * wob * 0.82;
+            if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "facet-fold": {
+      // hinged plates: a strip of quads folding about their shared edges
+      const N = 7;
+      for (let i = 0; i < N; i++) {
+        const x0 = -84 + i * 24;
+        const x1 = x0 + 24;
+        const lift = (i % 2 === 0 ? 1 : -1) * (14 - Math.abs(i - N / 2) * 2);
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(x0, -26);
+        ctx.lineTo(x1, -26 + lift);
+        ctx.lineTo(x1, 26 + lift);
+        ctx.lineTo(x0, 26);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x0, -26);
+        ctx.lineTo(x0, 26);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
   }
   ctx.restore();
 }
@@ -1321,7 +1501,12 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
   // the glyph's ink box into the reconstruction cell, so the reconstruction
   // sits where the character would.
-  var REC_SCALE = 150 / 520;
+  //
+  // The scale is fitted to the character: a kana is drawn in a 520-unit em
+  // box, and its ink box is much smaller than that. A fixed scale would
+  // render the reconstruction too small to be read -- panel 4 has to be
+  // judgeable, so the character is fitted to the cell instead.
+  var REC_SCALE = Math.min(1.05, (REC.h - 34) / inkBox.h, (REC.w - 70) / inkBox.w);
   var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
   var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
 
@@ -1329,15 +1514,40 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     var out = [];
     for (var s = 0; s < part.strokes.length; s++) {
       var st = part.strokes[s];
-      out.push({
+      var box = {
         x: REC_GLYPH_X + (inkBox.x + st.region.x0 * inkBox.w) * REC_SCALE,
         y: REC_GLYPH_Y + (inkBox.y + st.region.y0 * inkBox.h) * REC_SCALE,
         w: (st.region.x1 - st.region.x0) * inkBox.w * REC_SCALE,
         h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
         count: st.count,
         along: st.along,
-        note: st.note
-      });
+        note: st.note,
+        // how thick the character's own stroke is, in panel pixels
+        weight: (st.width != null ? st.width : 0.05) * inkBox.w * REC_SCALE
+      };
+      if (st.path && st.path.length > 1) {
+        // The centre-line of the character's stroke, in panel pixels, with the
+        // direction of travel at every point. The material lays its elements
+        // along this line, so the placement is local to the character's own
+        // brushwork rather than to the glyph as a whole.
+        var pts = [];
+        for (var i = 0; i < st.path.length; i++) {
+          pts.push({
+            x: REC_GLYPH_X + (inkBox.x + st.path[i][0] * inkBox.w) * REC_SCALE,
+            y: REC_GLYPH_Y + (inkBox.y + st.path[i][1] * inkBox.h) * REC_SCALE
+          });
+        }
+        var line = [];
+        var lastA = 0;
+        for (var j = 0; j < pts.length - 1; j++) {
+          var a = Math.atan2(pts[j + 1].y - pts[j].y, pts[j + 1].x - pts[j].x);
+          lastA = a;
+          line.push({ x: pts[j].x, y: pts[j].y, a: a });
+        }
+        line.push({ x: pts[pts.length - 1].x, y: pts[pts.length - 1].y, a: lastA });
+        box.path = line;
+      }
+      out.push(box);
     }
     return out;
   }

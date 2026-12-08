@@ -1,0 +1,73 @@
+id: press-ribbon
+kind: material
+name: 版刷りの帯 — 版ごとに固有の波と流れる刻みを持つ印刷の帯
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-5
+intent: >-
+  紙を版の下へ通す印刷を、記号や装置の見せ方ではなく「帯の生成規則と運動」として
+  独立した映像表現にする。帯は長辺が緩く波打ち、波は帯に沿って一定速度で流れる。
+  帯には版の刻み（ト--)があり、刻みも帯を流れる。版面は紙全面を覆い、
+  帯どうしの交差でインクが乗算されて濃くなる。文字・数値・ラベルは一切含まない。
+subjects:
+  - subject: print-form
+    terms: [版, 版刷り, 帯, 縁の波, 刻み, 乗算, 圧]
+    provenance: user-brief
+role: [generative-structure, print, continuous]
+media: [2d, print]
+form_properties: [flat, banded, continuous, textured]
+motion_properties: [cyclic, translational, oscillatory]
+form: >-
+  1280×720 の生成紙（繊維ノイズと pulp のまだら、和技术の濃淡）の上に、長さ 2300px の
+  帯を 8 面平行に刷る。各帯は中心・方向・幅・墨を持つ。帯の縁は
+  sin(t/46 + seed + 2πp) で Provisional 揺れ、幅の 2.5%〜11% で振幅を持つ。
+  帯の上に淡い刻み（15px ピッチ）が走り、墨は濃紺が 6 面、朱が 2 面。
+  版は乗算合成で重なり、交差点が暗くなる。
+motion: >-
+  1968ms 周期、位相 0→1 の純関数。二つの運動がある。
+  (1) 進行: 版の刻みが帯に沿って一定速度で流れる（1 帯あたり 1〜2 ピッチ/周期）。
+  (2) 圧力: p=0.46 で Roland が最大限度まで降り、p=0.60〜0.99 に持ち上がる。
+  圧力は帯の縁を開いて墨を広げ、墨の濃度と刻みの強さを同時に上げる。
+  どちらも周期的に閉じ、継ぎ目が出ない。
+local_composition: >-
+  紙面全面。帯は画面を斜めに横切り、幅も間隔も一定ではないが密度は均一で、
+  重心は左上に寄り、右下に朱の帯が対重になる。中央に物体を置かない。
+standalone_criteria:
+  - 版刷りの版面として成立し、帯が紙の上を流れていることが形から読み取れる
+  - 交差部の乗算（濃くなる）と朱の帯の位置が版面の一部として説明できる
+  - 動画を見たとき、刻みの進行と圧力の呼吸が別々の運動として観測できる
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1200..4000"}
+  - {name: plateCount, type: int, default: 8, range: "3..14"}
+  - {name: toothPitch, type: int, default: 15, range: "6..30"}
+  - {name: seed, type: int, default: 881201, range: "1..999999"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/assets/press-ribbon/index.html}
+  - {env: web, path: production/web/assets/press-ribbon/main.js}
+  - {env: web, path: production/web/assets/press-ribbon/capture.ts}
+preview:
+  still: assets/previews/press-ribbon/still.png
+  video: assets/previews/press-ribbon/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/press-ribbon
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/assets/press-ribbon/capture.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/assets/press-ribbon/capture.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+constraints:
+  - 描画は位相 phase の純関数。?phase=<0..1> で任意位相の静止画を再現できる
+  - 文字・数値・ラベルを一切描かない
+  - 帯は乗算合成で描かれるので、明るい背景の上でのみ前提の濃さになる
