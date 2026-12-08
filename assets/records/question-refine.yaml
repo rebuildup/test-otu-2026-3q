@@ -59,16 +59,16 @@ preview:
   still: assets/previews/question-refine/still.png
   video: assets/previews/question-refine/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/question-refine/frames
+  - kind: preview-pair
+    path: assets/previews/question-refine
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/question-refine/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/question-refine/evidence/handoff.log (sha256=404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8)"
 regenerate:
   command: "bun run production/web/assets/question-refine/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

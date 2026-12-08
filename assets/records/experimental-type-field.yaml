@@ -52,16 +52,16 @@ preview:
   still: assets/previews/experimental-type-field/still.png
   video: assets/previews/experimental-type-field/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/experimental-type-field/frames
+  - kind: preview-pair
+    path: assets/previews/experimental-type-field
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/experimental-type-field/capture.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/experimental-type-field/evidence/handoff.log (sha256=d19f5fbbcb8ff9462388fffab90721c67d9f1bb35d4cc584a4b3e85549bfdc61)"
 regenerate:
   command: "bun run production/web/assets/experimental-type-field/capture.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

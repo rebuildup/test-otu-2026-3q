@@ -1,0 +1,8 @@
+# handoff verification — waveguide-bundle
+date: 2026-12-08T09:23:00.478Z
+command: bun run production/web/assets/waveguide-bundle/render.ts
+exit: 0
+elapsed_s: 33.0
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\waveguide-bundle\still.png sha256=bd5a74fddeb86a2b780b57e5b028452dcad225f5c8e15f2c9c0968d63e671dba size=70826
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\waveguide-bundle\motion.mp4 sha256=a0fcddf3858b614ff0d4ec9113e2f49ee58833eaded7fb669ec188c0d247ec56 size=59194

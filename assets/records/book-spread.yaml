@@ -49,16 +49,16 @@ preview:
   still: assets/previews/book-spread/still.png
   video: assets/previews/book-spread/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/book-spread/frames
+  - kind: preview-pair
+    path: assets/previews/book-spread
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/book-spread/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/book-spread/evidence/handoff.log (sha256=c164a86ee0a648e2f5a7f7bb47bdc3fd6ce408cde2e60c34571371f1805eb912)"
 regenerate:
   command: "bun run production/web/assets/book-spread/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

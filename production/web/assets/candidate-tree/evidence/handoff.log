@@ -1,0 +1,8 @@
+# handoff verification — candidate-tree
+date: 2026-12-08T09:03:22.616Z
+command: bun run production/web/assets/candidate-tree/render.ts
+exit: 0
+elapsed_s: 103.6
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\candidate-tree\still.png sha256=54271e26693f11fa8dcbf8372a2884b4772d196a8d612f052dfaf6ae86008799 size=519560
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\candidate-tree\motion.mp4 sha256=64d77fa68e88b06f9c50fcf7f9cde727b85937df3e23db841f99d6bf11f5d522 size=194246

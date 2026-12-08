@@ -1,0 +1,8 @@
+# handoff verification — two-value-transition
+date: 2026-12-08T09:22:18.491Z
+command: bun run production/web/assets/two-value-transition/capture.ts
+exit: 0
+elapsed_s: 42.0
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\two-value-transition\still.png sha256=6204fcf8bb30b4fa8a44f40d13c7add0314a680daf6f13bc26ee605d0064a847 size=38784
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\two-value-transition\motion.mp4 sha256=74bd2229ed6a445eed98418d2760d492b6fdff1e9f8d413b58b1075ad8b0e495 size=156820

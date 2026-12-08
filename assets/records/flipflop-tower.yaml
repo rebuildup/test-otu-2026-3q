@@ -55,16 +55,16 @@ preview:
   still: assets/previews/flipflop-tower/still.png
   video: assets/previews/flipflop-tower/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/flipflop-tower/frames
+  - kind: preview-pair
+    path: assets/previews/flipflop-tower
     obtain:
       kind: regenerate
       location: "blender -b production/blender/assets/flipflop-tower/scene.blend -P production/blender/assets/flipflop-tower/render.py -- --out deliverables/flipflop-tower"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/blender/assets/flipflop-tower/evidence/handoff.log (sha256=79a12ee22cdeffeba65c23bf5792442e5e5889c82ffe42158a9f786c2e5bdffc)"
 regenerate:
-  command: "blender -b -P production/blender/assets/flipflop-tower/build.py -- --save production/blender/assets/flipflop-tower/scene.blend && blender -b production/blender/assets/flipflop-tower/scene.blend -P production/blender/assets/flipflop-tower/render.py -- --out assets/previews/flipflop-tower"
-  verified: false
+  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/assets/flipflop-tower/build.py -- --save production/blender/assets/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/assets/flipflop-tower/scene.blend -P production/blender/assets/flipflop-tower/render.py -- --out assets/previews/flipflop-tower"
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

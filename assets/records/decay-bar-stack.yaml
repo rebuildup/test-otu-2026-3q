@@ -50,16 +50,16 @@ preview:
   still: assets/previews/decay-bar-stack/still.png
   video: assets/previews/decay-bar-stack/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/decay-bar-stack/frames
+  - kind: preview-pair
+    path: assets/previews/decay-bar-stack
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/decay-bar-stack/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/decay-bar-stack/evidence/handoff.log (sha256=dd3f9beb5d4c52a27eeeec3c6ef5f5653e814993c5f07139f9935b29ce2d74c5)"
 regenerate:
   command: "bun run production/web/assets/decay-bar-stack/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

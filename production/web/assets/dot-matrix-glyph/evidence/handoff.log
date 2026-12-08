@@ -1,0 +1,8 @@
+# handoff verification — dot-matrix-glyph
+date: 2026-12-08T09:08:10.051Z
+command: bun run production/web/assets/dot-matrix-glyph/render.ts
+exit: 0
+elapsed_s: 86.0
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\dot-matrix-glyph\still.png sha256=239aeb47997e2d41a110f64ccc1196ba3c6175db1774eef6cb746fa86e6cbfaf size=684190
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\dot-matrix-glyph\motion.mp4 sha256=3b38ce04575bd9b39a1b8b0ee43606eb04881c8a9c22db5cb9aa5a1bdeb7ac14 size=543658

@@ -20,9 +20,16 @@
 //   --url     page to capture; a local path is accepted and resolved to file://
 //   --out     directory for the frames and the MP4 (created if absent)
 //
-// Determinism: Chrome's --virtual-time-budget advances the page's clock
-// without waiting in real time, so the same --url/--step/--frames always
-// yields the same frames. That is what makes the preview reproducible.
+// Reproducibility, measured: Chrome's --virtual-time-budget advances the
+// page's clock without waiting in real time, so the captured SEQUENCE is
+// equivalent run to run -- but it is NOT byte-identical. Re-running
+// `plate-field`'s render produced a still and an mp4 with different sha256
+// than the committed pair. Chrome's capture timing varies by a fraction of a
+// frame, and the H.264 encoder is not bit-exact across runs.
+//
+// So a regenerated preview is equivalent, not identical. Provenance is carried
+// by the regenerate command and by the evidence log, not by hash equality
+// (docs/policies/evaluation.md §7 says the same).
 //
 // MOTION MUST BE AUTHORED IN JS, NOT IN CSS @keyframes.
 //

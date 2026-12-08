@@ -1,0 +1,8 @@
+# handoff verification — experimental-type-field
+date: 2026-12-08T09:09:36.047Z
+command: bun run production/web/assets/experimental-type-field/capture.ts
+exit: 0
+elapsed_s: 45.7
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\experimental-type-field\still.png sha256=248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9 size=510085
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\experimental-type-field\motion.mp4 sha256=4d8d80e9abc993d92477fb078b5a2b7b954fd7dcfd2ea29a521ed358abaa929e size=44625

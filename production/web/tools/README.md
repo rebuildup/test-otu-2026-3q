@@ -18,7 +18,7 @@ bun run production/web/tools/capture.ts \
 
 - `--step` は1フレームあたりの仮想時間（ms）。1周期を1周させるには `step ≈ 1000 / fps`。
 - 出力: `preview.png`（still）/ `preview.mp4`（video）/ `frames/frame_XXX.png`。
-- 同じ `--url` / `--step` / `--frames` は同じフレーム列を再現する。
+- 同じ `--url` / `--step` / `--frames` は **等価な** フレーム列を再現する。**バイト一致ではない** （実測: `plate-field` を再生成すると still と mp4 の sha256 が変わる。Chrome の取り込み時刻が数フレーム分揺れるため）。来歴の担保はハッシュ一致ではなく再生成コマンドと証跡ログで行う（`docs/policies/evaluation.md` §7）。
 
 **運動は JS で駆動する。** `--virtual-time-budget` はページの時計を制御するが、CSS `@keyframes` は制御しない。CSS アニメーションの要素は全フレームでほぼ同じ位置になり、**その動画には時間軸がない**。実測: JS駆動（`performance.now()` から算出）→ +21px/frame で correct。CSS `@keyframes` → 位置が揺れ続けるだけ。
 

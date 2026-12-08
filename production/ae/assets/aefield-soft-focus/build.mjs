@@ -18,8 +18,11 @@ try {
   step("launch:ok", JSON.stringify(ae.info()));
 
   const project = await ae.project();
+  // The comp name must be unique per run: AE keeps the previous session's
+  // project items, and creating a comp whose name already exists fails with
+  // "an item named 'aefield' already exists".
   const comp = await project.createComp({
-    name: "aefield",
+    name: `aefield-${Date.now().toString(36)}`,
     width: W,
     height: H,
     duration: FRAMES / FPS,

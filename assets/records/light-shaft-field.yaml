@@ -52,16 +52,16 @@ preview:
   still: assets/previews/light-shaft-field/still.png
   video: assets/previews/light-shaft-field/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/light-shaft-field/frames
+  - kind: preview-pair
+    path: assets/previews/light-shaft-field
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/light-shaft-field/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/light-shaft-field/evidence/handoff.log (sha256=116b242f06f0be0a996c8a1369de31110b5d809978dbd4be83ca401e1f03cd7f)"
 regenerate:
   command: "bun run production/web/assets/light-shaft-field/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

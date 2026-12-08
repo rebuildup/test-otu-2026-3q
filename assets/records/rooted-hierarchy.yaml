@@ -52,16 +52,16 @@ preview:
   still: assets/previews/rooted-hierarchy/still.png
   video: assets/previews/rooted-hierarchy/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/rooted-hierarchy/frames
+  - kind: preview-pair
+    path: assets/previews/rooted-hierarchy
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/rooted-hierarchy/capture.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/rooted-hierarchy/evidence/handoff.log (sha256=3140feb301ee1c62d1f18e04747b9b0c4d3a4e67d7d47eddcd2404e710a398fd)"
 regenerate:
   command: "bun run production/web/assets/rooted-hierarchy/capture.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

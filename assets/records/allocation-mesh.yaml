@@ -54,16 +54,16 @@ preview:
   still: assets/previews/allocation-mesh/still.png
   video: assets/previews/allocation-mesh/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/allocation-mesh/frames
+  - kind: preview-pair
+    path: assets/previews/allocation-mesh
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/allocation-mesh/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/allocation-mesh/evidence/handoff.log (sha256=668dcefd0d64e5921e060d7703d642891dc152356921e279c1ce428b8cf821ce)"
 regenerate:
   command: "bun run production/web/assets/allocation-mesh/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

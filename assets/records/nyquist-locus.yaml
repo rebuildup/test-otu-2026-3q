@@ -49,16 +49,16 @@ preview:
   still: assets/previews/nyquist-locus/still.png
   video: assets/previews/nyquist-locus/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/nyquist-locus/frames
+  - kind: preview-pair
+    path: assets/previews/nyquist-locus
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/nyquist-locus/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/nyquist-locus/evidence/handoff.log (sha256=aca6b11f19ee913c0bb1f82142f2f45305f8be294c511cc34386bee3bd15d349)"
 regenerate:
   command: "bun run production/web/assets/nyquist-locus/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

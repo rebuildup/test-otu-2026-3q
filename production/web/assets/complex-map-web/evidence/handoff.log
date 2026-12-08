@@ -1,0 +1,8 @@
+# handoff verification — complex-map-web
+date: 2026-12-08T09:05:42.638Z
+command: bun run production/web/assets/complex-map-web/render.ts
+exit: 0
+elapsed_s: 72.0
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\complex-map-web\still.png sha256=5fe00b6512535c28a7db5dbf137b8b17d0befd37d093cad79cbb4aca97fe4ba2 size=567205
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\complex-map-web\motion.mp4 sha256=433009798f46a7ae9953c9c76521e74c253d19eca21eae8e210ee29dbc5eac01 size=141497
