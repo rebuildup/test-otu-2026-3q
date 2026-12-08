@@ -15,15 +15,93 @@ subject:
     - {path: assets/previews/flow-lines/motion.mp4, sha256: "0afcf586a356cb9074c2097ed6b14f6f4a030c9e8d50b32f80ec5351dab9a9ae"}
   materials: []
 axes:
-  form: {verdict: 未評価, method: still, observation: null, evidence: []}
-  composition: {verdict: 未評価, method: still, observation: null, evidence: []}
-  motion: {verdict: 未評価, method: video, observation: null, evidence: []}
-  design: {verdict: 未評価, method: still, observation: null, evidence: []}
-  "motif-embedding": {verdict: 未評価, method: still, observation: null, evidence: []}
-  independence: {verdict: 未評価, method: still, observation: null, evidence: []}
+  form:
+    verdict: 成立
+    method: still
+    observation: >-
+      1280x720 の暗藍背景上に、シード格子(17x10、ジッタ付き)から積分された
+      流線が一様な太さ・連続した曲率で這う。画素計測で、明部(輝度>0.15)は
+      全画面の約6.8%、うち寒色系が約6.4%・暖色系が約0.6%を占め、
+      速い流れほど暖色・高輝度になる階調が観測できる。4つの渦核は
+      半径110pxの放射グラデーションで、輪郭の破綻・継ぎ目・説明できない
+      突出は見えない。全要素が main.js の速度場(一様流+渦 circulation)
+      の積分結果として説明できる。
+    evidence:
+      - {path: assets/previews/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: >-
+      4分割領域の平均輝度は TL 0.094 / TR 0.091 / BL 0.098 / BR 0.086 と
+      偏りが小さく、焦点の喪失はない。渦核は画面の四分割点付近に分散し、
+      上部に暖色・下部に寒色の核が混在する配置が record の記述と一致する。
+      対角方向の一様流(BASE_VX=30, BASE_VY=-18)が全編を貫き、渦の巻き込みが
+      それを局所的に撹乱する主従関係が読める。全面が場であり、
+      意図しないはみ出し・破綻は観測されない。全体として暗め(平均輝度0.092)
+      だが、これは深い藍の闇を基調とする意図的な表現であり、
+      線の疎密差が空間の情報として機能している。
+    evidence:
+      - {path: assets/previews/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: >-
+      motion.mp4 は 960x540/24fps/48フレーム(2.0秒)。フレーム抽出による
+      隣接フレーム平均絶対差は 0.0118 前後で全編ほぼ均一(max 0.0150)であり、
+      不連続な跳躍はない。暖色核の重心を各フレームで追跡すると
+      (0.356,0.594)→(0.404,0.445)→(0.474,0.487)→(0.501,0.593)→
+      (0.440,0.450)→(0.378,0.484)→(0.347,0.587) と閉じた軌道を描き、
+      末尾で開始位置に戻る。main.js の運動法則は t=(now-t0)%2000 の
+      純関数で、渦は振幅・周波数・位相の異なるリサージュ軌道を一周し、
+      流線は固定シードから毎フレーム再積分されるため履歴依存がない。
+      フレーム0との差分が最小(0.000)で周期構造と一致する。
+      なお capture は step=41ms/フレームのため最終フレームは仮想時刻
+      約1927ms に相当し、ループ境界(2000ms)との間に約72msの未踏区間が
+      残る。f47↔f0 の差分0.0189は通常の隣接差0.0118よりやや大きいが、
+      実時間のループ自体は PERIOD=2000ms で厳密に閉じる設計であり、
+      プレビューの時間刻みの粗さに起因する軽微な差として扱う。
+    evidence:
+      - {path: assets/previews/flow-lines/motion.mp4, sha256: "0afcf586a356cb9074c2097ed6b14f6f4a030c9e8d50b32f80ec5351dab9a9ae"}
+  design:
+    verdict: 成立
+    method: still
+    observation: >-
+      配色は深い藍の背景(#0b1020)に寒色(青)→暖色(琥珀)の2系統ランプで
+      一貫し、速度→色・不透明度の写像(strokeFor)により速い流れが明るく
+      読める階層がある。渦核の暖色/寒色グローは circulation の符号と
+      対応し、配色規則に破綻はない。明部は画面の約9%と疎だが、
+      線の疎密自体が場の情報を担う意図的なコントラスト設計であり、
+      階層・余白のリズムとして機能している。文字・数値・ラベルは
+      画素上もコード上も存在しない。
+    evidence:
+      - {path: assets/previews/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: >-
+      record の subjects は flow-field(流線・渦・ベクトル場・ストリーム
+      ライン・流体)であり、この概念は記号やラベルではなく、流線の幾何と
+      渦核の運動そのものとして埋め込まれている。渦の周囲で線が巻き込み、
+      離域で一様な対角流が残る対比が静止画の時点で構造として読め、
+      運動では渦の移動に流線の編み目が追従する。概念の貼付ではなく
+      場の生成原理そのものが表現になっている。
+    evidence:
+      - {path: assets/previews/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: >-
+      字形・文字・説明文を含まず、説明なしでも「暗い空間に流れる光の
+      線と渦」という独立した抽象映像表現として成立する。4つの渦核と
+      その周囲の巻き込み、離域の一様流という構造が静止画のみで読み取れ、
+      字形の一部に見える・意味不明という破綻はない。輝度は低いが
+      暗所での発光体としての意図が一貫しており、単独の素材として
+      破綻なく成立している。
+    evidence:
+      - {path: assets/previews/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
 handoff:
-  readiness: incomplete
+  readiness: ready
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
+  checked_by: agent:eval-01
+  checked_at: 2026-12-08
   evidence: []
