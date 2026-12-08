@@ -10,8 +10,8 @@ subject:
   spec:
     - {path: production/web/decay-bar-stack/record.yaml, sha256: "097c035e2fe0dcba4afb9a782a46b0878153f7a7a24f7d49528cbb71e54fb9f0"}
   previews:
-    - {path: assets/previews/materials/decay-bar-stack/still.png, sha256: "fa2f012715ad22401a2bd08b36c3fca2f89a40626030c3aac688b9cf4d0a4454"}
-    - {path: assets/previews/materials/decay-bar-stack/motion.mp4, sha256: "a04407d7af2d896993cd1348e37071a4e43e2a0d96763e99162be7570d3b0ce1"}
+    - {path: assets/previews/materials/decay-bar-stack/still.png, sha256: "b1d4fce36363325de90fd47654de24d95c98fa4c42fff93b9d39c9be7783884e"}
+    - {path: assets/previews/materials/decay-bar-stack/motion.mp4, sha256: "483d592f3f1c25d92052c0721bb587b07cc03a0a9ec7970d679efd4ce38bcb8d"}
 axes:
   form: {verdict: 成立, method: still, observation: "明るい背景の上に、下端の基準線から立ち上がる棒の列が水平に並ぶ。棒の高さが不規則に変化し、定常値を超える高い棒がオーバーシュートとして形で読み取れる。応答曲線の断面としての構造が成立している。", evidence: [{path: "assets/previews/materials/decay-bar-stack/still.png", sha256: "b1d4fce36363325de90fd47654de24d95c98fa4c42fff93b9d39c9be7783884e"}]}
   composition: {verdict: 成立, method: still, observation: "棒の列が画面中央の帯に水平に配され、下端に基準線が固定された計測グラフの構図。左右に余白があり、棒列が主役として明確に読める。", evidence: [{path: "assets/previews/materials/decay-bar-stack/still.png", sha256: "b1d4fce36363325de90fd47654de24d95c98fa4c42fff93b9d39c9be7783884e"}]}

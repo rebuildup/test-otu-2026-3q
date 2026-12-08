@@ -10,8 +10,8 @@ subject:
   spec:
     - {path: production/web/complex-conjugate-pair/record.yaml, sha256: "f7baa85e3bc7df630a2e53508d204dc6ff3e900bfa51c2bb45c2eb9a47bf815b"}
   previews:
-    - {path: assets/previews/materials/complex-conjugate-pair/still.png, sha256: "810f8f988a52862e66eed598437590c60030783443c8e2e9e39b9cf4198e1fe8"}
-    - {path: assets/previews/materials/complex-conjugate-pair/motion.mp4, sha256: "8439cf06f5ba8c8afbff76740a7eac7fee0683aa0ecffc6550c07ac170bb6243"}
+    - {path: assets/previews/materials/complex-conjugate-pair/still.png, sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}
+    - {path: assets/previews/materials/complex-conjugate-pair/motion.mp4, sha256: "07c36b811ab38d27969cf208f61a55dd82017ccab91ed90bae321b3f80d9dc71"}
 axes:
   form: {verdict: 成立, method: still, observation: "実軸を水平の基準線とする複素平面上に、実軸対称の2点があり、それぞれ対数螺旋状の軌跡を描く。軸・目盛り・原点の記号が幾何学的に明確で、2点の対称性が形として成立している。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}]}
   composition: {verdict: 成立, method: still, observation: "複素平面が画面中央に置かれ、実軸上の2点から開く螺旋が実軸を挟んで上下対称に配置される。上側と下側の螺旋腕が画面をバランスよく分け、焦点が中央の軸に集まる構成。", evidence: [{path: "assets/previews/materials/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}]}

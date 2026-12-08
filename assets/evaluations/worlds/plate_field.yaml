@@ -101,7 +101,7 @@ axes:
     evidence:
       - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "80dc0689a7778146deb6bcc2b554e7de6d4746eab6dd8c8693c0bb29f2007b28"}
 handoff:
-  readiness: incomplete
+  readiness: ready
   reproducibility: verified
   checked_by: agent:eval-01
   checked_at: 2026-12-08

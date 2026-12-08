@@ -90,7 +90,7 @@ axes:
     evidence:
       - {path: assets/previews/worlds/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
 handoff:
-  readiness: incomplete
+  readiness: ready
   reproducibility: verified
   checked_by: agent:eval-01
   checked_at: 2026-12-08

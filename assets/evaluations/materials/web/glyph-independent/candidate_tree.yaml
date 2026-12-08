@@ -11,8 +11,8 @@ subject:
   spec:
     - {path: production/web/candidate-tree/record.yaml, sha256: "a34c155022ac590f4b273d99ef382e8c4c0a3d512ea236363038ea3751c68bc2"}
   previews:
-    - {path: assets/previews/materials/candidate-tree/still.png, sha256: "401c502e34d4ca62bb306c6f0e954e14f5b60ea6e91c88cc94cef6cb1f5a9bfd"}
-    - {path: assets/previews/materials/candidate-tree/motion.mp4, sha256: "8d9e4fd194174a18b96d3b33f6b5d43d7f23515900b2168f248037b676acda2f"}
+    - {path: assets/previews/materials/candidate-tree/still.png, sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}
+    - {path: assets/previews/materials/candidate-tree/motion.mp4, sha256: "70f7d4d110af8248bf3bc324c1224666701df6b4291b8009b79cb6c9afc8984a"}
 axes:
   form: {verdict: 成立, method: still, observation: "中心から4本の主枝が扇状に伸び、多角形の細胞でできた候補が3世代にわたり放射樹を構成する。候補ごとに頂点数の異なる形があり、遺伝子の表現として形の多様性が読める。", evidence: [{path: "assets/previews/materials/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}]}
   composition: {verdict: 成立, method: still, observation: "樹が画面中央の楕円領域に収まり、外周を取り囲む測定環へ枝が到達する構造がある。中心から外側への放射と環への収束で、内→外の流れが一目で読める。", evidence: [{path: "assets/previews/materials/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}]}

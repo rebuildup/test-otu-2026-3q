@@ -10,8 +10,8 @@ subject:
   spec:
     - {path: production/web/book-spread/record.yaml, sha256: "dfe7371f51a8259c93a4e16c727e0f4407cc189be3704253024161cbfeec2e8a"}
   previews:
-    - {path: assets/previews/materials/book-spread/still.png, sha256: "651b6e2dda8fb0e208526e1124c93a9f38684df7410b20be4d6084ba2b50c9c2"}
-    - {path: assets/previews/materials/book-spread/motion.mp4, sha256: "3f9c3730104574ec04be142d9499ae52e07c8604df2398d52efe64340a87f054"}
+    - {path: assets/previews/materials/book-spread/still.png, sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}
+    - {path: assets/previews/materials/book-spread/motion.mp4, sha256: "2f319aa9c26331e3daec0820118821761bd960a1e43877287f421c09e1fa8afb"}
 axes:
   form: {verdict: 成立, method: still, observation: "中央に背の折り目、左右に表紙、その内側に固有の捩れを持つ頁の四辺形群が「開いた本」として一貫した造形をなす。頁が扇状に開く輪郭と表紙の湾曲が物理的な本の形として読める。", evidence: [{path: "assets/previews/materials/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}]}
   composition: {verdict: 成立, method: still, observation: "背を縦の対称軸として左右の見開きが均等に配置され、周囲に暗い余白がある。本の輪郭が画面中央で明確に際立ち、視線が背から左右の頁へ自然に流れる。", evidence: [{path: "assets/previews/materials/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}]}

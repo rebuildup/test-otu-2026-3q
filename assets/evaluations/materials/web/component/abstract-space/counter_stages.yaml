@@ -10,8 +10,8 @@ subject:
   spec:
     - {path: production/web/counter-stages/record.yaml, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   previews:
-    - {path: assets/previews/materials/counter-stages/still.png, sha256: "67bd879a102ac470444d1e3f878f0fd32ba3bea2ec33e2fedeb30e02bc004d24"}
-    - {path: assets/previews/materials/counter-stages/motion.mp4, sha256: "3e35855371b58c5b67899ffbe11f2ccf2d54b74e7ba4ad2b5118097c3b654bda"}
+    - {path: assets/previews/materials/counter-stages/still.png, sha256: "3455ce90f0c935aa3fd47db79e84e02cbb4a26149970bbfeeb9223b25701ec0d"}
+    - {path: assets/previews/materials/counter-stages/motion.mp4, sha256: "b5d388c9b5ea2341e9caab86af10ced824665954c196fd0f81ebba1111fba1c9"}
 axes:
   form: {verdict: 成立, method: still, observation: "4つのロジックステージが水平方向の帯として縦に積層し、各段が状態表示・出力波形トレース・反転マーカーのレールを持つ反復構造をなす。段内部の要素配置が全段で統一されている。", evidence: [{path: "assets/previews/materials/counter-stages/still.png", sha256: "3455ce90f0c935aa3fd47db79e84e02cbb4a26149970bbfeeb9223b25701ec0d"}]}
   composition: {verdict: 成立, method: still, observation: "4段が画面上部から下部へ等間隔に積まれ、各段の内部が左から右へ状態→波形の順に読める構成。下位段を下に置く向きが時間軸と一致し、段間の対応が追いやすい。", evidence: [{path: "assets/previews/materials/counter-stages/still.png", sha256: "3455ce90f0c935aa3fd47db79e84e02cbb4a26149970bbfeeb9223b25701ec0d"}]}
