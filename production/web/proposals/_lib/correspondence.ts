@@ -2164,7 +2164,7 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
   // the glyph's ink box into the reconstruction cell, so the reconstruction
   // sits where the character would.
-  var REC_SCALE = 150 / 520;
+  var REC_SCALE = 210 / 520;
   var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
   var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
 
@@ -2189,7 +2189,13 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   var loaded = 0;
   function onFrame() {
     loaded += 1;
-    if (loaded >= partFrames.length) framesReady = true;
+    if (loaded >= partFrames.length) {
+      framesReady = true;
+      // Headless capture issues very few BeginFrames, so the rAF loop may
+      // never run again after the last iframe loads. Paint one full frame
+      // here so the reconstruction panel is never captured empty.
+      draw(performance.now() - t0);
+    }
   }
   for (var k = 0; k < partFrames.length; k++) partFrames[k].onload = onFrame;
 
