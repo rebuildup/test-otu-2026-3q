@@ -1,0 +1,29 @@
+unit: "flow-lines"
+unit_kind: "material"
+evaluator: agent:eval-01
+produced_by: "agent:prod-flow"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/assets/flow-lines/index.html, sha256: "e045927ade86771da2ad01a421beba832b292ea175696555813cd44d6cc9d352"}
+    - {path: production/web/assets/flow-lines/main.js, sha256: "1dafed608f2b43306830cebd1c7b7f5f4a976dd864fa1abb4dba4f0fb12490a2"}
+    - {path: production/web/assets/flow-lines/render.ts, sha256: "24f0a531d5007b99b636cbb1b0e1679045ef9c1bfdda8478bd4b988a276e6218"}
+  spec:
+    - {path: assets/records/flow-lines.yaml, sha256: "e6c891bd29f19be06ffba55d9c5b8be76a5a115494fb5f0ce3d962ed86c99ea5"}
+  previews:
+    - {path: assets/previews/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
+    - {path: assets/previews/flow-lines/motion.mp4, sha256: "0afcf586a356cb9074c2097ed6b14f6f4a030c9e8d50b32f80ec5351dab9a9ae"}
+  materials: []
+axes:
+  form: {verdict: 未評価, method: still, observation: null, evidence: []}
+  composition: {verdict: 未評価, method: still, observation: null, evidence: []}
+  motion: {verdict: 未評価, method: video, observation: null, evidence: []}
+  design: {verdict: 未評価, method: still, observation: null, evidence: []}
+  "motif-embedding": {verdict: 未評価, method: still, observation: null, evidence: []}
+  independence: {verdict: 未評価, method: still, observation: null, evidence: []}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
