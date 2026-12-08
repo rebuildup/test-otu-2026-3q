@@ -5,48 +5,36 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-し-twovalues.yaml", sha256: "b4c1f35b0babde8d1c29312a03a7cef1eb80587420d23c0b56e5c51f08d1a235"}
+    - {path: "assets/proposals/proposal-し-twovalues.yaml", sha256: "7e975d188b05e694764c093fc431e1564fb37a05e9657c38f02b31d445e111fe"}
   previews:
-    - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "9bac3dd8cfea4ba823d9f590b132648ba88bc447852e184f897be7cb9a404d44"}
+    - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
   materials:
     - {id: "two-value-transition", sha256: "0450ad70dff170e60709dc2968fdeff647c31dba70d044b09aa5db176627d087"}
   compared_with:
-    - {proposal: "proposal-し-rootfork", sha256: "717cbd68c9c759053641a749c474ce87f23a5117d003df216041f0ddd21b055e"}
-    - {proposal: "proposal-し-typeunits", sha256: "b7684150607f9e560f8337fcfe68dad6583fbeec98cc7f49f460c9a3e352f327"}
+    - {proposal: "proposal-し-rootfork", sha256: "1034b2144b13ae67320fc065b5c250d618adc075d7e53018bbaf4dbe9e8ae9a5"}
+    - {proposal: "proposal-し-typeunits", sha256: "c5dab5e68d6523a0d83b7c475942c514d138d95b2425e01baf067b904099ac98"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      対応図は「し」の輪郭とアクセント領域(離れた二画を含む字形中央部)、
-      中央に円盤格子の two-value-field 抽象形、右に two-value-transition の
-      素材フレームを矢印で結ぶ。「しの二画→値の異なる二つのセル群」という
-      宣言は、字形が実際に二つの離れた画を持つことと一致し、
-      一つの part が二画をまとめて担う構成も説明がつく。
-      領域は字形の大部分を含むが parts スコープの宣言と矛盾しない。
+      whole-glyph宣言。アクセントが「し」の主画(縦に流れる画)と短い払いの二画をカバー(acc約1199px)。抽象は二画を値の異なる二セル群に対応させ、二画構造を保持。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "9bac3dd8cfea4ba823d9f590b132648ba88bc447852e184f897be7cb9a404d44"}
+      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「し」は主画と短い払いという性格の異なる二画を持ち、それを二値の対比
-      (主画と払いの値が掃引ごとに入れ替わる)に対応させる読みは字形の構造に即している。
-      二つの離れた画→二つの値群という対応は恣意性が低く、必然に近い。
+      二画→二値セル群という対応は「し」が二画で構成される字形特徴に直接根ざし、掃引ごとの値反転とも整合。
     evidence:
-      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "9bac3dd8cfea4ba823d9f590b132648ba88bc447852e184f897be7cb9a404d44"}
+      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は rooted-hierarchy(二股に分岐する樹形)と experimental-type-field
-      (ベースライン上の二字形単位)で、素材・抽象形・運動法則が異なる。
-      値の入れ替わりを掃引で起こす二値遷移は独立した生成規則であり、
-      他案の対応図を確認して混同がないことを確かめた。
+      同字他2案は組版単位と分岐樹形で、二値遷移の掃引という手法は別。
     evidence:
-      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "9bac3dd8cfea4ba823d9f590b132648ba88bc447852e184f897be7cb9a404d44"}
-      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "9329ee24d6d0d08b3079814c8fd33a24bd35dac7082c037adbcdd720d0ab055f"}
-      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "bbf9feb968ee1052602f13fc6b09ec69ead01618d26a35a17ac817f4f78b310f"}
+      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

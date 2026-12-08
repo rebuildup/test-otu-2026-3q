@@ -1,0 +1,46 @@
+unit: "proposal-期-stagecounter"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-期-stagecounter.yaml", sha256: "3779f95dc6c767d7e99fcc0d6acaf15228beedffd89330f068f4a34d39e939d8"}
+  previews:
+    - {path: "assets/previews/proposal-期-stagecounter/correspondence.png", sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
+  materials:
+    - {id: "counter-stages", sha256: "a4c27ac02f6ba92c5341449c4956e66ef490b8be1a58ac653be2178bc9a13151"}
+  compared_with:
+    - {proposal: "proposal-期-allocslots", sha256: "59dca5b827674a671995052e2b360f04eb8fa2510a186bbca4b1d6f9a437a2be"}
+    - {proposal: "proposal-期-inheritfork", sha256: "b0c8851fc7e67a9002c382f1ff66da647f4abe0558168ae5d867134538385ff7"}
+    - {proposal: "proposal-期-layerstack", sha256: "5b54bfd3bc74d2c5b160760b6ae01f4a207b33be0a3f4e788c13934c60ca4545"}
+    - {proposal: "proposal-期-locusfield", sha256: "e5a94058a450770c74fcba2c493d15dd8c3d531b4c06babe6204e4b77ec8b96c"}
+    - {proposal: "proposal-期-memmesh", sha256: "3b10c735262fd07d71182b61dad6fc83b93217c51dd4f04f3e468fd20a8ede5f"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。アクセント 4395px が x168-298 y262-408 に分布し、字形インクボックスほぼ全域をカバー(グリフ画素の約7割がアクセント、残りは輪郭線と宣言矩形の2%余白)。whole 宣言どおり字形全体が強調され、帯状の偏りはない。素材 iframe は4段カウンタの描画で非空白。其の横画群→下位段・月の外枠→上位出力段という記述どおり、横画帯と右側構造が別領域としてアクセント内に分かれている。
+    evidence:
+      - {path: "assets/previews/proposal-期-stagecounter/correspondence.png", sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。字形全体を単一の生成規則に写す whole 案であり、「横画の連なりと縦構造→周期の異なる4段」という写像は字形の反復構造を利用するが、カウンタ段の概念自体は字形からはやや恣意的。ただし宣言された写像(其の横画群=下位段、月の外枠=出力段)は一貫しており、対応図上も破綻なく読めるため成立とする。
+    evidence:
+      - {path: "assets/previews/proposal-期-stagecounter/correspondence.png", sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他5案の素材(積層面・スロット・相続分岐・ナイキスト軌跡・領域メッシュ)とは異なり、周期の異なる非同期カウンタ段という独自の生成規則・媒体。counter-stages 素材は末-counterstages と共有するが、比較対象は同字案のみで本案は独立。
+    evidence:
+      - {path: "assets/previews/proposal-期-stagecounter/correspondence.png", sha256: "9dfdbd811ec715558b4e75749f19a0f559120e7ae74de5c00bcb4d237939333b"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

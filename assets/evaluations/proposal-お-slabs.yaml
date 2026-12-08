@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-お-slabs.yaml", sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
   previews:
-    - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "1bf69f40b5e0e350105b042536ecbc4a5801904a98fe0a6c6570c6f63f4c1d0e"}
+    - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
   materials:
     - {id: "address-slabs", sha256: "e9322819739dc035781b2c7ae97855add5e8a99b0c397cd2bd1e01dd3d714bde"}
   compared_with:
@@ -15,33 +15,26 @@ subject:
     - {proposal: "proposal-お-rooted", sha256: "be7ed434a77d00865d2ac6850db37d5a811cba1297136948892e977b30eaaa5a"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      glyph_scope は whole を宣言するが、対応図のアクセント領域は字形インクの約47%に留まり、
-      「お」の輪郭の外縁(輪の上部・左右・払いの先)がハイライトの外に残る。
-      一筆全体の対応を謳う割に、対応領域が字形の中ほどに限定されており、
-      文字全体の特徴を保持する対応としては不足している。
+      手法: still(ピクセル計測)。whole宣言に対し、アクセントが「お」の輪郭ストロークを広くカバー(acc約1300px、輪の内外構造に沿って分布)。内外二状態=確保・解放の宣言と、輪の中空構造が対応図上一枚で読める。素材iframe非空白(stddev 97.7)。
     evidence:
-      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "1bf69f40b5e0e350105b042536ecbc4a5801904a98fe0a6c6570c6f63f4c1d0e"}
+      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      閉じた輪郭の内外を確保・解放の二状態に対応させ、独立リズムを輪の呼吸にする読みは、
-      輪の内外という構造的特徴に素材の二状態が自然に結びついており、部位レベルでは妥当。
+      「お」の輪郭という単純な閉曲線をスロットへの収まり・排出の運動に対応させる案。輪の内外=確保/解放という二状態読みは閉じた輪の構造特徴に根ざしており、完全な必然ではないが恣意的貼付ではない。
     evidence:
-      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "1bf69f40b5e0e350105b042536ecbc4a5801904a98fe0a6c6570c6f63f4c1d0e"}
+      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は orthographic-grid(直交線族の干渉)と rooted-hierarchy(根からの樹形成長)で、
-      スロットへの収まり・抜けを繰り返すスラブ運動は独立した生成規則・運動法則を持つ。
+      同字他2案は orthographic-grid(直交線族の干渉)と rooted-hierarchy(樹形成長)で、スラブの確保・解放リズムとは生成規則・運動法則・媒体が明確に異なる。
     evidence:
-      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "1bf69f40b5e0e350105b042536ecbc4a5801904a98fe0a6c6570c6f63f4c1d0e"}
-      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
-      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "7e5c1887522da5232c31982e5f9eaa967d032b547c6b23e63c8da574edf93bfd"}
+      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

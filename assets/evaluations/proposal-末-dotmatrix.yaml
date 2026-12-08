@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-末-dotmatrix.yaml", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
   previews:
-    - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+    - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
   materials:
     - {id: "dot-matrix-glyph", sha256: "29f0edc1ef3656fda0166ae24833b9ad6181591392db979c15f4a9b1ac7e238e"}
   compared_with:
@@ -18,29 +18,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      glyph_scope: whole の宣言通り、対応領域が字形インクの約98%を覆い、
-      「末」全体がドット格子の点灯パターンに対応する。背景ドット場が時間的にうねる
-      素材のライブキャプチャも同じ構造を示しており、全体対応として読める。
+      手法: still(ピクセル計測)。アクセント 2922px が x154-309 y262-411 に分布し、whole 宣言どおり字形全域がドット格子の点灯パターンとして強調される。素材 iframe 内にも素材自身のアクセント色ドット(442px)が見えるが、これは素材レンダリング由来で欠陥ではない。iframe はドットフィールド描画で非空白。
     evidence:
-      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      文字全体をドットの点灯パターンとして現す写像はラスタ表示の自然な帰結であり、
-      列ごとの位相ずれ点滅が字形の時間的表情を担う構成も、形の対応として恣意性が低い。
+      手法: still。字形の形をドットの点灯パターンとして現す対応は、画の分布を離散サンプルに置き換えるだけで字形の形状情報を直接保持するため、whole 案の中で最も自然な対応の一つ。
     evidence:
-      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は complex-conjugate-pair(対称螺旋)と counter-stages(非同期カウンタ)で、
-      ドット行列表示という表現媒体・運動法則は明確に異なる。
+      手法: still。同字他2案(非同期カウンタ段、共役点対螺旋)とは異なり、位相のずれた独立ドットの点滅フィールドという独自の表示媒体・生成規則。
     evidence:
-      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
-      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "292caaa8ea7957b6feb879026362aca58b1f69174bb583eb296c13ee1cc32085"}
-      - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "d634300c5fea92e1b59abac5bb934465c6a8fa168a06d4ed3e7b42027b6734d0"}
+      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-お-rooted.yaml", sha256: "be7ed434a77d00865d2ac6850db37d5a811cba1297136948892e977b30eaaa5a"}
   previews:
-    - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "7e5c1887522da5232c31982e5f9eaa967d032b547c6b23e63c8da574edf93bfd"}
+    - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "c61deebd16e8c3caea084df572f30fc60a55176605ae474d7da49bf515c3f1f9"}
   materials:
     - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
   compared_with:
@@ -15,33 +15,26 @@ subject:
     - {proposal: "proposal-お-slabs", sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
 axes:
   correspondence:
-    verdict: 不成立
-    method: still
-    observation: >-
-      glyph_scope は whole を宣言するが、対応図のアクセント領域は字形インクの約47%に留まり、
-      「お」の輪郭の外縁(輪の上部・左右・払いの先)がハイライトの外に残る。
-      一筆全体の対応を謳う割に、対応領域が字形の中ほどに限定されている。
-    evidence:
-      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "7e5c1887522da5232c31982e5f9eaa967d032b547c6b23e63c8da574edf93bfd"}
-  "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      丸みを帯びた連続した一筆を、根元から伸びて分岐する樹形に対応させる読みは、
-      運筆の連続性→成長の連続性、筆の強弱→枝の太さの配分という対応が自然で、
-      部位レベルでは妥当な結びつきに見える。
+      手法: still(ピクセル計測)。whole宣言に対しアクセントが「お」の輪郭一筆を広くカバー。対応図のハイライトは字形ストローク全域に分布しレンダリングも正しい。素材iframe非空白(stddev 36.2)。ただし宣言された対応自体の必然性は glyph-fit 参照。
     evidence:
-      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "7e5c1887522da5232c31982e5f9eaa967d032b547c6b23e63c8da574edf93bfd"}
+      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "c61deebd16e8c3caea084df572f30fc60a55176605ae474d7da49bf515c3f1f9"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      「お」は分岐を持たない単一の閉じた輪郭一筆であり、根から分岐して伸びる樹形への対応は字形に存在しない分岐構造を素材側から持ち込む形になる。「運筆の連続したカーブが枝の成長曲線」という説明でも、輪が樹に写る必然性はなく、主題(樹形成長)のメタファー貼付に近い。
+    evidence:
+      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "c61deebd16e8c3caea084df572f30fc60a55176605ae474d7da49bf515c3f1f9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は orthographic-grid(直交線族の干渉)と address-slabs(スロットの確保・解放)で、
-      根からの成長・分岐・記録という樹形の生成規則は独立した手法差として説明できる。
+      同字他案(orthographic-grid/address-slabs)とは生成規則・運動法則・媒体が異なり、rooted-hierarchy の樹形成長としては独立した案。
     evidence:
-      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "7e5c1887522da5232c31982e5f9eaa967d032b547c6b23e63c8da574edf93bfd"}
-      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
-      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "1bf69f40b5e0e350105b042536ecbc4a5801904a98fe0a6c6570c6f63f4c1d0e"}
+      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "c61deebd16e8c3caea084df572f30fc60a55176605ae474d7da49bf515c3f1f9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

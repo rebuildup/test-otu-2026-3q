@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-お-ortho.yaml", sha256: "8a5206af4689ef214fb8e5699a1c255b77569bfb740cf47e098163b80ee9590b"}
   previews:
-    - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
+    - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
   materials:
     - {id: "orthographic-grid", sha256: "8def8ba284835cd30878930d490c7552f3a55ea68b810cce5b8101e45044b414"}
   compared_with:
@@ -15,32 +15,26 @@ subject:
     - {proposal: "proposal-お-slabs", sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      glyph_scope は whole を宣言するが、対応図のアクセント領域は字形インクの約47%に留まり、
-      「お」の輪郭の外縁(輪の上部・左右・払いの先)がハイライトの外に残る。
-      一筆全体の対応を謳う割に、対応領域が字形の中ほどに限定されている。
+      手法: still(ピクセル計測)。再レンダリング後の対応図でアクセントが「お」の一筆ストロークを広くカバーし、旧版で問題だった対応領域の欠落は解消。輪のストローク全域にハイライトが行き渡り、whole宣言と整合。素材iframeは格子上の線運動レンダリングで非空白(stddev 105.7)。
     evidence:
-      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
+      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      連続した一筆の流れを、直交する二つの線族を横切る旅人線(シアー運動)に対応させる読みは、
-      滑らかな運動する線という字形特徴が素材の線の運動にそのまま写り、部位レベルでは自然。
+      連続した一筆の流れを直交二線族を横切る旅人線(シアー)に対応させる読みは、滑らかに運動する線という字形特徴がそのまま素材の線運動に写り、部位レベルで自然。
     evidence:
-      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
+      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は rooted-hierarchy(根からの樹形成長)と address-slabs(スロットの確保・解放)で、
-      直交線族の干渉・消費という格子構造は独立した生成規則・運動法則を持つ。
+      同字他案(rooted-hierarchyの樹形、address-slabsのスロット運動)と直交格子の干渉・消費という生成規則・媒体が異なり独立。
     evidence:
-      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
-      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "7e5c1887522da5232c31982e5f9eaa967d032b547c6b23e63c8da574edf93bfd"}
-      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "1bf69f40b5e0e350105b042536ecbc4a5801904a98fe0a6c6570c6f63f4c1d0e"}
+      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

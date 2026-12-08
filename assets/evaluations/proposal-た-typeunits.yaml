@@ -5,49 +5,36 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-た-typeunits.yaml", sha256: "24f89bf1658d302b330b8401831ff288c3ccad3865ccd324ae8c1195b1ee79e9"}
+    - {path: "assets/proposals/proposal-た-typeunits.yaml", sha256: "272ffa8f0764c2343f317630bda34ae9327513ceb972ca57c1b4e532996256f5"}
   previews:
-    - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "85e9375ee311f6592e5b6afc7f849812c999b2299668daeee7b5da37ae5af0f7"}
+    - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
   materials:
     - {id: "experimental-type-field", sha256: "f5714036740e7a840c2525ff239845c087b025d82587cdf20561a2d324dfa524"}
   compared_with:
-    - {proposal: "proposal-た-levelstack", sha256: "60bef192c5ed0e0aea9d1e08b35f96c055410674ddb723877b70ab03703915a3"}
-    - {proposal: "proposal-た-twovalues", sha256: "d44c2121fa171b08def13ffcebd1869a68ab2e3322c390de2e1140d876b752be"}
+    - {proposal: "proposal-た-levelstack", sha256: "fc0a4a02c405e7f37c1a8ae1ecac5ccf35419b6f0786a540c6a65cb2fa99ef3b"}
+    - {proposal: "proposal-た-twovalues", sha256: "8917f353f85eafb8b2a3a5ae4c398950efd48f52f0faf251b1f1e5d3caae70ac"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      対応図は「た」の輪郭とアクセント領域、中央にベースライン上の等間隔の
-      字形単位列(一単位だけ規格を破って膨張)の type-units 抽象形、
-      右に experimental-type-field の素材フレームを矢印とラベルで結ぶ。
-      「たの画の構成→等間隔の字形単位」という宣言は、字形を構成する
-      横画・縦画を単位に還元する対応として説明がつく。
-      領域は字形の大部分を含むが parts 宣言と整合。
+      whole-glyph宣言。アクセントが「た」全画をカバー(acc約2076px)。横画と縦画を等間隔の字形単位列に抽象する説明は字形の画構成を保持。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "85e9375ee311f6592e5b6afc7f849812c999b2299668daeee7b5da37ae5af0f7"}
+      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「た」は複数の画が規則的に並ぶ字形であり、各画をベースライン上の
-      等間隔単位に還元する読みは字形の反復構造に対応する。
-      ただし「た」の画は方向も長さも異なり等間隔という還元はやや均した抽象で、
-      levelstack の積層対応に比べると字形特徴の写りは弱め。破綻ではなく成立の範囲。
+      画の連なり→ベースライン上の等間隔単位は、組版的な画の規則性に根ざし自然。
     evidence:
-      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "85e9375ee311f6592e5b6afc7f849812c999b2299668daeee7b5da37ae5af0f7"}
+      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は taxonomy-levels(入れ子の箱=分類階層)と two-value-transition
-      (上下二領域の二値セル)で、素材・抽象形・運動法則が異なる。
-      スキャンが列を走り一単位だけ膨張する規則は独立した生成規則。
-      他案の対応図を確認済み。
+      同字他2案は積層箱と二領域二値で、走査による単位膨張は別手法。
     evidence:
-      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "85e9375ee311f6592e5b6afc7f849812c999b2299668daeee7b5da37ae5af0f7"}
-      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "87793857c43080eef52dd28b88b3221d51e4933c22b6f88c2023d1fed96ccf38"}
-      - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "157d37d4d6a409049b4a6da1158b8a2382d87cf1e4e98373e73da79632793995"}
+      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

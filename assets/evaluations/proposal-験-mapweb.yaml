@@ -7,33 +7,19 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-験-mapweb.yaml", sha256: "4dd6559c614b1e17748e555ac0e003e41f75fa3041e3b7dfedf10f4a6c277b20"}
   previews:
-    - {path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "6da0629cfec962f0bbd24e7e33ccb4d0c72b0b10c1acff40fe8f2abb34d6375c"}
+    - {path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}
   materials:
     - {id: "complex-map-web", sha256: "f8077c71bb05efbcfea48a1180b6a36758c1f3bea07d32d7d43a3af69cf8fac9"}
   compared_with:
     - {proposal: "proposal-験-fliptower", sha256: "5fe6806bd04f811d1e98357fe163258d4c47407e008c7454dba7159632aad225"}
+    - {proposal: "proposal-験-flipverify", sha256: "b6aae6af858927f00bdcbcc92a0ed68cf50c7e3d59276f47aef17a755e0aaa5e"}
+    - {proposal: "proposal-験-orthoverify", sha256: "9069c32bb03fad9c4129f91f4a3c242e39777ef052a865c14c163846a079444b"}
     - {proposal: "proposal-験-slabs", sha256: "f2a7afd5c375624de7f9a3221da4cd4c10ed1b9b0aa79d2c3d64c0f6650f3d76"}
+    - {proposal: "proposal-験-slabverify", sha256: "4e9c57b80582efe08672ed62f7cd2bd595c22c182e0683ee0b2135464287279a"}
 axes:
-  correspondence:
-    verdict: 不成立
-    method: still
-    observation: "対応図は字形全体を強調するが、抽象は「対称性と密度→写像の次数」という粗い読み替えに留まり（notes「字形全体を使う粗い対応」）、験の画・構成要素のどの特徴が極座標網のどの構造に対応するか説明できない。素材集合が文字全体の特徴を保持しているとは言えない。"
-    evidence:
-      - {path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "6da0629cfec962f0bbd24e7e33ccb4d0c72b0b10c1acff40fe8f2abb34d6375c"}
-  "glyph-fit":
-    verdict: 不成立
-    method: still
-    observation: "複雑な字形全体を極座標の網が累乗写像で歪む複素平面に対応させるのは、字形の具体的な特徴と素材の形の間に必然的な結びつきがなく、一般的な数学空間への置換に近い。"
-    evidence:
-      - {path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "6da0629cfec962f0bbd24e7e33ccb4d0c72b0b10c1acff40fe8f2abb34d6375c"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "同字の他案と比較し、本案は複素写像で歪む極座標網という数理グラフィック素材で、fliptowerの機械模型・slabsのアドレススロブ積層とは生成規則・媒体・運動法則がすべて異なる。"
-    evidence:
-      - {path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "6da0629cfec962f0bbd24e7e33ccb4d0c72b0b10c1acff40fe8f2abb34d6375c"}
-      - {path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "8b6388ca4e21816354fb6d5dfc94730455efc2b6876c38245b796f7e990c56b3"}
-      - {path: "assets/previews/proposal-験-slabs/correspondence.png", sha256: "dd57c74ef407bd3fe407922cb8ad9998523f8b84a8eb5efc5900c0d544b2c8aa"}
+  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts・coverage_complete=false で『字形全体を使う粗い対応』と notes に明記されており、字形全体の強調は宣言と一致する。『対称性と密度を写像の次数で読み替える』という粗い対応だが、宣言範囲内では破綻がない。", evidence: [{path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "極座標の網が累乗写像で歪む構造は、対称性や密度を持つ字形一般に適用できる汎用パターンで、『験』固有の画の配置（僉の層構造・馬の四画）との形の必然性が薄い。任意性が高い。", evidence: [{path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同字形の他5案（カウンタ・スラブ・格子・積層面）とは素材も生成規則も異なり、複素写像という独立した表現を構成する。", evidence: [{path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

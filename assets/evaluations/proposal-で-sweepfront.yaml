@@ -5,50 +5,36 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-で-sweepfront.yaml", sha256: "3761a104427139a16dd298bb7d428f8f3d3a881da0792972c65831c2d8a5fc31"}
+    - {path: "assets/proposals/proposal-で-sweepfront.yaml", sha256: "0e1209a3988d6ef7f62b7049da6b0c0140822653018a48f89bb704f8bf52400e"}
   previews:
-    - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "1aab7d42944b1344f2427d2442a0440638e2084201a7f30f394a6a05d5ff400f"}
+    - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
   materials:
     - {id: "two-value-transition", sha256: "0450ad70dff170e60709dc2968fdeff647c31dba70d044b09aa5db176627d087"}
   compared_with:
-    - {proposal: "proposal-で-rootbranch", sha256: "d0c883207f55bd646069d9112edf404d744f7b8cf57e02ba72fe5dd139f0032e"}
-    - {proposal: "proposal-で-typeunits", sha256: "e4cef7764403e38e7c8442829b666f0faf84ca0d602c1b348a7fbf900d6acd2a"}
+    - {proposal: "proposal-で-rootbranch", sha256: "1b095129c311f377a658eae3c8913407819b47635e7a0917b60cceb3b2ff5fe8"}
+    - {proposal: "proposal-で-typeunits", sha256: "61c8c425c63bfcc8d2637445fc374d825cf75a9ec1d18e1b9c7ec71b125ca7b1"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      対応図は左に「で」の輪郭とアクセント領域(字形インクの中ほどをほぼ包含する一矩形)、
-      中央に二値フィールドの抽象形(円盤の格子)、右に two-value-transition の素材フレーム、
-      矢印とラベルで一続きに読める。「で」は実質一筆の流れる字形であり、
-      宣言された「一筆の曲線→掃引前線」の対応は字形の構造と矛盾しない。
-      領域が字形の大部分を覆うため部位の切り分けは粗いが、glyph_scope: parts /
-      coverage_complete: false の宣言どおり部分対応として説明がつく。
-      濁点は宣言範囲外であり、coverage_complete: false と整合する。
+      whole-glyph宣言に対し、アクセントが「で」の全画(流れる一筆+右上の濁点二画)をほぼ全域にわたりカバー(acc約2049px、輪郭全体に沿って分布)。抽象は一筆の曲線を掃引前線に、濁点を前線先の二値に対応させ、濁点の扱いが明示されており、素材(two-value-transition)の集合が字形全体を保持している。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "1aab7d42944b1344f2427d2442a0440638e2084201a7f30f394a6a05d5ff400f"}
+      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      一筆の曲線の進行方向をそのまま値の伝播方向(掃引前線)にする読みは、
-      字形の「流れ」という特徴が素材の運動方向に直接写るため自然。
-      二値フィールドを横切る前線という抽象も、一本の画がフィールドを貫く構図として必然性がある。
+      一筆の流れる曲線の進行方向を値の伝播方向にする対応は字形の特徴(連続した流れ)に根ざしており、濁点=二つの値という読みも濁点が二画である事実と一致。恣意的貼付ではない。
     evidence:
-      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "1aab7d42944b1344f2427d2442a0440638e2084201a7f30f394a6a05d5ff400f"}
+      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同一字形の他2案は rooted-hierarchy(根からの樹形成長・保持・溶解)と
-      experimental-type-field(ベースライン上の字形単位の膨張スキャン)で、
-      素材・抽象形・生成規則・運動法則のいずれも異なる。
-      掃引前線としての二値フィールド伝播は独立した手法として区別できる。
-      他案の対応図も確認し、色違い・数値違いではないことを確かめた。
+      同字他2案は experimental-type-field(組版単位)と rooted-hierarchy(樹形成長)で、二値フィールドの掃引前線という生成規則・運動法則が明確に異なる。
     evidence:
-      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "1aab7d42944b1344f2427d2442a0440638e2084201a7f30f394a6a05d5ff400f"}
-      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "d574bc6b897c8bb4dba47d100e2bf24e45008aa7e5b9db2b3458c81777d607f0"}
-      - {path: "assets/previews/proposal-で-typeunits/correspondence.png", sha256: "d45ced263791f1d07496c63720943b25f5867e708e3ee9bbf563c2e5c779ad0c"}
+      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

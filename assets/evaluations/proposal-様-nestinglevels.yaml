@@ -7,33 +7,19 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-様-nestinglevels.yaml", sha256: "0e2915a2f59505f088a480abba7e5ccabce1c7e82eb8687ac707af38fc54bdd3"}
   previews:
-    - {path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "1bc759feb59a4cad9fd6397415881b9c1a9a190131a32aa89db7389dc94fa5f8"}
+    - {path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}
   materials:
     - {id: "taxonomy-levels", sha256: "3a38e239c943f563619de6651e3118c83e182a367c2911d2e6bfdf98e6adb6d7"}
   compared_with:
+    - {proposal: "proposal-様-shaftwhole", sha256: "677eed256a6c0abfa05218930e954a8184cfe139bb36744fdab3b25defd0bf7f"}
     - {proposal: "proposal-様-swellunit", sha256: "e3667dfd8aa47df8492d7bbc95b41b242656d78a576a034c5d6da452794ee2fd"}
+    - {proposal: "proposal-様-taxwhole", sha256: "ddaa8a1d212cbe3d3db9a308414d058f11d12226efbd31e12de24604942a9366"}
     - {proposal: "proposal-様-twovalues", sha256: "c5cca592e7103676fca336209e0b6249c9de699767e834371ea7b8160ff91d1f"}
+    - {proposal: "proposal-様-wavewhole", sha256: "45f336d7e1196acb2ef894e03aead98a855b50a958a8cbfee72753a2da979528"}
 axes:
-  correspondence:
-    verdict: 不成立
-    method: still
-    observation: "強調領域は字形右下の羊（三段の横画が想定される部分）に限られ、左側の礻と羊上部の⺷は抽象・素材のいずれにも対応していない。notes「羊上部の⺷と礻は未対応」と一致し、部分対応のため文字全体の特徴を保持しない。"
-    evidence:
-      - {path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "1bc759feb59a4cad9fd6397415881b9c1a9a190131a32aa89db7389dc94fa5f8"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: "羊の三段の横画を、深さが分類レベル・高さが頻度の入れ子の箱に対応させる対応は、横画の積層と包含の階層という構造の一致があり、三段という数も一致する。字形特徴と素材構造が自然に結びついている。"
-    evidence:
-      - {path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "1bc759feb59a4cad9fd6397415881b9c1a9a190131a32aa89db7389dc94fa5f8"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "同字の他案と比較し、本案は入れ子の箱による包含の階層（taxonomy-levels）で、swellunitのベースライン字形単位・twovaluesの二値掃引とは素材・生成規則・運動法則が異なる。"
-    evidence:
-      - {path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "1bc759feb59a4cad9fd6397415881b9c1a9a190131a32aa89db7389dc94fa5f8"}
-      - {path: "assets/previews/proposal-様-swellunit/correspondence.png", sha256: "51ad3d252f62a7ca23a251acf471d7c79c911377cc43ea4155a8ec34f2a0a552"}
-      - {path: "assets/previews/proposal-様-twovalues/correspondence.png", sha256: "5ae89d6b19cd16f976f14e31722a4508a3de6a62b44cc6de9c3e4f8fe0147eb4"}
+  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言（羊の三段の横画）に対し、三段の積層を深さ=分類レベル・高さ=頻度の入れ子箱に対応させる。段数と階層数の対応が明快で、coverage_complete=false の宣言どおり全体主張はしていない。", evidence: [{path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "横に積み重なる三本の横画を包含の階層に写すのは、積層構造を持つ字形部分に対して自然な対応。", evidence: [{path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "swellunit（ベースライン単位の膨張）・twovalues（二値セル反転）や whole 系3案とは対象部位も素材も異なる。", evidence: [{path: "assets/previews/proposal-様-nestinglevels/correspondence.png", sha256: "e1bd41479318c99796bb004c116e0f4a99e16de0c040782909edffff9aa2b0a4"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

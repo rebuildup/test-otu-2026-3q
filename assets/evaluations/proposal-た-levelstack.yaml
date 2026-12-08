@@ -5,47 +5,36 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-た-levelstack.yaml", sha256: "60bef192c5ed0e0aea9d1e08b35f96c055410674ddb723877b70ab03703915a3"}
+    - {path: "assets/proposals/proposal-た-levelstack.yaml", sha256: "fc0a4a02c405e7f37c1a8ae1ecac5ccf35419b6f0786a540c6a65cb2fa99ef3b"}
   previews:
-    - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "87793857c43080eef52dd28b88b3221d51e4933c22b6f88c2023d1fed96ccf38"}
+    - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
   materials:
     - {id: "taxonomy-levels", sha256: "3a38e239c943f563619de6651e3118c83e182a367c2911d2e6bfdf98e6adb6d7"}
   compared_with:
-    - {proposal: "proposal-た-twovalues", sha256: "d44c2121fa171b08def13ffcebd1869a68ab2e3322c390de2e1140d876b752be"}
-    - {proposal: "proposal-た-typeunits", sha256: "24f89bf1658d302b330b8401831ff288c3ccad3865ccd324ae8c1195b1ee79e9"}
+    - {proposal: "proposal-た-twovalues", sha256: "8917f353f85eafb8b2a3a5ae4c398950efd48f52f0faf251b1f1e5d3caae70ac"}
+    - {proposal: "proposal-た-typeunits", sha256: "272ffa8f0764c2343f317630bda34ae9327513ceb972ca57c1b4e532996256f5"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      対応図は「た」の輪郭とアクセント領域、中央に入れ子の箱の nested-levels 抽象形、
-      右に taxonomy-levels の素材フレーム(暗い地に入れ子の矩形群が読み取れる)
-      を矢印とラベルで結ぶ。「たの横画の連なり→深さが分類レベル・高さが頻度の
-      入れ子の箱」という宣言は、素材フレームに実際の入れ子構造が写っており、
-      対応が一枚で読める。領域は字形の大部分を含むが parts 宣言と整合。
+      whole-glyph宣言。アクセントが「た」の横画群・縦画・下部の払いを含む全画をカバー(acc約2076px)。抽象は横画の連なりを入れ子の箱の積層に対応させ、字形の積み重なり構造を保持。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "87793857c43080eef52dd28b88b3221d51e4933c22b6f88c2023d1fed96ccf38"}
+      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「た」は横画が上下に積み重なる字形であり、積み重なり=包含の階層という
-      対応は字形の構造(横方向の連なりと上下の重なり)に直接根ざしている。
-      横画の連なりを入れ子の箱に読む必然性は3案中最も高い部類。
+      横画が上下に積み重なる字形特徴と、深さ=レベルの入れ子箱は構造が自然に対応。
     evidence:
-      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "87793857c43080eef52dd28b88b3221d51e4933c22b6f88c2023d1fed96ccf38"}
+      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は experimental-type-field(等間隔の字形単位列)と two-value-transition
-      (上下二領域の二値セル)で、素材・抽象形・運動法則が異なる。
-      分類レベルの入れ子と頻度=高さという taxonomy の生成規則は独立している。
-      他案の対応図を確認済み。
+      同字他2案は組版単位と二領域二値で、階層分類の入れ子箱という表現は別。
     evidence:
-      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "87793857c43080eef52dd28b88b3221d51e4933c22b6f88c2023d1fed96ccf38"}
-      - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "157d37d4d6a409049b4a6da1158b8a2382d87cf1e4e98373e73da79632793995"}
-      - {path: "assets/previews/proposal-た-typeunits/correspondence.png", sha256: "85e9375ee311f6592e5b6afc7f849812c999b2299668daeee7b5da37ae5af0f7"}
+      - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

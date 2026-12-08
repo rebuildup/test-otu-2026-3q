@@ -7,33 +7,37 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-疲-fliptower.yaml", sha256: "4163e4f8dcfb9407022fcd7e3e0c5b16b99d6a7b6d462e6eb7276161658dbced"}
   previews:
-    - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+    - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
   materials:
     - {id: "flipflop-tower", sha256: "f83b8290e4a09ff94c5f7f26125fea745e0e2a0634883433659c7b0d6b21bcf2"}
   compared_with:
+    - {proposal: "proposal-疲-decayload", sha256: "55ef295b32637a2120f3cb19356b1540b2b5630ed463f8bea439462ad5541ded"}
     - {proposal: "proposal-疲-heapfrag", sha256: "8474a13c452df5f9902974f6ea7fc03e4fd484fa1c02f3cdf6c5727ec9be071b"}
+    - {proposal: "proposal-疲-heapload", sha256: "a030936ff4781ff04ab13f489a8bdf723f724ba25e39d8d396bcafa2fd644c13"}
     - {proposal: "proposal-疲-refine", sha256: "312bed85d81678ab35b9233bf2841ad295a99bbd565edf0be4c114947a4afaa4"}
+    - {proposal: "proposal-疲-refineload", sha256: "b366188b06195979ca6e2551ecf24382d4f110be73ed23dcef649c7aa1486831"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
-    observation: "対応図で強調されるのは左上の疒（点と横画）の領域のみで、疲の右側にある複雑な下部構成は抽象・素材のいずれにも対応していない。coverage_complete: false・notes「下部は未対応」と一致し、素材集合は文字全体の特徴を保持しない。"
+    observation: >-
+      parts宣言(疒の点と横画、coverage_complete:false・下部未対応と一致)。アクセントは字形左上の疒領域(点々+横画)に正確に載る(acc約884px、region x0.02-0.50,y0.02-0.42相当)。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
-    observation: "疒の点と横画を位相ずれの4段フリップフロップ塔に対応させる説明は、画の積層と段数の一致以上の形状的必然性を持たず、「疲労=消耗」という主題のメタファー貼付に近い。字形の特徴と素材の形が自然に結びついているとは言えない。"
+    observation: >-
+      疒の反復する点と横画を位相のずれた段構造に対応させるのは、複数の小さな状態要素という字形特徴と整合。疒=病の部首→疲労の階層という主題も自然。
     evidence:
-      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
+      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
   distinctness:
     verdict: 成立
     method: still
-    observation: "同字の他案と比較して、生成規則・運動法則・媒体が明確に異なる。疲-heapfragはヒープ断片化の2D格子運動、疲-refineはquestion-refineの収束螺旋であり、本案の3D機械模型フリップフロップタワーとは手法として別物。色違いや数値違いではない。"
+    observation: >-
+      同字他4案+whole2案はheap-fragment/question-refine/decay-bars/allocator-slots/two-valueで、分周フリップフロップ塔は別の生成規則。
     evidence:
-      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
-      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "2be49af0cb615e70ae8d6fdd6791498092cde72fea5bee3e71cb15b105019b39"}
-      - {path: "assets/previews/proposal-疲-refine/correspondence.png", sha256: "445f1ae71e0fc5ac9390ed7e66967a020592d15ae1504efc80fddd78782eb8ee"}
+      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

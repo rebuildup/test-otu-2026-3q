@@ -7,39 +7,37 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-期-inheritfork.yaml", sha256: "b0c8851fc7e67a9002c382f1ff66da647f4abe0558168ae5d867134538385ff7"}
   previews:
-    - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "b7d33c12f2ede2ca4730dd97864424f00ea535f45c38067ebe57c75ad192bf3a"}
+    - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
   materials:
     - {id: "inheritance-fork", sha256: "24ff44dcf338db8a1d94ad617fd482bcc1caf737c6c9e323d670c8561f906cfd"}
   compared_with:
     - {proposal: "proposal-期-allocslots", sha256: "59dca5b827674a671995052e2b360f04eb8fa2510a186bbca4b1d6f9a437a2be"}
     - {proposal: "proposal-期-layerstack", sha256: "5b54bfd3bc74d2c5b160760b6ae01f4a207b33be0a3f4e788c13934c60ca4545"}
+    - {proposal: "proposal-期-locusfield", sha256: "e5a94058a450770c74fcba2c493d15dd8c3d531b4c06babe6204e4b77ec8b96c"}
+    - {proposal: "proposal-期-memmesh", sha256: "3b10c735262fd07d71182b61dad6fc83b93217c51dd4f04f3e468fd20a8ede5f"}
+    - {proposal: "proposal-期-stagecounter", sha256: "3779f95dc6c767d7e99fcc0d6acaf15228beedffd89330f068f4a34d39e939d8"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      アクセント領域は「其」下部の八字に限定され、字形インクの約18%しか覆わない。
-      「其」上部と「月」は未対応で、文字の一部にしか対応していない。
+      手法: still(ピクセル計測)。アクセント 884px+831px(下部帯)が x168-244 y354-408(字形左下部)に集中し、宣言領域「其の下部の八字」(インクボックス比 x0.02-0.54, y0.62-0.98)と一致。八字の二股に開く部分だけが強調され、其の上部と月は輪郭のまま。parts・coverage_complete:false の宣言と整合。素材 iframe は相続分岐の描画で非空白。
     evidence:
-      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "b7d33c12f2ede2ca4730dd97864424f00ea535f45c38067ebe57c75ad192bf3a"}
+      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「其」下部の八字が二方向へ開く形と、根から二股に分岐する相続樹の対応は、
-      分岐の形そのものが一致しており、部位レベルでは最も自然な結びつきの一つに見える。
+      手法: still。八字は左右下へ二方向に開く画であり、それを「一つの量が二股に分かれ続ける相続の枝」に対応させる読みは画の開き方向と分岐構造が直接重なり、部位レベルでほぼ必然的。枝長=配分の時間変化も八字の長短差に自然に写る。
     evidence:
-      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "b7d33c12f2ede2ca4730dd97864424f00ea535f45c38067ebe57c75ad192bf3a"}
+      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は layer-plane-stack(積層面の振動)と allocator-slots(スロット確保・解放)で、
-      相続分の配分を表す世代ごとの二股分岐は独立した生成規則・運動法則を持つ。
+      手法: still。同字他案(積層面・スロット確保・段カウンタ・ナイキスト軌跡・領域メッシュ)とは異なり、世代ごとに取り分を再分配する相続分岐という独自の生成規則・媒体。
     evidence:
-      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "b7d33c12f2ede2ca4730dd97864424f00ea535f45c38067ebe57c75ad192bf3a"}
-      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
-      - {path: "assets/previews/proposal-期-layerstack/correspondence.png", sha256: "13808a29e08a47d3794deb3275e595895c13ad83668971a76299073e6ca216ab"}
+      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

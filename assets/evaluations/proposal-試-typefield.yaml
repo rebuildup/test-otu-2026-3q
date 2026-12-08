@@ -1,0 +1,46 @@
+unit: "proposal-試-typefield"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-試-typefield.yaml", sha256: "eac02a7367cfb77d3643a90b38be1515125f73cac7cc3f693d2eb778e011448a"}
+  previews:
+    - {path: "assets/previews/proposal-試-typefield/correspondence.png", sha256: "9afdb9dc619d1e822185cb10ddab6683b304f0d0d5eb3f75ed344b54415611c1"}
+  materials:
+    - {id: "experimental-type-field", sha256: "f5714036740e7a840c2525ff239845c087b025d82587cdf20561a2d324dfa524"}
+  compared_with:
+    - {proposal: "proposal-試-bookspread", sha256: "4559486e913b244b1460f2d38effd1bad7a9ba9c8fb9300dd088d2d7453f6de0"}
+    - {proposal: "proposal-試-decaybars", sha256: "01b22c1b09cbe7f65c46fed97b214a4e7fe77ff2549183a1f56a3cbe1ab6515d"}
+    - {proposal: "proposal-試-nyquist", sha256: "7aa8ee113d6cadcab9780289f7efe3231bdeff7bfaa9dc5f3238601eea1a0fb8"}
+    - {proposal: "proposal-試-rootglyph", sha256: "295745dd3d00525082b3583b1cc1d0b3d016df22b9d63e1e2a8aaa63f5753fd5"}
+    - {proposal: "proposal-試-valuesplit", sha256: "adb8bc73f25e118b2d0fc3b8fbbaf25bcddf135c77b65814a90e362918445350"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測による代替検証)。glyph_scope=whole。対応図左パネル(x<470,y255-415)でアクセントrgb(189,83,62)が「試」の言偏・式の画を広く覆い(acc約3700px、非紙面インクの過半)、全体対応が確認できる。中央の図解と素材iframe(x720-1090)にも薄い調子のレンダリングが残り非空白(stddev 21.9)。ハイライト位置は宣言領域「字形全体」と一致。
+    evidence:
+      - {path: "assets/previews/proposal-試-typefield/correspondence.png", sha256: "9afdb9dc619d1e822185cb10ddab6683b304f0d0d5eb3f75ed344b54415611c1"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「試」の多数の反復する画をベースライン上の等間隔の字形単位列に抽象し、一つだけ規格を破って膨張する構成は、字形の密なストローク構造と単位列の規則性が素直に対応する。強制感はあるが恣意的とは言えない。
+    evidence:
+      - {path: "assets/previews/proposal-試-typefield/correspondence.png", sha256: "9afdb9dc619d1e822185cb10ddab6683b304f0d0d5eb3f75ed344b54415611c1"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字の他案(bookspread/decaybars/nyquist/rootglyph/valuesplit)と生成規則・運動法則・媒体が異なり、字形単位の集合+規格違反という approach は一意。色や数値違いではない。
+    evidence:
+      - {path: "assets/previews/proposal-試-typefield/correspondence.png", sha256: "9afdb9dc619d1e822185cb10ddab6683b304f0d0d5eb3f75ed344b54415611c1"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

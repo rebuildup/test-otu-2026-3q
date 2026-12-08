@@ -5,47 +5,36 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-し-rootfork.yaml", sha256: "717cbd68c9c759053641a749c474ce87f23a5117d003df216041f0ddd21b055e"}
+    - {path: "assets/proposals/proposal-し-rootfork.yaml", sha256: "1034b2144b13ae67320fc065b5c250d618adc075d7e53018bbaf4dbe9e8ae9a5"}
   previews:
-    - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "9329ee24d6d0d08b3079814c8fd33a24bd35dac7082c037adbcdd720d0ab055f"}
+    - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   materials:
     - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
   compared_with:
-    - {proposal: "proposal-し-twovalues", sha256: "b4c1f35b0babde8d1c29312a03a7cef1eb80587420d23c0b56e5c51f08d1a235"}
-    - {proposal: "proposal-し-typeunits", sha256: "b7684150607f9e560f8337fcfe68dad6583fbeec98cc7f49f460c9a3e352f327"}
+    - {proposal: "proposal-し-twovalues", sha256: "7e975d188b05e694764c093fc431e1564fb37a05e9657c38f02b31d445e111fe"}
+    - {proposal: "proposal-し-typeunits", sha256: "c5dab5e68d6523a0d83b7c475942c514d138d95b2425e01baf067b904099ac98"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      対応図は「し」の輪郭とアクセント領域、中央に根から二股に分岐し節を残す
-      樹形の抽象形(rooted-branch)、右に rooted-hierarchy の素材フレームを
-      矢印とラベルで結ぶ。「しの二股の形→根から二股に分岐する樹形」という
-      宣言は、主画と払いの二方向への展開を字形の分岐として読む対応で、
-      図として対応関係は読める。領域は字形の大部分を含むが parts 宣言と整合。
+      whole-glyph宣言。アクセントは「し」全体(主画+払い)をカバー(acc約1199px)。抽象は主画と払いを根からの二股に対応させ、字形の二要素を素材側で保持している。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "9329ee24d6d0d08b3079814c8fd33a24bd35dac7082c037adbcdd720d0ab055f"}
+      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      「し」は主画から払いへ二方向に展開する形を持ち、根元の節から二股に
-      分かれる樹形は字形の「分かれ」の特徴を直接抽象している。
-      二股という限定された分岐は字形の実際の構造数と一致し、必然性がある。
+      「し」の二画は字形上で離れており、主画から払いへ『分かれる』接合・分岐点を持たない(し-typeunits案自身が『離れて置かれた二つの画』と記述)。分岐点の節が残る樹形への対応は字形に存在しない構造を持ち込み、対応が恣意的。
     evidence:
-      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "9329ee24d6d0d08b3079814c8fd33a24bd35dac7082c037adbcdd720d0ab055f"}
+      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は two-value-transition(二値対比のセル群)と experimental-type-field
-      (離れた二字形単位)で、素材・抽象形・運動法則が異なる。
-      分岐点の節と枝太さ=配分を持つ樹形成長は独立した手法。
-      他案の対応図を確認済み。
+      同字他2案は二値遷移と組版単位で、分岐樹形という生成規則は異なる。手法差は明確。
     evidence:
-      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "9329ee24d6d0d08b3079814c8fd33a24bd35dac7082c037adbcdd720d0ab055f"}
-      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "9bac3dd8cfea4ba823d9f590b132648ba88bc447852e184f897be7cb9a404d44"}
-      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "bbf9feb968ee1052602f13fc6b09ec69ead01618d26a35a17ac817f4f78b310f"}
+      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

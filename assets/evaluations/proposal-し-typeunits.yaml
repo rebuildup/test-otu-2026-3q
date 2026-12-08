@@ -5,47 +5,36 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-し-typeunits.yaml", sha256: "b7684150607f9e560f8337fcfe68dad6583fbeec98cc7f49f460c9a3e352f327"}
+    - {path: "assets/proposals/proposal-し-typeunits.yaml", sha256: "c5dab5e68d6523a0d83b7c475942c514d138d95b2425e01baf067b904099ac98"}
   previews:
-    - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "bbf9feb968ee1052602f13fc6b09ec69ead01618d26a35a17ac817f4f78b310f"}
+    - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
   materials:
     - {id: "experimental-type-field", sha256: "f5714036740e7a840c2525ff239845c087b025d82587cdf20561a2d324dfa524"}
   compared_with:
-    - {proposal: "proposal-し-rootfork", sha256: "717cbd68c9c759053641a749c474ce87f23a5117d003df216041f0ddd21b055e"}
-    - {proposal: "proposal-し-twovalues", sha256: "b4c1f35b0babde8d1c29312a03a7cef1eb80587420d23c0b56e5c51f08d1a235"}
+    - {proposal: "proposal-し-rootfork", sha256: "1034b2144b13ae67320fc065b5c250d618adc075d7e53018bbaf4dbe9e8ae9a5"}
+    - {proposal: "proposal-し-twovalues", sha256: "7e975d188b05e694764c093fc431e1564fb37a05e9657c38f02b31d445e111fe"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      対応図は「し」の輪郭とアクセント領域、中央にベースライン上の二つの字形単位
-      (ピッチを保つ離れた単位列)の type-units 抽象形、右に experimental-type-field の
-      素材フレームを矢印で結ぶ。「し」の二画は実際に離れて置かれており、
-      「離れた二単位」という抽象は字形の空間構造をそのまま写している。
-      単位が読める文字でなく輪郭と接続関係だけを残す点も宣言どおり。
+      whole-glyph宣言。アクセントが「し」の二画をカバー(acc約1199px)。「し」の離れた二画をピッチを保つ二単位に抽象する説明は、字形が離れて置かれた二画である特徴をそのまま保持。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "bbf9feb968ee1052602f13fc6b09ec69ead01618d26a35a17ac817f4f78b310f"}
+      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「し」の二つの画が互いに離れて配置されている事実と、ベースライン上で
-      ピッチを保つ二単位という対応は字形のレイアウト特徴に直接根ざしており、
-      3案の中でも字形との結びつきが強い。必然性がある。
+      離れた二画→二つの字形単位は字形構造と一対一で自然。
     evidence:
-      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "bbf9feb968ee1052602f13fc6b09ec69ead01618d26a35a17ac817f4f78b310f"}
+      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は two-value-transition(二値の値対比)と rooted-hierarchy(二股の樹形)で、
-      素材も抽象形も運動法則も異なる。組版単位としての等間隔配置と
-      規格外の一単位の膨張スキャンは独立した生成規則。
-      他案の対応図を確認済み。
+      同字他2案は二値遷移と分岐樹形で、等間隔単位のスキャン膨張は別手法。
     evidence:
-      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "bbf9feb968ee1052602f13fc6b09ec69ead01618d26a35a17ac817f4f78b310f"}
-      - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "9329ee24d6d0d08b3079814c8fd33a24bd35dac7082c037adbcdd720d0ab055f"}
-      - {path: "assets/previews/proposal-し-twovalues/correspondence.png", sha256: "9bac3dd8cfea4ba823d9f590b132648ba88bc447852e184f897be7cb9a404d44"}
+      - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

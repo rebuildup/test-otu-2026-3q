@@ -7,40 +7,37 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-期-allocslots.yaml", sha256: "59dca5b827674a671995052e2b360f04eb8fa2510a186bbca4b1d6f9a437a2be"}
   previews:
-    - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+    - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
   materials:
     - {id: "allocator-slots", sha256: "344fbc81a9b6711407d9fd9275c1ed54cbc10f2bd34e6218433830111d2b531b"}
   compared_with:
     - {proposal: "proposal-期-inheritfork", sha256: "b0c8851fc7e67a9002c382f1ff66da647f4abe0558168ae5d867134538385ff7"}
     - {proposal: "proposal-期-layerstack", sha256: "5b54bfd3bc74d2c5b160760b6ae01f4a207b33be0a3f4e788c13934c60ca4545"}
+    - {proposal: "proposal-期-locusfield", sha256: "e5a94058a450770c74fcba2c493d15dd8c3d531b4c06babe6204e4b77ec8b96c"}
+    - {proposal: "proposal-期-memmesh", sha256: "3b10c735262fd07d71182b61dad6fc83b93217c51dd4f04f3e468fd20a8ede5f"}
+    - {proposal: "proposal-期-stagecounter", sha256: "3779f95dc6c767d7e99fcc0d6acaf15228beedffd89330f068f4a34d39e939d8"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      アクセント領域は「月」内部の横2本に限定され、字形インクの約6%しか覆わない。
-      「其」全体と「月」の外郭は未対応で、文字の一部にしか対応していない。
+      手法: still(ピクセル計測)。アクセント 487px が x269-298 y305-350(字形右中部の細い帯)に集中し、宣言領域「月の内部の横2本」(インクボックス比 x0.70-0.94, y0.30-0.60)の矩形とほぼ厳密に一致。月内部の横画だけが強調され、其と月の外郭は輪郭のみのまま。parts・coverage_complete:false の宣言と整合。素材 iframe はスロット確保・解放の描画で非空白。
     evidence:
-      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「月」内部を横に仕切る2本の棒が、内部を区画するスロット列(確保・解放で穴が残る)に
-      対応する読みは、内部の区画化という点で自然。ただし横棒→縦積みスロットの回転を伴うため、
-      対応としては部位レベルの妥当性に留まる。
+      手法: still。月内部の横2本を「上から確保・解放されるスロット列のセル」と読む対応は、横画が水平に並ぶ構造をそのままスロット行に写すもので自然。解放跡が穴として残る点も、字形の中に空間(穴)を持つ月の内部構造と響き合う。
     evidence:
-      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
+      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は layer-plane-stack(積層面の固有モード振動)と inheritance-fork(相続二股分岐)で、
-      bump allocator の確保・解放・穴蓄積という状態遷移は独立した生成規則・運動法則を持つ。
+      手法: still。同字他案(積層面・相続分岐・4段カウンタ・ナイキスト軌跡・領域メッシュ)のいずれとも異なり、バンプアロケータの確保/解放/断片化という独自の状態遷移規則を持つ。
     evidence:
-      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "490eba9bcd373769982868343e696c8c3b385bf5d5617ba3839b066945530994"}
-      - {path: "assets/previews/proposal-期-inheritfork/correspondence.png", sha256: "b7d33c12f2ede2ca4730dd97864424f00ea535f45c38067ebe57c75ad192bf3a"}
-      - {path: "assets/previews/proposal-期-layerstack/correspondence.png", sha256: "13808a29e08a47d3794deb3275e595895c13ad83668971a76299073e6ca216ab"}
+      - {path: "assets/previews/proposal-期-allocslots/correspondence.png", sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

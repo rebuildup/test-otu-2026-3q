@@ -1,0 +1,46 @@
+unit: "proposal-様-wavewhole"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-様-wavewhole.yaml", sha256: "45f336d7e1196acb2ef894e03aead98a855b50a958a8cbfee72753a2da979528"}
+  previews:
+    - {path: "assets/previews/proposal-様-wavewhole/correspondence.png", sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+  materials:
+    - {id: "waveguide-bundle", sha256: "904fb951e79dff2edd7d72a99988c7b96ca5d8c94a734acd26297431626fc01e"}
+  compared_with:
+    - {proposal: "proposal-様-nestinglevels", sha256: "0e2915a2f59505f088a480abba7e5ccabce1c7e82eb8687ac707af38fc54bdd3"}
+    - {proposal: "proposal-様-shaftwhole", sha256: "677eed256a6c0abfa05218930e954a8184cfe139bb36744fdab3b25defd0bf7f"}
+    - {proposal: "proposal-様-swellunit", sha256: "e3667dfd8aa47df8492d7bbc95b41b242656d78a576a034c5d6da452794ee2fd"}
+    - {proposal: "proposal-様-taxwhole", sha256: "ddaa8a1d212cbe3d3db9a308414d058f11d12226efbd31e12de24604942a9366"}
+    - {proposal: "proposal-様-twovalues", sha256: "c5cca592e7103676fca336209e0b6249c9de699767e834371ea7b8160ff91d1f"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。correspondence.png を RGB 分解し画素分類。アクセントが「様」字形領域(x154-309,y262-411)をほぼ全面に塗り、whole宣言どおり字形全体が強調される。根元を分岐点・画を枝分かれ導波路に対応させる全体対応が図上で確認できる。
+    evidence:
+      - {path: "assets/previews/proposal-様-wavewhole/correspondence.png", sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。木偏の根元から分岐する導波路と、節・腹の定在波は字形の木偏からの展開構造に整合する。taxwholeと同じ「根からの分岐」比喩だが、導波路という媒体特性が字形の反復画と自然に結びつく。
+    evidence:
+      - {path: "assets/previews/proposal-様-wavewhole/correspondence.png", sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。素材 waveguide-bundle(節・腹の定在波)は taxwhole の rooted-hierarchy(成長・保持・溶解の分類樹)とは生成規則・運動法則が異なり、他案とも独立。
+    evidence:
+      - {path: "assets/previews/proposal-様-wavewhole/correspondence.png", sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

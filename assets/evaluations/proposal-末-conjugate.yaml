@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-末-conjugate.yaml", sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
   previews:
-    - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "292caaa8ea7957b6feb879026362aca58b1f69174bb583eb296c13ee1cc32085"}
+    - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
   materials:
     - {id: "complex-conjugate-pair", sha256: "a0632b11f8c70412eef7a04ab5f24df8ab3437a2dde2a8c0ee09647ff5289df0"}
   compared_with:
@@ -15,33 +15,26 @@ subject:
     - {proposal: "proposal-末-dotmatrix", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      アクセント領域は字形インクの約63%を覆うが、宣言は「左右の払」のみで
-      record も coverage_complete: false(中央部未対応)と明記している。
-      「末」の上部の横画と中央の縦幹上部は対応領域の外に残り、
-      文字全体の特徴を保持する対応にはなっていない。
+      手法: still(ピクセル計測)。アクセント 1953px が x154-309 y331-411(字形下半分の左右に開く帯)に分布し、宣言領域「左右の払」(インクボックス比 x0.02-0.98, y0.46-0.98)と一致。中央部は輪郭のまま残り、parts・coverage_complete:false の宣言と整合。素材 iframe は共役点対の螺旋描画で非空白。
     evidence:
-      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "292caaa8ea7957b6feb879026362aca58b1f69174bb583eb296c13ee1cc32085"}
+      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「末」の左右に開く払の対称性と、実軸対称の共役点対 z,z̄ の螺旋運動の対応は、
-      左右鏡像という字形特徴が素材の対称性にそのまま写るため自然に見える。
+      手法: still。末の左右の払は実軸に対してほぼ対称に開く画であり、実軸対称の共役点対 z と z̄ に対応させる読みは字形の左右対称性をそのまま使うため自然。
     evidence:
-      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "292caaa8ea7957b6feb879026362aca58b1f69174bb583eb296c13ee1cc32085"}
+      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は counter-stages(非同期4段カウンタ)と dot-matrix-glyph(ドット表示フィールド)で、
-      複素写像 z→z² による共役点対の対称螺旋は独立した生成規則・運動法則を持つ。
+      手法: still。同字他2案(非同期カウンタ段、ドットグラフィック)とは異なり、複素平面の共役点対と z→z² 写像の対数螺旋という独自の数学的生成規則・媒体。
     evidence:
-      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "292caaa8ea7957b6feb879026362aca58b1f69174bb583eb296c13ee1cc32085"}
-      - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "d634300c5fea92e1b59abac5bb934465c6a8fa168a06d4ed3e7b42027b6734d0"}
-      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -5,48 +5,36 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-で-rootbranch.yaml", sha256: "d0c883207f55bd646069d9112edf404d744f7b8cf57e02ba72fe5dd139f0032e"}
+    - {path: "assets/proposals/proposal-で-rootbranch.yaml", sha256: "1b095129c311f377a658eae3c8913407819b47635e7a0917b60cceb3b2ff5fe8"}
   previews:
-    - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "d574bc6b897c8bb4dba47d100e2bf24e45008aa7e5b9db2b3458c81777d607f0"}
+    - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
   materials:
     - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
   compared_with:
-    - {proposal: "proposal-で-sweepfront", sha256: "3761a104427139a16dd298bb7d428f8f3d3a881da0792972c65831c2d8a5fc31"}
-    - {proposal: "proposal-で-typeunits", sha256: "e4cef7764403e38e7c8442829b666f0faf84ca0d602c1b348a7fbf900d6acd2a"}
+    - {proposal: "proposal-で-sweepfront", sha256: "0e1209a3988d6ef7f62b7049da6b0c0140822653018a48f89bb704f8bf52400e"}
+    - {proposal: "proposal-で-typeunits", sha256: "61c8c425c63bfcc8d2637445fc374d825cf75a9ec1d18e1b9c7ec71b125ca7b1"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      対応図は「で」の輪郭とアクセント領域、中央に根元から分岐する樹形の抽象形
-      (節と枝先の節点を持つ rooted-branch)、右に rooted-hierarchy の素材フレーム
-      (生成→保持→溶解の樹形)を矢印とラベルで結ぶ。「での払い出し→樹形の枝」という
-      宣言は parts スコープとして説明がつき、図として対応は読める。
-      領域は字形の大部分を含む一矩形で部位の切り分けは粗いが、
-      coverage_complete: false の宣言と矛盾しない。
+      whole-glyph宣言。アクセントが「で」全体をカバー(acc約2049px)。抽象は払い出しを主幹、濁点二画を根元の短い二股に対応させ、濁点の扱いを明示。字形全体の特徴を素材集合が保持。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "d574bc6b897c8bb4dba47d100e2bf24e45008aa7e5b9db2b3458c81777d607f0"}
+      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「で」は分岐しない一筆の字形であり、樹形への対応は「払い出し(払いの先)が
-      枝として伸び、太さが配分を担う」という読みで支えられている。
-      枝の太さ=配分という対応は画の先細り・運びと解釈でき、完全な必然ではないが
-      別解の域を出ない自然さはある。成立としたが、3案中では対応の必然性が最も弱い。
+      払いの流れ→主幹は自然。濁点→根元の二股は位置的には字形右上の濁点を根元に置く点でやや弱いが、二画→二股という構造対応としては説明可能で、完全な恣意ではない。
     evidence:
-      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "d574bc6b897c8bb4dba47d100e2bf24e45008aa7e5b9db2b3458c81777d607f0"}
+      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は two-value-transition(掃引前線)と experimental-type-field(字形単位)で、
-      根からの樹形成長・保持・溶解という周期と枝太さ=配分の規則は独立している。
-      他案の対応図を確認し、造形・運動の差異が手法レベルであることを確かめた。
+      同字他2案は掃引前線と組版単位で、根からの分岐樹形という生成規則が異なる。
     evidence:
-      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "d574bc6b897c8bb4dba47d100e2bf24e45008aa7e5b9db2b3458c81777d607f0"}
-      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "1aab7d42944b1344f2427d2442a0440638e2084201a7f30f394a6a05d5ff400f"}
-      - {path: "assets/previews/proposal-で-typeunits/correspondence.png", sha256: "d45ced263791f1d07496c63720943b25f5867e708e3ee9bbf563c2e5c779ad0c"}
+      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

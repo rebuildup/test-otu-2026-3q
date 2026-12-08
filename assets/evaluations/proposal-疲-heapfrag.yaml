@@ -7,33 +7,37 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-疲-heapfrag.yaml", sha256: "8474a13c452df5f9902974f6ea7fc03e4fd484fa1c02f3cdf6c5727ec9be071b"}
   previews:
-    - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "2be49af0cb615e70ae8d6fdd6791498092cde72fea5bee3e71cb15b105019b39"}
+    - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
   materials:
     - {id: "heap-fragment", sha256: "63c58a6744b35560e1fab9e0661e0b463fe3030ed83b4965a076f6b696f6efb5"}
   compared_with:
+    - {proposal: "proposal-疲-decayload", sha256: "55ef295b32637a2120f3cb19356b1540b2b5630ed463f8bea439462ad5541ded"}
     - {proposal: "proposal-疲-fliptower", sha256: "4163e4f8dcfb9407022fcd7e3e0c5b16b99d6a7b6d462e6eb7276161658dbced"}
+    - {proposal: "proposal-疲-heapload", sha256: "a030936ff4781ff04ab13f489a8bdf723f724ba25e39d8d396bcafa2fd644c13"}
     - {proposal: "proposal-疲-refine", sha256: "312bed85d81678ab35b9233bf2841ad295a99bbd565edf0be4c114947a4afaa4"}
+    - {proposal: "proposal-疲-refineload", sha256: "b366188b06195979ca6e2551ecf24382d4f110be73ed23dcef649c7aa1486831"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
-    observation: "強調領域は疲の右下の下部構成のみで、疒（点と横画）は抽象にも素材にも対応していない。notes「疒は未対応」と一致し、部分対応のため文字全体の特徴を保持しない。"
+    observation: >-
+      parts宣言(疲の下部構成、疒未対応と一致)。アクセントは右下の皮の密な領域に載る(acc約1577px、region x0.45-0.98,y0.35-0.98相当)。密な画→断片化・穴という対応が宣言領域に一致。shape/materialパネル非空白。
     evidence:
-      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "2be49af0cb615e70ae8d6fdd6791498092cde72fea5bee3e71cb15b105019b39"}
+      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
-    observation: "密な下部構成を持ち上がり・沈下・穴の結合の断片化に対応させる説明は、「密↔疎」の対比としては読めるが、字形のどの特徴がどの運動に対応するかの必然的な結びつきが弱く、主題（摩耗）からのメタファー構成に留まる。"
+    observation: >-
+      画が密に集まる下部構成を連続空間の喪失・穴の散在に対応させるのは、密度→断片化という構造的に説明可能な対応。
     evidence:
-      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "2be49af0cb615e70ae8d6fdd6791498092cde72fea5bee3e71cb15b105019b39"}
+      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
   distinctness:
     verdict: 成立
     method: still
-    observation: "同字の他案と比較し、素材（ヒープ断片化のページ格子）と運動法則（割当・解放・穴の結合）が独立しており、fliptowerの機械模型・refineの収束螺旋とは生成規則・媒体ともに異なる。"
+    observation: >-
+      同字他案はflipflop塔・螺旋問い・decay・slots・two-valueで、ヒープ断片化の持ち上がり沈下運動は別手法。
     evidence:
-      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "2be49af0cb615e70ae8d6fdd6791498092cde72fea5bee3e71cb15b105019b39"}
-      - {path: "assets/previews/proposal-疲-fliptower/correspondence.png", sha256: "1d1a6037254188894bd25c3e2d65ee1776c19c8e16f904be67d381bc87628bd3"}
-      - {path: "assets/previews/proposal-疲-refine/correspondence.png", sha256: "445f1ae71e0fc5ac9390ed7e66967a020592d15ae1504efc80fddd78782eb8ee"}
+      - {path: "assets/previews/proposal-疲-heapfrag/correspondence.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

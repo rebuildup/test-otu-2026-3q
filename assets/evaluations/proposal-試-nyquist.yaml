@@ -7,39 +7,37 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-試-nyquist.yaml", sha256: "7aa8ee113d6cadcab9780289f7efe3231bdeff7bfaa9dc5f3238601eea1a0fb8"}
   previews:
-    - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+    - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
   materials:
     - {id: "nyquist-locus", sha256: "0ef06aa521d0ada4ea8864a61ac6d031de3b8760eb9d9bb673b64b4e417f8d02"}
   compared_with:
     - {proposal: "proposal-試-bookspread", sha256: "4559486e913b244b1460f2d38effd1bad7a9ba9c8fb9300dd088d2d7453f6de0"}
     - {proposal: "proposal-試-decaybars", sha256: "01b22c1b09cbe7f65c46fed97b214a4e7fe77ff2549183a1f56a3cbe1ab6515d"}
+    - {proposal: "proposal-試-rootglyph", sha256: "295745dd3d00525082b3583b1cc1d0b3d016df22b9d63e1e2a8aaa63f5753fd5"}
+    - {proposal: "proposal-試-typefield", sha256: "eac02a7367cfb77d3643a90b38be1515125f73cac7cc3f693d2eb778e011448a"}
+    - {proposal: "proposal-試-valuesplit", sha256: "adb8bc73f25e118b2d0fc3b8fbbaf25bcddf135c77b65814a90e362918445350"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      アクセント領域は「言」偏の横棒群に限定され、字形インクの約19%しか覆わない。
-      言偏の他の部位と右側の「式」は未対応で、文字の一部にしか対応していない。
+      手法: still(ピクセル計測)。アクセント 670px が x156-212 y269-319(字形左上部)に集中し、宣言領域「言偏の横棒群」(インクボックス比 x0.02-0.44, y0.04-0.42)と一致。言偏上部の横画だけが強調され、口・式・その他の部位は輪郭のまま。parts・coverage_complete:false の宣言と整合。素材 iframe はナイキスト軌跡とレベル棒の描画で非空白。
     evidence:
-      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      言偏の反復する横棒群と、実軸交差がレベル棒として順に報告される構造の対応は、
-      横棒の列→報告されるレベルの列という反復の対応として部位レベルでは自然に読める。
+      手法: still。言偏の横棒の反復を「軌跡の実軸交差が報告するレベルの列」に対応させる読みは、水平に並ぶ反復画という字形特徴をそのまま使い、掃引が棒を順に立てる運動も横棒の列構造に自然に写る。
     evidence:
-      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      他2案は book-spread(開閉する本)と decay-bar-stack(過渡応答の減衰バー)で、
-      ナイキスト線図の軌跡交差→レベル報告という計測構造は独立した生成規則・運動法則を持つ。
+      手法: still。同字他案(減衰バースタック・開いた本・typefield・valuesplit・rootglyph 等)のいずれとも異なり、ナイキスト線図の複素軌跡と実軸交差レベル報告という独自の計測構造・媒体。期-locusfield と素材を共有するが字形も対応部位も異なり、同字比較では独立。
     evidence:
-      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
-      - {path: "assets/previews/proposal-試-bookspread/correspondence.png", sha256: "12df96f68cf85b74118fbb5ef65815b6b65551cb1943ec867e359a293b514570"}
-      - {path: "assets/previews/proposal-試-decaybars/correspondence.png", sha256: "88e99d265c7f006e85a05885a81f86d93ee5965702fb0c2e1f3b00516895c9f0"}
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

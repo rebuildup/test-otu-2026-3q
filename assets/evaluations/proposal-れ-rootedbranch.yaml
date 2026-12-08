@@ -7,33 +7,16 @@ subject:
   spec:
     - {path: "assets/proposals/proposal-れ-rootedbranch.yaml", sha256: "5714e5dfc82e3be962dbdbfddc829c100555bf017c814d87714a85d19b441b29"}
   previews:
-    - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "d61dfe9c806d81bc2dce5c1820f38bdfe24361a1952f803a4e41824d3bbcda5e"}
+    - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}
   materials:
     - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
   compared_with:
     - {proposal: "proposal-れ-conformal", sha256: "680ce4dbfa2b48a6d37ecd8e65aade41695e0c26c2c88774407662a2957ef771"}
     - {proposal: "proposal-れ-refine", sha256: "e664ce464fbf7feb543a71c4d295eea20966dc2750a02050cb4cb4bd5d902379"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: "glyph_scope: whole で強調領域は字形ほぼ全体（0.15–0.85）を覆い、れの一筆で流れる曲線を根元から分岐して伸びる樹形に抽象する対応は、字形全体を対象として説明できる。筆の運びの連続性を成長の連続性、運筆の強弱を枝の太さに対応させる対応は対応図の記述と整合する。"
-    evidence:
-      - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "d61dfe9c806d81bc2dce5c1820f38bdfe24361a1952f803a4e41824d3bbcda5e"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: "一筆の連続した曲線を、根から連続して分岐・成長する樹形に対応させるのは、連続性と太さの強弱という字形の実際の特徴が素材の構造（成長・配分・枝の太さ）に自然に結びつく対応であり、恣意的な置換ではない。"
-    evidence:
-      - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "d61dfe9c806d81bc2dce5c1820f38bdfe24361a1952f803a4e41824d3bbcda5e"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "同字の他案と比較し、本案は和紙上の樹形成長（rooted-hierarchy）で、conformalの複素写像網・refineの収束螺旋とは素材・生成規則・媒体が異なる。"
-    evidence:
-      - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "d61dfe9c806d81bc2dce5c1820f38bdfe24361a1952f803a4e41824d3bbcda5e"}
-      - {path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2a87326ffd0d794488a9afd0f383e1e8b263058e10644a9c16f35b7f8db2bc5d"}
-      - {path: "assets/previews/proposal-れ-refine/correspondence.png", sha256: "95d1ede683cd3f2e955d258c76c695c156667edb5177a29fa92e7d939bec32a4"}
+  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言どおり字形全体が強調され、一筆で流れる曲線→根から分岐する樹形という対応は、連続する一筆の字形に対して自然。枝の太さ=運筆強弱の対応も宣言内で具体的。", evidence: [{path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "一筆書きの連続性を成長の連続性に写すのは形の必然性が高く、分岐が『れ』の曲がりの変化点に対応し得る。", evidence: [{path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}
+  distinctness: {verdict: 成立, method: still, observation: "conformal・refine とは素材・構造が異なり、根付き樹形という独立した表現。", evidence: [{path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

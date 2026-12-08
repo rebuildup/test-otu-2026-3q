@@ -1,0 +1,46 @@
+unit: "proposal-試-rootglyph"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-試-rootglyph.yaml", sha256: "295745dd3d00525082b3583b1cc1d0b3d016df22b9d63e1e2a8aaa63f5753fd5"}
+  previews:
+    - {path: "assets/previews/proposal-試-rootglyph/correspondence.png", sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+  materials:
+    - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
+  compared_with:
+    - {proposal: "proposal-試-bookspread", sha256: "4559486e913b244b1460f2d38effd1bad7a9ba9c8fb9300dd088d2d7453f6de0"}
+    - {proposal: "proposal-試-decaybars", sha256: "01b22c1b09cbe7f65c46fed97b214a4e7fe77ff2549183a1f56a3cbe1ab6515d"}
+    - {proposal: "proposal-試-nyquist", sha256: "7aa8ee113d6cadcab9780289f7efe3231bdeff7bfaa9dc5f3238601eea1a0fb8"}
+    - {proposal: "proposal-試-typefield", sha256: "eac02a7367cfb77d3643a90b38be1515125f73cac7cc3f693d2eb778e011448a"}
+    - {proposal: "proposal-試-valuesplit", sha256: "adb8bc73f25e118b2d0fc3b8fbbaf25bcddf135c77b65814a90e362918445350"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole宣言でアクセントが「試」全体を広くカバー。書き順の流れ→根からの樹形という対応は、字形の分岐する画構成と樹形の分岐が形として対応し、対応図上も破綻なく読める。素材iframe非空白(stddev 36.3)。
+    evidence:
+      - {path: "assets/previews/proposal-試-rootglyph/correspondence.png", sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「試」の複雑で分岐の多い画列を根付き樹形に対応させるのは字形の分岐構造と整合的。言偏の点の連打=短い枝、式の横画=主幹という部位対応も具体的で恣意性は低い。
+    evidence:
+      - {path: "assets/previews/proposal-試-rootglyph/correspondence.png", sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他案に rooted-hierarchy を使うものはなく、樹形成長の生成規則・媒体は独立。bookspread/decaybars/nyquist/typefield/valuesplit とは別系統。
+    evidence:
+      - {path: "assets/previews/proposal-試-rootglyph/correspondence.png", sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
