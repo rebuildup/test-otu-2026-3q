@@ -3,7 +3,7 @@ kind: glyph-proposal
 name: 組版の単位としての「で」
 target_glyph: で
 glyph_scope: parts
-coverage_complete: false
+coverage_complete: true
 abstraction: >-
   「で」の丸みを帯びた一画を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、スキャンが通ると一つだけが膨張する。
 parts:

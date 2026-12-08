@@ -3,7 +3,7 @@ kind: glyph-proposal
 name: 根から伸びる枝としての「で」
 target_glyph: で
 glyph_scope: parts
-coverage_complete: false
+coverage_complete: true
 abstraction: >-
   「で」の払い出しを、根元から分岐して伸びる樹形の枝に抽象する。枝の太さが担う配分を表し、成長→保持→溶解の周期で記録される。
 parts:
