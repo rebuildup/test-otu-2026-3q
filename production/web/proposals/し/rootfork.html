@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"しの二股の形","shape":"rooted-branch","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[]}];
+  var PARTS = [{"label":"しの一筆の流れ","shape":"rooted-branch","regions":[{"x0":0,"y0":0,"x1":0.14,"y1":0.93},{"x0":0.05,"y0":0.64,"x1":1,"y1":1}],"strokes":[{"region":{"x0":0,"y0":0,"x1":0.14,"y1":0.93},"count":1,"along":"y","note":"一筆の前半：上から下へ下る縦の主画（幹に対応）"},{"region":{"x0":0.05,"y0":0.64,"x1":1,"y1":1},"count":1,"along":"x","note":"一筆の後半：下端を右へ掃き、右上へはねて終わる区間（枝に対応）"}]}];
   var SOURCES = ["../../rooted-hierarchy/index.html"];
   var GLYPH = "し";
 
@@ -257,7 +257,7 @@
     ctx.fillText("分岐する二股としての「し」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。", 60, 78, 1160, 24);
+    wrapText(ctx, "「し」の一筆が下端で横への払いとはねに分かれる流れを、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";

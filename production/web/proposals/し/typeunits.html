@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"しの二画","shape":"type-units","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[]}];
+  var PARTS = [{"label":"しの一筆の二区間","shape":"type-units","regions":[{"x0":0,"y0":0,"x1":0.14,"y1":0.93},{"x0":0.05,"y0":0.64,"x1":1,"y1":1}],"strokes":[{"region":{"x0":0,"y0":0,"x1":0.14,"y1":0.93},"count":1,"along":"y","note":"一筆の前半：上から下へ下る縦の主画"},{"region":{"x0":0.05,"y0":0.64,"x1":1,"y1":1},"count":1,"along":"x","note":"一筆の後半：下端を右へ掃き、右上へはねて終わる区間"}]}];
   var SOURCES = ["../../experimental-type-field/index.html"];
   var GLYPH = "し";
 
@@ -254,10 +254,10 @@
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(" + INK + ",0.94)";
     ctx.font = "600 26px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText("離れた二単位としての「し」", 60, 50);
+    ctx.fillText("一筆の二区間の単位としての「し」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「し」の離れて置かれた二つの画を、ベースライン上でピッチを保つ二つの字形単位に抽象する。単位は読める文字ではなく輪郭と接続関係だけを残す。", 60, 78, 1160, 24);
+    wrapText(ctx, "「し」は一筆の文字だが、縦に下る区間とはねる区間が離れて見える。その二つの区間を、ベースライン上でピッチを保つ二つの字形単位に抽象する。単位は読める文字ではなく輪郭と接続関係だけを残す。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";

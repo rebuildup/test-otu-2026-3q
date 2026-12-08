@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"れの輪郭","shape":"conformal-loop","regions":[{"x0":0.15,"y0":0.15,"x1":0.85,"y1":0.85}],"strokes":[]}];
+  var PARTS = [{"label":"れの輪郭","shape":"conformal-loop","regions":[{"x0":0.22,"y0":0,"x1":0.36,"y1":0.95},{"x0":0.25,"y0":0.1,"x1":0.82,"y1":0.62},{"x0":0.04,"y0":0.55,"x1":0.8,"y1":1}],"strokes":[{"region":{"x0":0.22,"y0":0,"x1":0.36,"y1":0.95},"count":1,"along":"y","note":"1画目の縦画：左に立つ長い縦"},{"region":{"x0":0.25,"y0":0.1,"x1":0.82,"y1":0.62},"count":1,"along":"x","note":"2画目の前半：上で輪を描くように見えるが閉じない屈曲"},{"region":{"x0":0.04,"y0":0.55,"x1":0.8,"y1":1},"count":1,"along":"x","note":"2画目の後半：縦画の左を下り、下端から右へ払ってはねる"}]}];
   var SOURCES = ["../../complex-map/index.html"];
   var GLYPH = "れ";
 
@@ -257,7 +257,7 @@
     ctx.fillText("写像で歪む輪郭としての「れ」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「れ」の輪郭を複素平面上の閉じた曲線に抽象し、累乗写像 w=z^n を通す。れのループが次数に応じて畳まれ・圧縮され、写像の位相が筆順の往復に対応する。", 60, 78, 1160, 24);
+    wrapText(ctx, "「れ」の輪郭を複素平面上の開いた曲線に抽象し、累乗写像 w=z^n を通す。れの輪状の屈曲は実際には閉じておらず（囲みの穴を持たない）、その開いた輪郭が次数に応じて畳まれ・圧縮され、写像の位相が筆順の往復に対応する。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
