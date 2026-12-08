@@ -110,23 +110,26 @@
     ctx.textBaseline = "middle";
     ctx.strokeText(GLYPH, 260, 260);
 
-    // the highlighted region: the real glyph, masked to the region
+    // the highlighted region: the real glyph, masked to the union of regions
     var mask = document.createElement("canvas");
     mask.width = 520; mask.height = 520;
     var m2 = mask.getContext("2d");
     m2.drawImage(glyphCv, 0, 0);
-    m2.globalCompositeOperation = "source-in";
-    m2.fillStyle = "rgba(" + ACC + ",0.92)";
-    for (var q = 0; q < PARTS.length; q++) regionPath(m2, PARTS[q].regions[0]);
-    m2.fill();
-    // a second region of the same part, if any
-    for (var q2 = 1; q2 < PARTS[0].regions.length; q2++) {
-      m2.globalCompositeOperation = "source-in";
-      m2.fillStyle = "rgba(" + ACC + ",0.92)";
-      regionPath(m2, PARTS[0].regions[q2]);
-      m2.fill();
-      m2.globalCompositeOperation = "source-over";
+    var regionCv = document.createElement("canvas");
+    regionCv.width = 520; regionCv.height = 520;
+    var rc = regionCv.getContext("2d");
+    rc.fillStyle = "#000";
+    for (var q = 0; q < PARTS.length; q++) {
+      for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
+        regionPath(rc, PARTS[q].regions[q2]);
+        rc.fill();
+      }
     }
+    m2.globalCompositeOperation = "source-in";
+    m2.drawImage(regionCv, 0, 0);
+    m2.globalCompositeOperation = "source-over";
+    m2.fillStyle = "rgba(" + ACC + ",0.92)";
+    m2.fillRect(0, 0, 520, 520);
     ctx.drawImage(mask, 0, 0);
     ctx.restore();
 
