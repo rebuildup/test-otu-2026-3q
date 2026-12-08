@@ -6,17 +6,17 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/world-plate-field/index.html, sha256: "0636675789eed5269e0e2de2af8a0358dee337f10617645c14295c34809c0b6a"}
-    - {path: production/web/world-plate-field/render.ts, sha256: "eef2067e7f2246e44e12a27032abd08a35f30c51e99ed79ee27108a12532060c"}
+    - {path: production/web/world-plate-field/render.ts, sha256: "4fc9fd856d599b77ba579e2fdb31303069efc8e0d9e72913e5a9d7be481e62cb"}
     - {path: production/web/plate-field/index.html, sha256: "e49ab00a5167d54c961cd32426519036b9294feb8b72ea1188ed0a7d1d5fdede"}
     - {path: production/web/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
   spec:
-    - {path: production/web/world-plate-field/record.yaml, sha256: "08949dc9db8d88a35155cc78fa5919f5b07e16bd1516a85fe1bd18b7d6b1fe26"}
+    - {path: production/web/world-plate-field/record.yaml, sha256: "99a5514dc5e3eb4e5c7df958048971d0de2f766dbc91459a394ea157f9c01266"}
   previews:
-    - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
-    - {path: assets/previews/worlds/world-plate-field/motion.mp4, sha256: "9dbc7c8663e4ade4f85ee8c191b746fa1fb42040e49df9d27d989db90e4086d5"}
+    - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "80dc0689a7778146deb6bcc2b554e7de6d4746eab6dd8c8693c0bb29f2007b28"}
+    - {path: assets/previews/worlds/world-plate-field/motion.mp4, sha256: "b6c21959aadc1a9383e73ac106ebacd8619c651a5eea9f13332924bada2abe4b"}
   materials:
-    - {id: plate-field, sha256: "d22911057c3f3746fe9582aec295223128016923d1f4174ab520541942917c6d"}
-    - {id: orthographic-grid, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
+    - {id: plate-field, sha256: "982713fae450878f2cb4d4c7a1e699a5f93aa198cdb5f7a203edc059e2641aa0"}
+    - {id: orthographic-grid, sha256: "ac5e2bfdf069de9c859c946c9b4216f2d5e34676df75dfcf4adf8d5ec6593508"}
 axes:
   "visual-hierarchy":
     verdict: 成立
@@ -31,7 +31,7 @@ axes:
       紙 < 墨 < 光のインクという三層の重み差が読め、主導は刷り面の版構成、
       従属は走る格子光。全面同列の破綻はない。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "80dc0689a7778146deb6bcc2b554e7de6d4746eab6dd8c8693c0bb29f2007b28"}
   "information-density":
     verdict: 成立
     method: still
@@ -44,7 +44,7 @@ axes:
       周縁の紙面が別領域として分かれ、全面均等のノイズではない。
       トリム84pxの余白と紙の縁が空白として機能している。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "80dc0689a7778146deb6bcc2b554e7de6d4746eab6dd8c8693c0bb29f2007b28"}
   "scale-relations":
     verdict: 成立
     method: still
@@ -58,7 +58,7 @@ axes:
       大きさ比は偶然ではなく版面・格子の規則から導かれ、
       不釣り合いな跳躍は見えない。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "80dc0689a7778146deb6bcc2b554e7de6d4746eab6dd8c8693c0bb29f2007b28"}
   "motion-relation":
     verdict: 成立
     method: video
@@ -73,7 +73,7 @@ axes:
       水平せん断と水平線の消費で、運動法則・周期(1926ms/1928ms)・位相が
       別物。二層の相対運動として読める。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/motion.mp4", sha256: "9dbc7c8663e4ade4f85ee8c191b746fa1fb42040e49df9d27d989db90e4086d5"}
+      - {path: "assets/previews/worlds/world-plate-field/motion.mp4", sha256: "b6c21959aadc1a9383e73ac106ebacd8619c651a5eea9f13332924bada2abe4b"}
   independence:
     verdict: 成立
     method: still
@@ -86,7 +86,7 @@ axes:
       両素材の main.js に fillText/strokeText 等の文字描画はなく、
       ラベル・数値テキストは存在しない。部品の羅列や背景一枚ではない。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "80dc0689a7778146deb6bcc2b554e7de6d4746eab6dd8c8693c0bb29f2007b28"}
   "spatial-composition":
     verdict: 成立
     method: still
@@ -99,11 +99,11 @@ axes:
       紙そのもので、見当(レジスタ)は登録ドリフトとして題材化されている。
       2D印刷物であり遠近・視差の不在は欠陥ではない。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "80dc0689a7778146deb6bcc2b554e7de6d4746eab6dd8c8693c0bb29f2007b28"}
 handoff:
   readiness: incomplete
   reproducibility: verified
   checked_by: agent:eval-01
   checked_at: 2026-12-08
   evidence:
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

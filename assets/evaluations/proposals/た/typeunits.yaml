@@ -1,40 +1,41 @@
 unit: "proposal-た-typeunits"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/た/typeunits.yaml, sha256: "df8c2a04b843a5de25c2461c52eaca4b99c79a76554dc936b291e7978d2201ab"}
   previews:
-    - {path: assets/previews/proposals/た/typeunits.png, sha256: "1bbb07cd3fd0e16306b8bd1468af0e11afcbdcb5bd62138b2d6bcc6da778a494"}
+    - {path: assets/previews/proposals/た/typeunits.png, sha256: "2657e2bd8831f964c52bbc72d8a83f920875ef6919051124ce59e45181b1d864"}
   materials:
-    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {id: experimental-type-field, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   compared_with:
     - {proposal: proposal-た-levelstack, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
     - {proposal: proposal-た-twovalues, sha256: "9772527aca00d9a0269ba8e036e4aea9eb1aecd8a52288792587dc0b90728689"}
+    - {proposal: proposal-た-waveguide, sha256: "04202783b56e772044355f760117cb23e88e2df0f6b4666d03deb1570c245c0e"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      whole-glyph宣言。アクセントが「た」全画をカバー(acc約2076px)。横画と縦画を等間隔の字形単位列に抽象する説明は字形の画構成を保持。shape/materialパネル非空白。
+      再構成面には、字形単位がたの縦と横と払いの位置にある。単位の並びがたの構成どおりに並ぶので、字形として読める。
     evidence:
-      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
+      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "2657e2bd8831f964c52bbc72d8a83f920875ef6919051124ce59e45181b1d864"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      画の連なり→ベースライン上の等間隔単位は、組版的な画の規則性に根ざし自然。
+      実測したたの画の上に単位が載っている。
     evidence:
-      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
+      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "2657e2bd8831f964c52bbc72d8a83f920875ef6919051124ce59e45181b1d864"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      抽象形状パネルはベースラインとキャップラインに揃った5つの単位枠で、中央の1つだけが上へ膨張している。素材パネルは生成り紙に黒の輪郭で組版単位が並び、走査位置の1単位だけが信号赤で突出する。運動法則は「ピッチ不変の列で逸脱が1つだけ起きる」ことで、levelstackの深さ=レベルの入れ子、twovaluesの二値セルの反転波とは造形の生成規則も表現手段も別である。
+      同じ字の twovalues と同じ全体抽象だが、素材が別。
     evidence:
-      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
+      - {path: "assets/previews/proposals/た/typeunits.png", sha256: "2657e2bd8831f964c52bbc72d8a83f920875ef6919051124ce59e45181b1d864"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

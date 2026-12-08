@@ -1,15 +1,15 @@
 unit: "proposal-期-inheritfork"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-6"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/期/inheritfork.yaml, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}
   previews:
-    - {path: assets/previews/proposals/期/inheritfork.png, sha256: "f1e7f45576ca33f12085f90ef08da0f3d3a91922ce9597642fe770cc54145ef8"}
+    - {path: assets/previews/proposals/期/inheritfork.png, sha256: "2a795fa66634712fe340ccbbc4643960aea7e7a2cc37405e69e649e78cb671ad"}
   materials:
-    - {id: inheritance-fork, sha256: "c44d814e0fe3eaa8146e5af2ad8f0f21cd78f3c69db125a4a18c9261aa2adc82"}
+    - {id: inheritance-fork, sha256: "dec8ad3f011e3f896a424c1cc8468afd85c0f1ce859a5c90b84b132b1b9f1fbc"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
     - {proposal: proposal-期-layerstack, sha256: "2f060fd73f0d8bd1fba6bbb9d2f304e0e76258c7ac53b322c9d31b590d1a08ea"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。アクセント 884px+831px(下部帯)が x168-244 y354-408(字形左下部)に集中し、宣言領域「其の下部の八字」(インクボックス比 x0.02-0.54, y0.62-0.98)と一致。八字の二股に開く部分だけが強調され、其の上部と月は輪郭のまま。parts・coverage_complete:false の宣言と整合。素材 iframe は相続分岐の描画で非空白。
+      再構成面には、其の下部の八字の位置に節つきの枝が立つ。八の左右の開き方を反映していて、字形の一部として読める。「枝長が相続分の配分を表す」という抽象と、節のピッチが節点として残る絵が合っている。
     evidence:
-      - {path: "assets/previews/proposals/期/inheritfork.png", sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
+      - {path: "assets/previews/proposals/期/inheritfork.png", sha256: "2a795fa66634712fe340ccbbc4643960aea7e7a2cc37405e69e649e78cb671ad"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。八字は左右下へ二方向に開く画であり、それを「一つの量が二股に分かれ続ける相続の枝」に対応させる読みは画の開き方向と分岐構造が直接重なり、部位レベルでほぼ必然的。枝長=配分の時間変化も八字の長短差に自然に写る。
+      実測した其の八字（左右の払い）の位置に枝が立ちている。字の画の外に構造を持ち込んでいない。
     evidence:
-      - {path: "assets/previews/proposals/期/inheritfork.png", sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
+      - {path: "assets/previews/proposals/期/inheritfork.png", sha256: "2a795fa66634712fe340ccbbc4643960aea7e7a2cc37405e69e649e78cb671ad"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他案(積層面・スロット確保・段カウンタ・ナイキスト軌跡・領域メッシュ)とは異なり、世代ごとに取り分を再分配する相続分岐という独自の生成規則・媒体。
+      同じ字の他の案は格子・段・軌跡の素材で、樹形を使うのはこの案だけ。抽象部位も其の八字に限られる。
     evidence:
-      - {path: "assets/previews/proposals/期/inheritfork.png", sha256: "2d719e7296ab22c02754a58bedfe410f0dab10ed74de1f756120819f4e63c744"}
+      - {path: "assets/previews/proposals/期/inheritfork.png", sha256: "2a795fa66634712fe340ccbbc4643960aea7e7a2cc37405e69e649e78cb671ad"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

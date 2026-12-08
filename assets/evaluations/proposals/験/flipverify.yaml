@@ -1,25 +1,44 @@
 unit: "proposal-験-flipverify"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/験/flipverify.yaml, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
   previews:
-    - {path: assets/previews/proposals/験/flipverify.png, sha256: "7d5ebf8f3712fe6b89adfcd92cdb044cc2af082b130eea5677c6e87018baf38a"}
+    - {path: assets/previews/proposals/験/flipverify.png, sha256: "2126699c89ef530a351057944be7b82249cc530e7abe2c95539a0e7e6cefcbe9"}
   materials:
-    - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {id: counter-stages, sha256: "e727de968c0285bcec0bfb81900e2a17b027a196d16602948221ca38bca6257e"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
     - {proposal: proposal-験-mapweb, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
     - {proposal: proposal-験-orthoverify, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
     - {proposal: proposal-験-slabs, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
     - {proposal: proposal-験-slabverify, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
+    - {proposal: proposal-験-waveguide, sha256: "32e0867d9bd8ccb4623e4d7b1b2c32e855969e9ddf740bf511441abf3944ea50"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言に対し字形全体が強調され、僉の画の層→下位段、馬の四画→上位段出力という階層対応が字形の上下構造と一致する。4段カウンタの段構造が字形の層構造を覆う全体対応として成立。", evidence: [{path: "assets/previews/proposals/験/flipverify.png", sha256: "f9fafab475564ac6a5b801ef05fe959b7793e42126fc456e8e86d5ac53d032fe"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "字形の積層（僉の画の重なり）をカウンタの段階積層に写す対応は自然で、馬の四画→4つの上位出力という個数対応も明快。", evidence: [{path: "assets/previews/proposals/験/flipverify.png", sha256: "f9fafab475564ac6a5b801ef05fe959b7793e42126fc456e8e86d5ac53d032fe"}]}
-  distinctness: {verdict: 成立, method: still, observation: "fliptower と4段非同期カウンタの概念を共有するが、あちらは parts・馬下部四点・3D機械模型、本案は whole・2Dステージ図で対応範囲と素材が明確に異なる。他4案とも別系統。", evidence: [{path: "assets/previews/proposals/験/flipverify.png", sha256: "f9fafab475564ac6a5b801ef05fe959b7793e42126fc456e8e86d5ac53d032fe"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、段の塊が馬と僉の位置に配置される。馬の四画と僉の横画群がそれぞれ段の一部として読めて、字形全体の対応が出ている。抽象図も記述どおり段積みの図であり、以前の「塔 vs 図」の不一致は解消している。
+    evidence:
+      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "2126699c89ef530a351057944be7b82249cc530e7abe2c95539a0e7e6cefcbe9"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      実測した験の全画の上に段が載っている。
+    evidence:
+      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "2126699c89ef530a351057944be7b82249cc530e7abe2c95539a0e7e6cefcbe9"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の fliptower は馬下部四点という局所。全体対応としてとしては flipverify だけが段の素材を使う。
+    evidence:
+      - {path: "assets/previews/proposals/験/flipverify.png", sha256: "2126699c89ef530a351057944be7b82249cc530e7abe2c95539a0e7e6cefcbe9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

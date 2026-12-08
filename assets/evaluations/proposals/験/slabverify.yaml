@@ -1,25 +1,44 @@
 unit: "proposal-験-slabverify"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/験/slabverify.yaml, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
   previews:
-    - {path: assets/previews/proposals/験/slabverify.png, sha256: "e32002577f4c696073d2127d66f93a68ff047f644cc440cb5c8d82a6ee0b8c92"}
+    - {path: assets/previews/proposals/験/slabverify.png, sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
   materials:
-    - {id: layer-plane-stack, sha256: "01c50c319bf869ffcf582b14d3bd18a72e53cd6e5cc0e26b8ca1b7b759b96d2b"}
+    - {id: layer-plane-stack, sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
     - {proposal: proposal-験-flipverify, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
     - {proposal: proposal-験-mapweb, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
     - {proposal: proposal-験-orthoverify, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
     - {proposal: proposal-験-slabs, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
+    - {proposal: proposal-験-waveguide, sha256: "32e0867d9bd8ccb4623e4d7b1b2c32e855969e9ddf740bf511441abf3944ea50"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言どおり字形全体が強調され、僉の横画群→薄い面、馬の縦長構造→厚い面という構造対応が字形の水平積層性と一致する。面の厚み=固有モードという意味づけも宣言内で一貫。", evidence: [{path: "assets/previews/proposals/験/slabverify.png", sha256: "c8e83e7a38083f8c6c750df2946892d8018714cc372110e248a4d8c4aca167c1"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "横画主体の字形を水平面の積層に写すのは形の必然性が高い。馬を『厚い面』とする対応も縦長構造の言い換えとして許容範囲。", evidence: [{path: "assets/previews/proposals/験/slabverify.png", sha256: "c8e83e7a38083f8c6c750df2946892d8018714cc372110e248a4d8c4aca167c1"}]}
-  distinctness: {verdict: 成立, method: still, observation: "slabs（parts・address-slabs）とは対象範囲と素材が異なり、等角投影の固有モード面は独立した表現。他案とも重複しない。", evidence: [{path: "assets/previews/proposals/験/slabverify.png", sha256: "c8e83e7a38083f8c6c750df2946892d8018714cc372110e248a4d8c4aca167c1"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、水平面が験の構文の位置に積層して並ぶ。僉の横画群が薄い面に、馬の縦長構造が厚い面に対応している。
+    evidence:
+      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      実測した験の全画の上に面が載っている。
+    evidence:
+      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の slabs は僉の横画群という局所。
+    evidence:
+      - {path: "assets/previews/proposals/験/slabverify.png", sha256: "8948dd671872c464b9bdca1ac90f671ce89966fd940261ca97785dc92a77cb16"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

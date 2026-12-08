@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
     - {path: production/web/orthographic-grid/main.js, sha256: "1e7dcb5e1faf9980f43f118f2967db11e167894dfd14a3ddef2a9df49168f19b"}
-    - {path: production/web/orthographic-grid/render.ts, sha256: "3128d870bdb30c735054f4c655e5af19034819919e59f4d455f42542873683af"}
+    - {path: production/web/orthographic-grid/render.ts, sha256: "f057b13378478be8cda6c612a05dc5fa039ab343dfcdb56b6f6939dc3bceea6e"}
   spec:
-    - {path: production/web/orthographic-grid/record.yaml, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
+    - {path: production/web/orthographic-grid/record.yaml, sha256: "ac5e2bfdf069de9c859c946c9b4216f2d5e34676df75dfcf4adf8d5ec6593508"}
   previews:
     - {path: assets/previews/materials/orthographic-grid/still.png, sha256: "c9f2ff557d25f8adfd89fd2f6d8b05955a34f0f8aea53431dc0067c6ea796832"}
     - {path: assets/previews/materials/orthographic-grid/motion.mp4, sha256: "a390dba32b2a23e2d04901014a534d48acd7a564b58a73078d303cf11aa310a0"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/orthographic-grid/handoff.log, sha256: "5eece8635264dcf17c837e9a3f98e621decc72e310194c294dced3e9831e52f0"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

@@ -1,25 +1,44 @@
 unit: "proposal-験-fliptower"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-7"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/験/fliptower.yaml, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
   previews:
-    - {path: assets/previews/proposals/験/fliptower.png, sha256: "6770f535157a20daeeb9a35a8aa70543f3ba5853c366977a701afeb0e7377779"}
+    - {path: assets/previews/proposals/験/fliptower.png, sha256: "d11c2b40911a1f679093ab5bf1d2f4bd8a6b14a1a4a33b68d21f4750f2d5a992"}
   materials:
-    - {id: flipflop-tower, sha256: "d4f5f681ab46d57ddafbe2971eb9f6cb6f84d5410e763e4df298b92dec9e75f2"}
+    - {id: flipflop-tower, sha256: "b437744c91bcfcb852ab7015ee8701ddf3eb84c8f993e143d87a17eaba075606"}
   compared_with:
     - {proposal: proposal-験-flipverify, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
     - {proposal: proposal-験-mapweb, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
     - {proposal: proposal-験-orthoverify, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
     - {proposal: proposal-験-slabs, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
     - {proposal: proposal-験-slabverify, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
+    - {proposal: proposal-験-waveguide, sha256: "32e0867d9bd8ccb4623e4d7b1b2c32e855969e9ddf740bf511441abf3944ea50"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。glyph_scope=parts・coverage_complete=false の宣言どおり、『馬』下部の帯域にアクセントが限定され、僉側は強調されていない。四つの等しい印→4段のフリップフロップ塔という個数対応が宣言部位に対して一貫しており、右側の素材領域も非空白。", evidence: [{path: "assets/previews/proposals/験/fliptower.png", sha256: "d342bfa1c2f9fc077a0ccb5152671d366cc6bad388edd736de7bd9f0c899c381"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "馬下部に並ぶ四つの同型の点を、段数4の同型モジュール塔に写す対応は自然で、各段の反転間隔の階層化（2^k）が『四点』の等しさと矛盾しない。部分字形に対して形の必然性がある。", evidence: [{path: "assets/previews/proposals/験/fliptower.png", sha256: "d342bfa1c2f9fc077a0ccb5152671d366cc6bad388edd736de7bd9f0c899c381"}]}
-  distinctness: {verdict: 成立, method: still, observation: "compared_with の flipverify は字形全体を2Dカウンタ・ステージ図に対応させる案で、対象範囲・素材（3D真鍮計器 vs 2D図）・対応付けが異なる。mapweb/slabs/orthoverify/slabverify ともアプローチが別で、部分対応として区別できる。", evidence: [{path: "assets/previews/proposals/験/fliptower.png", sha256: "d342bfa1c2f9fc077a0ccb5152671d366cc6bad388edd736de7bd9f0c899c381"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、段の塊が馬下部の四点の位置に並ぶ。四つの等しい印が四段の計器になる主張どおり、四点が四段になっている。例外で中断されていた時期があり、角半径のクランプで現在は最後まで描かれている。
+    evidence:
+      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "d11c2b40911a1f679093ab5bf1d2f4bd8a6b14a1a4a33b68d21f4750f2d5a992"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      強調部位は馬下部の四点。実測した四点の位置に段が載っている。
+    evidence:
+      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "d11c2b40911a1f679093ab5bf1d2f4bd8a6b14a1a4a33b68d21f4750f2d5a992"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の flipverify も段の素材だが、全体を抽象して flipflop-tower ではなく counter-stages を使う。
+    evidence:
+      - {path: "assets/previews/proposals/験/fliptower.png", sha256: "d11c2b40911a1f679093ab5bf1d2f4bd8a6b14a1a4a33b68d21f4750f2d5a992"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

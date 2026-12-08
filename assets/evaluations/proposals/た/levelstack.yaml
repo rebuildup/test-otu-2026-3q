@@ -1,40 +1,41 @@
 unit: "proposal-た-levelstack"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-13"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/た/levelstack.yaml, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
   previews:
-    - {path: assets/previews/proposals/た/levelstack.png, sha256: "f899016c284adfdfc97d5f0d4bb3741c5e6072161b0ae640058520d35ef9afa2"}
+    - {path: assets/previews/proposals/た/levelstack.png, sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
   materials:
-    - {id: taxonomy-levels, sha256: "c04d53337f806594389618c8e86e073838642af3e04a5a6320aea82d95b3aea5"}
+    - {id: taxonomy-levels, sha256: "49836f23f9f8b7f6cee9539bab1aece1ea515af9d5d210dd4c291daa924f83e1"}
   compared_with:
     - {proposal: proposal-た-twovalues, sha256: "9772527aca00d9a0269ba8e036e4aea9eb1aecd8a52288792587dc0b90728689"}
     - {proposal: proposal-た-typeunits, sha256: "df8c2a04b843a5de25c2461c52eaca4b99c79a76554dc936b291e7978d2201ab"}
+    - {proposal: proposal-た-waveguide, sha256: "04202783b56e772044355f760117cb23e88e2df0f6b4666d03deb1570c245c0e"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      whole-glyph宣言。アクセントが「た」の横画群・縦画・下部の払いを含む全画をカバー(acc約2076px)。抽象は横画の連なりを入れ子の箱の積層に対応させ、字形の積み重なり構造を保持。shape/materialパネル非空白。
+      再構成面には、入れ子の箱がたの横画の連なり位置に積まれる。層の包含が読み取れるが、たの字形としては断片的にしか読めない。
     evidence:
-      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      横画が上下に積み重なる字形特徴と、深さ=レベルの入れ子箱は構造が自然に対応。
+      強調部位は横画の連なり。実測した横画の位置に箱が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      抽象形状パネルは4重の入れ子矩形で、深さが階層レベルを示す包含そのものを図形化。素材パネルはtaxonomy-levelsの暗色の板に根の枠が出ており、生成規則は「箱の中に箱が入り、高さが量を担う」包含である。twovaluesは二値セルの格子で掃引波が値を反転させる状態遷移、typeunitsはベースライン上の等間隔単位列で1つだけ膨張する組版の逸脱であり、いずれも造形の生成規則・運動法則・表現手段が別で、色や数値・尺度の差ではない。
+      同じ字の twovalues・typeunits・waveguide とは素材と部位が別。
     evidence:
-      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+      - {path: "assets/previews/proposals/た/levelstack.png", sha256: "65428508a22335408c10e0b3cbb0d1720e8a76a366bb5d31b49e24ea136e0c39"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

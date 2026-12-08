@@ -8,7 +8,7 @@ subject:
     - {path: production/web/allocator-slots/index.html, sha256: "3dd12f06cf85bded24ebed299902ced1e3d283c8f64e59225c0830a3ce7e94f0"}
     - {path: production/web/allocator-slots/render.ts, sha256: "b96eef9308da07cbfb337e9a9b4a3e187ac9e6295e572434362dbd6c90128702"}
   spec:
-    - {path: production/web/allocator-slots/record.yaml, sha256: "f3c2bbe733fcdd28d86ff3dbd222c09f825de426d059068d475600a127199749"}
+    - {path: production/web/allocator-slots/record.yaml, sha256: "99082ba473eefc1dda38f43fb48d0c958b5c004d75f2f285a00003ffa91b328f"}
   previews:
     - {path: assets/previews/materials/allocator-slots/still.png, sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}
     - {path: assets/previews/materials/allocator-slots/motion.mp4, sha256: "c813d0bd31b67e8b87517f8009bdb6a50289870cf774fa2c374b5971624aaf0d"}
@@ -26,4 +26,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/allocator-slots/handoff.log, sha256: "d256b3298e03966f44abcbe9391d7eae433ee4f11cd31eed2f9ca5c3cf20955f"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

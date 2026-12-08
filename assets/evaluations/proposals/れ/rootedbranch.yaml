@@ -1,22 +1,40 @@
 unit: "proposal-れ-rootedbranch"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-glyph-re"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/れ/rootedbranch.yaml, sha256: "fe589d073274d0e3590ab4f188c82431bc05001506e297fc77ca3528a69cf85e"}
   previews:
-    - {path: assets/previews/proposals/れ/rootedbranch.png, sha256: "d614219375f8839e31d895dce2b4a748143ab1f86aac509756f653c5f4d09def"}
+    - {path: assets/previews/proposals/れ/rootedbranch.png, sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
   materials:
-    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+    - {id: rooted-hierarchy, sha256: "a106d4fb4b1082258e43d2ff60a29b70574a0e22e05d57a41fd285f0fbfb0045"}
   compared_with:
     - {proposal: proposal-れ-conformal, sha256: "266c1ee256ac01ecb9cc5be586c4f0fb3b2b8e77f8ac8b93afdfe5d24698577a"}
     - {proposal: proposal-れ-refine, sha256: "f676f3d7a32782043a24c13852bc1214e1f4fe93c27e777f7c964141df1942c0"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言どおり字形全体が強調され、一筆で流れる曲線→根から分岐する樹形という対応は、連続する一筆の字形に対して自然。枝の太さ=運筆強弱の対応も宣言内で具体的。", evidence: [{path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "一筆書きの連続性を成長の連続性に写すのは形の必然性が高く、分岐が『れ』の曲がりの変化点に対応し得る。", evidence: [{path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}
-  distinctness: {verdict: 成立, method: still, observation: "conformal・refine とは素材・構造が異なり、根付き樹形という独立した表現。", evidence: [{path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、枝がれの縦と払いの位置に立つ。根元が上部の縦に対応し、払いが枝になっている。
+    evidence:
+      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      実測したれの画の上に枝が立ち、字に無い構造の持ち込みはない。
+    evidence:
+      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の conformal・refine と同じ全体抽象だが、素材が別。
+    evidence:
+      - {path: "assets/previews/proposals/れ/rootedbranch.png", sha256: "699a9865c9e8b94051c6d2c4b074a1e7a312d26c5b90b266bbcd167e56078f60"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

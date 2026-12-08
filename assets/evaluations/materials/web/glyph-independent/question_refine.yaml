@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/question-refine/index.html, sha256: "c93e9df4d2e73fec2f0ac211e6f44f75b1320e9400f918d04db77dd06f38254d"}
     - {path: production/web/question-refine/main.js, sha256: "c7f3411aee08ba905ecdf1b4695a660c54ed1bf27cd26d60b390023b183cdde5"}
-    - {path: production/web/question-refine/render.ts, sha256: "65d9da6cc48125def3392419df7b79e1b558e9f3fa7e93fa78c95d5e0b515aee"}
+    - {path: production/web/question-refine/render.ts, sha256: "7e0d2416da6ece4474c0e2d6e124fc04d57c6369110425948df7325014ed0bc6"}
   spec:
-    - {path: production/web/question-refine/record.yaml, sha256: "1704f038f64d16d53e999216cc3a6fc6a385ee32bd732bb3d48c682c47f1cc81"}
+    - {path: production/web/question-refine/record.yaml, sha256: "f1cdc3e227f27198bdc1b203982b6ed6ed76c21b1edea433056c18dc1cbd2a38"}
   previews:
     - {path: assets/previews/materials/question-refine/still.png, sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}
     - {path: assets/previews/materials/question-refine/motion.mp4, sha256: "f1300a9b4a83b930c6c35e7a32a5c9bed5f840dc1433647333a78098032f424d"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/question-refine/handoff.log, sha256: "404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

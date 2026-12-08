@@ -1,22 +1,40 @@
 unit: "proposal-れ-conformal"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-glyph-re"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/れ/conformal.yaml, sha256: "266c1ee256ac01ecb9cc5be586c4f0fb3b2b8e77f8ac8b93afdfe5d24698577a"}
   previews:
-    - {path: assets/previews/proposals/れ/conformal.png, sha256: "35c94f892409897029382ae811869c67ee02479c9fc16a51afc8a5117bc127ce"}
+    - {path: assets/previews/proposals/れ/conformal.png, sha256: "f704b3f2e7ebe90e15ad4762f41fc6e9739380a4973f0d2cd3c249282aeb87fa"}
   materials:
-    - {id: complex-map, sha256: "a4ca8ddc3c37902b4eee639c9f2d3b01d9209b2683008ff11bd5e50f872f2ea9"}
+    - {id: complex-map, sha256: "badb862e6bb244343d0975426f568ce9c3409025373af3a2a9c2573d51c16d0a"}
   compared_with:
     - {proposal: proposal-れ-refine, sha256: "f676f3d7a32782043a24c13852bc1214e1f4fe93c27e777f7c964141df1942c0"}
     - {proposal: proposal-れ-rootedbranch, sha256: "fe589d073274d0e3590ab4f188c82431bc05001506e297fc77ca3528a69cf85e"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言どおり『れ』全体が強調され、一筆のループを複素平面の閉曲線に抽象して累乗写像に通す対応は、ループ字形の全体構造をそのまま扱う。位相と筆順往復の対応も宣言内で一貫。", evidence: [{path: "assets/previews/proposals/れ/conformal.png", sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "一つの閉ループで構成される『れ』を閉曲線→写像で畳む構造は、ループのある字形に対して形の必然性がある。次数による畳み込みがループの反復感と整合する。", evidence: [{path: "assets/previews/proposals/れ/conformal.png", sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}]}
-  distinctness: {verdict: 成立, method: still, observation: "refine（螺旋精錬）・rootedbranch（樹形成長）とは素材も写像規則も異なり、複素写像の網という独立した表現。", evidence: [{path: "assets/previews/proposals/れ/conformal.png", sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、複素平面の点対がれの三区画の位置に並ぶ。点の並びがどの区画の画に沿うかは読めるが、点対そのものはれの形をなしていない。抽象文で「閉じている軌跡ではない」と直した点は、絵にも反映されている（囲みの穴がない）。
+    evidence:
+      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "f704b3f2e7ebe90e15ad4762f41fc6e9739380a4973f0d2cd3c249282aeb87fa"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      実測したれの三区画（上部・横・払いの筋）の位置に座っている。字の画の外に構造を持ち込んでいない。
+    evidence:
+      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "f704b3f2e7ebe90e15ad4762f41fc6e9739380a4973f0d2cd3c249282aeb87fa"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の refine（螺旋）、rootedbranch（枝）と素材も抽象図も別。
+    evidence:
+      - {path: "assets/previews/proposals/れ/conformal.png", sha256: "f704b3f2e7ebe90e15ad4762f41fc6e9739380a4973f0d2cd3c249282aeb87fa"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

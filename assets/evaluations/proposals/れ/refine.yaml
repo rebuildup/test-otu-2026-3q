@@ -1,22 +1,40 @@
 unit: "proposal-れ-refine"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-glyph-re"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/れ/refine.yaml, sha256: "f676f3d7a32782043a24c13852bc1214e1f4fe93c27e777f7c964141df1942c0"}
   previews:
-    - {path: assets/previews/proposals/れ/refine.png, sha256: "83113de30b591143d994cc23752cdf69fe362a854b20970ad353b3a76afe991b"}
+    - {path: assets/previews/proposals/れ/refine.png, sha256: "a58dbbcd0a03259b82eb6e8311d2036c85fb68518d797f7fb75d4706ca6739c5"}
   materials:
-    - {id: question-refine, sha256: "1704f038f64d16d53e999216cc3a6fc6a385ee32bd732bb3d48c682c47f1cc81"}
+    - {id: question-refine, sha256: "f1cdc3e227f27198bdc1b203982b6ed6ed76c21b1edea433056c18dc1cbd2a38"}
   compared_with:
     - {proposal: proposal-れ-conformal, sha256: "266c1ee256ac01ecb9cc5be586c4f0fb3b2b8e77f8ac8b93afdfe5d24698577a"}
     - {proposal: proposal-れ-rootedbranch, sha256: "fe589d073274d0e3590ab4f188c82431bc05001506e297fc77ca3528a69cf85e"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言どおり字形全体が強調され、反復する曲線の運動を深さへ降りる螺旋の精錬に対応させる。一筆の連続した運動→降下する連続運動という対応が字形全体を覆う。", evidence: [{path: "assets/previews/proposals/れ/refine.png", sha256: "225b93e743dfe67dfdce7c5782f0f7444da7add7fa74d196c381adb99576af46"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "丸みを帯びた反復運動を『荒い走り書きが内側で正確になる』螺旋に写すのは、筆順の反復と精度向上の含意が字形の運動性と整合する。やや意象的だが任意とは言えない。", evidence: [{path: "assets/previews/proposals/れ/refine.png", sha256: "225b93e743dfe67dfdce7c5782f0f7444da7add7fa74d196c381adb99576af46"}]}
-  distinctness: {verdict: 成立, method: still, observation: "conformal・rootedbranch とは別素材・別アプローチで、問いの精錬という独立した世界レイヤーを構成する。", evidence: [{path: "assets/previews/proposals/れ/refine.png", sha256: "225b93e743dfe67dfdce7c5782f0f7444da7add7fa74d196c381adb99576af46"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、螺旋がれの縦と払いの位置に重なる。螺旋の連続そのものが絵の性格を支配していて、字形としてのまとまりは弱い。
+    evidence:
+      - {path: "assets/previews/proposals/れ/refine.png", sha256: "a58dbbcd0a03259b82eb6e8311d2036c85fb68518d797f7fb75d4706ca6739c5"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      実測した縦と払いの筋の位置に螺旋が載っている。
+    evidence:
+      - {path: "assets/previews/proposals/れ/refine.png", sha256: "a58dbbcd0a03259b82eb6e8311d2036c85fb68518d797f7fb75d4706ca6739c5"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の conformal は点対、rootedbranch は枝。
+    evidence:
+      - {path: "assets/previews/proposals/れ/refine.png", sha256: "a58dbbcd0a03259b82eb6e8311d2036c85fb68518d797f7fb75d4706ca6739c5"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

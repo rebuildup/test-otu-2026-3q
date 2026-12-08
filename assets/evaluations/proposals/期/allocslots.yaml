@@ -1,15 +1,15 @@
 unit: "proposal-期-allocslots"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-6"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/期/allocslots.yaml, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
   previews:
-    - {path: assets/previews/proposals/期/allocslots.png, sha256: "25b5bedc83d6bf47f5688d1cad092ac8fa7ba2c8f8c3ad3f19e46bbe88784234"}
+    - {path: assets/previews/proposals/期/allocslots.png, sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
   materials:
-    - {id: allocator-slots, sha256: "f3c2bbe733fcdd28d86ff3dbd222c09f825de426d059068d475600a127199749"}
+    - {id: allocator-slots, sha256: "99082ba473eefc1dda38f43fb48d0c958b5c004d75f2f285a00003ffa91b328f"}
   compared_with:
     - {proposal: proposal-期-inheritfork, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}
     - {proposal: proposal-期-layerstack, sha256: "2f060fd73f0d8bd1fba6bbb9d2f304e0e76258c7ac53b322c9d31b590d1a08ea"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。アクセント 487px が x269-298 y305-350(字形右中部の細い帯)に集中し、宣言領域「月の内部の横2本」(インクボックス比 x0.70-0.94, y0.30-0.60)の矩形とほぼ厳密に一致。月内部の横画だけが強調され、其と月の外郭は輪郭のみのまま。parts・coverage_complete:false の宣言と整合。素材 iframe はスロット確保・解放の描画で非空白。
+      再構成面には、月の内部の横2本の位置に薄いスロットの列が並ぶ。位置は1面の強調部位と一致するが、スロットが小さく、面のまとまりが失われて横棒の連なりとして読めない。「月の内部の横2本を確保・解放されるスロットに抽象する」という主張は位置としては確認できる。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still。月内部の横2本を「上から確保・解放されるスロット列のセル」と読む対応は、横画が水平に並ぶ構造をそのままスロット行に写すもので自然。解放跡が穴として残る点も、字形の中に空間(穴)を持つ月の内部構造と響き合う。
+      強調部位は月の内部の横2本だけで、実測したその2本の画の位置にスロットが載っている。字に無い構造の持ち込みはないが、偏のまとまりは再構成面に残らない。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他案(積層面・相続分岐・4段カウンタ・ナイキスト軌跡・領域メッシュ)のいずれとも異なり、バンプアロケータの確保/解放/断片化という独自の状態遷移規則を持つ。
+      同じ字の levelstack は其の上部の横棒群、locusfield と memmesh と stagecounter は字形全体。allocator-slots という確保・解放の素材を使う案はこの一つで、抽象部位も局所。
     evidence:
-      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "e57e8c58da95f915789db2473c768ef9d9055e58358435d90a26299b1d4a6662"}
+      - {path: "assets/previews/proposals/期/allocslots.png", sha256: "3a74aab83a23ff1a708cd3626d787a8f5b908075b9ee5cd327bb874173a753e7"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

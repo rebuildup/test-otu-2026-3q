@@ -1,15 +1,15 @@
 unit: "proposal-期-memmesh"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/期/memmesh.yaml, sha256: "9f9c6f2e41d8b7d2dd16151984d0b3e409781dcf5148deab5bb24ddacf993c4c"}
   previews:
-    - {path: assets/previews/proposals/期/memmesh.png, sha256: "78ae72be23272089ab4289b736d2e590cfd42cacd20e34adcd84231a8f4d9589"}
+    - {path: assets/previews/proposals/期/memmesh.png, sha256: "e872135efc67d11436e0485350bee4949471a261be08156a5fef1870686578a7"}
   materials:
-    - {id: allocation-mesh, sha256: "83fb5734e772c50e2fab3985cbd68bc216f740bda0524e2d9bb7ede7d98fefa0"}
+    - {id: allocation-mesh, sha256: "f33906e881c490926a37f727d03a5d3472409e22ab9245f977620610813bc130"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
     - {proposal: proposal-期-inheritfork, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。アクセント 4395px が x168-298 y262-408 の字形全域をカバーし、whole 宣言どおり其と月の二要素を含む全画が強調される。素材 iframe は allocation-mesh の領域確保描画で非空白。注意点: 中央の抽象形状パネルは shape キー allocated-slots(セル列の模式図)で描かれており、素材 allocation-mesh の再帰分割格子とは図式がややずれる。ただし素材 iframe 自体が実素材を表示し、字形→領域確保の対応は1枚で読めるため成立とする。
+      再構成面には、格子セルが其の縦横棒と月の枠と其の下の八字の位置に並び、格子ではなく字形になっている。 には単一の矩形の格子しか描かれず「其／月の具体的な再構成がない」とされたが、実測した画への配置で解消している。
     evidence:
-      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "f7af84b35d90630cbaf37abfb85131d1117be4a94599eb679ccdc8ee90991e47"}
+      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "e872135efc67d11436e0485350bee4949471a261be08156a5fef1870686578a7"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。字形の画の「分布」を領域格子の確保・解放に写す対応は、画の疎密という字形の定量的特徴をそのまま使い、其と月を異なる充填周期の領域とする二要素構造も字形の左右二分に対応して自然。
+      セルが実測した其・月・八の画の上にちょうど重なっている。字形の構造を持ち込んでいない。
     evidence:
-      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "f7af84b35d90630cbaf37abfb85131d1117be4a94599eb679ccdc8ee90991e47"}
+      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "e872135efc67d11436e0485350bee4949471a261be08156a5fef1870686578a7"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他案(積層面・スロット・相続分岐・段カウンタ・ナイキスト軌跡)とは異なり、再帰分割領域の確保・解放という独自のメッシュ生成規則・媒体。allocator-slots と語彙は近いが媒体(単一スロット列 vs 再帰格子)と規則が異なる。
+      同じ字の locusfield も同じ「全体」だが、抽象図は再帰分割された領域格子、素材も別。
     evidence:
-      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "f7af84b35d90630cbaf37abfb85131d1117be4a94599eb679ccdc8ee90991e47"}
+      - {path: "assets/previews/proposals/期/memmesh.png", sha256: "e872135efc67d11436e0485350bee4949471a261be08156a5fef1870686578a7"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

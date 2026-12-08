@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/complex-map/index.html, sha256: "4ba7bb1f424b49faa30c33c92a0946f4ecd6089ad27d29c8807f62c924e285f4"}
     - {path: production/web/complex-map/main.js, sha256: "1e85321d4835d0633f2557dbd62f49b8afac01086a8b7b39640506b252384342"}
-    - {path: production/web/complex-map/render.ts, sha256: "d626af8f1a283c855d863fd00c99075e9c8d4ba0e80e1de1e0f3a2718000f64a"}
+    - {path: production/web/complex-map/render.ts, sha256: "05f53ec59816f36bf44edd006c54b3cfc937a89a63f175c3c9433d030bfbbe86"}
   spec:
-    - {path: production/web/complex-map/record.yaml, sha256: "a4ca8ddc3c37902b4eee639c9f2d3b01d9209b2683008ff11bd5e50f872f2ea9"}
+    - {path: production/web/complex-map/record.yaml, sha256: "badb862e6bb244343d0975426f568ce9c3409025373af3a2a9c2573d51c16d0a"}
   previews:
     - {path: assets/previews/materials/complex-map/still.png, sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}
     - {path: assets/previews/materials/complex-map/motion.mp4, sha256: "0c84dc2db4cc797084f472c40891602b1ca428008eb8796c5d69d83eba5e0fb3"}
@@ -26,5 +26,5 @@ handoff:
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
-    - {path: production/web/complex-map/handoff.log, sha256: "80aed22bbe3dca802efc333e70b5dc8d68fa5516f6a4495709491a946b76d43d"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: production/web/complex-map/handoff.log, sha256: "f848a7750084a30c0b35404c9cd74877c8ec10296281bf784f30a9b8fe09eeb9"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

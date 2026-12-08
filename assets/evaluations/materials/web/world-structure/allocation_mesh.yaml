@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/allocation-mesh/index.html, sha256: "abd1f92e56758b8ee1f493ac40c44e35fb5885939ae29e00e0f13d447e5f6d0f"}
     - {path: production/web/allocation-mesh/main.js, sha256: "d1c5f954b3b09c98cb3b5e879e3a92640ef28ec7ace239caba0ae613e05d9560"}
-    - {path: production/web/allocation-mesh/render.ts, sha256: "4b1142cba46f75c0ee2d78d8e1e22d073a36fe0b676197916cdd06d30b1a4809"}
+    - {path: production/web/allocation-mesh/render.ts, sha256: "5737c55e2fff8627c270853fdac7a3a3332170dd10dea11a8275867f63d456d2"}
   spec:
-    - {path: production/web/allocation-mesh/record.yaml, sha256: "83fb5734e772c50e2fab3985cbd68bc216f740bda0524e2d9bb7ede7d98fefa0"}
+    - {path: production/web/allocation-mesh/record.yaml, sha256: "f33906e881c490926a37f727d03a5d3472409e22ab9245f977620610813bc130"}
   previews:
     - {path: assets/previews/materials/allocation-mesh/still.png, sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}
     - {path: assets/previews/materials/allocation-mesh/motion.mp4, sha256: "8a1f072dcb57517536dc6a0d5e1c3f97e851cf6fa6b8daee8ff212c3c2bede00"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/allocation-mesh/handoff.log, sha256: "668dcefd0d64e5921e060d7703d642891dc152356921e279c1ce428b8cf821ce"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

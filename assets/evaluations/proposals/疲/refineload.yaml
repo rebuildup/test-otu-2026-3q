@@ -1,15 +1,15 @@
 unit: "proposal-疲-refineload"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:integrator-main"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/疲/refineload.yaml, sha256: "91f99ee6c37e2c611d394b06beb936a7d1dee38ffe7bcbce224d2c30107765ea"}
   previews:
-    - {path: assets/previews/proposals/疲/refineload.png, sha256: "45aded5e8ddb5c4d807f6fdefa1fda7122f4cd11fe25d4c734044a4bfe7cdb61"}
+    - {path: assets/previews/proposals/疲/refineload.png, sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
   materials:
-    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+    - {id: two-value-transition, sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
   compared_with:
     - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
     - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
@@ -21,23 +21,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      whole宣言。アクセントが字形全体をカバー(acc約4728px)。抽象は疒→疲労側、皮→覚醒側の二領域に分け、部位別の対応を説明。shape/materialパネル非空白。
+      再構成面には、二値のセルが疲全体の位置にある。疒側と皮側で値が変わっていて、二領域の対比が字形の上でも読める。
     evidence:
-      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "db937f66e573351c962637213667739f63507f360f026171139348e7299590b7"}
+      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      疒/皮という字形の二大構成を二領域の二値に分ける対応は字形の実分割に沿う。「覚醒側」の命名はやや恣意的だが領域分割自体は自然。
+      実測した疲の全画の上にセルが載っている。
     evidence:
-      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "db937f66e573351c962637213667739f63507f360f026171139348e7299590b7"}
+      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他案はdecay-bars・flipflop・heap-fragment・slots・question-refineで、二値領域の掃引反転は別手法(two-value-transition素材だが対象字形・領域設定が独自)。
+      同じ字の decayload・heapfrag・heapload・refine と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "db937f66e573351c962637213667739f63507f360f026171139348e7299590b7"}
+      - {path: "assets/previews/proposals/疲/refineload.png", sha256: "9ccd67ebe21c816c8719579940bab1c2ae7746735b8909113ad01c92c8e54ae9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

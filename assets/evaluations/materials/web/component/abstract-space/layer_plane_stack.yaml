@@ -8,7 +8,7 @@ subject:
     - {path: production/web/layer-plane-stack/index.html, sha256: "094bf191b1ec580f2c4e1a5e040bfb5b91db9fd4050759a49bf28040c286824a"}
     - {path: production/web/layer-plane-stack/render.ts, sha256: "8e2e95707f3202ab5658fadd8a9956174d1a813503f041008aa9ee1299d5de3c"}
   spec:
-    - {path: production/web/layer-plane-stack/record.yaml, sha256: "01c50c319bf869ffcf582b14d3bd18a72e53cd6e5cc0e26b8ca1b7b759b96d2b"}
+    - {path: production/web/layer-plane-stack/record.yaml, sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
   previews:
     - {path: assets/previews/materials/layer-plane-stack/still.png, sha256: "b52a0081113ad54c3ff6f91d66f6e11363af619766247f27f78bae8c9690e7e1"}
     - {path: assets/previews/materials/layer-plane-stack/motion.mp4, sha256: "cd259eab964e71a0fb2043f461b5187d7482fafec383be14aa79afbae1d7dff0"}
@@ -26,4 +26,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/layer-plane-stack/handoff.log, sha256: "673c0633c11972430e4982c0b40726b07006046604333e4c50042352539f4425"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

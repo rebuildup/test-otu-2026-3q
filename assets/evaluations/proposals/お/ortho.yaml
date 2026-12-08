@@ -1,15 +1,15 @@
 unit: "proposal-お-ortho"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-7"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/お/ortho.yaml, sha256: "75c976c0ef808c83b2d36ad456503d3edc300291a7168ea6fcc45a98a1abf435"}
   previews:
-    - {path: assets/previews/proposals/お/ortho.png, sha256: "159f99743df606975d90c33c864710b134f237fd05758cb14a0e891a5af5ae56"}
+    - {path: assets/previews/proposals/お/ortho.png, sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
   materials:
-    - {id: orthographic-grid, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
+    - {id: orthographic-grid, sha256: "ac5e2bfdf069de9c859c946c9b4216f2d5e34676df75dfcf4adf8d5ec6593508"}
   compared_with:
     - {proposal: proposal-お-rooted, sha256: "32e71cfec66f65adab45a70e13754e765d9e12322790d14cf152aacd58a012ef"}
     - {proposal: proposal-お-shaftloop, sha256: "46560db3b93b01d3ee6965e677a07d873dca999e3b0b8c3d6903c5203c09d9fb"}
@@ -19,23 +19,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole 宣言どおりアクセント約319pxが x188-272 y290-380 の字形領域をカバー。一筆の流れ→格子を横切る旅人線のシアー運動という対応は宣言内で一貫。shape/materialパネル非空白(中約2420・右約4230)。
+      再構成面には、格子の旅人がおの三画の位置を横切る。縦の格子が縦画の位置に、斜めの旅人が払いの位置に_対応する。
     evidence:
-      - {path: "assets/previews/proposals/お/ortho.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。おの単純な一筆の連続した流れを直交二線族上のシアー運動に写す対応は、連続一筆という字形の特徴と整合。滑らかな運動→格子横断の再解釈はやや解釈的だが、字形に無い構造の持ち込みはなく成立範囲。
+      実測した三画の位置に格子が載っている。
     evidence:
-      - {path: "assets/previews/proposals/お/ortho.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案はスロット確保解放・根付き樹形・光の筋場で、直交格子の干渉と旅人線シアーという生成規則・媒体は独立。
+      同じ字の rooted（枝）、shaftloop（光の筋）、slabs（スラブ）と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/お/ortho.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
+      - {path: "assets/previews/proposals/お/ortho.png", sha256: "70fb167d4109a528d7d94a7e12ed915ca65fb49824cd9aabeedd194f528fb280"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

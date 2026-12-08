@@ -1,25 +1,44 @@
 unit: "proposal-験-mapweb"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-7"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/験/mapweb.yaml, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
   previews:
-    - {path: assets/previews/proposals/験/mapweb.png, sha256: "31dac6c208953d2a7f8547820998038e8201859509e60f33335788ef434f96f1"}
+    - {path: assets/previews/proposals/験/mapweb.png, sha256: "2e2023789a1551a329913c675e822f4537c4093e8aec228a3700cb004e828b63"}
   materials:
-    - {id: complex-map, sha256: "a4ca8ddc3c37902b4eee639c9f2d3b01d9209b2683008ff11bd5e50f872f2ea9"}
+    - {id: complex-map, sha256: "badb862e6bb244343d0975426f568ce9c3409025373af3a2a9c2573d51c16d0a"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
     - {proposal: proposal-験-flipverify, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
     - {proposal: proposal-験-orthoverify, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
     - {proposal: proposal-験-slabs, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
     - {proposal: proposal-験-slabverify, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
+    - {proposal: proposal-験-waveguide, sha256: "32e0867d9bd8ccb4623e4d7b1b2c32e855969e9ddf740bf511441abf3944ea50"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts・coverage_complete=false で『字形全体を使う粗い対応』と notes に明記されており、字形全体の強調は宣言と一致する。『対称性と密度を写像の次数で読み替える』という粗い対応だが、宣言範囲内では破綻がない。", evidence: [{path: "assets/previews/proposals/験/mapweb.png", sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}]}
-  "glyph-fit": {verdict: 不成立, method: still, observation: "極座標の網が累乗写像で歪む構造は、対称性や密度を持つ字形一般に適用できる汎用パターンで、『験』固有の画の配置（僉の層構造・馬の四画）との形の必然性が薄い。任意性が高い。", evidence: [{path: "assets/previews/proposals/験/mapweb.png", sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同字形の他5案（カウンタ・スラブ・格子・積層面）とは素材も生成規則も異なり、複素写像という独立した表現を構成する。", evidence: [{path: "assets/previews/proposals/験/mapweb.png", sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}]}
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、共役点対が験の構文の位置に並ぶ。点の並びが馬と僉の構文をなしているが、点の数が多く、字形としては細かくなる。
+    evidence:
+      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "2e2023789a1551a329913c675e822f4537c4093e8aec228a3700cb004e828b63"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      実測した験の全画の上に点対が載っている。
+    evidence:
+      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "2e2023789a1551a329913c675e822f4537c4093e8aec228a3700cb004e828b63"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の orthoverify は方眼、fliptower・flipverify は段、slabs・slabverify は積層。
+    evidence:
+      - {path: "assets/previews/proposals/験/mapweb.png", sha256: "2e2023789a1551a329913c675e822f4537c4093e8aec228a3700cb004e828b63"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

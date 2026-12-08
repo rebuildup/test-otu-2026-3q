@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/taxonomy-levels/index.html, sha256: "8e1f290a7632f15eee4c252633b95abb2ea4ca17a5970642d0f6b88ed6818f2d"}
     - {path: production/web/taxonomy-levels/main.js, sha256: "97828461f5847799359b86f5abf17ca3ff564291c946a41860d6289d7a11a18d"}
-    - {path: production/web/taxonomy-levels/capture.ts, sha256: "d5b7d459dc6ad511b20b157d57ecb45a17f178fd220e3b9898ff6ca83ad656ca"}
+    - {path: production/web/taxonomy-levels/capture.ts, sha256: "00023f9c411c6b6e223d281a90ca990d74d773a257c992eb093740fa1fa32185"}
   spec:
-    - {path: production/web/taxonomy-levels/record.yaml, sha256: "c04d53337f806594389618c8e86e073838642af3e04a5a6320aea82d95b3aea5"}
+    - {path: production/web/taxonomy-levels/record.yaml, sha256: "49836f23f9f8b7f6cee9539bab1aece1ea515af9d5d210dd4c291daa924f83e1"}
   previews:
     - {path: assets/previews/materials/taxonomy-levels/still.png, sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}
     - {path: assets/previews/materials/taxonomy-levels/motion.mp4, sha256: "18fd1205b698090e80257cbc2d4d333a463bb1a02bc0ffb34517e170500a9b56"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/taxonomy-levels/handoff.log, sha256: "4b6acb526d05d9b9965867817d7bee7ad48155f38c1ac403492624b341f40e12"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

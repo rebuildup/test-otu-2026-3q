@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/experimental-type-field/index.html, sha256: "8a9174d49fd0e84b4c75e77c04723f0ac3435e8605aa8eb38b2c32ac3faf93fe"}
     - {path: production/web/experimental-type-field/main.js, sha256: "3a3d16e59936a3d90b919e376a54ab366adb1dd4b47f1940c4c4af2b60bbbe5a"}
-    - {path: production/web/experimental-type-field/capture.ts, sha256: "fce243bc710a6d7030d986ffd1db2b21518fb5eed1756570cab984c10f751850"}
+    - {path: production/web/experimental-type-field/capture.ts, sha256: "cd643450fccd82ede0a464129dddd3d3f24130276f4fe4c505f39fd3c88f9c3b"}
   spec:
-    - {path: production/web/experimental-type-field/record.yaml, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {path: production/web/experimental-type-field/record.yaml, sha256: "3df2e64510c422bc9235ca6d5a0bd1267813f71a433dd6068aa70c53eec10b67"}
   previews:
     - {path: assets/previews/materials/experimental-type-field/still.png, sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}
     - {path: assets/previews/materials/experimental-type-field/motion.mp4, sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}
@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/experimental-type-field/handoff.log, sha256: "d19f5fbbcb8ff9462388fffab90721c67d9f1bb35d4cc584a4b3e85549bfdc61"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

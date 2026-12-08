@@ -1,15 +1,15 @@
 unit: "proposal-末-conjugate"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-36b
 produced_by: "agent:prod-lane-6"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   spec:
     - {path: assets/proposals/末/conjugate.yaml, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
   previews:
-    - {path: assets/previews/proposals/末/conjugate.png, sha256: "5b82099d4784743b2bf48fb8b2031f82c4920f0b0269a69e172476962845cb87"}
+    - {path: assets/previews/proposals/末/conjugate.png, sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
   materials:
-    - {id: complex-conjugate-pair, sha256: "84d2c4a56858da1c301dc794ff29a42ea45f5c9677b11415cb2ffd8c8dcc6f68"}
+    - {id: complex-conjugate-pair, sha256: "f7baa85e3bc7df630a2e53508d204dc6ff3e900bfa51c2bb45c2eb9a47bf815b"}
   compared_with:
     - {proposal: proposal-末-counterstages, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}
     - {proposal: proposal-末-dotmatrix, sha256: "8a3e86d6bd3732bffd9f12fbce5593f613bb1e379d9201358f5ddfa308bd60c5"}
@@ -20,23 +20,23 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。parts・coverage_complete=false 宣言どおり、アクセント約527pxが x154-308 y332-410 の帯域に局在し、左右の払の領域に対応する。中央部未対応は notes で明示されており宣言と一致。shape/materialパネル非空白(中パネル約2400・右パネル約4200の非紙色画素)。共役点対 z,z̄→z→z² の対称螺旋運動という対応は宣言範囲内で説明可能。
+      再構成面には、共役点対が左右の払の位置に並ぶ。上下対称の点対が払の左右の対称性に対応し、字形の一部として読める。
     evidence:
-      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
+      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。左右に開く払の対称性を実軸対称の共役点対と螺旋運動に写す対応は、字形の左右対称という実在の特徴を使っており必然性がある。parts 範囲に限定された正直な宣言で、字形に無い構造の持ち込みも見られない。
+      強調部位は左右の払。実測した払の位置に点対が重なっている。
     evidence:
-      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
+      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他4案は4段カウンタ・ドットマトリクス・ナイキスト軌跡・波導束で、複素共役点対の螺旋という生成規則・媒体は独立。counterstages とも素材・規則ともに異なる。
+      同じ字の dotmatrix・guidesend・locusend と素材が別。
     evidence:
-      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
+      - {path: "assets/previews/proposals/末/conjugate.png", sha256: "58e27276ac31f15280fd44c5b9a6f828a6543c3f2ed4ca65c02af6e3097d9415"}
 handoff:
   readiness: incomplete
   reproducibility: unverified
