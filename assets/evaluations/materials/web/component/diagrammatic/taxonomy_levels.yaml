@@ -14,12 +14,12 @@ subject:
     - {path: assets/previews/materials/taxonomy-levels/still.png, sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}
     - {path: assets/previews/materials/taxonomy-levels/motion.mp4, sha256: "18fd1205b698090e80257cbc2d4d333a463bb1a02bc0ffb34517e170500a9b56"}
 axes:
-  form: {verdict: 成立, method: still, observation: "根の枠から入れ子の箱が階層をなし、親の内側に子箱が完全に収まり、子箱の高さが頻度に比例して変化する構造が確認できる。幾何の包含関係に破綻は見えない。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
-  composition: {verdict: 成立, method: still, observation: "根を下部に階層が上方へ積み上がる縦構図で、右側に測定スケールの余白が確保され、入れ子の重心が中央に保たれている。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
-  motion: {verdict: 成立, method: video, observation: "フレーム群で箱がスタガード波で伸長し、測定スイープで葉の高さがスケールへ投影され、逆順に撤収する構築→測定→撤収の周期が観測できる。規則的で説明可能な運動。", evidence: [{path: "assets/previews/materials/taxonomy-levels/motion.mp4", sha256: "18fd1205b698090e80257cbc2d4d333a463bb1a02bc0ffb34517e170500a9b56"}]}
-  design: {verdict: 成立, method: still, observation: "暗いスレートの地にシアンの細い罫線と階層を示す明度差が一貫し、建築プレートのような面の秩序と測量グリッドの微細さが保たれている。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
-  "motif-embedding": {verdict: 成立, method: still, observation: "分類・階層・包含が、ダイアグラムではなく箱の物理的な入れ子と高さ=頻度という幾何そのもので表現されている。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
-  independence: {verdict: 成立, method: still, observation: "説明なしでも「箱の中に箱があり高さが量を担う」構造が読み取れ、独立した映像表現として成立している。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
+  form: {verdict: 成立, method: still, observation: "暗い青緑の地に細いグリッドが走り、左端に縦長の入れ子が積み上がっている。入れ子は外から内へ四段で囲まれ、最も内側だけが琥珀色に発光する。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
+  composition: {verdict: 成立, method: still, observation: "入れ子は画面の左に寄り、グリッドが右へ大きく開いている。階層が左詰めで、入れ子の深さが増すほど内側へ寄る。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
+  motion: {verdict: 成立, method: video, observation: "5コマを見ると、入れ子は f0 で外枠だけ、f12 で中枠が現れ、f24 で四段がそろって琥珀色の内側が見える。f36 で発光する横線が入れ子の外へ伸び、f47 で再び外枠だけの状態に戻る。開閉が一周期で閉じる。", evidence: [{path: "assets/previews/materials/taxonomy-levels/motion.mp4", sha256: "18fd1205b698090e80257cbc2d4d333a463bb1a02bc0ffb34517e170500a9b56"}]}
+  design: {verdict: 成立, method: still, observation: "地と罫線はすべて青緑の一色で、琥珀の発光が内側だけに限定されている。値の階層は入れ子の深さという量だけで決まっている。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "包含という関係が、矩形が内側に重なるという幾何そのものになっている。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
+  independence: {verdict: 成立, method: still, observation: "説明なしでも「入れ子の中に一つだけ光がある」構造が読め、独立した表現として成立している。", evidence: [{path: "assets/previews/materials/taxonomy-levels/still.png", sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}]}
 handoff:
   readiness: verified
   reproducibility: verified

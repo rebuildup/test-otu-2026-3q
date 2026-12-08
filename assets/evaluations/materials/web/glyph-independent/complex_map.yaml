@@ -11,8 +11,8 @@ subject:
   spec:
     - {path: production/web/complex-map/record.yaml, sha256: "badb862e6bb244343d0975426f568ce9c3409025373af3a2a9c2573d51c16d0a"}
   previews:
-    - {path: assets/previews/materials/complex-map/still.png, sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}
-    - {path: assets/previews/materials/complex-map/motion.mp4, sha256: "0c84dc2db4cc797084f472c40891602b1ca428008eb8796c5d69d83eba5e0fb3"}
+    - {path: assets/previews/materials/complex-map/still.png, sha256: "06fa21cb35363d1be0b46d4960c46dfefb8f3255b0ec1b35aae861d508d278a6"}
+    - {path: assets/previews/materials/complex-map/motion.mp4, sha256: "1d1ae9e6e7d763f19b38f4613b086e447b666cc3b65efc6a5cfb5efafddb9307"}
 axes:
   form: {verdict: 成立, method: still, observation: "極座標の網（放射状のスポークと同心円状のリング構造）が画面上に大きく展開され、写像による歪みが対称性の変化として形に表れている。原点まわりの放射構造と、左下の小さな原面円盤との対応が幾何学的に読み取れる。", evidence: [{path: "assets/previews/materials/complex-map/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}]}
   composition: {verdict: 成立, method: still, observation: "大きな像の面が画面右上寄りに、原面の小さな円盤が左下に置かれる対角構成で、二つの面の対応関係が画面の対角線上で読める。探針を示す橙色のマーカーが両面に配置されている。", evidence: [{path: "assets/previews/materials/complex-map/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}]}

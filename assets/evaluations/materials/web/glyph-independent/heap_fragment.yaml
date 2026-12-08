@@ -14,12 +14,12 @@ subject:
     - {path: assets/previews/materials/heap-fragment/still.png, sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}
     - {path: assets/previews/materials/heap-fragment/motion.mp4, sha256: "7dd46a00d2acfe36974e7f532b93bb4264576398bf3de25b549078203a4565a8"}
 axes:
-  form: {verdict: 成立, method: still, observation: "24列×10行のページ格子が一枚のスラブとして描かれ、占有タイルと空き窪みの二値構造と下部3本の計測バーが確認できる。格子の規則性とバーの形状に破綻は見えない。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
-  composition: {verdict: 成立, method: still, observation: "スラブが画面中央上に据えられ、下に要求バーの通り道と計測バー3本が縦に積まれる構成。視覚の重心がスラブ中央にあり、上下の情報層が明確に分離している。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
-  motion: {verdict: 成立, method: video, observation: "フレーム群でタイルの持ち上がり・沈下・穴の結合と、スラブが空になりバーが残る相の遷移が観測できる。周期構造に沿った規則的な変化で、不連続な破綻は見えない。", evidence: [{path: "assets/previews/materials/heap-fragment/motion.mp4", sha256: "7dd46a00d2acfe36974e7f532b93bb4264576398bf3de25b549078203a4565a8"}]}
-  design: {verdict: 成立, method: still, observation: "暗いスレート系の地に灰色タイルとシアン/アンバー系のバーが一貫した階層で配置され、コントラスト差が占有・空き・計測を区別している。配色の不整合は見えない。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
-  "motif-embedding": {verdict: 成立, method: still, observation: "割り当て・解放・断片化・連続空きの結合が、記号やラベルではなくタイルの上下運動と穴の成長という形と運動で表現されている。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
-  independence: {verdict: 成立, method: still, observation: "題字・説明なしでも、格子スラブ上のブロックの出入りと穴の結合が一つの物理的な機構として読み取れ、独立した映像素材として成立している。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
+  form: {verdict: 成立, method: still, observation: "灰青のブロックを積んだ壁が画面を占め、端に段状の欠けがある。ブロックは一つずつが塗り替えられ、穴が空いた状態も同じブロックで表される。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
+  composition: {verdict: 成立, method: still, observation: "壁は画面の左から右へ横一列に走り、右端に一段下がった欠けがある。全体を壁が占め、余白は上下の細い帯だけ。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
+  motion: {verdict: 成立, method: video, observation: "5コマを見ると、f0 は壁が隙間なく埋まり、f12 で数本のブロックの縁が橙や緑で縁取られ、f24 で壁が崩れてブロックが散り、f36 でほぼ空に輪郭だけが残り、f47 で壁が再び組み上がる。確保・解放の周期が一巡する。", evidence: [{path: "assets/previews/materials/heap-fragment/motion.mp4", sha256: "7dd46a00d2acfe36974e7f532b93bb4264576398bf3de25b549078203a4565a8"}]}
+  design: {verdict: 成立, method: still, observation: "灰青のブロックの階調で面の厚みを出し、橙と緑の縁で「今触られている」部分だけが外される。色は三系統に収まっている。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "メモリ断片化という概念が、穴の開いた壁という幾何そのものとして現れている。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
+  independence: {verdict: 成立, method: still, observation: "説明なしでも「整った面が崩れて組み直される」ことが読め、独立した表現として成立している。", evidence: [{path: "assets/previews/materials/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
 handoff:
   readiness: verified
   reproducibility: verified

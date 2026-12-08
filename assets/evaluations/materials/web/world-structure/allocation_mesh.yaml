@@ -11,8 +11,8 @@ subject:
   spec:
     - {path: production/web/allocation-mesh/record.yaml, sha256: "f33906e881c490926a37f727d03a5d3472409e22ab9245f977620610813bc130"}
   previews:
-    - {path: assets/previews/materials/allocation-mesh/still.png, sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}
-    - {path: assets/previews/materials/allocation-mesh/motion.mp4, sha256: "8a1f072dcb57517536dc6a0d5e1c3f97e851cf6fa6b8daee8ff212c3c2bede00"}
+    - {path: assets/previews/materials/allocation-mesh/still.png, sha256: "debd69672b1fedc81214542d7f9a3ac561a0d476e1374f136028404a1892a125"}
+    - {path: assets/previews/materials/allocation-mesh/motion.mp4, sha256: "0dcf7bf831238181e4e187bff593a7852ad560bf7aa4cf5786e4a83a49c1678d"}
 axes:
   form: {verdict: 成立, method: still, observation: "26×15程度のセル格子が画面上に配され、再帰分割を思わせる矩形領域の区画と、確保済みセル・穴・波頭の明るい縁が幾何学的な粒度で区別される。セルの状態表現に説明できない破綻は見られない。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}]}
   composition: {verdict: 成立, method: still, observation: "格子が画面中央に整列し、領域ごとの充填度の差がそのまま濃淡のむらとして読める。満ちた領域と穴だらけの領域が混在し、空間の使われ方の不均一が主役になっている。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}]}
