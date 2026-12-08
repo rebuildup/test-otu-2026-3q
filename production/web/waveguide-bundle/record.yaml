@@ -66,8 +66,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/waveguide-bundle/index.html --out deliverables/waveguide-bundle --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/waveguide-bundle/frames.log (sha256=a2e24d40ec682237cc4cbbdea7ee0192d18112a261ef6204b3d872cf0e339479)"
 regenerate:
   command: "bun run production/web/waveguide-bundle/render.ts"
   verified: true

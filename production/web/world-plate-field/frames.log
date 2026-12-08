@@ -1,0 +1,7 @@
+# deliverable obtain verification — world-plate-field
+date: 2026-12-08T17:03:21.007Z
+deliverable: image-sequence deliverables/world-plate-field/frames
+command: bun run production/web/world-plate-field/render.ts
+exit: 0  elapsed_s: 67.2  files_under_path: -1
+regenerate.command: bun run production/web/world-plate-field/render.ts
+exit: 0  elapsed_s: 153.9

@@ -1,0 +1,5 @@
+# deliverable obtain verification — book-spread
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/book-spread/frames
+command: bun run production/web/tools/capture.ts --url production/web/book-spread/index.html --out deliverables/book-spread --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 150.2  files_under_path: 48

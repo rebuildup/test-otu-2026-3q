@@ -1,0 +1,5 @@
+# deliverable obtain verification — dot-matrix-glyph
+date: 2026-12-08T16:53:58.781Z
+deliverable: frame-sequence deliverables/dot-matrix-glyph/frames
+command: bun run production/web/tools/capture.ts --url production/web/dot-matrix-glyph/index.html --out deliverables/dot-matrix-glyph --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 541.0  files_under_path: 48

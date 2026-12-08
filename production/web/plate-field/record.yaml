@@ -76,8 +76,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/plate-field/index.html --out deliverables/plate-field --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/plate-field/frames.log (sha256=a157afd984c0498a1057f18e21852339cc341c7ff2b8296c4b2a34579430fed5)"
 regenerate:
   command: "bun run production/web/plate-field/render.ts"
   verified: true

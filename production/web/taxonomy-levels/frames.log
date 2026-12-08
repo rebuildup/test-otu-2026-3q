@@ -1,0 +1,5 @@
+# deliverable obtain verification — taxonomy-levels
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/taxonomy-levels/frames
+command: bun run production/web/tools/capture.ts --url production/web/taxonomy-levels/index.html --out deliverables/taxonomy-levels --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 56.4  files_under_path: 48

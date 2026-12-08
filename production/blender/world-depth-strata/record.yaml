@@ -41,18 +41,18 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/worlds/world-depth-strata"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/blender/world-depth-strata/frames.log (sha256=358a2d969d25ecdff4772fc9d94bbb30c21ece50632a06b0d03f67cba14dfe7b)"
   - kind: frame-sequence
     path: deliverables/world-depth-strata/frames
     obtain:
       kind: regenerate
       location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out deliverables/world-depth-strata --deliverables deliverables/world-depth-strata"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/blender/world-depth-strata/frames.log (sha256=358a2d969d25ecdff4772fc9d94bbb30c21ece50632a06b0d03f67cba14dfe7b)"
 regenerate:
   command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/worlds/world-depth-strata"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 usage:

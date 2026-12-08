@@ -16,7 +16,7 @@ const ASSET = "two-value-transition";
 // generative rule, not simply the first frame.
 const STILL_PHASE = "0.6";
 
-const repoRoot = resolve(import.meta.dir, "../../../..");
+const repoRoot = resolve(import.meta.dir, "../../..");
 const work = join(repoRoot, "tmp", `capture-${ASSET}`);
 const out = join(repoRoot, "assets", "previews", "materials", ASSET);
 const tool = join(repoRoot, "production", "web", "tools", "capture.ts");

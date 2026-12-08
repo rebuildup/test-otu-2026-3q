@@ -40,11 +40,11 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/world-plate-field/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/world-plate-field/frames.log (sha256=8098d6b56d34e0a2abcbb969c48c2d2508dc8cb26cb5b7052b74bfc21284bbd5)"
 regenerate:
   command: "bun run production/web/world-plate-field/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 usage:

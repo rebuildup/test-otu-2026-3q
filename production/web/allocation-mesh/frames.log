@@ -1,0 +1,5 @@
+# deliverable obtain verification — allocation-mesh
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/allocation-mesh/frames
+command: bun run production/web/tools/capture.ts --url production/web/allocation-mesh/index.html --out deliverables/allocation-mesh --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 75.1  files_under_path: 48

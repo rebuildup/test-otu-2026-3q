@@ -1,0 +1,10 @@
+# deliverable obtain verification — aefield-soft-focus
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/aefield-soft-focus/frames
+command: bash production/ae/aefield-soft-focus/render.sh device-mac --out deliverables/aefield-soft-focus
+exit: 1  elapsed_s: 334.2  files_under_path: 24
+--- stderr (tail) ---
+scp: /Users/rebui/aenative-frames/*.png: No such file or directory
+
+regenerate.command: bash production/ae/aefield-soft-focus/render.sh device-mac
+exit: 0  elapsed_s: 204.7

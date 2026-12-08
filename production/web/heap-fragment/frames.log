@@ -1,0 +1,5 @@
+# deliverable obtain verification — heap-fragment
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/heap-fragment/frames
+command: bun run production/web/tools/capture.ts --url production/web/heap-fragment/index.html --out deliverables/heap-fragment --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 212.1  files_under_path: 48

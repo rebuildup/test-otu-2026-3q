@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/し/ribbon.png, sha256: "c2b4c55af0c23e5ca1aac8305718decfa1ecd08ef70ef3efc93fcebebf92788b"}
   materials:
-    - {id: ribbon-sweep, sha256: "46481b338c57cc72f87e775d664687ba6e120854720c57c6a001ac5ab6ad8521"}
+    - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
     - {proposal: proposal-し-rootfork, sha256: "30b89f1270cc0b36d54c6617c2e76dbeb22ef046f86d9713f85ac66fe8a85c89"}
     - {proposal: proposal-し-stagetwin, sha256: "aab5f3cf70f14c77d9ed65214f52e891024b04f2c4f482d0f55cb86691492120"}

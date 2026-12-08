@@ -1,0 +1,5 @@
+# deliverable obtain verification — complex-map
+date: 2026-12-08T15:05:17.144Z
+deliverable: frame-sequence deliverables/complex-map/frames
+command: bun run production/web/tools/capture.ts --url production/web/complex-map/index.html --out deliverables/complex-map --frames 48 --fps 24 --size 1280x720 --step 41
+exit: 0  elapsed_s: 133.7  files_under_path: 48

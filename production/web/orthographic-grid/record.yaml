@@ -69,8 +69,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/orthographic-grid/index.html --out deliverables/orthographic-grid --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/orthographic-grid/frames.log (sha256=7e0009676d0b395d458c5e4beb6a859e24036e27d02d82cc4b294ed6ff272e88)"
 regenerate:
   command: "bun run production/web/orthographic-grid/render.ts"
   verified: true

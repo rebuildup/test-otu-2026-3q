@@ -63,8 +63,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/taxonomy-levels/index.html --out deliverables/taxonomy-levels --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/taxonomy-levels/frames.log (sha256=db5dde86b6d62a3810db1081d398b77c5ab487f130a291a008b633785bad8249)"
 regenerate:
   command: "bun run production/web/taxonomy-levels/capture.ts"
   verified: true

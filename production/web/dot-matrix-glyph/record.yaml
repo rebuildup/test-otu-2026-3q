@@ -62,8 +62,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/dot-matrix-glyph/index.html --out deliverables/dot-matrix-glyph --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/dot-matrix-glyph/frames.log (sha256=107e78601610d8140879968bd0a3079b5f4f05a6178fe5e2304327817bf83600)"
 regenerate:
   command: "bun run production/web/dot-matrix-glyph/render.ts"
   verified: true
