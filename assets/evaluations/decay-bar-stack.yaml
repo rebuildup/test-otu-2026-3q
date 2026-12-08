@@ -21,8 +21,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "「ある曲線の断面が棒の列として現れる」計測表示として、説明なしに独立した映像表現が成立する。制御工学の知識がなくても波形の断面として読める。", evidence: [{path: "assets/previews/decay-bar-stack/still.png", sha256: "b1d4fce36363325de90fd47654de24d95c98fa4c42fff93b9d39c9be7783884e"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/decay-bar-stack/evidence/handoff.log, sha256: "dd3f9beb5d4c52a27eeeec3c6ef5f5653e814993c5f07139f9935b29ce2d74c5"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

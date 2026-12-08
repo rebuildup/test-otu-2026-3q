@@ -21,8 +21,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "実軸対称の2点が螺旋を描く運動として、説明なしに独立した映像表現が成立する。数学的背景を知らなくても対称な運動の美しさが読める。", evidence: [{path: "assets/previews/complex-conjugate-pair/still.png", sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/complex-conjugate-pair/evidence/handoff.log, sha256: "d4b54b0871f72a198e95d1aedd97093290f1829bfac187e314cd6da2cd78fa2f"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

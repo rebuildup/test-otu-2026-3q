@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "説明なしでも「線に沿って明暗が繰り返し脈打つ」定在波の構造と分岐する木として独立に成立している。", evidence: [{path: "assets/previews/waveguide-bundle/still.png", sha256: "58a6ce29f4097f5dd31b423f31e4d5f547c7a59da652d1f7cda4362fb4d51a2e"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/waveguide-bundle/evidence/handoff.log, sha256: "990317039d0cb6a5f92ce96d13b98af6208476e728237414f12e8e79c7d41af5"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

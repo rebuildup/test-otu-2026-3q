@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "説明なしでも「光が空気中の帯となって床に届く」空間表現として独立に成立しており、一続きの映像として読める。", evidence: [{path: "assets/previews/light-shaft-field/still.png", sha256: "3dfcd620bfe212f70671046e87646bc41c95acf8f337da85cbd2eebb40df8042"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/light-shaft-field/evidence/handoff.log, sha256: "116b242f06f0be0a996c8a1369de31110b5d809978dbd4be83ca401e1f03cd7f"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

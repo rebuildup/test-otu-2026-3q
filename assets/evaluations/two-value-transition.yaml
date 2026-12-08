@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "説明なしでも「値が一斉にではなく波として伝わる」構造が見え、独立した映像表現として成立している。", evidence: [{path: "assets/previews/two-value-transition/still.png", sha256: "6204fcf8bb30b4fa8a44f40d13c7add0314a680daf6f13bc26ee605d0064a847"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/two-value-transition/evidence/handoff.log, sha256: "aa5841a1e27dc7401141a47e67674b1fae46d50d2783edd55a3f250ff1c43d8f"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

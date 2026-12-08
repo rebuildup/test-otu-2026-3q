@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "「候補が順に裁かれ、勝者が次の世代を生む」系として、説明なしに独立した映像表現が成立する。字形や最終画面への依存が見られない。", evidence: [{path: "assets/previews/candidate-tree/still.png", sha256: "1c69187900cf3ddbc50d0fede85b2fb8bfa6617afdcb987ad882465b8fd583c8"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/candidate-tree/evidence/handoff.log, sha256: "aef59985a9f893929fa6c002a25c335c50369cc03255f5080af01c3fca0a04ba"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

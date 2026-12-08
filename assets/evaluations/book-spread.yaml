@@ -21,8 +21,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "開閉する本として、説明なしに独立した映像表現が成立する。頁の捩れの波が「紙の束」として観測でき、字形や文脈への依存がない。", evidence: [{path: "assets/previews/book-spread/still.png", sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/book-spread/evidence/handoff.log, sha256: "c164a86ee0a648e2f5a7f7bb47bdc3fd6ce408cde2e60c34571371f1805eb912"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

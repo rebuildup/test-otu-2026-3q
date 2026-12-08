@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "説明や題字なしでも、上から下へ形が薄れていく列が「問いの精錬・抽象化」として読み取れ、独立した映像表現として成立している。", evidence: [{path: "assets/previews/question-refine/still.png", sha256: "bf8c94fcccb474eea7288963cf0df82e15e7e3395574555f83b2c69f0707165f"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/question-refine/evidence/handoff.log, sha256: "404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

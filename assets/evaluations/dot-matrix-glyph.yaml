@@ -21,8 +21,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "位相のずれた点滅が作る斜めの帯として、説明なしに独立した映像表現が成立する。文字や文脈への依存がない。", evidence: [{path: "assets/previews/dot-matrix-glyph/still.png", sha256: "cd866285a7b0312ec08f11b39ff01e013e6f996abecc58a492cbc3e22d1c06a8"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/dot-matrix-glyph/evidence/handoff.log, sha256: "bf64ffd88437c177fbc7d41316c10d3a5341ed46835bcbb354d98491f9ced13f"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

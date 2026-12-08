@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "題字・説明なしでも、格子スラブ上のブロックの出入りと穴の結合が一つの物理的な機構として読み取れ、独立した映像素材として成立している。", evidence: [{path: "assets/previews/heap-fragment/still.png", sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/heap-fragment/evidence/handoff.log, sha256: "a2badb3fdf3f0761265f5b1fc38c5956d1256eee830d5347b31294d158983d0e"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

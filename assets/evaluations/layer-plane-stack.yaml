@@ -21,8 +21,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "字形や文脈なしでも、積層板が固有振動でうねる機構として独立した映像表現に成立している。", evidence: [{path: "assets/previews/layer-plane-stack/still.png", sha256: "b52a0081113ad54c3ff6f91d66f6e11363af619766247f27f78bae8c9690e7e1"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/layer-plane-stack/evidence/handoff.log, sha256: "673c0633c11972430e4982c0b40726b07006046604333e4c50042352539f4425"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

@@ -21,8 +21,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "「降りて塗り、所々が穴に戻る」機構として、説明なしに独立した映像表現が成立する。字形や外部文脈への依存がない。", evidence: [{path: "assets/previews/allocator-slots/still.png", sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/allocator-slots/evidence/handoff.log, sha256: "d256b3298e03966f44abcbe9391d7eae433ee4f11cd31eed2f9ca5c3cf20955f"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

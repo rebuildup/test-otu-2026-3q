@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "歪み続ける幾何学的な網として、説明なしに独立した映像表現が成立する。写像の数学的背景を知らなくても、変形する放射構造の美しさが読める。", evidence: [{path: "assets/previews/complex-map-web/still.png", sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/complex-map-web/evidence/handoff.log, sha256: "80aed22bbe3dca802efc333e70b5dc8d68fa5516f6a4495709491a946b76d43d"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}

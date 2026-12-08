@@ -84,7 +84,8 @@ axes:
       - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
 handoff:
   readiness: incomplete
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: null
   checked_at: null
-  evidence: []
+  evidence:
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}
