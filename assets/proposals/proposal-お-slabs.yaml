@@ -1,0 +1,23 @@
+id: proposal-お-slabs
+kind: glyph-proposal
+name: 確保と解放の輪としての「お」
+target_glyph: お
+glyph_scope: whole
+abstraction: >-
+  「お」の丸みを帯びた輪郭を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。
+parts:
+  - asset: address-slabs
+    region: "おの輪郭"
+    contribution: 「お」の丸みを帯びた輪郭を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。
+    role: primary
+approach_key: loop-as-alloc-release
+status: prototyped
+produced_by: agent:prod-lane-7
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-お-slabs/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

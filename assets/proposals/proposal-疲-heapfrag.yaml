@@ -1,0 +1,24 @@
+id: proposal-疲-heapfrag
+kind: glyph-proposal
+name: 断片化する疲労としての「疲」
+target_glyph: 疲
+glyph_scope: parts
+coverage_complete: false
+abstraction: >-
+  「疲」の複雑な下部構成を、持ち上がり・沈下・穴の結合を繰り返すメモリ断片化に抽象する。字形の密な部分が連続空間を失い、穴が散らばって繋がる運動が構造の摩耗を示す。
+parts:
+  - asset: heap-fragment
+    region: "疲の下部構成"
+    contribution: 「疲」の複雑な下部構成を、持ち上がり・沈下・穴の結合を繰り返すメモリ断片化に抽象する。字形の密な部分が連続空間を失い、穴が散らばって繋がる運動が構造の摩耗を示す。
+    role: primary
+approach_key: dense-part-as-fragmentation
+status: prototyped
+produced_by: agent:prod-lane-7
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-疲-heapfrag/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "疒は未対応。"
