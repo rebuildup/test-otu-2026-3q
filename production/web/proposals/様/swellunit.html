@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"羊の横画の連なり","shape":"type-units","regions":[{"x0":0.5,"y0":0.1,"x1":1,"y1":0.62}],"strokes":[{"region":{"x0":0.52,"y0":0.15,"x1":1,"y1":0.56},"count":3,"along":"y","note":"羊3〜5画目・三段の横画"}]}];
+  var PARTS = [{"label":"羊の横画の連なり","shape":"type-units","regions":[{"x0":0.5,"y0":0.1,"x1":1,"y1":0.62}],"strokes":[{"region":{"x0":0.5,"y0":0.0818,"x1":0.5415,"y1":0.1413},"along":"y","count":2,"note":""},{"region":{"x0":0.5,"y0":0.1636,"x1":0.9278,"y1":0.1822},"along":"x","count":6,"note":""},{"region":{"x0":0.6968,"y0":0.0818,"x1":0.7762,"y1":0.1599},"along":"y","count":2,"note":""},{"region":{"x0":0.6101,"y0":0.2268,"x1":0.639,"y1":0.3086},"along":"y","count":2,"note":""},{"region":{"x0":0.6101,"y0":0.3717,"x1":0.6643,"y1":0.6208},"along":"y","count":4,"note":""},{"region":{"x0":0.6426,"y0":0.539,"x1":0.704,"y1":0.6208},"along":"y","count":2,"note":""},{"region":{"x0":0.8412,"y0":0.5799,"x1":0.9134,"y1":0.6208},"along":"x","count":2,"note":""},{"region":{"x0":0.5,"y0":0.4981,"x1":0.9639,"y1":0.5167},"along":"x","count":7,"note":""},{"region":{"x0":0.5,"y0":0.4758,"x1":0.9639,"y1":0.4944},"along":"x","count":7,"note":""},{"region":{"x0":0.5,"y0":0.3532,"x1":0.8845,"y1":0.368},"along":"x","count":5,"note":""},{"region":{"x0":0.5,"y0":0.3309,"x1":0.8845,"y1":0.3494},"along":"x","count":5,"note":""},{"region":{"x0":0.5,"y0":0.3123,"x1":0.8845,"y1":0.3271},"along":"x","count":5,"note":""},{"region":{"x0":0.5,"y0":0.2082,"x1":0.9242,"y1":0.223},"along":"x","count":6,"note":""},{"region":{"x0":0.5,"y0":0.1859,"x1":0.9278,"y1":0.2045},"along":"x","count":6,"note":""}]}];
   var SOURCES = ["../../experimental-type-field/index.html"];
   var GLYPH = "様";
 
@@ -34,14 +34,16 @@
   // ---- 2x2 layout ----------------------------------------------------
   // A 原形        B 抽象形状
   // C 素材の運動   D 再構成
-  var CELL = { x: 60, y: 130, w: 580, h: 250 };
+  // The abstraction text can run to three lines, so the panel headings sit
+  // below it rather than inside it.
+  var CELL = { x: 60, y: 152, w: 580, h: 228 };
   var COL2 = 660;
-  var ROW2 = 400;
+  var ROW2 = 396;
 
   var GLYPH_CX = CELL.x + CELL.w / 2, GLYPH_CY = CELL.y + CELL.h / 2 - 6, GLYPH_SIZE = 216;
   var SHAPE_CX = COL2 + 290, SHAPE_CY = CELL.y + CELL.h / 2 - 6;
-  var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 250 };
-  var REC = { x: COL2, y: ROW2, w: 580, h: 250 };
+  var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 244 };
+  var REC = { x: COL2, y: ROW2, w: 580, h: 244 };
   var MAT_W = 1280, MAT_H = 720;
 
   var mount = document.getElementById("mount");
@@ -84,6 +86,16 @@
   glyphCv.width = 520; glyphCv.height = 520;
   var gx = glyphCv.getContext("2d");
 
+  // The two offscreen canvases are allocated ONCE. Creating them inside draw()
+  // allocated a fresh 520x520 pair every frame, and the renderer was killed
+  // for the unbounded allocation once a live iframe was on the page.
+  var maskCv = document.createElement("canvas");
+  maskCv.width = 520; maskCv.height = 520;
+  var maskCtx = maskCv.getContext("2d");
+  var regionCv = document.createElement("canvas");
+  regionCv.width = 520; regionCv.height = 520;
+  var regionCtx = regionCv.getContext("2d");
+
   function paintGlyph() {
     gx.setTransform(1, 0, 0, 1, 0, 0);
     gx.clearRect(0, 0, 520, 520);
@@ -116,12 +128,21 @@
   }
 
   // Where a stroke sits in the reconstruction panel, in panel pixels.
-  // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
-  // the glyph's ink box into the reconstruction cell, so the reconstruction
-  // sits where the character would.
-  var REC_SCALE = 210 / 520;
-  var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
-  var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
+  //
+  // The character is mapped by its INK BOX, not by its em box. An em-box map
+  // makes the reconstruction whatever size the font's side bearings happen to
+  // be -- for a narrow character like し the ink came out around 100px in a
+  // 250px cell, and for a wide one it overflowed. A correspondence you cannot
+  // see is not evidence, so the character's ink is fitted to a fixed size and
+  // panels 1 and 4 use the SAME mapping: the reconstruction can be compared
+  // against the character stroke by stroke.
+  var FIT = 212;
+  var INK_SCALE = FIT / Math.max(inkBox.w, inkBox.h);
+  var INK_CX = inkBox.x + inkBox.w / 2;
+  var INK_CY = inkBox.y + inkBox.h / 2;
+  var REC_SCALE = INK_SCALE;
+  var REC_GLYPH_X = REC.x + REC.w / 2 - INK_CX * REC_SCALE;
+  var REC_GLYPH_Y = REC.y + REC.h / 2 - INK_CY * REC_SCALE;
 
   function strokeBoxes(part) {
     var out = [];
@@ -134,6 +155,7 @@
         h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
         count: st.count,
         along: st.along,
+        curve: st.curve,
         note: st.note
       });
     }
@@ -168,6 +190,7 @@
     }
 
     var drew = false;
+    var failure = null;
     for (var p = 0; p < partFrames.length; p++) {
       var mat = partFrames[p].contentWindow && partFrames[p].contentWindow.MATERIAL;
       if (!mat || typeof mat.reconstruct !== "function") continue;
@@ -180,16 +203,31 @@
       try {
         mat.reconstruct(ctx, boxes, phase);
         drew = true;
-      } catch (e) { }
+      } catch (e) {
+        // A swallowed exception used to print "no reconstruct", which is a
+        // different failure and hides the real one. Report it.
+        failure = String((e && (e.stack || e.message)) || e);
+      }
       ctx.restore();
     }
     reconstructed = drew;
+    // Exposed so a checker can read, per proposal, whether the reconstruction
+    // actually drew and whether it threw. A missing reconstruction and a
+    // broken one are different failures and must not look alike.
+    window.__panel4 = { drew: drew, error: failure };
 
     if (!drew) {
       ctx.fillStyle = "rgba(" + SOFT + ",1)";
       ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("再構成なし（素材に reconstruct がない）", REC.x + REC.w / 2, REC.y + REC.h / 2);
+      if (failure) {
+        ctx.fillStyle = "rgba(184,69,47,1)";
+        ctx.fillText("再構成が例外で中断された:", REC.x + REC.w / 2, REC.y + REC.h / 2 - 14);
+        ctx.font = "12px ui-monospace, Menlo, Consolas, monospace";
+        ctx.fillText(failure.split("\n")[0], REC.x + REC.w / 2, REC.y + REC.h / 2 + 10);
+      } else {
+        ctx.fillText("再構成なし（素材に reconstruct がない）", REC.x + REC.w / 2, REC.y + REC.h / 2);
+      }
     }
     ctx.restore();
   }
@@ -199,26 +237,28 @@
     ctx.fillRect(0, 0, W, H);
 
     // ---- A. the original character: outline only, region filled
+    // The character is mapped by its ink box with the same scale panel 4 uses,
+    // so the two panels are directly comparable.
     ctx.save();
-    ctx.translate(GLYPH_CX, GLYPH_CY);
-    var scale = GLYPH_SIZE / 520;
-    ctx.scale(scale, scale);
-    ctx.translate(-260, -260);
+    ctx.translate(GLYPH_CX - INK_CX * INK_SCALE, GLYPH_CY - INK_CY * INK_SCALE);
+    ctx.scale(INK_SCALE, INK_SCALE);
 
-    ctx.lineWidth = 2.4 / scale;
+    ctx.lineWidth = 2.4 / INK_SCALE;
     ctx.strokeStyle = "rgba(" + INK + ",0.34)";
     ctx.font = FONT;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.strokeText(GLYPH, 260, 260);
 
-    var mask = document.createElement("canvas");
-    mask.width = 520; mask.height = 520;
-    var m2 = mask.getContext("2d");
+    var mask = maskCv;
+    var m2 = maskCtx;
+    m2.setTransform(1, 0, 0, 1, 0, 0);
+    m2.clearRect(0, 0, 520, 520);
+    m2.globalCompositeOperation = "source-over";
     m2.drawImage(glyphCv, 0, 0);
-    var regionCv = document.createElement("canvas");
-    regionCv.width = 520; regionCv.height = 520;
-    var rc = regionCv.getContext("2d");
+    var rc = regionCtx;
+    rc.setTransform(1, 0, 0, 1, 0, 0);
+    rc.clearRect(0, 0, 520, 520);
     rc.fillStyle = "#000";
     for (var q = 0; q < PARTS.length; q++) {
       for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
@@ -246,10 +286,10 @@
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 14);
-    ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 14);
-    ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 14);
-    ctx.fillText("4 再構成（実素材を字形へ局所配置）", REC.x + REC.w / 2, REC.y - 14);
+    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 12);
+    ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 12);
+    ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 12);
+    ctx.fillText("4 再構成（実素材を字形へ局所配置）", REC.x + REC.w / 2, REC.y - 12);
 
     // ---- the part label under the material
     ctx.fillStyle = "rgba(" + INK + ",0.86)";
@@ -263,7 +303,7 @@
     ctx.fillText("ベースライン上の単位としての「様」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「羊」を構成する反復する横画の連なりを、ベースラインに揃った等間隔の字形単位に抽象する。一つの単位だけがキャップラインを越えて膨張する。", 60, 78, 1160, 24);
+    wrapText(ctx, "「羊」を構成する反復する横画の連なりを、ベースラインに揃った等間隔の字形単位に抽象する。一つの単位だけがキャップラインを越えて膨張する。", 60, 76, 1160, 22);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
@@ -304,38 +344,6 @@
   ctx.lineWidth = 2;
   ctx.lineCap = "round";
   switch (shape) {
-    case "horizontal-plane-stack": {
-      for (let i = 0;i < 4; i++) {
-        const py = -52 + i * 34, half = 62 - i * 6;
-        ctx.globalAlpha = 1 - i * 0.14;
-        ctx.beginPath();
-        ctx.moveTo(-half, py);
-        ctx.lineTo(half, py);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(-half, py);
-        ctx.lineTo(-half + 11, py + 11);
-        ctx.moveTo(half, py);
-        ctx.lineTo(half + 11, py + 11);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      break;
-    }
-    case "allocated-slots": {
-      for (let i = 0;i < 6; i++) {
-        const py = -72 + i * 26;
-        if (i === 1 || i === 4) {
-          ctx.setLineDash([5, 4]);
-          ctx.globalAlpha = 0.9;
-        } else
-          ctx.globalAlpha = 1;
-        ctx.strokeRect(-66, py, 132, 20);
-        ctx.setLineDash([]);
-        ctx.globalAlpha = 1;
-      }
-      break;
-    }
     case "inheritance-fork": {
       ctx.beginPath();
       ctx.moveTo(0, 66);
@@ -351,32 +359,6 @@
       ctx.arc(-52, -60, 6, 0, Math.PI * 2);
       ctx.arc(58, -50, 6, 0, Math.PI * 2);
       ctx.fill();
-      break;
-    }
-    case "stacked-stages": {
-      for (let i = 0;i < 4; i++) {
-        const py = 54 - i * 34;
-        ctx.globalAlpha = 0.34 + i * 0.2;
-        ctx.strokeRect(-52 + i * 7, py - 26, 104 - i * 14, 22);
-      }
-      ctx.globalAlpha = 1;
-      break;
-    }
-    case "conjugate-pair": {
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.moveTo(-74, 0);
-      ctx.lineTo(74, 0);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      for (const s of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(-24, s * 34, 12, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(42, s * 24, 9, 0, Math.PI * 2);
-        ctx.stroke();
-      }
       break;
     }
     case "dot-matrix": {
@@ -446,15 +428,6 @@
       ctx.setLineDash([]);
       break;
     }
-    case "nested-levels": {
-      for (let i = 0;i < 4; i++) {
-        const w = 132 - (8 + i * 15) * 2, h = 96 - i * 20, y = 40 - i * 6;
-        ctx.globalAlpha = 0.35 + i * 0.18;
-        ctx.strokeRect(-w / 2, y - h / 2 + 44, w, h);
-      }
-      ctx.globalAlpha = 1;
-      break;
-    }
     case "type-units": {
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
@@ -517,24 +490,6 @@
       ctx.stroke();
       break;
     }
-    case "conformal-loop": {
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.arc(0, 0, 58, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      for (let i = 0;i < 8; i++) {
-        const a = i / 8 * Math.PI * 2;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16);
-        ctx.lineTo(Math.cos(a * 3) * 62, Math.sin(a * 3) * 62);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.arc(0, 0, 5, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
     case "refine-spiral": {
       for (let i = 0;i < 4; i++) {
         const r0 = 14 + i * 16;
@@ -554,9 +509,125 @@
       ctx.globalAlpha = 1;
       break;
     }
-    case "grid-lines": {
+    case "slot-column": {
+      for (let i = 0;i < 6; i += 1) {
+        const py = -72 + i * 26;
+        if (i === 1 || i === 4) {
+          ctx.setLineDash([5, 4]);
+          ctx.globalAlpha = 0.9;
+        } else
+          ctx.globalAlpha = 1;
+        ctx.strokeRect(-66, py, 132, 20);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
+    case "plane-stack": {
+      for (let i = 0;i < 4; i += 1) {
+        const py = -52 + i * 34, half = 62 - i * 6;
+        ctx.globalAlpha = 1 - i * 0.14;
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(half, py);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(-half + 11, py + 11);
+        ctx.moveTo(half, py);
+        ctx.lineTo(half + 11, py + 11);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "counter-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = 58 - i * 34, w = 96 - i * 12;
+        ctx.globalAlpha = 0.4 + i * 0.18;
+        ctx.strokeRect(-w / 2, py - 12, w, 22);
+        ctx.beginPath();
+        const period = 18 + i * 14;
+        for (let x = -w / 2 + 4;x < w / 2 - 4; x += 2) {
+          const y = py + (Math.floor((x + 60) / period) % 2 === 0 ? -6 : 6);
+          if (x === -w / 2 + 4)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 6, py - 12);
+        ctx.lineTo(w / 2 - 6, py - 34);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "flipflop-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = 56 - i * 32, w = 100 - i * 14;
+        ctx.globalAlpha = 0.45 + i * 0.16;
+        ctx.strokeRect(-w / 2, py - 13, w, 24);
+        ctx.beginPath();
+        ctx.arc(-w / 2 + 16, py - 1, 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-w / 2 + 26, py - 1);
+        ctx.lineTo(w / 2 - 10, py - 1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 70);
+      ctx.lineTo(0, 34);
+      ctx.stroke();
+      break;
+    }
+    case "mirror-points": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-78, 0);
+      ctx.lineTo(78, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const s of [-1, 1])
+        for (let k = 0;k < 4; k++) {
+          ctx.globalAlpha = 1 - k * 0.2;
+          ctx.beginPath();
+          ctx.arc(-28 + k * 16, s * (34 - k * 6), 11 - k * 2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "warped-polar": {
+      for (let r = 1;r <= 4; r += 1) {
+        ctx.globalAlpha = 0.85 - r * 0.12;
+        ctx.beginPath();
+        for (let a = 0;a <= Math.PI * 2 + 0.01; a += 0.12) {
+          const rr = (r * 16) ** 1.35 / 2.2, x = Math.cos(a * r) * rr, y = Math.sin(a * r) * rr;
+          if (a === 0)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      for (let i = 0;i < 10; i += 1) {
+        const a = i / 10 * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * 74, Math.sin(a) * 74);
+        ctx.stroke();
+      }
+      break;
+    }
+    case "traveller-grid": {
       ctx.setLineDash([4, 4]);
-      for (let i = -3;i <= 3; i++) {
+      for (let i = -3;i <= 3; i += 1) {
         ctx.beginPath();
         ctx.moveTo(i * 26, -72);
         ctx.lineTo(i * 26, 72);
@@ -567,9 +638,160 @@
         ctx.stroke();
       }
       ctx.setLineDash([]);
-      ctx.globalAlpha = 0.5;
-      ctx.fillRect(-84, -9, 168, 18);
+      ctx.globalAlpha = 0.55;
+      ctx.fillRect(-84, -10, 168, 20);
       ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.moveTo(-78, 40);
+      ctx.lineTo(74, -34);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(74, -34, 6, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "heap-fragments": {
+      [
+        [-64, -50, 30, 22],
+        [-28, -46, 22, 30],
+        [4, -54, 34, 18],
+        [40, -40, 26, 26],
+        [-56, -14, 26, 26],
+        [-18, -20, 34, 18],
+        [26, -18, 22, 30],
+        [-46, 22, 32, 22],
+        [-4, 18, 26, 30],
+        [34, 26, 30, 18]
+      ].forEach((b, i) => {
+        ctx.globalAlpha = i % 3 === 0 ? 0.35 : 0.9;
+        ctx.strokeRect(b[0], b[1], b[2], b[3]);
+        if (i % 4 === 2) {
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(b[0] + 4, b[1] + 4, b[2] - 8, b[3] - 8);
+          ctx.setLineDash([]);
+        }
+      });
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "mesh-allocation": {
+      [
+        [-78, -62, 34, 28],
+        [-42, -62, 32, 28],
+        [-8, -62, 38, 28],
+        [32, -62, 30, 28],
+        [64, -62, 18, 28],
+        [-78, -32, 26, 26],
+        [-50, -32, 44, 26],
+        [-4, -32, 26, 26],
+        [24, -32, 58, 26],
+        [-78, -4, 44, 24],
+        [-32, -4, 28, 24],
+        [-2, -4, 34, 24],
+        [34, -4, 48, 24],
+        [-78, 22, 30, 26],
+        [-46, 22, 38, 26],
+        [-6, 22, 30, 26],
+        [26, 22, 56, 26],
+        [-70, 50, 40, 22],
+        [-28, 50, 30, 22],
+        [4, 50, 34, 22],
+        [40, 50, 42, 22]
+      ].forEach((c, i) => {
+        const fill = i * 7 % 5 / 5;
+        ctx.globalAlpha = 0.3 + fill * 0.6;
+        ctx.fillRect(c[0], c[1], c[2], c[3]);
+        ctx.globalAlpha = 1;
+        ctx.strokeRect(c[0], c[1], c[2], c[3]);
+      });
+      break;
+    }
+    case "slab-stack": {
+      for (let i = 0;i < 6; i += 1) {
+        const py = -74 + i * 26, out = i === 2 || i === 5, half = out ? 78 : 66;
+        ctx.globalAlpha = out ? 1 : 0.6;
+        ctx.strokeRect(-half, py, half * 2, 18);
+        ctx.beginPath();
+        for (let x = -half + 6;x < half - 6; x += 5) {
+          const y = py + 9 + (Math.floor((x + 80) / (24 + i * 9)) % 2 === 0 ? -4 : 4);
+          if (x === -half + 6)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "light-shafts": {
+      ctx.globalAlpha = 0.35;
+      for (let i = 0;i < 7; i += 1) {
+        const x = -80 + i * 26;
+        ctx.beginPath();
+        ctx.moveTo(x, -76);
+        ctx.lineTo(x + 34, 76);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(0, -70, 7, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "waveguide-bundle": {
+      ctx.beginPath();
+      ctx.moveTo(0, 74);
+      ctx.lineTo(0, -8);
+      ctx.stroke();
+      const branches = [
+        [-58, -58],
+        [-16, -70],
+        [44, -58],
+        [72, -26]
+      ];
+      for (const [bx, by] of branches) {
+        ctx.beginPath();
+        ctx.moveTo(0, -8);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+        ctx.beginPath();
+        const len = Math.hypot(bx, by + 8);
+        for (let t = 0;t <= 1; t += 0.04) {
+          const px = bx * t, py = -8 + (by + 8) * t, amp = Math.sin(t * Math.PI) * 7, nx = -(by + 8) / len, ny = bx / len, w = Math.sin(t * 9) * amp;
+          if (t === 0)
+            ctx.moveTo(px + nx * w, py + ny * w);
+          else
+            ctx.lineTo(px + nx * w, py + ny * w);
+        }
+        ctx.stroke();
+      }
+      break;
+    }
+    case "taxonomy-nesting": {
+      for (let i = 0;i < 4; i += 1) {
+        const w = 132 - (8 + i * 15) * 2, h = 96 - i * 20, y = 40 - i * 6;
+        ctx.globalAlpha = 0.35 + i * 0.18;
+        ctx.strokeRect(-w / 2, y - h / 2 + 44, w, h);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "ribbon-traversal": {
+      const pts = [];
+      for (let q = 0;q <= 40; q++) {
+        const t = q / 40;
+        pts.push([-150 + t * 300, -104 + Math.sin(t * 2.1) * 118 + t * 44]);
+      }
+      for (let q = 1;q < pts.length; q++) {
+        const u = (q - 1) / (pts.length - 1), r = Math.round(96 + 159 * u), g = Math.round(226 - 134 * u), b = Math.round(255 - 69 * u);
+        ctx.strokeStyle = `rgba(${r},${g},${b},0.9)`;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(pts[q - 1][0], pts[q - 1][1]);
+        ctx.lineTo(pts[q][0], pts[q][1]);
+        ctx.stroke();
+      }
       break;
     }
   }

@@ -1,0 +1,27 @@
+id: proposal-た-waveguide
+kind: glyph-proposal
+name: 交差が節になる導波路としての「た」
+target_glyph: た
+glyph_scope: whole
+abstraction: >-
+  「た」の構造は、一本の縦画が三本の横画を順に横切る交差の集まりである。
+  この交差を、定在波を保つ導波路の束に抽象する。縦画が太い主導波路、
+  三本の横画がそれを横切る分岐導波路になり、交点が節と腹を持つ。
+parts:
+  - asset: waveguide-bundle
+    region: "たの字形全体（縦画1本＋横画3本の交差構造）"
+    contribution: >-
+      四画すべてを導波路に置き換える。縦画が主導波路、三本の横画が
+      交差する分岐導波路となり、交点で定在波の節と腹が生まれる。
+    role: primary
+approach_key: crossings-as-waveguide-nodes
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/た/waveguide.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "縦横の交差構造を導波路の節・腹に写す全体対応案。"
