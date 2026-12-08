@@ -379,6 +379,151 @@ const PROPOSALS: Proposal[] = [
       },
     ],
   },
+  {
+    id: "proposal-験-fliptower",
+    glyph: "験",
+    title: "4段の分周塔としての「験」",
+    abstraction:
+      "「馬」の下部の四つの点を、4段のフリップフロップタワーに抽象する。各段の反転間隔が2^kで階層化し、キャリーの点滅が塔を駆け上がる。四つの等しい印がそのまま四段の計器になる。",
+    parts: [
+      {
+        label: "馬下部の四点",
+        shape: "stacked-stages",
+        asset: "flipflop-tower",
+        assetPage: "production/web/assets/flipflop-tower-preview/index.html",
+        regions: [{ x0: 0.02, y0: 0.55, x1: 0.45, y1: 0.95 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-験-slabs",
+    glyph: "験",
+    title: "スロットの積層としての「験」",
+    abstraction:
+      "「僉」の積み重なる横画群を、ページを確保・解放するスラブの柱に抽象する。横画の各段が独立したリズムで光り・消え、同期しない共有空間の構造になる。",
+    parts: [
+      {
+        label: "僉の横画群",
+        shape: "allocated-slots",
+        asset: "address-slabs",
+        assetPage: "production/web/assets/address-slabs-preview/index.html",
+        regions: [{ x0: 0.50, y0: 0.10, x1: 0.98, y1: 0.60 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-験-mapweb",
+    glyph: "験",
+    title: "写像で歪む構造としての「験」",
+    abstraction:
+      "「験」全体の複雑な構成を、極座標の網が累乗写像で歪む複素平面に抽象する。字形の対称性と密度が写像の次数で読み替えられ、構造の複雑さが幾何学的運動になる。",
+    parts: [
+      {
+        label: "験の字形全体",
+        shape: "conjugate-pair",
+        asset: "complex-map-web",
+        assetPage: "production/web/assets/complex-map-web/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-お-slabs",
+    glyph: "お",
+    title: "確保と解放の輪としての「お」",
+    abstraction:
+      "「お」の丸みを帯びた輪郭を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。",
+    parts: [
+      {
+        label: "おの輪郭",
+        shape: "allocated-slots",
+        asset: "address-slabs",
+        assetPage: "production/web/assets/address-slabs-preview/index.html",
+        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-お-ortho",
+    glyph: "お",
+    title: "消費される格子としての「お」",
+    abstraction:
+      "「お」の単純な一筆の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。",
+    parts: [
+      {
+        label: "おの一筆",
+        shape: "conjugate-pair",
+        asset: "orthographic-grid",
+        assetPage: "production/web/assets/orthographic-grid/index.html",
+        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-お-rooted",
+    glyph: "お",
+    title: "根から伸びるかなとしての「お」",
+    abstraction:
+      "「お」の丸みを帯びた一筆を、根元から伸びて分岐する樹形に抽象する。運筆の連続したカーブが枝の成長曲線になり、太さの強弱が配分を担う。",
+    parts: [
+      {
+        label: "おの一筆",
+        shape: "rooted-branch",
+        asset: "rooted-hierarchy",
+        assetPage: "production/web/assets/rooted-hierarchy/index.html",
+        regions: [{ x0: 0.20, y0: 0.15, x1: 0.80, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-fliptower",
+    glyph: "疲",
+    title: "分周する疲労としての「疲」",
+    abstraction:
+      "「疲」の疒の点と横画を、位相のずれた4段のフリップフロップに抽象する。各段が独立した周期で反転し、キャリーが塔を駆け上がるさまが消耗の階層構造になる。",
+    parts: [
+      {
+        label: "疒の点と横画",
+        shape: "stacked-stages",
+        asset: "flipflop-tower",
+        assetPage: "production/web/assets/flipflop-tower-preview/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.50, y1: 0.42 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-heapfrag",
+    glyph: "疲",
+    title: "断片化する疲労としての「疲」",
+    abstraction:
+      "「疲」の複雑な下部構成を、持ち上がり・沈下・穴の結合を繰り返すメモリ断片化に抽象する。字形の密な部分が連続空間を失い、穴が散らばって繋がる運動が構造の摩耗を示す。",
+    parts: [
+      {
+        label: "疲の下部構成",
+        shape: "dot-matrix",
+        asset: "heap-fragment",
+        assetPage: "production/web/assets/heap-fragment/index.html",
+        regions: [{ x0: 0.45, y0: 0.35, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-refine",
+    glyph: "疲",
+    title: "問いを深める消耗としての「疲」",
+    abstraction:
+      "「疲」の反復する画の構成を、深さへ降りる螺旋の問いに抽象する。表層の粗い形が内側へ収束するほど正確になり、消耗が精緻化の階梯として読める。",
+    parts: [
+      {
+        label: "疲の画の構成",
+        shape: "nyquist-locus",
+        asset: "question-refine",
+        assetPage: "production/web/assets/question-refine/index.html",
+        regions: [{ x0: 0.45, y0: 0.30, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+
 ];
 
 /** The abstract shape each region is reduced to, drawn as line art. */
