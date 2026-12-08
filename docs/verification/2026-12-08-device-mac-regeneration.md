@@ -38,6 +38,11 @@
 
 ## 未検証・注意
 
-- **Blender素材2件（flipflop-tower / address-slabs）は別マシン再現に失敗。** device-mac の Blender.app は 5.2.2 LTS で、repo が対象とする 5.3 系の `kit.material()` が参照する `Principled BSDF` ノード名と非互換（`KeyError`）。build.py が scene.blend を生成できず render.py は LFS ポインタを読んで失敗した。Blender 5.3 環境での再試行が必要。
+- **Blender素材2件も Blender 5.3.1 で再現成功。** device-mac 付属の Blender.app は 5.2.2 LTS で repo 対象の 5.3 系と非互換だったため（`Principled BSDF` ノード名で `KeyError`）、blender-5.3.1-macos-arm64.dmg を `~/tools/Blender.app` に導入して再実行した。`build.py --save` → `render.py --out deliverables/<id>` が完走し、宣言どおりの `deliverables/<id>/frames/` 連番と still/motion を取得した。
+
+| unit | frames | still.png sha256 | bytes | motion.mp4 sha256 | bytes |
+|---|---|---|---|---|---|
+| flipflop-tower | 384 | `c67e71b957e2cf4f…` | 920182 | `af58842225a79213…` | 739329 |
+| address-slabs | 480 | `3e83b01b2506062b…` | 850008 | `60d8be395907f8e9…` | 993619 |
 - aefield-soft-focus は AE ネイティブ素材であり、render.sh の実行対象が device-mac そのものであるため「別マシン再現」の枠組みが異なる（obtain 検証は実施済み、reproducibility は未検証のままが正直）。
 - 実行ログとフルハッシュは検証実行時の `~/test-otu-verify/results/` に残る（Git 管理外）。
