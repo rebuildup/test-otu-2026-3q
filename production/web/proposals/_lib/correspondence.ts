@@ -981,6 +981,38 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
+    id: "proposal-し-litdots",
+    glyph: "し",
+    title: "点灯する閾値の軌跡としての「し」",
+    abstraction:
+      "「し」は、面の一点一点が「立つか / 立たないか」の二値を持つ格子の上で、値が臨界を超えた点だけが灯る軌跡に抽象する。字形は点ではなく、点のうちどの点が立つかという所在として読まれる。点列は縦に連なり、底で右へ掃き上がり、右端で持ち上がるまでが一続きで光る。",
+    parts: [
+      {
+        label: "临界点を越えた点列",
+        shape: "dot-matrix",
+        asset: "dot-matrix-glyph",
+        assetPage: "production/web/dot-matrix-glyph/index.html",
+        regions: [{ x0: 0, y0: 0, x1: 1, y1: 1 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-し-fracture",
+    glyph: "し",
+    title: "破断の亀裂としての「し」",
+    abstraction:
+      "「し」は、連続する面が破断して開いた亀裂に抽象する。曲線は破断の境界そのものであり、境界の左右では別の領域が成立する。上端から下降し、底で折れ、右へ掃き上がって先で持ち上がるのは、破断が最深部から横へ走って持ち上がる形である。",
+    parts: [
+      {
+        label: "割れた面の境界",
+        shape: "heap-fragments",
+        asset: "heap-fragment",
+        assetPage: "production/web/heap-fragment/index.html",
+        regions: [{ x0: 0, y0: 0, x1: 1, y1: 1 }],
+      },
+    ],
+  },
+  {
     id: "proposal-し-stagetwin",
     glyph: "し",
     title: "二段カウンタとしての「し」",

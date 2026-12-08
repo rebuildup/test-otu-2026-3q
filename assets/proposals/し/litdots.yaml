@@ -1,0 +1,33 @@
+id: proposal-し-litdots
+kind: glyph-proposal
+name: 点灯する閾値の軌跡としての「し」
+target_glyph: し
+glyph_scope: whole
+abstraction: >-
+  「し」は、面の一点一点が「立つか / 立たないか」の二値を持つ格子の上で、
+  値が臨界を超えた点だけが灯る軌跡に抽象する。字形は点ではなく、
+  点のうちどの点が立つかという所在として読まれる。点列は縦に連なり、
+  底で右へ掃き上がり、右端で持ち上がるまでが一続きで光る。
+parts:
+  - asset: dot-matrix-glyph
+    region: "しの一筆全体（値が臨界を超えた点列）"
+    contribution: >-
+      一筆を、格子上の点が臨界を越えて灯る軌跡に置き換える。
+      どの点が立つかではなく「点の、面が立つか」という所在として
+      字形を読ませる。
+    role: primary
+approach_key: threshold-locus-of-lit-points
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/し/litdots.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 格子の中で「立ち上がっている点」の所在的が読み取れる
+notes: >-
+  「し」の既存5案（ribbon / rootfork / twovalues / typeunits / stagetwin）は
+  いずれも「縦の区間��底の掃引」という二つの区間の読み方の上に立っていた。
+  この案は一筆全体を「臨界を越えた点の軌跡」として扱うので、それとは別の対応になる。
