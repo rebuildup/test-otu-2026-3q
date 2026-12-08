@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>字形の一覧 — 実際の筆画構造を確認する</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f7f4ee; }
+  .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; }
+  .cell { border: 1px solid rgba(34,32,29,0.15); border-radius: 4px; padding: 6px 6px 2px; }
+  .g { font: 300 260px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif;
+       text-align: center; line-height: 1.05; color: #22201d; }
+  .lbl { font: 600 15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+         color: rgba(34,32,29,0.75); text-align: center; }
+  .note { font: 14px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+          color: rgba(34,32,29,0.6); padding: 6px 12px 14px; }
+</style>
+</head>
+<body>
+<div class="note">制作前に必ず自分の目で見る。大きく描いてある。1字だけ大きくするには ?g=し を使う。</div>
+<div class="wrap" id="w"></div>
+<script>
+(function () {
+  var all = "期末試験お疲れ様でした".split("");
+  var one = new URLSearchParams(location.search).get("g");
+  var list = one ? [one] : all;
+  var w = document.getElementById("w");
+  if (one) w.style.gridTemplateColumns = "1fr";
+  list.forEach(function (ch) {
+    var d = document.createElement("div");
+    d.className = "cell";
+    var g = document.createElement("div");
+    g.className = "g";
+    g.textContent = ch;
+    var l = document.createElement("div");
+    l.className = "lbl";
+    l.textContent = ch;
+    d.appendChild(g); d.appendChild(l);
+    w.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
