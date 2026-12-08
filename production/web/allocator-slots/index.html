@@ -289,6 +289,121 @@
     }
   }
 
+  // ------------------------------------------------------- reconstruct API
+  // window.MATERIAL.reconstruct(ctx, boxes, phase): rebuild a character
+  // from this material's own vocabulary -- here, the slot column. Each
+  // stroke box becomes a rack of slots claimed by the same bump-allocator
+  // sweep: blocks, release holes and the travelling pointer, all driven
+  // by phase through the same tick law.
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.reconstruct = function (rc, boxes, phase) {
+    if (!rc || !Array.isArray(boxes) || !boxes.length) return;
+    var ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+    function rgba8(c, a) {
+      return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+    }
+    try {
+      for (var b = 0; b < boxes.length; b++) {
+        var bx = boxes[b];
+        if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+        var n = Math.max(1, Math.floor(bx.count || 1));
+        var horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+        var len = horiz ? bx.w : bx.h;
+        var th = horiz ? bx.h : bx.w;
+        var pitch = len / n;
+        var su = Math.min(pitch * 0.72, Math.max(4, th * 0.55)); // slot thickness along the stroke
+        var bl = Math.min(th * 0.80, Math.max(6, pitch * 0.95)); // bar length across it
+
+        // replay the allocator sweep for this box's slot count
+        var prog = ph * TICKS;
+        var tick = Math.floor(prog);
+        if (tick > TICKS) tick = TICKS;
+        var cells = new Array(n);
+        for (var z = 0; z < n; z++) cells[z] = 0;
+        var ptr = 0;
+        for (var k = 0; k < tick; k++) {
+          while (ptr < n && cells[ptr] !== 0) ptr++;
+          if (ptr < n) { cells[ptr] = 1; ptr++; }
+          if (k > 3 && k % 4 === 0) {
+            var span = Math.min(ptr, 8);
+            var cand = Math.floor(hash(k * 7 + 3 + b * 13) * span);
+            if (cand < ptr && cells[cand] === 1) cells[cand] = 2;
+          }
+        }
+        var frac = prog - Math.floor(prog);
+
+        for (var i = 0; i < n; i++) {
+          var f = n === 1 ? 0.5 : (i + 0.5) / n;
+          // u runs along the stroke, v across it (the bar's long axis)
+          var u = -len / 2 + len * f;
+          var s = cells[i];
+          // slot rect in panel coords: thin along the stroke, long across it
+          var x0, y0, rw, rh;
+          if (horiz) {
+            x0 = bx.x + bx.w / 2 + u - su / 2;
+            y0 = bx.y + bx.h / 2 - bl / 2;
+            rw = su; rh = bl;
+          } else {
+            x0 = bx.x + bx.w / 2 - bl / 2;
+            y0 = bx.y + bx.h / 2 + u - su / 2;
+            rw = bl; rh = su;
+          }
+          if (s === 1) {
+            // claimed block: warm slab with a lit leading edge
+            var gr = rc.createLinearGradient(x0, y0, x0 + rw * 0.92, y0 + rh);
+            gr.addColorStop(0, "rgb(" + (FILL2[0] + 20) + "," + (FILL2[1] + 22) + "," + (FILL2[2] + 16) + ")");
+            gr.addColorStop(0.3, "rgb(" + FILL[0] + "," + FILL[1] + "," + FILL[2] + ")");
+            gr.addColorStop(1, "rgb(" + (FILL2[0] - 12) + "," + (FILL2[1] - 8) + "," + (FILL2[2] - 4) + ")");
+            rc.fillStyle = gr;
+            rc.fillRect(x0, y0, rw, rh);
+            rc.strokeStyle = rgba8(EDGE, 0.9);
+            rc.lineWidth = 1.2;
+            rc.beginPath();
+            rc.moveTo(x0 + 2, y0 + 1);
+            rc.lineTo(x0 + rw - 2, y0 + 1);
+            rc.stroke();
+          } else if (s === 2) {
+            // released: hollow dashed hole with speckled unusable space
+            rc.save();
+            rc.setLineDash([5, 4]);
+            rc.strokeStyle = rgba8(HOLE, 0.9);
+            rc.lineWidth = 1.3;
+            rc.strokeRect(x0 + 0.5, y0 + 0.5, rw - 1, rh - 1);
+            rc.restore();
+            for (var q = 0; q < 8; q++) {
+              var s1 = hash(i * 31 + q * 13 + b * 7), s2 = hash(i * 17 + q * 29 + b * 3);
+              rc.fillStyle = rgba8(HOLE, 0.12 + s1 * 0.2);
+              rc.fillRect(x0 + 2 + s1 * (rw - 6), y0 + 2 + s2 * (rh - 6), 2, 2);
+            }
+          } else {
+            rc.fillStyle = "rgba(255,214,150,0.06)";
+            rc.fillRect(x0, y0, rw, rh);
+          }
+        }
+
+        // the allocator pointer: sweeps along the stroke claiming slots
+        var up = Math.max(-len / 2, Math.min(len / 2, -len / 2 + (ptr + frac) * pitch));
+        if (horiz) {
+          var px = bx.x + bx.w / 2 + up;
+          rc.strokeStyle = rgba8(PTR, 0.9);
+          rc.lineWidth = 1.5;
+          rc.beginPath();
+          rc.moveTo(px, bx.y + bx.h / 2 - bl / 2 - 3);
+          rc.lineTo(px, bx.y + bx.h / 2 + bl / 2 + 3);
+          rc.stroke();
+        } else {
+          var py = bx.y + bx.h / 2 + up;
+          rc.strokeStyle = rgba8(PTR, 0.9);
+          rc.lineWidth = 1.5;
+          rc.beginPath();
+          rc.moveTo(bx.x + bx.w / 2 - bl / 2 - 3, py);
+          rc.lineTo(bx.x + bx.w / 2 + bl / 2 + 3, py);
+          rc.stroke();
+        }
+      }
+    } catch (e) { }
+  };
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
