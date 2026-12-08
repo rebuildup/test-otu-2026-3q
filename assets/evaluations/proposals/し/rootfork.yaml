@@ -36,7 +36,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の ribbon（一筆の帯）・litdots（臨界点）・fracture（破断）・stagetwin（段カウンタ）・twovalues（二値領域）・typeunits（字形単位）とは、一筆が分岐する樹という読み方が他と違う。素材も抽象図も別。
+      同じ字の ribbon（一筆の帯）・litdots（臨界点）・fracture（破断）とは、一筆が分岐する樹という読み方が他と違う。素材も抽象図も別。
     evidence:
       - {path: "assets/previews/proposals/し/rootfork.png", sha256: "fd50a2bf2f5c9cec1b5623039c6b9f22f896a7e6652306e3fd79e69ab511d1b9"}
 handoff:

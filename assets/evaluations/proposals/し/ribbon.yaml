@@ -36,7 +36,8 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の rootfork（分岐）・litdots（臨界点の軌跡）・fracture（破断の境界）・stagetwin（段カウンタ）・twovalues（二値領域）・typeunits（字形単位）とは、「一筆の連続が位相を運ぶ」という読み方が他と違う。素材も抽象図も別。なお stagetwin・twovalues・typeunits の三案は「縦の区間と底の掃引」という同じ読み方の上に立っており、この三案は相互に実質的に異なる対応ではない。
+      同じ字の rootfork（分岐）・litdots（臨界点の軌跡）・fracture（破断の境界）とは、「一筆の連続が位相を運ぶ」という読み方が他と違う。素材も抽象図も別。
+      なお stagetwin・twovalues・typeunits の三案は「縦の区間と底の掃引」という同じ読み方の上に立っており、この三案は相互に実質的に異なる対応ではない（distinctness 不成立）。
     evidence:
       - {path: "assets/previews/proposals/し/ribbon.png", sha256: "305fc598462b51a590c2cd76913486bf1d7e24ad3eea59c2c1af40368617d20e"}
 handoff:

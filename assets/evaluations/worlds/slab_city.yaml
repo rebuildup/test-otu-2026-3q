@@ -1,0 +1,87 @@
+unit: "world-slab-city"
+unit_kind: "world-layer"
+evaluator: agent:eval-36b
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: production/web/world-slab-city/index.html, sha256: "afd200129875da61a6fef1c549d9cc4ffa3d8c78d2e4d18e41f2d0cd0e5a79fc"}
+    - {path: production/web/world-slab-city/render.ts, sha256: "e923f66cc49eb70ee45b8addf0c9cf42282cdbf74bdfbdb23cdcbc42ce4c837b"}
+    - {path: production/web/layer-plane-stack/index.html, sha256: "094bf191b1ec580f2c4e1a5e040bfb5b91db9fd4050759a49bf28040c286824a"}
+    - {path: production/web/light-shaft-field/index.html, sha256: "0406b4100ae385f82d1379ad793605d4cffdaf875f7cf2fe2a230727f076e441"}
+  spec:
+    - {path: production/web/world-slab-city/record.yaml, sha256: "aaeae93d882ad80638c42c65f1cf52c092b24463d7123236de25b256e4213dd6"}
+  previews:
+    - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+    - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+  materials:
+    - {id: layer-plane-stack, sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
+    - {id: light-shaft-field, sha256: "ce85afcee273066af21ebbb7bfec0163a338f9ba50ae12550149f6833b9f1726"}
+axes:
+  "visual-hierarchy":
+    verdict: 成立
+    method: still
+    observation: >-
+      最上部の吊り下げの照明が明るい矩形として並び、光の筋がその下へ落ちる。
+      中央の積層する面は淡い緑で_examples なく一番 밝く、光の筋より目立在つ。
+      床の反射帯が最下部を締める。値の階層は 照明 → 光の筋 → 面の積層 → 床反射 の順で、
+      手前の面が一番明るく、遠くの照明は暗い。
+    evidence:
+      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+  "information-density":
+    verdict: 成立
+    method: still
+    observation: >-
+      情報量の上限は照明の数と面の数で決まっており、面は11枚、照明は7灯。
+      面と光の筋が交わらない場所が大きく空いていて、密度の偏りは読めるが偏りすぎてはいない。
+      中央の面の一角だけ密度が高く、そこが視線を留める。
+    evidence:
+      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+  "scale-relations":
+    verdict: 成立
+    method: still
+    observation: >-
+      照明は上端で小さく、面の積層は中央で大きく、床の帯は下端で薄く横へ伸びる。
+      同じ尺度劲儿の面が距離で5倍ほど変わっている。面の厚みは1枚の面の中で上下左右に
+      同じ厚度を保ったまま、層どうしの距離だけが開いていく。
+    evidence:
+      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+  "motion-relation":
+    verdict: 成立
+    method: video
+    observation: >-
+      5コマ（0/12/24/36/47）を並べると、光の筋は照明の位置を保ったまま角度と長さが
+      少しずつ変わり、面の積層は厚みが固有モードで減衰振動する。
+      光と面は別々の時間で動いている：同じ瞬間に両方が変わっているわけではない。
+      位相のずれが層ごとに違うため、重なりが層ごとに別の速さで並んでいる。
+    evidence:
+      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「吊り灯の光の下にある積層された面」の情景として読める。
+      文字も計器も記号もない。独立した映像表現として成立している。
+    evidence:
+      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+  "spatial-composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      照明が上端に等間隔で並ぶ水平の帯、その下に斜めの光、中央に積層面。
+      中心は画面よりわずかに左で、光の筋は右へ開く。左右で照明の数と傾きが違う非対称。
+      下端は反射帯で切られ、余白が上下で作り方の違う。
+    evidence:
+      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+handoff:
+  readiness: ready
+  reproducibility: unverified
+  checked_by: agent:eval-36b
+  checked_at: 2026-12-09
+  evidence: []
