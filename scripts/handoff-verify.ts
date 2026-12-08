@@ -69,6 +69,15 @@ for (const path of records) {
   const previewPaths = [rec.preview?.still, rec.preview?.video]
     .filter(Boolean)
     .map((p) => join(root, String(p)));
+
+  // A regenerated preview is equivalent but not bit-identical, and the
+  // evaluation records bind to the committed preview's sha256. So the
+  // committed bytes are kept aside and put back after the run: the point of
+  // this script is to prove the route works, not to churn the previews.
+  const committed = new Map<string, Buffer>();
+  for (const p of previewPaths) {
+    if (existsSync(p)) committed.set(p, readFileSync(p));
+  }
   const lines: string[] = [];
   lines.push(`# handoff verification — ${id}`);
   lines.push(`date: ${started.toISOString()}`);
@@ -88,6 +97,9 @@ for (const path of records) {
     }
   }
   if (logPath) writeFileSync(logPath, lines.join("\n") + "\n", "utf8");
+
+  // put the committed preview bytes back
+  for (const [p, bytes] of committed) writeFileSync(p, bytes);
 
   const stillPath = rec.preview?.still ? join(root, String(rec.preview.still)) : "";
   if (run.status === 0 && stillPath && existsSync(stillPath)) {
