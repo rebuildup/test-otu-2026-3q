@@ -14,7 +14,7 @@
 // record references nothing but this file.
 
 import { mkdirSync, existsSync, copyFileSync, rmSync } from "node:fs";
-import { join, resolve, dirname } from "node:path";
+import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const ASSET = "question-refine";
@@ -24,7 +24,7 @@ const STEP = 41; // virtual ms per frame: 41 * 24 ~= one second
 const SIZE = "1280x720";
 const VIDEO_SIZE = "960x540";
 
-const here = dirname(resolve(import.meta.dir));
+const here = resolve(import.meta.dir);
 const repoRoot = resolve(here, "../../../..");
 const tool = join(repoRoot, "production/web/tools/capture.ts");
 const page = join(repoRoot, "production/web/assets/question-refine/index.html");
@@ -36,7 +36,7 @@ const outDir = resolve(
 const work = join(repoRoot, "tmp/capture-question-refine");
 
 function run(cmd: string[], label: string): void {
-  const res = spawnSync(cmd, { cwd: repoRoot, encoding: "utf8", stdio: "inherit" });
+  const res = spawnSync(cmd[0], cmd.slice(1), { cwd: repoRoot, encoding: "utf8", stdio: "inherit" });
   if (res.status !== 0) throw new Error(`${label} failed`);
 }
 
