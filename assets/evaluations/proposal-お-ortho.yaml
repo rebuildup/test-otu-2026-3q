@@ -1,0 +1,49 @@
+unit: "proposal-お-ortho"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-お-ortho.yaml", sha256: "8a5206af4689ef214fb8e5699a1c255b77569bfb740cf47e098163b80ee9590b"}
+  previews:
+    - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
+  materials:
+    - {id: "orthographic-grid", sha256: "8def8ba284835cd30878930d490c7552f3a55ea68b810cce5b8101e45044b414"}
+  compared_with:
+    - {proposal: "proposal-お-rooted", sha256: "be7ed434a77d00865d2ac6850db37d5a811cba1297136948892e977b30eaaa5a"}
+    - {proposal: "proposal-お-slabs", sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      glyph_scope は whole を宣言するが、対応図のアクセント領域は字形インクの約47%に留まり、
+      「お」の輪郭の外縁(輪の上部・左右・払いの先)がハイライトの外に残る。
+      一筆全体の対応を謳う割に、対応領域が字形の中ほどに限定されている。
+    evidence:
+      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      連続した一筆の流れを、直交する二つの線族を横切る旅人線(シアー運動)に対応させる読みは、
+      滑らかな運動する線という字形特徴が素材の線の運動にそのまま写り、部位レベルでは自然。
+    evidence:
+      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は rooted-hierarchy(根からの樹形成長)と address-slabs(スロットの確保・解放)で、
+      直交線族の干渉・消費という格子構造は独立した生成規則・運動法則を持つ。
+    evidence:
+      - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "0a5b6aa9e2c7f7b246617d9ce9ae5d9bbaeaec4c9af2a6e9bd74035f3e6f6ea1"}
+      - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "7e5c1887522da5232c31982e5f9eaa967d032b547c6b23e63c8da574edf93bfd"}
+      - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "1bf69f40b5e0e350105b042536ecbc4a5801904a98fe0a6c6570c6f63f4c1d0e"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

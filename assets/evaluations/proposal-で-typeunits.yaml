@@ -1,0 +1,56 @@
+unit: "proposal-で-typeunits"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-で-typeunits.yaml", sha256: "e4cef7764403e38e7c8442829b666f0faf84ca0d602c1b348a7fbf900d6acd2a"}
+  previews:
+    - {path: "assets/previews/proposal-で-typeunits/correspondence.png", sha256: "d45ced263791f1d07496c63720943b25f5867e708e3ee9bbf563c2e5c779ad0c"}
+  materials:
+    - {id: "experimental-type-field", sha256: "f5714036740e7a840c2525ff239845c087b025d82587cdf20561a2d324dfa524"}
+  compared_with:
+    - {proposal: "proposal-で-rootbranch", sha256: "d0c883207f55bd646069d9112edf404d744f7b8cf57e02ba72fe5dd139f0032e"}
+    - {proposal: "proposal-で-sweepfront", sha256: "3761a104427139a16dd298bb7d428f8f3d3a881da0792972c65831c2d8a5fc31"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      対応図は「で」の輪郭とアクセント領域、中央にベースライン上の字形単位列
+      (一つだけ膨張した単位を含む type-units 抽象形)、右に experimental-type-field の
+      素材フレームを矢印で結ぶ構成で、対応関係は一枚で読める。
+      「での一画→字形単位」の対応は parts 宣言どおりで、領域は字形の中ほどを広く含むが
+      coverage_complete: false と整合する。濁点は範囲外。
+    evidence:
+      - {path: "assets/previews/proposal-で-typeunits/correspondence.png", sha256: "d45ced263791f1d07496c63720943b25f5867e708e3ee9bbf563c2e5c779ad0c"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      丸みを帯びた一画を「読める文字ではない輪郭と接続関係だけを残す字形単位」に還元する読みは、
+      かなの画を組版の単位として扱う抽象として説明がつく。
+      ただし「ステム・ボウル・肩の三要素」という還元は西文の字形単位の語彙であり、
+      「で」の曲線一画への写像はやや一般化された対応で、必然性は sweepfront/rootbranch より弱い。
+      破綻ではなく成立の範囲と判断した。
+    evidence:
+      - {path: "assets/previews/proposal-で-typeunits/correspondence.png", sha256: "d45ced263791f1d07496c63720943b25f5867e708e3ee9bbf563c2e5c779ad0c"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は two-value-transition(掃引前線)と rooted-hierarchy(樹形成長)で、
+      素材も抽象形も運動法則も異なる。字形単位の規格外膨張スキャンは
+      ベースライン・ピッチという独自の生成規則を持ち、混同しない。
+      他案の対応図を確認済み。
+    evidence:
+      - {path: "assets/previews/proposal-で-typeunits/correspondence.png", sha256: "d45ced263791f1d07496c63720943b25f5867e708e3ee9bbf563c2e5c779ad0c"}
+      - {path: "assets/previews/proposal-で-rootbranch/correspondence.png", sha256: "d574bc6b897c8bb4dba47d100e2bf24e45008aa7e5b9db2b3458c81777d607f0"}
+      - {path: "assets/previews/proposal-で-sweepfront/correspondence.png", sha256: "1aab7d42944b1344f2427d2442a0440638e2084201a7f30f394a6a05d5ff400f"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

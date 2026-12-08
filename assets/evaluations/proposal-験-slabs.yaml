@@ -1,0 +1,42 @@
+unit: "proposal-験-slabs"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-験-slabs.yaml", sha256: "f2a7afd5c375624de7f9a3221da4cd4c10ed1b9b0aa79d2c3d64c0f6650f3d76"}
+  previews:
+    - {path: "assets/previews/proposal-験-slabs/correspondence.png", sha256: "dd57c74ef407bd3fe407922cb8ad9998523f8b84a8eb5efc5900c0d544b2c8aa"}
+  materials:
+    - {id: "address-slabs", sha256: "e9322819739dc035781b2c7ae97855add5e8a99b0c397cd2bd1e01dd3d714bde"}
+  compared_with:
+    - {proposal: "proposal-験-fliptower", sha256: "5fe6806bd04f811d1e98357fe163258d4c47407e008c7454dba7159632aad225"}
+    - {proposal: "proposal-験-mapweb", sha256: "4dd6559c614b1e17748e555ac0e003e41f75fa3041e3b7dfedf10f4a6c277b20"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: "強調領域は右側の僉の横画群のみで、左側の馬は抽象・素材のいずれにも対応していない。notes「馬は未対応」と一致し、部分対応のため文字全体の特徴を保持しない。"
+    evidence:
+      - {path: "assets/previews/proposal-験-slabs/correspondence.png", sha256: "dd57c74ef407bd3fe407922cb8ad9998523f8b84a8eb5efc5900c0d544b2c8aa"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: "僉の積み重なる横画群を、ページを確保・解放するスラブの柱（積層するスロット）に対応させる対応は、横画の積層とスロットの積層という構造の一致があり、字形特徴と素材形状が自然に結びついている。"
+    evidence:
+      - {path: "assets/previews/proposal-験-slabs/correspondence.png", sha256: "dd57c74ef407bd3fe407922cb8ad9998523f8b84a8eb5efc5900c0d544b2c8aa"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "同字の他案と比較し、本案はアドレススロブの確保・解放という記憶管理の運動で、fliptowerのデジタル回路・mapwebの複素写像とは素材も運動法則も異なる。"
+    evidence:
+      - {path: "assets/previews/proposal-験-slabs/correspondence.png", sha256: "dd57c74ef407bd3fe407922cb8ad9998523f8b84a8eb5efc5900c0d544b2c8aa"}
+      - {path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "8b6388ca4e21816354fb6d5dfc94730455efc2b6876c38245b796f7e990c56b3"}
+      - {path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "6da0629cfec962f0bbd24e7e33ccb4d0c72b0b10c1acff40fe8f2abb34d6375c"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

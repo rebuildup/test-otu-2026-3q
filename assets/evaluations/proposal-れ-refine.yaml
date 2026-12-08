@@ -1,0 +1,42 @@
+unit: "proposal-れ-refine"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-glyph-re"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-れ-refine.yaml", sha256: "e664ce464fbf7feb543a71c4d295eea20966dc2750a02050cb4cb4bd5d902379"}
+  previews:
+    - {path: "assets/previews/proposal-れ-refine/correspondence.png", sha256: "95d1ede683cd3f2e955d258c76c695c156667edb5177a29fa92e7d939bec32a4"}
+  materials:
+    - {id: "question-refine", sha256: "897a09d9e9f90cae97265cc0b2f2b333798e858c86095ca240518e2da99cc32d"}
+  compared_with:
+    - {proposal: "proposal-れ-conformal", sha256: "680ce4dbfa2b48a6d37ecd8e65aade41695e0c26c2c88774407662a2957ef771"}
+    - {proposal: "proposal-れ-rootedbranch", sha256: "5714e5dfc82e3be962dbdbfddc829c100555bf017c814d87714a85d19b441b29"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: "抽象の前提「れの丸みを帯びた反復する運動」「れの反復する曲線」は、れの実形（一筆で流れる単一の曲線で反復構造を持たない）と合わない。対応図の強調領域は字形ほぼ全体だが、抽象化の説明が字形の実際の特徴を捉えておらず、対応が成立すると説明できない。"
+    evidence:
+      - {path: "assets/previews/proposal-れ-refine/correspondence.png", sha256: "95d1ede683cd3f2e955d258c76c695c156667edb5177a29fa92e7d939bec32a4"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: "反復しない字形を反復する螺旋の問い（question-refine）に対応させるのは字形特徴との必然性がなく、「運動の反復が精緻化の階梯」という主題的な読み替えに留まる。"
+    evidence:
+      - {path: "assets/previews/proposal-れ-refine/correspondence.png", sha256: "95d1ede683cd3f2e955d258c76c695c156667edb5177a29fa92e7d939bec32a4"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "同字の他案と比較し、本案はquestion-refineの深さ収束螺旋で、conformalの複素写像網・rootedbranchの樹形成長とは素材と運動法則が異なる。"
+    evidence:
+      - {path: "assets/previews/proposal-れ-refine/correspondence.png", sha256: "95d1ede683cd3f2e955d258c76c695c156667edb5177a29fa92e7d939bec32a4"}
+      - {path: "assets/previews/proposal-れ-conformal/correspondence.png", sha256: "2a87326ffd0d794488a9afd0f383e1e8b263058e10644a9c16f35b7f8db2bc5d"}
+      - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "d61dfe9c806d81bc2dce5c1820f38bdfe24361a1952f803a4e41824d3bbcda5e"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,0 +1,50 @@
+unit: "proposal-末-counterstages"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-末-counterstages.yaml", sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
+  previews:
+    - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "d634300c5fea92e1b59abac5bb934465c6a8fa168a06d4ed3e7b42027b6734d0"}
+  materials:
+    - {id: "counter-stages", sha256: "a4c27ac02f6ba92c5341449c4956e66ef490b8be1a58ac653be2178bc9a13151"}
+  compared_with:
+    - {proposal: "proposal-末-conjugate", sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
+    - {proposal: "proposal-末-dotmatrix", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      2点の不備がある。(1) 宣言領域(上部42%+中央縦帯)は字形インクの約58%を含むが
+      parts 範囲で下部二点は未対応。(2) さらに対応図上でアクセントの領域ハイライトが
+      ほぼ描画されておらず(字形は薄い輪郭線のみ)、どの部位が抽象されたかを
+      1枚で読み取れない。対応の説明が成立しない。
+    evidence:
+      - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "d634300c5fea92e1b59abac5bb934465c6a8fa168a06d4ed3e7b42027b6734d0"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「末」の縦の幹を4段の積層、横棒の反復を段ごとの状態・波形トレースに対応させる読みは、
+      縦の連なり→段の積層という形の対応として部位レベルでは自然に見える。
+    evidence:
+      - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "d634300c5fea92e1b59abac5bb934465c6a8fa168a06d4ed3e7b42027b6734d0"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は complex-conjugate-pair(実軸対称の螺旋対)と dot-matrix-glyph(位相ずれ点滅の
+      ドット表示)で、非同期4段カウンタの周期1,2,4,8反転という生成規則は明確に異なる。
+    evidence:
+      - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "d634300c5fea92e1b59abac5bb934465c6a8fa168a06d4ed3e7b42027b6734d0"}
+      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "292caaa8ea7957b6feb879026362aca58b1f69174bb583eb296c13ee1cc32085"}
+      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

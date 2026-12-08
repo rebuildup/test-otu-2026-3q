@@ -1,0 +1,28 @@
+unit: "flipflop-tower"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: "production/blender/assets/flipflop-tower/build.py", sha256: "c989108fd8e6843d1d11e67cf3c8fc7deafa476ba0d8e1a770d67a464d263f00"}
+    - {path: "production/blender/assets/flipflop-tower/render.py", sha256: "b2dd66743f2935f871576d725de228f5bae107661b7ac63273916dfb55677a51"}
+    - {path: "production/blender/assets/flipflop-tower/scene.blend", sha256: "0d3c6bf6f119c563622c85c534b037c10e19d6d9f74a7db2c3bef9c1abdca5f1"}
+  spec:
+    - {path: "assets/records/flipflop-tower.yaml", sha256: "f83b8290e4a09ff94c5f7f26125fea745e0e2a0634883433659c7b0d6b21bcf2"}
+  previews:
+    - {path: "assets/previews/flipflop-tower/still.png", sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}
+    - {path: "assets/previews/flipflop-tower/motion.mp4", sha256: "86b1e90f0c8e04c23f92aea1a6519d58b9964e8153c006fa4975c4d7a54a831d"}
+axes:
+  form: {verdict: 成立, method: still, observation: "4つの同型モジュールが垂直に積み上がり、各段にダイヤル状の計器・脇のランプ・目盛りコンブを持つ機械模型として一貫した造形をなす。真鍮と暗色の計器筐体の質感が全段で統一されている。", evidence: [{path: "assets/previews/flipflop-tower/still.png", sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}]}
+  composition: {verdict: 成立, method: still, observation: "塔が画面左寄りに配置され、下から上へ段が順に読める縦構成。右側と下部にシームレスなスタジオ床面が広がり、塔の計器群が浮き上がるように主役として際立つ。", evidence: [{path: "assets/previews/flipflop-tower/still.png", sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}]}
+  motion: {verdict: 成立, method: frames, observation: "フレームを追うと各段のダイヤルの針が段ごとに異なる速さで回転し、ランプの点滅とキャリーパイプの駆け上がりが下位段から上位段へ伝わるリップルが確認できる。分周の階層が運動として観測できる。", evidence: [{path: "assets/previews/flipflop-tower/motion.mp4", sha256: "86b1e90f0c8e04c23f92aea1a6519d58b9964e8153c006fa4975c4d7a54a831d"}]}
+  design: {verdict: 成立, method: still, observation: "真鍮の暖色と暗色筐体、シアン系の床面とのコントラストが一貫し、計器としての精密さが保たれている。段ごとの要素の反復と位相テールランプの色が階層を支えている。", evidence: [{path: "assets/previews/flipflop-tower/still.png", sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "フリップフロップの分周とリップル伝播というデジタル回路の概念が、ダイヤルの回転速度とランプの点灯時間の差、およびキャリーの駆け上がりという形と運動で表現されている。回路図や記号への依存がない。", evidence: [{path: "assets/previews/flipflop-tower/still.png", sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}, {path: "assets/previews/flipflop-tower/motion.mp4", sha256: "86b1e90f0c8e04c23f92aea1a6519d58b9964e8153c006fa4975c4d7a54a831d"}]}
+  independence: {verdict: 成立, method: still, observation: "「下の段が速く上の段が遅い」分周の塔として、説明なしに独立した映像表現が成立する。機械模型としての魅力があり、回路の知識がなくても速度差が読める。", evidence: [{path: "assets/previews/flipflop-tower/still.png", sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

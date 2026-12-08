@@ -1,0 +1,48 @@
+unit: "proposal-試-nyquist"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-試-nyquist.yaml", sha256: "7aa8ee113d6cadcab9780289f7efe3231bdeff7bfaa9dc5f3238601eea1a0fb8"}
+  previews:
+    - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+  materials:
+    - {id: "nyquist-locus", sha256: "0ef06aa521d0ada4ea8864a61ac6d031de3b8760eb9d9bb673b64b4e417f8d02"}
+  compared_with:
+    - {proposal: "proposal-試-bookspread", sha256: "4559486e913b244b1460f2d38effd1bad7a9ba9c8fb9300dd088d2d7453f6de0"}
+    - {proposal: "proposal-試-decaybars", sha256: "01b22c1b09cbe7f65c46fed97b214a4e7fe77ff2549183a1f56a3cbe1ab6515d"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      アクセント領域は「言」偏の横棒群に限定され、字形インクの約19%しか覆わない。
+      言偏の他の部位と右側の「式」は未対応で、文字の一部にしか対応していない。
+    evidence:
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      言偏の反復する横棒群と、実軸交差がレベル棒として順に報告される構造の対応は、
+      横棒の列→報告されるレベルの列という反復の対応として部位レベルでは自然に読める。
+    evidence:
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は book-spread(開閉する本)と decay-bar-stack(過渡応答の減衰バー)で、
+      ナイキスト線図の軌跡交差→レベル報告という計測構造は独立した生成規則・運動法則を持つ。
+    evidence:
+      - {path: "assets/previews/proposal-試-nyquist/correspondence.png", sha256: "899c5689220849b2b114e34447671af7a50b64a11ac1408966650fc088412f6f"}
+      - {path: "assets/previews/proposal-試-bookspread/correspondence.png", sha256: "12df96f68cf85b74118fbb5ef65815b6b65551cb1943ec867e359a293b514570"}
+      - {path: "assets/previews/proposal-試-decaybars/correspondence.png", sha256: "88e99d265c7f006e85a05885a81f86d93ee5965702fb0c2e1f3b00516895c9f0"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

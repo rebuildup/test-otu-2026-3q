@@ -1,0 +1,90 @@
+unit: "world-plate-field"
+unit_kind: "world-layer"
+evaluator: agent:eval-01
+produced_by: "agent:world-lane-8"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: "production/web/worlds/world-plate-field/index.html", sha256: "c7177c133253ca79e6431e10ab303b8ee820827512000c2c2260c77b89e00e94"}
+    - {path: "production/web/worlds/world-plate-field/render.ts", sha256: "71dc174ebccbf4dc3fbf78c76667d21ce7089a83537dfb308499ccaf0b31c47e"}
+    - {path: "production/web/assets/plate-field/index.html", sha256: "ad1cb5abef834db0189e97088a22373bc23aee0ce625938f68acefb065cd0a48"}
+    - {path: "production/web/assets/orthographic-grid/index.html", sha256: "66531cbeba77a845ec21643b320e3e0a14a44ac49e5d4c7802e41ce4a5ff853c"}
+  spec:
+    - {path: "assets/worlds/world-plate-field.yaml", sha256: "e3cf364f3b83f16ce15c1ee47bb5511ea8db7f4875ff301c14060af8cbb2a2a7"}
+  previews:
+    - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+    - {path: "assets/previews/world-plate-field/motion.mp4", sha256: "9e290e0e32ab4623208f127c554ddc96c43f36b500438a3caad3030c1af6a554"}
+  materials:
+    - {id: "plate-field", sha256: "e1fb7014b330081a24fba427fe318148987dd1fb74c977ab8ba76f0128e1668a"}
+    - {id: "orthographic-grid", sha256: "8def8ba284835cd30878930d490c7552f3a55ea68b810cce5b8101e45044b414"}
+axes:
+  "visual-hierarchy":
+    verdict: 成立
+    method: still
+    observation: >-
+      still.png では暖色の紙面を下地に、濃い墨版(プレート)の面、
+      その上にスクリーン合成で重なった明るい格子線・トラベラー帯が読み取れる。
+      紙<墨<光のインクという三層の重み差が明確で、主導は刷り面の版構成、
+      従属は走る格子光という階層が成立している。全面が同列に見える破綻はない。
+    evidence:
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+  "information-density":
+    verdict: 成立
+    method: still
+    observation: >-
+      12x8モジュール格子上の五つの墨版・ハーフトーンのドット面・
+      直交二線族(左上疎→右下密の勾配)・罫線とステップスケールが重なり、
+      密度は高いが版面の単位と勾配規則で秩序づけられている。
+      周縁の余白と紙面の縁が空白として機能し、全面均等のノイズにはなっていない。
+    evidence:
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+  "scale-relations":
+    verdict: 成立
+    method: still
+    observation: >-
+      全要素が一枚の紙面上の同一縮尺で、版はモジュール格子(CW/RH)の整数単位、
+      格子線は幾何級数の間隔、トラベラーの帯は線ピッチに対して一定のクリアランスで
+      描かれる。大きさ比が偶然ではなく版面・格子の規則から導かれており、
+      不釣り合いな跳躍は見えない。
+    evidence:
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+  "motion-relation":
+    verdict: 成立
+    method: video
+    observation: >-
+      フレーム抽出(n=0,12,24,36,47)と画素差分で確認。下層 plate-field は
+      各墨版が位相の異なる登録ドリフト(最大6px)とローラー通過の濃度変化を持ち、
+      上層 orthographic-grid は垂直トラベラー族が水平方向にせん断しながら
+      水平線を消費(クリアランス帯で切断)する。二つの層は異なる運動法則・位相で
+      動き、格子の切れ目が揺れる墨版の上を掃く相対運動として読める。
+      フレーム間平均絶対差は約0.07-0.09で、全面が同一運動ではない。
+    evidence:
+      - {path: "assets/previews/world-plate-field/motion.mp4", sha256: "9e290e0e32ab4623208f127c554ddc96c43f36b500438a3caad3030c1af6a554"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: >-
+      字形素材を置かなくても「刷られた紙面の上を情報(格子の光)が走る」
+      一つの情景として still だけで成立する。二層の iframe 合成だが、
+      スクリーン合成により暗い地が紙面に溶け、別レイヤーの貼り合わせではなく
+      一枚の刷り物に見える。部品の羅列や背景一枚にはなっていない。
+    evidence:
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+  "spatial-composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      印刷物の基準で判定。版面はトリム84pxの余白を持つ一枚の紙、
+      グリッドは12x8モジュールと直交二線族、インクの重なりは版同士の境界
+      (朱と墨の重なり)とスクリーン合成の刷り重ね、紙面の縁は周囲より暗い
+      #d8d2c6 の地に対する紙の輪郭として読める。見当(レジスタ)は
+      登録ドリフトそのものが題材化されている。遠近・視差の不在は2D印刷物として
+      欠陥ではない。
+    evidence:
+      - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

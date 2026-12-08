@@ -1,0 +1,42 @@
+unit: "proposal-験-fliptower"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-験-fliptower.yaml", sha256: "5fe6806bd04f811d1e98357fe163258d4c47407e008c7454dba7159632aad225"}
+  previews:
+    - {path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "8b6388ca4e21816354fb6d5dfc94730455efc2b6876c38245b796f7e990c56b3"}
+  materials:
+    - {id: "flipflop-tower", sha256: "f83b8290e4a09ff94c5f7f26125fea745e0e2a0634883433659c7b0d6b21bcf2"}
+  compared_with:
+    - {proposal: "proposal-験-mapweb", sha256: "4dd6559c614b1e17748e555ac0e003e41f75fa3041e3b7dfedf10f4a6c277b20"}
+    - {proposal: "proposal-験-slabs", sha256: "f2a7afd5c375624de7f9a3221da4cd4c10ed1b9b0aa79d2c3d64c0f6650f3d76"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: "強調領域は字形左下（馬下部の四点が想定される位置）に限られ、右側の僉は抽象・素材のいずれにも対応していない。notes「僉は未対応」と一致し、部分対応のため文字全体の特徴を保持しない。"
+    evidence:
+      - {path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "8b6388ca4e21816354fb6d5dfc94730455efc2b6876c38245b796f7e990c56b3"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: "馬下部の四つの等しい点を4段の等しいフリップフロップモジュールに対応させる対応は、個数と等質性が一致しており、同字他案のどの対応よりも字形特徴と素材構造が自然に結びついている。対応図でも四点の位置と塔の段が読み取れる。"
+    evidence:
+      - {path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "8b6388ca4e21816354fb6d5dfc94730455efc2b6876c38245b796f7e990c56b3"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "同字の他案と比較し、本案は3D機械模型のフリップフロップタワー（分周・リップル）、mapwebは複素写像で歪む極座標網、slabsはアドレススロブの積層であり、素材・生成規則・媒体のいずれも異なる。"
+    evidence:
+      - {path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "8b6388ca4e21816354fb6d5dfc94730455efc2b6876c38245b796f7e990c56b3"}
+      - {path: "assets/previews/proposal-験-mapweb/correspondence.png", sha256: "6da0629cfec962f0bbd24e7e33ccb4d0c72b0b10c1acff40fe8f2abb34d6375c"}
+      - {path: "assets/previews/proposal-験-slabs/correspondence.png", sha256: "dd57c74ef407bd3fe407922cb8ad9998523f8b84a8eb5efc5900c0d544b2c8aa"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

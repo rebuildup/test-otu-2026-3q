@@ -1,0 +1,27 @@
+unit: "inheritance-fork"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: "production/web/assets/inheritance-fork/index.html", sha256: "7a72368f7fbcc9801b425dcc129f22602350bb02b0b37d7873b20aaf73d6d199"}
+    - {path: "production/web/assets/inheritance-fork/render.ts", sha256: "e2992149fa96c2b843383a3a6ed2b77ffb1c1e9f37dfb037839e6966971c39e3"}
+  spec:
+    - {path: "assets/records/inheritance-fork.yaml", sha256: "24ff44dcf338db8a1d94ad617fd482bcc1caf737c6c9e323d670c8561f906cfd"}
+  previews:
+    - {path: "assets/previews/inheritance-fork/still.png", sha256: "712c15354a693596cdf4ac794b195da9ab9f2d20c0a3e55ea3fd2bd0beb6c129"}
+    - {path: "assets/previews/inheritance-fork/motion.mp4", sha256: "4b892bb0d7f5a6b393008453babd5b0ff8b8d3962f5da79b6a61e272c3ffee5e"}
+axes:
+  form: {verdict: 成立, method: still, observation: "根元の幹から二股に分かれ続ける折れ線状の樹形が描かれ、枝の分岐構造と節が明瞭。細い線画だが輪郭の破綻は見えない。", evidence: [{path: "assets/previews/inheritance-fork/still.png", sha256: "712c15354a693596cdf4ac794b195da9ab9f2d20c0a3e55ea3fd2bd0beb6c129"}]}
+  composition: {verdict: 成立, method: still, observation: "樹形が画面中央に根を据え左右へ開く構成で、上部に分岐の動きの余白が残っている。左右の開きがほぼ対称で焦点が明確。", evidence: [{path: "assets/previews/inheritance-fork/still.png", sha256: "712c15354a693596cdf4ac794b195da9ab9f2d20c0a3e55ea3fd2bd0beb6c129"}]}
+  motion: {verdict: 成立, method: video, observation: "フレーム群で枝の長さが世代ごとに伸縮し分け方が振動する様子が観測できる。全体が一定量を分割し合う規則的な運動で、不連続は見えない。", evidence: [{path: "assets/previews/inheritance-fork/motion.mp4", sha256: "4b892bb0d7f5a6b393008453babd5b0ff8b8d3962f5da79b6a61e272c3ffee5e"}]}
+  design: {verdict: 成立, method: still, observation: "ほぼ黒の地に明るい細線の樹形のみという最小構成だが、線の明度と枝の太さ差が階層を支えており、意図した簡潔な造形として一貫している。", evidence: [{path: "assets/previews/inheritance-fork/still.png", sha256: "712c15354a693596cdf4ac794b195da9ab9f2d20c0a3e55ea3fd2bd0beb6c129"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "相続分の分割が、枝長=取り分という比例関係と二股分岐の繰り返しとして形に埋め込まれており、ラベルや記号への依存がない。", evidence: [{path: "assets/previews/inheritance-fork/still.png", sha256: "712c15354a693596cdf4ac794b195da9ab9f2d20c0a3e55ea3fd2bd0beb6c129"}]}
+  independence: {verdict: 成立, method: still, observation: "説明なしでも一つの量が分かれ続ける分配の樹として読み取れ、独立した映像表現として成立している。", evidence: [{path: "assets/previews/inheritance-fork/still.png", sha256: "712c15354a693596cdf4ac794b195da9ab9f2d20c0a3e55ea3fd2bd0beb6c129"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

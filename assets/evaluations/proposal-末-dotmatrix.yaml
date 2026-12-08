@@ -1,0 +1,49 @@
+unit: "proposal-末-dotmatrix"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-末-dotmatrix.yaml", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
+  previews:
+    - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+  materials:
+    - {id: "dot-matrix-glyph", sha256: "29f0edc1ef3656fda0166ae24833b9ad6181591392db979c15f4a9b1ac7e238e"}
+  compared_with:
+    - {proposal: "proposal-末-conjugate", sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
+    - {proposal: "proposal-末-counterstages", sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      glyph_scope: whole の宣言通り、対応領域が字形インクの約98%を覆い、
+      「末」全体がドット格子の点灯パターンに対応する。背景ドット場が時間的にうねる
+      素材のライブキャプチャも同じ構造を示しており、全体対応として読める。
+    evidence:
+      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      文字全体をドットの点灯パターンとして現す写像はラスタ表示の自然な帰結であり、
+      列ごとの位相ずれ点滅が字形の時間的表情を担う構成も、形の対応として恣意性が低い。
+    evidence:
+      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      他2案は complex-conjugate-pair(対称螺旋)と counter-stages(非同期カウンタ)で、
+      ドット行列表示という表現媒体・運動法則は明確に異なる。
+    evidence:
+      - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "32eb9041a5f6f9ff0a1659a6b95a8a1d47c553fa66f32fc3f1e3e71f86697131"}
+      - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "292caaa8ea7957b6feb879026362aca58b1f69174bb583eb296c13ee1cc32085"}
+      - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "d634300c5fea92e1b59abac5bb934465c6a8fa168a06d4ed3e7b42027b6734d0"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
