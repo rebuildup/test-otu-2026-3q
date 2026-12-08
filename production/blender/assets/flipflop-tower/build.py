@@ -79,9 +79,10 @@ def build():
                                     roughness=0.10)
     mat_dial = kit.material("DialFace", base=(0.085, 0.090, 0.105), metallic=0.35,
                             roughness=0.46)
-    mat_needle = kit.material("Needle", base=(0.90, 0.91, 0.93), metallic=0.35,
-                               roughness=0.16)
-    mat_needle_dark = kit.material("NeedleDark", base=(0.055, 0.058, 0.068), metallic=0.7,
+    mat_needle = kit.material("Needle", base=(0.92, 0.93, 0.95), metallic=0.25,
+                               roughness=0.15, emission=(0.85, 0.87, 0.92),
+                               emission_strength=0.55)
+    mat_needle_dark = kit.material("NeedleDark", base=(0.30, 0.305, 0.325), metallic=0.65,
                                    roughness=0.3)
     mat_recess = kit.material("Recess", base=(0.016, 0.017, 0.021), metallic=0.5,
                               roughness=0.5)
@@ -181,8 +182,8 @@ def build():
                  loc=(clock_x, -0.02, clock_z), mat=mat_body_mid, segs=64)
     for i in range(ring_n):
         a = 2 * math.pi * i / ring_n + math.pi / 8
-        lm = kit.material(f"RingLamp{i}", base=AMBER_DEEP, roughness=0.25,
-                          emission=AMBER, emission_strength=0.2)
+        lm = kit.material(f"RingLamp{i}", base=(0.055, 0.026, 0.008), roughness=0.2,
+                          emission=AMBER, emission_strength=0.0)
         kit.annulus(f"RingBezel{i}", outer=0.048, inner=0.034, depth=0.026,
                     loc=(clock_x + phase_r * math.cos(a), -0.095,
                          clock_z + phase_r * math.sin(a)), mat=mat_body_light)
@@ -269,10 +270,10 @@ def build_module(index, z, x, h, tower_top, base_z, mat_body, mat_body_mid,
     kit.attach(kit.cylinder(f"M{index}_DialPlate2", radius=dial_r - 0.008, depth=0.018,
                              loc=(0, 0, 0), rot=(math.pi / 2, 0, 0), verts=64,
                              mat=mat_dial), dial)
-    kit.attach(kit.box(f"M{index}_NeedleA", (0.024, 0.024, dial_r * 0.88),
-                       loc=(0, -0.016, dial_r * 0.34), mat=mat_needle), dial)
-    kit.attach(kit.box(f"M{index}_NeedleB", (0.024, 0.024, dial_r * 0.88),
-                       loc=(0, -0.016, -dial_r * 0.34), mat=mat_needle_dark), dial)
+    kit.attach(kit.box(f"M{index}_NeedleA", (0.030, 0.026, dial_r * 0.94),
+                       loc=(0, -0.016, dial_r * 0.30), mat=mat_needle), dial)
+    kit.attach(kit.box(f"M{index}_NeedleB", (0.030, 0.026, dial_r * 0.94),
+                       loc=(0, -0.016, -dial_r * 0.30), mat=mat_needle_dark), dial)
     kit.attach(kit.cylinder(f"M{index}_Hub", radius=0.032, depth=0.09, loc=(0, -0.005, 0),
                              rot=(math.pi / 2, 0, 0), verts=24, mat=mat_brass_bright),
                dial)
@@ -291,8 +292,8 @@ def build_module(index, z, x, h, tower_top, base_z, mat_body, mat_body_mid,
 
     # --- output telltale: lit while the stage output is high --------------
     lamp_x = x + 0.30
-    lamp_mat = kit.material(f"Telltale{index}", base=AMBER_DEEP, roughness=0.22,
-                            emission=AMBER, emission_strength=0.25)
+    lamp_mat = kit.material(f"Telltale{index}", base=(0.045, 0.020, 0.006), roughness=0.18,
+                            metallic=0.0, emission=AMBER, emission_strength=0.0)
     kit.annulus(f"M{index}_TelltaleBezel", outer=0.060, inner=0.044, depth=0.038,
                 loc=(lamp_x, face - 0.006, z + 0.07), mat=mat_brass)
     kit.sphere(f"M{index}_Telltale", 0.046, loc=(lamp_x, face - 0.024, z + 0.07),
@@ -301,8 +302,8 @@ def build_module(index, z, x, h, tower_top, base_z, mat_body, mat_body_mid,
             mat=mat_body_mid, bevel=0.006, segments=2)
 
     # --- carry pip ---------------------------------------------------------
-    pip_mat = kit.material(f"Pip{index}", base=AMBER, roughness=0.3,
-                           emission=AMBER, emission_strength=0.2)
+    pip_mat = kit.material(f"Pip{index}", base=(0.05, 0.022, 0.007), roughness=0.3,
+                           emission=AMBER, emission_strength=0.0)
     kit.sphere(f"M{index}_Pip", 0.025, loc=(x + w / 2 + 0.028, -0.08, z + 0.12),
                mat=pip_mat)
 
@@ -327,17 +328,22 @@ def build_module(index, z, x, h, tower_top, base_z, mat_body, mat_body_mid,
 def toggle_schedule():
     """Frame at which each stage inverts.
 
-    Stage 0 is clocked directly, so it inverts every clock. Stage k is
-    clocked by stage k-1's carry, so it inverts every 2**k clocks. Each
-    stage additionally waits for the carry to travel up through the stages
-    below it, so the inversion of a high stage arrives a few frames after
-    the clock edge that caused it.
+    A ripple counter is a binary counter read out one bit at a time. After
+    ``m`` clocks the value is ``m``, and bit ``k`` of that value is
+    ``floor(m / 2**k) mod 2``. So bit ``k`` changes exactly when ``m``
+    reaches a multiple of ``2**k``: stage 0 inverts on every clock, stage 1
+    every second clock, stage 2 every fourth, stage 3 every eighth.
+
+    Each stage also waits for the carry to travel up through the stages
+    below it, so a high stage inverts a few frames after the clock edge
+    that caused it.
     """
     events = {k: [] for k in range(STAGES)}
     for c in range(CLOCKS):
+        m = c + 1                      # clocks elapsed after this edge
         t = 1.0 + c * CLOCK_PERIOD
         for k in range(STAGES):
-            if c % (2 ** k) == 0:
+            if m % (2 ** k) == 0:
                 events[k].append(t + CARRY_DELAY * (k + 1))
     return events
 
@@ -350,7 +356,9 @@ def animate(modules, clock, ring, cam):
         dial = m["dial"]
 
         # --- dial: a half turn per inversion ------------------------------
-        theta = 0.0                        # the bright needle starts at the index
+        # The bright needle starts down, so after n inversions it is up
+        # exactly when the stage bit is 1.
+        theta = math.pi
         kit.key(dial, "rotation_euler", 1, (0, theta, 0), index=1, interp="LINEAR")
         for t in events[k]:
             f = int(round(t))
@@ -362,20 +370,20 @@ def animate(modules, clock, ring, cam):
 
         # --- telltale: high for one inversion interval, low for one -------
         sock = m["lamp_mat"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-        kit.key_socket(sock, 1, 0.25, interp="CONSTANT")
+        kit.key_socket(sock, 1, 0.0, interp="CONSTANT")
         for i, t in enumerate(events[k]):
             f = int(round(t))
             bit = (i + 1) % 2
-            kit.key_socket(sock, f, 16.0 if bit else 0.25, interp="CONSTANT")
-        kit.key_socket(sock, FRAMES, 0.25, interp="CONSTANT")
+            kit.key_socket(sock, f, 22.0 if bit else 0.0, interp="CONSTANT")
+        kit.key_socket(sock, FRAMES, 0.0, interp="CONSTANT")
 
         # --- carry pip flashes on this stage's inversion -------------------
         psock = m["pip_mat"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-        kit.key_socket(psock, 1, 0.2)
+        kit.key_socket(psock, 1, 0.0)
         for t in events[k]:
             f = int(round(t))
-            kit.key_socket(psock, f, 24.0)
-            kit.key_socket(psock, f + 6, 0.2)
+            kit.key_socket(psock, f, 30.0)
+            kit.key_socket(psock, f + 6, 0.0)
         kit.set_node_interp(m["pip_mat"].node_tree, "BEZIER")
 
     # --- master clock wheel: one turn per clock ----------------------------
@@ -388,12 +396,12 @@ def animate(modules, clock, ring, cam):
     ring_n = len(ring)
     for i, (lamp, lm) in enumerate(ring):
         sock = lm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-        kit.key_socket(sock, 1, 0.2)
+        kit.key_socket(sock, 1, 0.0)
         for c in range(CLOCKS):
             if (c + i) % ring_n == 0:
                 f = int(round(1.0 + c * CLOCK_PERIOD))
-                kit.key_socket(sock, f, 12.0)
-                kit.key_socket(sock, f + 4, 0.2)
+                kit.key_socket(sock, f, 16.0)
+                kit.key_socket(sock, f + 4, 0.0)
         kit.set_node_interp(lm.node_tree, "BEZIER")
 
     # --- slow camera drift ----------------------------------------------------

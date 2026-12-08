@@ -319,6 +319,30 @@ def annulus(name, outer, inner, depth, loc=(0, 0, 0), rot=(0, 0, 0), mat=None, s
     return obj
 
 
+def studio(cove=(0.030, 0.034, 0.044), key=(1.0, 0.94, 0.86), key_energy=2000,
+           rim=(0.52, 0.68, 1.0), rim_energy=1500, fill=(0.86, 0.90, 1.0),
+           fill_energy=300, top_energy=520, key_loc=(-2.4, -3.6, 4.0),
+           rim_loc=(3.0, 2.6, 3.2), fill_loc=(2.6, -3.4, 1.1), top_loc=(-0.2, 0.6, 4.8),
+           aim_point=(0.0, 0.0, 1.5), width=46.0, depth=30.0, height=18.0,
+           radius=7.0):
+    """A shared studio: seamless cove, world, and a four-light rig.
+
+    Every asset gets the same physical room so the previews read as one
+    family of work, while each asset keeps its own palette and form.
+    """
+    kit = sys.modules[__name__]
+    kit.world_background((0.005, 0.006, 0.009), 1.0)
+    cove_mat = kit.material("Cove", base=cove, metallic=0.05, roughness=0.62)
+    kit.cyclorama("Cove", width=width, depth=depth, height=height, radius=radius,
+                  loc=(0, 2.0, 0), mat=cove_mat)
+    kit.area_light("Key", key_loc, aim_point, energy=key_energy, size=2.0, color=key)
+    kit.area_light("Rim", rim_loc, aim_point, energy=rim_energy, size=1.5, color=rim)
+    kit.area_light("Fill", fill_loc, aim_point, energy=fill_energy, size=3.4, color=fill)
+    kit.area_light("Top", top_loc, (aim_point[0], aim_point[1], aim_point[2] + 0.7),
+                   energy=top_energy, size=1.3, color=(0.90, 0.94, 1.0))
+    return cove_mat
+
+
 def cyclorama(name, width=40.0, depth=26.0, height=16.0, radius=6.0, loc=(0, 0, 0),
               mat=None, segments=24):
     """A seamless studio cove: a floor that sweeps up into a back wall.
@@ -636,34 +660,39 @@ def drivers_on(obj):
     return obj.animation_data.drivers if obj.animation_data else []
 
 
+def _node_fcurves(node_tree):
+    ad = getattr(node_tree, "animation_data", None)
+    if not ad or not ad.action:
+        return []
+    try:
+        return list(ad.action.fcurves)
+    except AttributeError:
+        out = []
+        for layer in ad.action.layers:
+            for strip in layer.strips:
+                bags = getattr(strip, "channelbags", None)
+                if bags is None:
+                    continue
+                for cb in bags:
+                    out.extend(cb.fcurves)
+        return out
+
+
 def key_socket(sock, frame, value, interp="BEZIER"):
     """Keyframe a shader node input (e.g. Emission Strength)."""
     sock.default_value = value
     sock.keyframe_insert("default_value", frame=frame)
-    nt = sock.id_data
-    ad = getattr(nt, "animation_data", None)
-    if ad and ad.action:
-        try:
-            fcurves = list(ad.action.fcurves)
-        except AttributeError:
-            fcurves = []
-        for fc in fcurves:
-            for kp in fc.keyframe_points:
-                if abs(kp.co.x - frame) < 0.001:
-                    kp.interpolation = interp
-                    kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
+    for fc in _node_fcurves(sock.id_data):
+        for kp in fc.keyframe_points:
+            if abs(kp.co.x - frame) < 0.001:
+                kp.interpolation = interp
+                kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
 
 
 def set_node_interp(node_tree, interp="LINEAR") -> None:
-    ad = getattr(node_tree, "animation_data", None)
-    if ad and ad.action:
-        try:
-            fcurves = list(ad.action.fcurves)
-        except AttributeError:
-            fcurves = []
-        for fc in fcurves:
-            for kp in fc.keyframe_points:
-                kp.interpolation = interp
+    for fc in _node_fcurves(node_tree):
+        for kp in fc.keyframe_points:
+            kp.interpolation = interp
 
 
 def split_disc(name, radius, depth, loc, mat_a, mat_b, segs=72, bright=(0.0, math.pi)):
