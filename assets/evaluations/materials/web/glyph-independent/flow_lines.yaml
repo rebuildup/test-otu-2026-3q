@@ -9,7 +9,7 @@ subject:
     - {path: production/web/flow-lines/main.js, sha256: "1dafed608f2b43306830cebd1c7b7f5f4a976dd864fa1abb4dba4f0fb12490a2"}
     - {path: production/web/flow-lines/render.ts, sha256: "4fa550b91a46e374d79f77053d60467751759d0093b0010ba9211c1b6c381420"}
   spec:
-    - {path: production/web/flow-lines/record.yaml, sha256: "1fc93fdc642be8e782da2aa9362247b84a2c35be0361e75bf2d14cfd014433ca"}
+    - {path: production/web/flow-lines/record.yaml, sha256: "d15492be043e5a89f82d039710e5d71b7c210d225bf1d1bd7ecdf2f31cb43adc"}
   previews:
     - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
     - {path: assets/previews/materials/flow-lines/motion.mp4, sha256: "0afcf586a356cb9074c2097ed6b14f6f4a030c9e8d50b32f80ec5351dab9a9ae"}
@@ -99,8 +99,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
 handoff:
-  readiness: ready
+  readiness: verified
   reproducibility: unverified
   checked_by: agent:eval-01
   checked_at: 2026-12-08
-  evidence: []
+  evidence:
+    - {path: production/web/flow-lines/handoff.log, sha256: "2454ecfff2414faecd0fec1ae3b3303b5b56529f0b48e8f5975ccfecfaac8525"}

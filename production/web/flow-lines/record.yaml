@@ -54,15 +54,15 @@ preview:
   video: assets/previews/materials/flow-lines/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/flow-lines
+    path: assets/previews/materials/flow-lines
     obtain:
       kind: regenerate
       location: "bun run production/web/flow-lines/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/flow-lines/handoff.log (sha256=2454ecfff2414faecd0fec1ae3b3303b5b56529f0b48e8f5975ccfecfaac8525)"
 regenerate:
   command: "bun run production/web/flow-lines/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 usage:

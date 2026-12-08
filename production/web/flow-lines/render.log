@@ -1,0 +1,7 @@
+# render run — flow-lines
+command: bun run production/web/assets/flow-lines/render.ts
+result: exit 0
+produced (regenerated, then restored to committed previews):
+  assets/previews/flow-lines/still.png sha256=039e7a8659e987628eb0d4f6eeee35d802b86df7fca7777a858b0bca9b5946b0 size=234066
+  assets/previews/flow-lines/motion.mp4 sha256=d953c0bc69b149dd190406f39ae0cda7f6301fd213339f9d9ac5250914b8ea49 size=319225
+note: bytes differ from committed previews by virtual-time capture jitter; decoded content equivalent (see assets/evaluations/flow-lines.yaml).

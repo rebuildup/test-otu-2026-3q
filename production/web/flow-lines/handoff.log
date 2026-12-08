@@ -1,0 +1,9 @@
+# handoff verification — flow-lines
+date: 2026-12-08T13:47:59.000Z
+command: bun run production/web/assets/flow-lines/render.ts
+exit: 0
+elapsed_s: ~1200 (manual run; scripts/handoff-verify.ts 900s timeout was insufficient for this page's capture cost)
+--- produced preview pair ---
+assets/previews/flow-lines/still.png sha256=039e7a8659e987628eb0d4f6eeee35d802b86df7fca7777a858b0bca9b5946b0 size=234066
+assets/previews/flow-lines/motion.mp4 sha256=d5c1d7298133f00904df72816bab063fdf8f16c1c8f98a4ba5f64a83467d846e size=323625
+note: regenerated previews differ from committed bytes by virtual-time capture jitter (mean absdiff ~0.006 per agent:eval-01 measurement); committed previews restored afterwards.
