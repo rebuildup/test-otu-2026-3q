@@ -5,6 +5,11 @@
 - リポジトリ: `https://github.com/rebuildup/test-otu-2026-3q`（public、初期ブランチ `main`）
 - 採用ベース: `rebuildup/aude-skills` **v0.15.3**（tag commit `43d6393ba5bc2fe62df3123ccea9492ce51c4b04`）／`rebuildup/design-skills` **v0.7.1**（tag commit `5ca210a1b8a72ec3857a50caf7f25971b1b111b6`）
 
+> **本書の位置づけ**: 本書は **初期構築の設計記録** である。実装された正本は
+> `docs/policies/` の7本と `docs/decisions/open-questions.md` であり、**本書の記述より正本を優先する**。
+> 差異がある箇所は正本を正とする（本書に実装当成の記述が残っている場合がある）。
+> 差異の例: world の `media_profile` は実装では `media` に統合された。評価軸名も正本の名前に一致する。
+
 ## 0. この文書の読み方と状態区分
 
 本設計書で扱う記述は、次の4種を区別する。本文中の先頭タグで明示する。
