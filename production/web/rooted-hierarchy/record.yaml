@@ -53,7 +53,7 @@ preview:
   video: assets/previews/materials/rooted-hierarchy/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/rooted-hierarchy
+    path: assets/previews/materials/rooted-hierarchy
     obtain:
       kind: regenerate
       location: "bun run production/web/rooted-hierarchy/capture.ts"

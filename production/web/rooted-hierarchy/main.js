@@ -405,11 +405,145 @@
     ctx.globalAlpha = 1;
   }
 
+  // ------------------------------------------------------------- reconstruct
+  // Rebuilds a character stroke as a chain of the material's own tapered
+  // branches. A growth head advances along the stroke exactly as it
+  // advances through the tree: each segment extends to a width carried by
+  // its share, leaf discs mark the joints, and the whole chain dissolves
+  // at the end of the cycle.
+  function reconstruct(ctx, boxes, phase) {
+    if (!boxes || !boxes.length) return;
+    const p = clamp(phase, 0, 1);
+    const dissolve = smooth(0.84, 1.0, p);
+    const fade = 1 - dissolve;
+
+    for (let bi = 0; bi < boxes.length; bi++) {
+      const b = boxes[bi];
+      if (!b || !isFinite(b.x) || !isFinite(b.y) || !(b.w > 0) || !(b.h > 0)) continue;
+      const n = Math.max(1, Math.min(40, Math.floor(b.count) || 1));
+      const alongY = b.along === "y";
+      const ux = alongY ? 0 : 1;
+      const uy = alongY ? 1 : 0;
+      const px = -uy; // perpendicular unit
+      const py = ux;
+      const len = alongY ? b.h : b.w;
+      const thick = alongY ? b.w : b.h;
+      const seg = len / n;
+      // the chain's root sits on the stroke's centreline at its start
+      const cx0 = alongY ? b.x + b.w / 2 : b.x;
+      const cy0 = alongY ? b.y : b.y + b.h / 2;
+      const head = p * (n + 1.0);
+      const baseW = clamp(thick * 0.42, 1.6, 7.5);
+
+      for (let i = 0; i < n; i++) {
+        const share = 0.35 + 0.65 * hash01(bi + 2, i + 5);
+        const w0 = baseW * (0.7 + 0.6 * share);
+        const u = clamp(head - i * 0.85, 0, 1);
+        if (u <= 0.002) continue;
+        const grow = outCubic(u);
+
+        const s0 = i * seg;
+        const s1 = s0 + seg * grow;
+        const bow = (i % 2 ? 1 : -1) * seg * 0.16 + Math.sin(i * 2.3 + bi * 1.7) * seg * 0.06;
+        const ax = cx0 + ux * s0, ay = cy0 + uy * s0;
+        const bx = cx0 + ux * s1, by = cy0 + uy * s1;
+        const qx = cx0 + ux * (s0 + s1) * 0.5 + px * bow;
+        const qy = cy0 + uy * (s0 + s1) * 0.5 + py * bow;
+        const w1 = w0 * (0.72 + 0.2 * share) * (0.4 + 0.6 * grow);
+        const alpha = fade * 0.92;
+
+        // tapered filled outline — the same construction as strokeBranch
+        const N = 10;
+        const L = [];
+        const R = [];
+        for (let k = 0; k <= N; k++) {
+          const tt = k / N;
+          const mt = 1 - tt;
+          const gx = mt * mt * ax + 2 * mt * tt * qx + tt * tt * bx;
+          const gy = mt * mt * ay + 2 * mt * tt * qy + tt * tt * by;
+          const t2 = Math.min(1, tt + 0.05);
+          const m2 = 1 - t2;
+          const hx = m2 * m2 * ax + 2 * m2 * t2 * qx + t2 * t2 * bx;
+          const hy = m2 * m2 * ay + 2 * m2 * t2 * qy + t2 * t2 * by;
+          let dx = hx - gx;
+          let dy = hy - gy;
+          const m = Math.hypot(dx, dy) || 1;
+          dx /= m;
+          dy /= m;
+          const w = w0 + (w1 - w0) * tt;
+          L.push({ x: gx - dy * w * 0.5, y: gy + dx * w * 0.5 });
+          R.push({ x: gx + dy * w * 0.5, y: gy - dx * w * 0.5 });
+        }
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.moveTo(L[0].x, L[0].y);
+        for (let k = 1; k < L.length; k++) ctx.lineTo(L[k].x, L[k].y);
+        for (let k = R.length - 1; k >= 0; k--) ctx.lineTo(R[k].x, R[k].y);
+        ctx.closePath();
+        ctx.fill();
+
+        // dry-brush ridge along the upper flank
+        ctx.globalAlpha = alpha * 0.26;
+        ctx.strokeStyle = "#0f0a06";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(L[0].x, L[0].y);
+        for (let k = 1; k < L.length; k++) ctx.lineTo(L[k].x, L[k].y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // junction node where the division happened
+        if (i > 0) {
+          ctx.globalAlpha = alpha * 0.35;
+          ctx.fillStyle = INK;
+          ctx.beginPath();
+          ctx.arc(ax, ay, Math.max(1, w0 * 0.16), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // ochre leaf disc at the chain's joints, like the tree's terminals
+        if (i % 3 === 2 || i === n - 1) {
+          const pop = 1 + 0.24 * Math.sin(Math.PI * clamp(u, 0, 1));
+          drawLeaf(ctx, { x: bx, y: by, r: baseW * 0.8, seed: i * 17.3 + bi * 5.1 }, pop, alpha);
+        }
+      }
+
+      // the root mass the chain grows out of
+      const rmA = clamp(head, 0, 1);
+      if (rmA > 0.01) {
+        const rm = baseW * 1.5;
+        ctx.globalAlpha = fade * 0.9 * outCubic(rmA);
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        const NN = 16;
+        for (let k = 0; k <= NN; k++) {
+          const a = (k / NN) * Math.PI * 2;
+          const wob = 1 + 0.15 * Math.sin(a * 4 + 1.2) + 0.07 * Math.sin(a * 7);
+          const gx = cx0 + Math.cos(a) * rm * wob;
+          const gy = cy0 + Math.sin(a) * rm * wob * 0.7;
+          if (k === 0) ctx.moveTo(gx, gy);
+          else ctx.lineTo(gx, gy);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
+  function hash01(a, b) {
+    const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
   window.MATERIAL = {
     id: "rooted-hierarchy",
     width: W,
     height: H,
     palette: { paper: PAPER, ink: INK, accent: OCHRE, seal: SEAL },
     draw,
+    reconstruct,
   };
 })();

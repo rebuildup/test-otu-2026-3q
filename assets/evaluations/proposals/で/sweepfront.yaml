@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/で/sweepfront.yaml, sha256: "71bb97908d6ca5eed2f28fb8cd2d4f66a62be484cabf55c8e7a25ce7d1cb3e6a"}
   previews:
-    - {path: assets/previews/proposals/で/sweepfront.png, sha256: "0cc2a305767c9fe60688a808287fc4caa387557b1f549ed5e86d18c27feed109"}
+    - {path: assets/previews/proposals/で/sweepfront.png, sha256: "9efc7cde9f5c646bdefdfee0b84a266a11c4ace51874ff9c733cdc9b09a7b7e3"}
   materials:
     - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
   compared_with:

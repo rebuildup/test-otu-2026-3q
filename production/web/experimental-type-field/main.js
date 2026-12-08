@@ -310,11 +310,105 @@
     ctx.globalAlpha = 1;
   }
 
+  // ------------------------------------------------------------- reconstruct
+  // Rebuilds a character stroke out of the material's own vocabulary: a run
+  // of abstracted type units (stem + bowl + shoulder) on the stroke's own
+  // baseline. The field's scan law is kept — the unit under the scan
+  // inflates past its cap line and turns signal red.
+  const hash01 = (a, b) => {
+    const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  };
+
+  // One miniature unit in local space: origin at its baseline, y negative
+  // upward — the same convention as partPaths/drawUnit.
+  function reconUnit(ctx, u, inflate, lw) {
+    const hot = inflate > 0.001;
+    const color = hot ? RED : INK;
+    const alpha = hot ? 0.95 : 0.9;
+    drawUnit(ctx, u, color, lw, alpha);
+
+    // the resting shoulder block, same as the field's non-inflating units
+    const P = partPaths(ctx, u);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw;
+    ctx.lineJoin = "miter";
+    ctx.lineCap = "butt";
+    ctx.beginPath();
+    ctx.rect(P.stemX, P.capY, u.w * 0.78, u.h * 0.26);
+    ctx.stroke();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+
+    if (hot) drawShoulder(ctx, u, inflate, RED, lw, 0.95);
+  }
+
+  function reconstruct(ctx, boxes, phase) {
+    if (!boxes || !boxes.length) return;
+    const t = ((phase % 1) + 1) % 1;
+    for (let bi = 0; bi < boxes.length; bi++) {
+      const b = boxes[bi];
+      if (!b || !isFinite(b.x) || !isFinite(b.y) || !(b.w > 0) || !(b.h > 0)) continue;
+      const n = Math.max(1, Math.min(48, Math.floor(b.count) || 1));
+      const alongY = b.along === "y";
+      const axisLen = alongY ? b.h : b.w;
+      const crossLen = alongY ? b.w : b.h;
+      if (!(axisLen > 0) || !(crossLen > 0)) continue;
+
+      // the scan walks the run exactly as it walks the field
+      const scan = t * n;
+      const idx = Math.floor(scan) % n;
+      const local = scan % 1;
+      let inflate = 0;
+      if (local < 0.3) inflate = outBack(local / 0.3);
+      else if (local < 0.6) inflate = 1;
+      else if (local < 0.9) inflate = 1 - outCubic((local - 0.6) / 0.3);
+
+      for (let i = 0; i < n; i++) {
+        // slot centre on the stroke's own centreline. Units are drawn at
+        // the field's canonical size (h=150) and scaled down, so stem,
+        // bowl and shoulder keep their true proportions at any box size.
+        const s = (i + 0.5) / n;
+        const slotLen = axisLen / n;
+        const uh = Math.max(3, Math.min(crossLen * 0.82, slotLen * (alongY ? 1.6 : 1.8)));
+        const k = uh / 150;
+        const u = {
+          x: 0, y: 0, base: 0,
+          w: 54, h: 150,
+          side: i % 2 === 0 ? 1 : -1,
+          bowlTop: 0.45 + hash01(bi + 1, i + 3) * 0.3,
+          bowlBot: 0.06 + hash01(bi + 5, i + 7) * 0.14,
+          spur: hash01(bi + 9, i + 11) < 0.4,
+        };
+        const inf = i === idx ? inflate : 0;
+
+        ctx.save();
+        if (alongY) {
+          // rotate +90°: the unit's spine (local -y) maps to screen +x, so
+          // the unit lies along the stroke with its bowl-side facing down.
+          // Centre the spine's cross-extent inside the box width.
+          ctx.translate(b.x + (b.w - uh) * 0.5, b.y + s * axisLen);
+          ctx.rotate(Math.PI / 2);
+        } else {
+          // baseline below the slot centre: the unit's body sits above it
+          ctx.translate(b.x + s * axisLen, b.y + b.h / 2 + uh * 0.45);
+        }
+        ctx.scale(k, k);
+        reconUnit(ctx, u, inf, 3);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
   window.MATERIAL = {
     id: "experimental-type-field",
     width: W,
     height: H,
     palette: { stock: STOCK, ink: INK, accent: RED },
     draw,
+    reconstruct,
   };
 })();

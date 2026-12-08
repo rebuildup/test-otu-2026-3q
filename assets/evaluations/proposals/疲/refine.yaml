@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/refine.yaml, sha256: "664f41934611c0119ff07e3ba0aa35efab31e2eb497a3a03c1e62ab600b742aa"}
   previews:
-    - {path: assets/previews/proposals/疲/refine.png, sha256: "99b1d97ff0053f7011e95edf690ea4747037549f82ac2484b1c22c126a237c2f"}
+    - {path: assets/previews/proposals/疲/refine.png, sha256: "44136ae6555ae2ed2962cf4b34ad838e646e43af21aa82c97b68ddbc98829531"}
   materials:
     - {id: question-refine, sha256: "1704f038f64d16d53e999216cc3a6fc6a385ee32bd732bb3d48c682c47f1cc81"}
   compared_with:

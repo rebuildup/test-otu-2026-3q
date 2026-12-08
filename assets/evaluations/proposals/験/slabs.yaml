@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/slabs.yaml, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
   previews:
-    - {path: assets/previews/proposals/験/slabs.png, sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}
+    - {path: assets/previews/proposals/験/slabs.png, sha256: "50c8c0b4c80cfd44e580349e0cd2c29039074c9d3ca569b46f832918c6a4b8b7"}
   materials:
     - {id: address-slabs, sha256: "9bbcf3b5ca7add45832404f8b3456ffd12dc086d522dd19d67e4f4b3ade91f00"}
   compared_with:

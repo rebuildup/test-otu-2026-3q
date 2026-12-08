@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/locusend.yaml, sha256: "a6c0d0c554fb7424c0372761fdee5a2e817e774e2377cc93238621f9a1714b1d"}
   previews:
-    - {path: assets/previews/proposals/末/locusend.png, sha256: "438c7e0341058ab781858effda97ebbbaa00222fa4caf5d26be378abe2a1ff59"}
+    - {path: assets/previews/proposals/末/locusend.png, sha256: "4b2993c3a2d5da818b1a2ceeabc41cfd521862195919e7b6b824d0b0217496bd"}
   materials:
     - {id: nyquist-locus, sha256: "3e15e74aa3638592038f4573d9f1f6b3db6951f78dca774869b1d2ca1b0091be"}
   compared_with:

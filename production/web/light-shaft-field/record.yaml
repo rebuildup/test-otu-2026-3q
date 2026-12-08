@@ -53,7 +53,7 @@ preview:
   video: assets/previews/materials/light-shaft-field/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/light-shaft-field
+    path: assets/previews/materials/light-shaft-field
     obtain:
       kind: regenerate
       location: "bun run production/web/light-shaft-field/render.ts"

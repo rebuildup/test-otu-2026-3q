@@ -169,6 +169,129 @@
     ctx.fill();
   }
 
+  // ---- reconstruct ---------------------------------------------------
+  // The material's own primitives placed on glyph stroke boxes: a stack
+  // of bars, one per sampled instant of the second-order step response.
+  // The sample window walks the transient with the same sweep law, so
+  // the overshoot travels along the stroke. along:"y" transposes the
+  // stack to horizontal bars.
+  function reconstruct(ctx2, boxes, phase) {
+    try {
+      if (!boxes || !boxes.length) return;
+      var p = (phase * PASSES) % 1;
+      var HFRAC = 0.30, SFRAC = 0.34;   // bar height = HFRAC + y*SFRAC
+      var peakY = 1 + peak();          // highest sampled value
+      for (var b = 0; b < boxes.length; b++) {
+        var box = boxes[b];
+        if (!box) continue;
+        var n = Math.floor(box.count || 0);
+        var bw = box.w || 0, bh = box.h || 0;
+        if (n <= 0 || bw <= 0 || bh <= 0) continue;
+        var horiz = box.along === "y";
+        var span = horiz ? bh : bw;
+        var cross = horiz ? bh : bw;   // extent across the bars
+        var step = span / n;
+        var barT = Math.max(1.5, Math.min(step * 0.66, cross * 0.6));
+        var base = horiz ? box.x : box.y + bh;          // baseline coord
+        var origin = horiz ? box.x : box.y;             // far edge coord
+        var extent = horiz ? bw : bh;
+
+        // steady-state level (y = 1) and the overshoot ceiling
+        var steadyD = extent * Math.min(0.92, HFRAC + SFRAC);
+        var ceilD = extent * Math.min(0.95, HFRAC + peakY * SFRAC);
+        ctx2.strokeStyle = rgba(SOFT, 0.55);
+        ctx2.lineWidth = 1;
+        ctx2.setLineDash([5, 4]);
+        ctx2.beginPath();
+        if (horiz) { ctx2.moveTo(origin + steadyD, box.y); ctx2.lineTo(origin + steadyD, box.y + bh); }
+        else { ctx2.moveTo(box.x, origin + extent - steadyD); ctx2.lineTo(box.x + bw, origin + extent - steadyD); }
+        ctx2.stroke();
+        ctx2.strokeStyle = rgba(ACC, 0.4);
+        ctx2.beginPath();
+        if (horiz) { ctx2.moveTo(origin + ceilD, box.y); ctx2.lineTo(origin + ceilD, box.y + bh); }
+        else { ctx2.moveTo(box.x, origin + extent - ceilD); ctx2.lineTo(box.x + bw, origin + extent - ceilD); }
+        ctx2.stroke();
+        ctx2.setLineDash([]);
+
+        // the bars: one per sampled instant, window sliding with phase
+        for (var i = 0; i < n; i++) {
+          var f = (p + i / n) % 1;
+          var yv = response(f * 3.4);
+          var len = Math.min(0.95, Math.max(0.03, HFRAC + yv * SFRAC)) * extent;
+          var isOver = yv > 1;
+          var col = isOver ? ACC : INK;
+          var cc = (i + 0.5) * step;
+          var cx = horiz ? box.x + bw * 0.5 : box.x + cc;
+          var cy = horiz ? box.y + cc : box.y + bh * 0.5;
+          if (horiz) {
+            // horizontal bar growing rightward from the left baseline
+            var x0 = box.x, x1 = box.x + len;
+            var yy = cy - barT / 2;
+            ctx2.fillStyle = rgba(col, isOver ? 0.96 : 0.88);
+            ctx2.fillRect(x0, yy, len, barT);
+            ctx2.fillStyle = rgba(col, 1);
+            ctx2.fillRect(x1 - 2.4, yy, 2.4, barT);
+            ctx2.strokeStyle = rgba(col, 0.9);
+            ctx2.lineWidth = 1.2;
+            ctx2.beginPath();
+            ctx2.moveTo(x1, yy - 1);
+            ctx2.lineTo(x1, yy + barT + 1);
+            ctx2.stroke();
+          } else {
+            // vertical bar rising from the bottom baseline
+            var top = base - len;
+            var xx = cx - barT / 2;
+            ctx2.fillStyle = rgba(col, isOver ? 0.96 : 0.88);
+            ctx2.fillRect(xx, top, barT, len);
+            ctx2.fillStyle = rgba(col, 1);
+            ctx2.fillRect(xx, top, barT, 2.4);
+            ctx2.strokeStyle = rgba(col, 0.9);
+            ctx2.lineWidth = 1.2;
+            ctx2.beginPath();
+            ctx2.moveTo(xx - 1, top);
+            ctx2.lineTo(xx + barT + 1, top);
+            ctx2.stroke();
+          }
+        }
+
+        // the sweep head: a rule at the current instant
+        ctx2.strokeStyle = rgba(ACC, 0.55);
+        ctx2.lineWidth = 1.4;
+        ctx2.beginPath();
+        var head = p * span;
+        if (horiz) { ctx2.moveTo(box.x, box.y + head); ctx2.lineTo(box.x + bw, box.y + head); }
+        else { ctx2.moveTo(box.x + head, box.y); ctx2.lineTo(box.x + head, box.y + bh); }
+        ctx2.stroke();
+
+        // the response envelope, thin, above the bars
+        ctx2.strokeStyle = rgba(INK, 0.3);
+        ctx2.lineWidth = 1.4;
+        ctx2.beginPath();
+        for (var s = 0; s <= 60; s++) {
+          var tt = (s / 60) * 3.4;
+          var yv2 = response(tt);
+          var len2 = Math.min(0.95, Math.max(0.03, HFRAC + yv2 * SFRAC)) * extent;
+          var ex = horiz ? box.x + len2 : box.x + (tt / 3.4) * bw;
+          var ey = horiz ? box.y + bh - (tt / 3.4) * bh : base - len2;
+          if (s === 0) ctx2.moveTo(ex, ey); else ctx2.lineTo(ex, ey);
+        }
+        ctx2.stroke();
+
+        // the baseline
+        ctx2.strokeStyle = rgba(INK, 0.85);
+        ctx2.lineWidth = 1.4;
+        ctx2.beginPath();
+        if (horiz) { ctx2.moveTo(box.x + 0.5, box.y); ctx2.lineTo(box.x + 0.5, box.y + bh); }
+        else { ctx2.moveTo(box.x, base + 0.5); ctx2.lineTo(box.x + bw, base + 0.5); }
+        ctx2.stroke();
+      }
+    } catch (e) { /* reconstruct must never throw */ }
+  }
+
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.id = "decay-bar-stack";
+  window.MATERIAL.reconstruct = reconstruct;
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

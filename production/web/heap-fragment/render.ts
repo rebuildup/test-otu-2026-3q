@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/heap-fragment/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/heap-fragment/:
+// Produces, under assets/previews/materials/heap-fragment/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -30,7 +30,7 @@ const page = join(repoRoot, "production/web/heap-fragment/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/heap-fragment"),
+    : join(repoRoot, "assets/previews/materials/heap-fragment"),
 );
 const work = join(repoRoot, "tmp/capture-heap-fragment");
 

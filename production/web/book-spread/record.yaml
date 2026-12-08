@@ -50,7 +50,7 @@ preview:
   video: assets/previews/materials/book-spread/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/book-spread
+    path: assets/previews/materials/book-spread
     obtain:
       kind: regenerate
       location: "bun run production/web/book-spread/render.ts"

@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"字形全体","shape":"nyquist-locus","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[]}];
+  var PARTS = [{"label":"字形全体","shape":"nyquist-locus","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}],"strokes":[{"region":{"x0":0.19,"y0":0.26,"x1":0.53,"y1":0.64},"count":6,"along":"y","note":"其の横画の連なり"},{"region":{"x0":0.24,"y0":0.19,"x1":0.48,"y1":0.63},"count":2,"along":"y","note":"其の縦画二本"},{"region":{"x0":0.19,"y0":0.63,"x1":0.53,"y1":0.78},"count":2,"along":"x","note":"其の下の撇と点"},{"region":{"x0":0.55,"y0":0.2,"x1":0.9,"y1":0.58},"count":3,"along":"y","note":"月の横画三本"},{"region":{"x0":0.55,"y0":0.2,"x1":0.96,"y1":0.78},"count":2,"along":"y","note":"月の竪・底と右の払い"}]}];
   var SOURCES = ["../../nyquist-locus/index.html"];
   var GLYPH = "期";
 
@@ -119,7 +119,7 @@
   // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
   // the glyph's ink box into the reconstruction cell, so the reconstruction
   // sits where the character would.
-  var REC_SCALE = 150 / 520;
+  var REC_SCALE = 210 / 520;
   var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
   var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
 
@@ -144,7 +144,13 @@
   var loaded = 0;
   function onFrame() {
     loaded += 1;
-    if (loaded >= partFrames.length) framesReady = true;
+    if (loaded >= partFrames.length) {
+      framesReady = true;
+      // Headless capture issues very few BeginFrames, so the rAF loop may
+      // never run again after the last iframe loads. Paint one full frame
+      // here so the reconstruction panel is never captured empty.
+      draw(performance.now() - t0);
+    }
   }
   for (var k = 0; k < partFrames.length; k++) partFrames[k].onload = onFrame;
 

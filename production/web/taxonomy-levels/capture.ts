@@ -2,7 +2,7 @@
 // Per-asset capture for taxonomy-levels.
 //
 // Drives the shared Web capture tool against this asset's own page and places
-// the preview artefacts in assets/previews/taxonomy-levels/. Nothing outside this
+// the preview artefacts in assets/previews/materials/taxonomy-levels/. Nothing outside this
 // asset's own directory and its own preview folder is written.
 //
 //   bun run production/web/taxonomy-levels/capture.ts
@@ -18,9 +18,9 @@ const STILL_PHASE = "0.55";
 
 const repoRoot = resolve(import.meta.dir, "../../../..");
 const work = join(repoRoot, "tmp", `capture-${ASSET}`);
-const out = join(repoRoot, "assets", "previews", ASSET);
+const out = join(repoRoot, "assets", "previews", "materials", ASSET);
 const tool = join(repoRoot, "production", "web", "tools", "capture.ts");
-const page = join(repoRoot, "production", "web", "assets", ASSET, "index.html");
+const page = join(repoRoot, "production", "web", ASSET, "index.html");
 
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
@@ -72,4 +72,4 @@ for (const f of ["still.png", "motion.mp4"]) {
   }
   console.log(`${f}: ${(statSync(p).size / 1024).toFixed(0)} KB`);
 }
-console.log(`previews written to assets/previews/${ASSET}/`);
+console.log(`previews written to assets/previews/materials/${ASSET}/`);

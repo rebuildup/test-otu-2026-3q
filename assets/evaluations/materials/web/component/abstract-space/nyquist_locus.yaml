@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/nyquist-locus/index.html, sha256: "6fad3322dc29de0761e1e6465332aa02d9b19b97b675ef3a9789ab8d18e5fd63"}
+    - {path: production/web/nyquist-locus/index.html, sha256: "b6f9828ee37ebb592cfe51d797a650154dd58e37f6031f501cf8e7ee9abc438e"}
     - {path: production/web/nyquist-locus/render.ts, sha256: "cdde759e110d3593d5eaafc2b4049abff08f534bb297e665db23e19d482f838c"}
   spec:
     - {path: production/web/nyquist-locus/record.yaml, sha256: "3e15e74aa3638592038f4573d9f1f6b3db6951f78dca774869b1d2ca1b0091be"}

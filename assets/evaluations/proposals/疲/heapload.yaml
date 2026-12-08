@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/heapload.yaml, sha256: "ba3c0ba73ac900d09794aad0a1b3d28753380d8f33ef2fe8a28be24cdd0fab78"}
   previews:
-    - {path: assets/previews/proposals/疲/heapload.png, sha256: "4ba6ecce2484937d8a72799eac5e8ae8b21321e373576d5bcae5f0788365faae"}
+    - {path: assets/previews/proposals/疲/heapload.png, sha256: "3d1d6572171cd0e14d13f21dac0e6c99a6d76b21f4844143635dc3d1101752c1"}
   materials:
     - {id: allocator-slots, sha256: "f3c2bbe733fcdd28d86ff3dbd222c09f825de426d059068d475600a127199749"}
   compared_with:

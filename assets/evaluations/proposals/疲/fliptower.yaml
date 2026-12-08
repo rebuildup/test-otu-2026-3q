@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/fliptower.yaml, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
   previews:
-    - {path: assets/previews/proposals/疲/fliptower.png, sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+    - {path: assets/previews/proposals/疲/fliptower.png, sha256: "af1b94a1b19f57b3c98a2a02b05c3c96fb2aca3ac9e78d4bd62b833bdbbd343c"}
   materials:
     - {id: flipflop-tower, sha256: "d4f5f681ab46d57ddafbe2971eb9f6cb6f84d5410e763e4df298b92dec9e75f2"}
   compared_with:

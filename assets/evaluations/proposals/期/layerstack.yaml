@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/layerstack.yaml, sha256: "2f060fd73f0d8bd1fba6bbb9d2f304e0e76258c7ac53b322c9d31b590d1a08ea"}
   previews:
-    - {path: assets/previews/proposals/期/layerstack.png, sha256: "11eb9bb9e813ec4ff638399aa0d95e0a009961007a1513f9907fdafa60e75cce"}
+    - {path: assets/previews/proposals/期/layerstack.png, sha256: "1f9bf53e7c66da1cf3cb220b3d784cde67c9a876dfca8db31c2de1df85981c8d"}
   materials:
     - {id: layer-plane-stack, sha256: "01c50c319bf869ffcf582b14d3bd18a72e53cd6e5cc0e26b8ca1b7b759b96d2b"}
   compared_with:

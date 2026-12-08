@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/counterstages.yaml, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}
   previews:
-    - {path: assets/previews/proposals/末/counterstages.png, sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
+    - {path: assets/previews/proposals/末/counterstages.png, sha256: "a941f45ec8858e21d5be3bce4ed90180092887c4c3945fab208747c9a3784a73"}
   materials:
     - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
   compared_with:

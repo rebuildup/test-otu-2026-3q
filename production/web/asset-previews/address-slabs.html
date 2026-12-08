@@ -1,3 +1,118 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}video{width:1280px;height:720px;object-fit:cover;display:block}</style></head>
-<body><video src="../../../assets/previews/materials/address-slabs/motion.mp4" autoplay muted loop playsinline></video></body></html>
+<body><video src="../../../assets/previews/materials/address-slabs/motion.mp4" autoplay muted loop playsinline></video>
+<script>
+/* window.MATERIAL.reconstruct for the address-slabs preview iframe.
+   Vocabulary (from production/blender/address-slabs/build.py):
+   - a column of fixed slots; each slot is a dark shell cradle with lighter
+     edge rails and an index tick comb on its right
+   - a cold glass page slab per slot: allocated => snapped home, lit from
+     inside (cyan core bar); freed => slid out of the column, dark
+   - allocation decided per slot by hash(i,t) mod 3 != 0, so slots never
+     synchronise; 40 ticks per loop at 2 ticks/s
+   Palette: SHELL/SHELL_EDGE/PAGE_COLD/PAGE_HOT/CYAN from build.py. */
+(function () {
+  var TICKS = 40;
+  var SHELL = "#12161b", EDGE = "#4a4d59";
+  var PAGE_COLD = "#05070b", PAGE_HOT = "#59ccf2";
+  var CORE = "#bfdbf0";
+
+  // identical mixing function to build.py's hash2(i, t)
+  function hash2(i, t) {
+    var x = ((i * 73856093) ^ (t * 19349663)) >>> 0;
+    x ^= x >>> 13;
+    x = Math.imul(x, 1274126177) >>> 0;
+    x ^= x >>> 16;
+    return x;
+  }
+  function allocated(i, t) { return hash2(i, t) % 3 !== 0; }
+
+  // eased slide between states across one tick; returns 0..1 "seated" amount
+  function seatAmount(i, t) {
+    var t0 = Math.floor(t), f = t - t0;
+    var a0 = allocated(i, t0) ? 1 : 0;
+    var a1 = allocated(i, t0 + 1) ? 1 : 0;
+    if (a0 === a1) return a0;
+    var e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; // smoothstep-ish
+    return a0 === 1 ? 1 - e : e;
+  }
+
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawSlot(ctx, x, y, w, h, i, seat) {
+    var pad = Math.max(1, Math.min(w, h) * 0.06);
+    // cradle: dark shell channel with lighter top/bottom rails
+    ctx.fillStyle = SHELL;
+    rr(ctx, x, y, w, h, 2); ctx.fill();
+    ctx.fillStyle = EDGE;
+    ctx.fillRect(x + pad, y + pad * 0.4, w - pad * 2, Math.max(1, h * 0.07));
+    ctx.fillRect(x + pad, y + h - pad * 0.4 - Math.max(1, h * 0.07), w - pad * 2, Math.max(1, h * 0.07));
+    // index tick comb on the right: i+1 marks, capped
+    var marks = Math.min(i + 1, 6);
+    for (var m = 0; m < marks; m++) {
+      ctx.fillStyle = EDGE;
+      ctx.fillRect(x + w - pad - 2 - m * 3, y + h * 0.5 - h * 0.22, 2, h * 0.44 / marks);
+    }
+    // the page slab: slides down/out as it is freed, glows when seated
+    var sw = w * 0.62, sh = h * 0.52;
+    var out = (1 - seat) * h * 0.45;          // freed slabs sink toward the tray
+    var sx = x + (w - sw) / 2;
+    var sy = y + (h - sh) / 2 + out;
+    var glow = seat;
+    // pull tab on the slab's front edge
+    ctx.fillStyle = seat > 0.5 ? PAGE_HOT : EDGE;
+    rr(ctx, sx, sy, sw, sh, 1.5); ctx.fill();
+    // interior: cold glass when free, cyan-lit core when allocated
+    ctx.fillStyle = PAGE_COLD;
+    rr(ctx, sx + sw * 0.06, sy + sh * 0.14, sw * 0.88, sh * 0.72, 1); ctx.fill();
+    if (glow > 0.02) {
+      ctx.fillStyle = "rgba(41,184,255," + (0.55 * glow).toFixed(3) + ")";
+      rr(ctx, sx + sw * 0.06, sy + sh * 0.14, sw * 0.88, sh * 0.72, 1); ctx.fill();
+      // bright inclusion core bar
+      ctx.fillStyle = "rgba(191,219,240," + Math.min(1, glow * 1.2).toFixed(3) + ")";
+      ctx.fillRect(sx + sw * 0.16, sy + sh * 0.46, sw * 0.68, Math.max(1.2, sh * 0.09));
+    }
+    ctx.strokeStyle = "rgba(74,77,89," + (0.4 + 0.6 * (1 - glow)).toFixed(3) + ")";
+    ctx.lineWidth = 1;
+    rr(ctx, sx, sy, sw, sh, 1.5); ctx.stroke();
+    // tab
+    ctx.fillStyle = EDGE;
+    ctx.fillRect(sx + sw * 0.30, sy + sh * 0.90, sw * 0.18, Math.max(1.5, sh * 0.12));
+  }
+
+  function reconstruct(ctx, boxes, phase) {
+    if (!ctx || !boxes || !boxes.length) return;
+    var t = (((phase % 1) + 1) % 1) * TICKS;
+    for (var b = 0; b < boxes.length; b++) {
+      var box = boxes[b];
+      if (!box) continue;
+      var count = box.count | 0;
+      if (count <= 0 || !(box.w > 0) || !(box.h > 0)) continue;
+      // fill the box with a grid of addressable slots
+      var aspect = box.w / box.h;
+      var cols = Math.max(1, Math.round(Math.sqrt(count * aspect)));
+      var rows = Math.max(1, Math.ceil(count / cols));
+      var cw = box.w / cols, ch = box.h / rows;
+      for (var e = 0; e < count; e++) {
+        var cx = box.x + (e % cols) * cw;
+        var cy = box.y + Math.floor(e / cols) * ch;
+        var g = Math.min(cw, ch) * 0.12;
+        drawSlot(ctx, cx + g, cy + g, cw - g * 2, ch - g * 2, b * 64 + e, seatAmount(b * 64 + e, t));
+      }
+    }
+  }
+
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.reconstruct = reconstruct;
+})();
+</script>
+</body></html>

@@ -51,7 +51,7 @@ preview:
   video: assets/previews/materials/dot-matrix-glyph/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/dot-matrix-glyph
+    path: assets/previews/materials/dot-matrix-glyph
     obtain:
       kind: regenerate
       location: "bun run production/web/dot-matrix-glyph/render.ts"

@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/dot-matrix-glyph/index.html, sha256: "c7f3d86c407db8bb5cf84237900c3913b98682689b11e3e3932afa6002498c0b"}
+    - {path: production/web/dot-matrix-glyph/index.html, sha256: "2419357a3f498189455870a298d89db782a227eed23019ddc3d3c0dfbe4b158f"}
     - {path: production/web/dot-matrix-glyph/render.ts, sha256: "b665c54570aa5ef8ab75cb8824c83ae671f8d728cd21185bbfea170658f2fd10"}
   spec:
     - {path: production/web/dot-matrix-glyph/record.yaml, sha256: "f69a0ba4b5300fe0e24283460186c1cec886e0410069591b32c24001f63e08ef"}

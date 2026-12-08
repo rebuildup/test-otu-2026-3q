@@ -7,11 +7,11 @@ subject:
   spec:
     - {path: assets/proposals/た/levelstack.yaml, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
   previews:
-    - {path: assets/previews/proposals/た/levelstack.png, sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
+    - {path: assets/previews/proposals/た/levelstack.png, sha256: "f899016c284adfdfc97d5f0d4bb3741c5e6072161b0ae640058520d35ef9afa2"}
   materials:
     - {id: taxonomy-levels, sha256: "c04d53337f806594389618c8e86e073838642af3e04a5a6320aea82d95b3aea5"}
   compared_with:
-    - {proposal: proposal-た-twovalues, sha256: "14a4f71897c07100268ff25188cc46a3de77744d42c80c2aa59da5ce959a63e8"}
+    - {proposal: proposal-た-twovalues, sha256: "9772527aca00d9a0269ba8e036e4aea9eb1aecd8a52288792587dc0b90728689"}
     - {proposal: proposal-た-typeunits, sha256: "df8c2a04b843a5de25c2461c52eaca4b99c79a76554dc936b291e7978d2201ab"}
 axes:
   correspondence:

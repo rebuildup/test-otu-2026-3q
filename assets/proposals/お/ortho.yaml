@@ -4,11 +4,11 @@ name: 消費される格子としての「お」
 target_glyph: お
 glyph_scope: whole
 abstraction: >-
-  「お」の単純な一筆の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。
+  「お」の三画の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。
 parts:
   - asset: orthographic-grid
-    region: "おの一筆"
-    contribution: 「お」の単純な一筆の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。
+    region: "おの三画"
+    contribution: 「お」の三画の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。
     role: primary
 approach_key: stroke-as-travelling-line
 status: prototyped

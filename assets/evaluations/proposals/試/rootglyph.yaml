@@ -5,9 +5,9 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: assets/proposals/試/rootglyph.yaml, sha256: "b7e312d25944eb209db9e35976f080ddaafc019e67cc8a91930c447d40c47304"}
+    - {path: assets/proposals/試/rootglyph.yaml, sha256: "6bc58077b3e7737d1da54fa6fe20c7de2a7040dfd9f3a1c5c17982a793f4b125"}
   previews:
-    - {path: assets/previews/proposals/試/rootglyph.png, sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+    - {path: assets/previews/proposals/試/rootglyph.png, sha256: "27cd466a7395abfc7e79d7185cc7442d2e3b5914d30f635056b283216a7f07d9"}
   materials:
     - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
   compared_with:

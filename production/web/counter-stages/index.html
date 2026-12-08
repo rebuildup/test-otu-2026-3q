@@ -240,6 +240,130 @@
     ctx.closePath();
   }
 
+  // ------------------------------------------------------------- reconstruct
+  // window.MATERIAL.reconstruct(ctx, boxes, phase) — used by the
+  // correspondence diagrams. Each element is a miniature logic stage in
+  // this material's own vocabulary: a dark body, a 0/1 state plate, a
+  // state lamp and the stage's square-wave output trace. Element i runs
+  // as stage (i % STAGES), so every card flips on the counter's own
+  // clock law while the clock-edge marker sweeps across it.
+  function rrPath(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function reconstruct(c, boxes, phase) {
+    if (!boxes || !boxes.length) return;
+    var p = phase - Math.floor(phase);
+    if (p < 0) p += 1;
+    var n = p * TICKS; // continuous clock position, same law as draw()
+
+    for (var bi = 0; bi < boxes.length; bi++) {
+      var b = boxes[bi];
+      if (!b || !isFinite(b.x) || !isFinite(b.y) || !(b.w > 0) || !(b.h > 0)) continue;
+      var cnt = Math.max(1, Math.min(24, Math.floor(b.count) || 1));
+      var alongY = b.along === "y";
+
+      for (var i = 0; i < cnt; i++) {
+        var k = i % STAGES;
+        var slot = (alongY ? b.h : b.w) / cnt;
+        var cw = alongY ? Math.min(b.w * 0.92, 110) : Math.min(slot * 0.84, 110);
+        var ch = alongY ? Math.min(slot * 0.78, 60) : Math.min(b.h * 0.9, 60);
+        var cx = alongY ? b.x + (b.w - cw) * 0.5 : b.x + i * slot + (slot - cw) * 0.5;
+        var cy = alongY ? b.y + i * slot + (slot - ch) * 0.5 : b.y + (b.h - ch) * 0.5;
+        if (cw < 8 || ch < 8) continue;
+
+        var state = bit(k, Math.floor(n));
+
+        // the stage body
+        rrPath(c, cx, cy, cw, ch, Math.min(4, ch * 0.2));
+        c.fillStyle = "rgba(18,24,22,0.92)";
+        c.fill();
+        c.strokeStyle = "rgba(124,226,178,0.34)";
+        c.lineWidth = 1;
+        c.stroke();
+
+        // the state plate: a latch reading 0 or 1
+        var plh = Math.max(7, Math.min(16, ch * 0.42));
+        var plw = plh * 1.9;
+        var plx = cx + 4, ply = cy + (ch - plh) * 0.5 - ch * 0.06;
+        rrPath(c, plx, ply, plw, plh, 2);
+        c.fillStyle = "rgba(6,10,9,0.95)";
+        c.fill();
+        c.strokeStyle = state ? rgba(HOT, 0.80) : "rgba(124,226,178,0.30)";
+        c.lineWidth = 1.1;
+        c.stroke();
+        if (plh >= 10) {
+          c.fillStyle = state ? rgba(HOT, 0.95) : "rgba(124,226,178,0.45)";
+          c.font = "600 " + Math.round(plh * 0.58) + "px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText(state ? "1" : "0", plx + plw / 2, ply + plh / 2 + 1);
+          c.textAlign = "left";
+          c.textBaseline = "alphabetic";
+        }
+
+        // the state lamp beside the plate
+        var lr = Math.max(2.5, Math.min(5, plh * 0.3));
+        var lx = cx + cw - 5 - lr, ly = cy + ch * 0.5;
+        c.fillStyle = state ? "rgba(232,106,92,0.95)" : "rgba(80,96,90,0.9)";
+        c.beginPath();
+        c.arc(lx, ly, lr, 0, Math.PI * 2);
+        c.fill();
+
+        // the stage's output waveform, compressed into the card
+        var wy = cy + ch * 0.74;
+        var amp = Math.max(2, ch * 0.15);
+        var wx0 = cx + 5, wx1 = cx + cw - 5;
+        c.strokeStyle = rgba(TRACE, 0.85);
+        c.lineWidth = Math.max(1, ch * 0.07);
+        c.beginPath();
+        var started = false;
+        var steps = TICKS * 4;
+        for (var s = 0; s <= steps; s++) {
+          var tn = (s / steps) * TICKS;
+          var bv = bit(k, Math.floor(tn));
+          var px = wx0 + (tn / TICKS) * (wx1 - wx0);
+          var py = wy + (bv ? -amp : amp) * 0.5;
+          if (!started) { c.moveTo(px, py); started = true; }
+          else c.lineTo(px, py);
+        }
+        c.stroke();
+
+        // the clock-edge marker riding this card
+        var ex = wx0 + ((n % TICKS) / TICKS) * (wx1 - wx0);
+        c.strokeStyle = "rgba(236,176,96,0.55)";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(ex + 0.5, wy - amp - 3);
+        c.lineTo(ex + 0.5, wy + amp + 3);
+        c.stroke();
+      }
+    }
+  }
+
+  window.MATERIAL = {
+    id: "counter-stages",
+    width: W,
+    height: H,
+    palette: {
+      grid: "#465260",
+      trace: "#7ce2b2",
+      accent: "#ecb060",
+      hot: "#e86a5c",
+    },
+    reconstruct: reconstruct,
+  };
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

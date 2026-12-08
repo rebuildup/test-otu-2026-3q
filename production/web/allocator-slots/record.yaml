@@ -51,7 +51,7 @@ preview:
   video: assets/previews/materials/allocator-slots/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/allocator-slots
+    path: assets/previews/materials/allocator-slots
     obtain:
       kind: regenerate
       location: "bun run production/web/allocator-slots/render.ts"

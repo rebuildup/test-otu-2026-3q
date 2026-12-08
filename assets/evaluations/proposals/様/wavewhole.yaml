@@ -5,17 +5,17 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: assets/proposals/様/wavewhole.yaml, sha256: "53de8b5422fdfb82d98a1ccdf3074ce7d63cc1e90d7b97927aeb0ecf24747020"}
+    - {path: assets/proposals/様/wavewhole.yaml, sha256: "08cb1213bc4877ca7546c7bda5c3bb9de2cbf7ede77b296144d50347b52765a5"}
   previews:
-    - {path: assets/previews/proposals/様/wavewhole.png, sha256: "f70b6c31fe635c2ed39040ec388c5b63cd17f217f0f487d14006f28835abbc78"}
+    - {path: assets/previews/proposals/様/wavewhole.png, sha256: "50f51c62f2afd00485d234dd84b4404b8a84257e1494dcecdf8e19bc4ead3e4d"}
   materials:
     - {id: waveguide-bundle, sha256: "18e694d0ee422fcb1ea1199b3109c521118ed234b78a651ebb8c5ce89f0908d6"}
   compared_with:
-    - {proposal: proposal-様-nestinglevels, sha256: "d4945284012fc471e09d2386c86fcff68755342d7c3721f9751761710f018ece"}
-    - {proposal: proposal-様-shaftwhole, sha256: "60c1d86021678a7386864610ba765dc287aa5181e7cba0fbcd3da86e6ff31067"}
-    - {proposal: proposal-様-swellunit, sha256: "9649de35cc044e2acaf185c25dab5823850c886533b0d26562b4ca4897b2b818"}
-    - {proposal: proposal-様-taxwhole, sha256: "a048594ee983ed3fc53ae7e6adbf182c3ef95278d4cdacdf9811bcd7b6a69dd4"}
-    - {proposal: proposal-様-twovalues, sha256: "e1c6e72b4bc7687f4ed28a15ecf6e949810c3facd63c1c02034f784b878a636c"}
+    - {proposal: proposal-様-nestinglevels, sha256: "07db84deb46486d47c67216f9bdf79e9e84e0e4e48307eae86980f1017172ffd"}
+    - {proposal: proposal-様-shaftwhole, sha256: "a1ed6a38445ee05f8ca493cffe0e47a18b23870f699b47cf1c0f9bdc11ff5149"}
+    - {proposal: proposal-様-swellunit, sha256: "a98a8767817003c741e8a4bb21d06495240e690e3b71b4b3e69c2ec692b4d25c"}
+    - {proposal: proposal-様-taxwhole, sha256: "f81cd66a9687682438c5141dccf40b40dd67b6135966604b74ef65f3164391f0"}
+    - {proposal: proposal-様-twovalues, sha256: "97d8a4b5642f31df252cd20597aa7d2aedcdda8004e35bc0f65eb12fbbb9e374"}
 axes:
   correspondence:
     verdict: 成立

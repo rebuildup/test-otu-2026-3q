@@ -9,11 +9,11 @@ produced_by: agent:integrator-main
 created: 2026-12-08
 updated: 2026-12-08
 abstraction: >-
-  「様」全体を根から分岐する樹形に抽象する。木偏の縦画が根元の幹に、ヨと水の画が枝分かれする分類経路に対応し、成長・保持・溶解の周期で記録される。
+  「様」全体を根から分岐する樹形に抽象する。木偏の縦画が根元の幹に、羊と氺の画が枝分かれする分類経路に対応し、成長・保持・溶解の周期で記録される。
 parts:
   - asset: rooted-hierarchy
     region: "字形全体"
-    contribution: 「様」全体を分類の入れ子に抽象する。木偏の画の層が外側の階層に、ヨと水の構成が内側の下位分類に対応する。
+    contribution: 「様」全体を分類の入れ子に抽象する。木偏の画の層が外側の階層に、羊と氺の構成が内側の下位分類に対応する。
     role: primary
 preview:
   still: assets/previews/proposals/様/taxwhole.png
