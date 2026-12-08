@@ -2,30 +2,35 @@
 //
 // A heap seen from directly above, as a physical slab of address space.
 //
-// The slab is a grid of pages. Every page is either OCCUPIED (a solid block
-// of memory, drawn as a raised tile) or FREE (a hole, drawn as a recessed
-// pit). The rule of the piece is an allocation cycle:
+// The slab is a grid of pages. A page is either OCCUPIED (a raised tile of
+// memory) or FREE (a hole, a recess in the slab). The piece is one
+// allocation cycle, in four beats:
 //
-//   ALLOCATE   blocks rise out of the slab into place, one page at a time.
-//   FREE       blocks are released and sink back, leaving holes.
-//   FRAGMENT   the holes are scattered, so the total free space is large
-//              but no single run of pages is large enough to satisfy a
-//              request for one contiguous block.
-//   COALESCE   in the last phase, adjacent free pages are merged: a hole
-//              next to a hole becomes one wider hole, and the request that
-//              could not be satisfied now fits.
+//   ALLOCATE  the tiles rise out of the slab into place, page by page.
+//   RELEASE   tiles are released and sink back, leaving scattered holes.
+//             This is fragmentation: the free space is plentiful, but it is
+//             broken into pieces too small to be usable.
+//   COALESCE  in one chosen row, the tiles BETWEEN the holes are released
+//             too, and the separate holes join into a single long hole.
+//             The run of free pages grows step by step, visibly.
+//   REFIT     the request — a long bar that needs one CONTIGUOUS run of
+//             pages — has been hunting along the rows and failing. Once the
+//             holes have coalesced it fits at last.
 //
-// The measurable quantity is therefore the LARGEST CONTIGUOUS FREE RUN, and
-// the piece is about that number growing while the total free space does
-// not. A request bar (a long thin slab) tries to fit into a row and fails
-// repeatedly until the holes coalesce.
+// The measured quantity is therefore the LARGEST CONTIGUOUS FREE RUN, and
+// the piece is about that number growing while the total free space barely
+// changes. A scale along the bottom carries the numbers without a single
+// label: the dim band is the total free space, the bright band is the
+// largest single run, and the tick is what the request needs.
 //
-// Nothing is labelled. The rising and sinking blocks, the scattered pits and
-// the final merging are "allocation / release / fragmentation / paging".
+// Nothing is labelled. The rising and sinking tiles, the scattered holes,
+// the merging hole and the request that finally fits are "allocation /
+// release / fragmentation / paging".
 //
 // Motion law: everything is a pure function of elapsed time t (ms) within a
-// 2000 ms period, t = (performance.now() - t0) % PERIOD. CSS carries no
-// animation at all.
+// 2000 ms period, t = (performance.now() - t0) % PERIOD. The last beat
+// re-allocates every tile, so the period closes on exactly the state it
+// opened with. CSS carries no animation at all.
 
 (function () {
   const W = 1280;
@@ -34,11 +39,11 @@
   const TAU = Math.PI * 2;
 
   // The slab: a grid of pages.
-  const GX = 200;
-  const GY = 176;
-  const GW = 880;
-  const GH = 400;
-  const COLS = 22;
+  const GX = 196;
+  const GY = 168;
+  const GW = 888;
+  const GH = 384;
+  const COLS = 24;
   const ROWS = 10;
   const CW = GW / COLS;
   const CH = GH / ROWS;
@@ -62,100 +67,163 @@
     const u = Math.min(1, Math.max(0, (x - a) / (b - a)));
     return u * u * (3 - 2 * u);
   }
-  const lerp = (a, b, u) => a + (b - a) * u;
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
 
   // ------------------------------------------------------------- the heap
-  // Each page belongs to a block. A block is a run of pages; blocks are
-  // allocated and released over the period.
+  // Each block is a run of consecutive pages in one row.
   const blocks = [];
+  const MERGE_ROW = 5; // the row whose holes will be joined
   let bid = 0;
+
   for (let r = 0; r < ROWS; r++) {
+    if (r === MERGE_ROW) continue; // built below, to a fixed plan
     let c = 0;
     while (c < COLS) {
-      const w = 1 + Math.floor(rand() * 4);
-      const len = Math.min(w, COLS - c);
+      const len = Math.min(1 + Math.floor(rand() * 4), COLS - c);
       blocks.push({
         id: bid++,
         row: r,
         col: c,
         len: len,
-        // allocation and release times, in period units
-        alloc: 0.04 + rand() * 0.1,
-        free: 0.24 + rand() * 0.34,
-        // the coalescing phase: some blocks are released late, so that
-        // holes in the same row join up
-        late: rand() < 0.55,
+        allocAt: 0.03 + rand() * 0.13,
+        freeAt: 0.24 + rand() * 0.36,
+        resetAt: 0,
       });
       c += len;
     }
   }
 
+  // The merge row is built to a fixed plan so the coalescing is legible:
+  // the odd tiles are released early (separate holes), the even tiles
+  // between them are released later (the holes join).
+  {
+    const plan = [3, 2, 3, 2, 4, 2, 4];
+    let c = 0;
+    plan.forEach(function (len, k) {
+      blocks.push({
+        id: bid++,
+        row: MERGE_ROW,
+        col: c,
+        len: len,
+        allocAt: 0.03 + k * 0.016,
+        freeAt: k % 2 === 0 ? 0.26 + k * 0.012 : 0.62 + (k / 2) * 0.075,
+        resetAt: 0,
+      });
+      c += len;
+    });
+  }
+
   // How free is a block at time t? 0 = fully allocated, 1 = fully free.
   function freedom(b, t) {
     const p = t / PERIOD;
-    // rise: allocated blocks lift out of the slab
-    const a = smoothstep(b.alloc, b.alloc + 0.05, p);
-    // early release
-    const early = smoothstep(b.free, b.free + 0.05, p);
-    // late release during the coalescing phase
-    const late = b.late ? smoothstep(0.76, 0.86, p) : 0;
-    return clamp01(Math.max(early, late));
+    const a = smoothstep(b.allocAt, b.allocAt + 0.045, p);
+    const f = smoothstep(b.freeAt, b.freeAt + 0.05, p);
+    // the closing beat: every tile is re-allocated, in a wave that runs
+    // from the left of the slab to the right
+    const reset = smoothstep(0.9 + (b.col / COLS) * 0.07, 0.94 + (b.col / COLS) * 0.07, p);
+    return clamp01(Math.max(f * (1 - reset), 0) * a);
   }
 
-  // The request: a long block that wants one contiguous run of pages.
-  const REQ = 9;
+  // The request: a long bar that needs one contiguous run of pages.
+  const REQ = 10;
 
-  // Largest contiguous free run in each row at time t.
+  // The free runs, per row, at time t.
   function freeRuns(t) {
     const runs = [];
     for (let r = 0; r < ROWS; r++) {
+      const rowBlocks = blocks.filter((b) => b.row === r);
+      rowBlocks.sort((a, b) => a.col - b.col);
       let start = -1;
-      for (let c = 0; c <= COLS; c++) {
-        let free = 0;
-        if (c < COLS) {
-          const b = blocks.find(
-            (x) => x.row === r && x.col <= c && x.col + x.len > c,
-          );
-          free = b ? freedom(b, t) : 0;
-        }
-        if (free > 0.5 && start < 0) start = c;
-        else if (free <= 0.5 && start >= 0) {
-          runs.push({ row: r, col: start, len: c - start });
+      for (let k = 0; k < rowBlocks.length; k++) {
+        const b = rowBlocks[k];
+        const free = freedom(b, t);
+        if (free > 0.5) {
+          if (start < 0) start = b.col;
+        } else if (start >= 0) {
+          runs.push({ row: r, col: start, len: b.col - start });
           start = -1;
         }
       }
+      if (start >= 0) runs.push({ row: r, col: start, len: COLS - start });
     }
     return runs;
   }
 
-  // The request bar walks the rows looking for a run it can occupy.
-  function requestState(t) {
+  function heapState(t) {
     const p = t / PERIOD;
     const runs = freeRuns(t);
     let best = null;
+    let total = 0;
     runs.forEach(function (r) {
+      total += r.len;
       if (!best || r.len > best.len) best = r;
     });
-    // before the coalescing phase the request is refused
-    const scanning = p > 0.3 && p < 0.97;
-    const canFit = best && best.len >= REQ;
-    // the row the request currently probes
-    const probeRow = Math.min(ROWS - 1, Math.max(0, Math.floor((p - 0.3) / 0.67 * ROWS)));
-    return { runs: runs, best: best, scanning: scanning, canFit: canFit, probeRow: probeRow };
+    const canFit = !!best && best.len >= REQ;
+    // the request walks the rows while it hunts
+    const probeRow = Math.min(ROWS - 1, Math.floor(clamp01((p - 0.3) / 0.56) * ROWS));
+    return { runs: runs, best: best, total: total, canFit: canFit, probeRow: probeRow };
   }
 
   // -------------------------------------------------------------- drawing
-  function drawSlab() {
-    // the frame of the slab
-    ctx.save();
-    ctx.strokeStyle = "rgba(150,140,120,0.22)";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(GX - 8, GY - 8, GW + 16, GH + 16);
-    ctx.restore();
+  function render(t) {
+    const p = t / PERIOD;
+    const st = heapState(t);
 
-    // the page grid, very faint
-    ctx.strokeStyle = "rgba(150,140,120,0.07)";
+    ctx.clearRect(0, 0, W, H);
+
+    // --- ground: a cool concrete field
+    const bg = ctx.createRadialGradient(W / 2, H / 2 - 40, 60, W / 2, H / 2, 780);
+    bg.addColorStop(0, "#1a1e22");
+    bg.addColorStop(0.5, "#12161a");
+    bg.addColorStop(1, "#090b0d");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // --- the slab body: the solid plate the tiles sit in
+    const slab = ctx.createLinearGradient(0, GY, 0, GY + GH);
+    slab.addColorStop(0, "#1b2126");
+    slab.addColorStop(1, "#12171b");
+    ctx.fillStyle = slab;
+    ctx.fillRect(GX, GY, GW, GH);
+
+    // --- holes: the recessed free pages
+    st.runs.forEach(function (r) {
+      const x = GX + r.col * CW;
+      const y = GY + r.row * CH;
+      const w = r.len * CW;
+      const h = CH;
+      const inset = 1.5;
+      // the pit floor
+      const g = ctx.createLinearGradient(0, y, 0, y + h);
+      g.addColorStop(0, "#05080a");
+      g.addColorStop(0.6, "#0a1014");
+      g.addColorStop(1, "#101a20");
+      ctx.fillStyle = g;
+      ctx.fillRect(x + inset, y + inset, w - inset * 2, h - inset * 2);
+
+      // the far wall of the pit catches a little light on the lower edge
+      ctx.fillStyle = "rgba(90,150,168,0.1)";
+      ctx.fillRect(x + inset, y + h - inset - 1.5, w - inset * 2, 1.5);
+      // the near lip is in shadow
+      ctx.fillStyle = "rgba(0,0,0,0.55)";
+      ctx.fillRect(x + inset, y + inset, w - inset * 2, 2.5);
+
+      // hatching marks the free space
+      ctx.save();
+      ctx.strokeStyle = "rgba(120,190,205,0.14)";
+      ctx.lineWidth = 1;
+      for (let k = 0; k < r.len * 2; k++) {
+        const hx = x + 5 + k * ((w - 10) / (r.len * 2));
+        ctx.beginPath();
+        ctx.moveTo(hx, y + h - 6);
+        ctx.lineTo(hx + 8, y + 7);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    // --- the page grid, faint
+    ctx.strokeStyle = "rgba(150,170,180,0.05)";
     ctx.lineWidth = 1;
     for (let c = 1; c < COLS; c++) {
       ctx.beginPath();
@@ -169,185 +237,132 @@
       ctx.lineTo(GX + GW, GY + r * CH);
       ctx.stroke();
     }
-  }
 
-  function render(t) {
-    const p = t / PERIOD;
-    const req = requestState(t);
-
-    ctx.clearRect(0, 0, W, H);
-
-    // --- ground: a cool concrete field, darker at the edges
-    const bg = ctx.createRadialGradient(W / 2, H / 2 - 40, 60, W / 2, H / 2, 760);
-    bg.addColorStop(0, "#1b1d1f");
-    bg.addColorStop(0.5, "#131517");
-    bg.addColorStop(1, "#0a0b0c");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    // --- the slab body: a solid plate the blocks sit in
-    const slab = ctx.createLinearGradient(0, GY, 0, GY + GH);
-    slab.addColorStop(0, "#22252a");
-    slab.addColorStop(1, "#171a1e");
-    ctx.fillStyle = slab;
-    ctx.fillRect(GX, GY, GW, GH);
-
-    // --- holes first: the recessed free pages
-    req.runs.forEach(function (r) {
-      const x = GX + r.col * CW;
-      const y = GY + r.row * CH;
-      const w = r.len * CW;
-      const h = CH;
-      // the pit: dark, with a shadowed top lip
-      const g = ctx.createLinearGradient(0, y, 0, y + h);
-      g.addColorStop(0, "#08090a");
-      g.addColorStop(1, "#101215");
-      ctx.fillStyle = g;
-      ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
-      // the lip: light catches the upper edge of the hole
-      ctx.strokeStyle = "rgba(190,180,160,0.16)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(x + 1, y + 1.5);
-      ctx.lineTo(x + w - 1, y + 1.5);
-      ctx.stroke();
-      // hatching marks the free space
-      ctx.save();
-      ctx.strokeStyle = "rgba(180,170,150,0.09)";
-      ctx.lineWidth = 1;
-      for (let k = 0; k < r.len * 2; k++) {
-        const hx = x + 4 + k * (w / (r.len * 2));
-        ctx.beginPath();
-        ctx.moveTo(hx, y + h - 4);
-        ctx.lineTo(hx + 7, y + 4);
-        ctx.stroke();
-      }
-      ctx.restore();
-    });
-
-    drawSlab();
-
-    // --- the blocks: solid tiles raised above the slab
+    // --- the tiles: raised, with a bevelled top face
     blocks.forEach(function (b) {
       const f = freedom(b, t);
+      if (f > 0.99) return;
       const x = GX + b.col * CW;
       const y = GY + b.row * CH;
       const w = b.len * CW;
       const h = CH;
-      // an allocated block is raised; a free one has sunk
-      const lift = (1 - f) * 9;
+      const inset = 1.5;
+      const lift = (1 - f) * 5;
 
-      if (f < 0.995) {
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.55)";
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 3 + lift;
-        const g = ctx.createLinearGradient(0, y - lift, 0, y + h - lift);
-        g.addColorStop(0, "#8f9aa3");
-        g.addColorStop(0.35, "#6d7880");
-        g.addColorStop(1, "#4d565d");
-        ctx.fillStyle = g;
-        const inset = 1.5;
+      ctx.save();
+      // the cast shadow of the tile, falling into the pit beside it
+      ctx.shadowColor = "rgba(0,0,0,0.6)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      const g = ctx.createLinearGradient(0, y - lift, 0, y + h - lift);
+      g.addColorStop(0, "#7d8a92");
+      g.addColorStop(0.28, "#5f6b73");
+      g.addColorStop(1, "#454f56");
+      ctx.fillStyle = g;
+      ctx.fillRect(x + inset, y - lift + inset, w - inset * 2, h - inset * 2);
+      ctx.restore();
+
+      // the top face catches the light
+      ctx.fillStyle = "rgba(228,236,240,0.42)";
+      ctx.fillRect(x + inset, y - lift + inset, w - inset * 2, 2);
+      // the side wall, in shadow
+      ctx.fillStyle = "rgba(0,0,0,0.35)";
+      ctx.fillRect(x + inset, y + h - lift - inset - 2, w - inset * 2, 2);
+
+      // page divisions inside the tile, very faint
+      if (b.len > 1) {
+        ctx.strokeStyle = "rgba(25,32,38,0.42)";
+        ctx.lineWidth = 1;
+        for (let k = 1; k < b.len; k++) {
+          const px = x + k * CW;
+          ctx.beginPath();
+          ctx.moveTo(px, y - lift + 4);
+          ctx.lineTo(px, y + h - lift - 4);
+          ctx.stroke();
+        }
+      }
+
+      // while the tile is sinking it goes cold and dark
+      if (f > 0.02) {
+        ctx.fillStyle = "rgba(8,14,18," + (f * 0.7) + ")";
         ctx.fillRect(x + inset, y - lift + inset, w - inset * 2, h - inset * 2);
-        ctx.restore();
-
-        // the top face catches the light
-        ctx.fillStyle = "rgba(232,236,238,0.5)";
-        ctx.fillRect(x + inset, y - lift + inset, w - inset * 2, 2.5);
-        // a hairline seam marks the block's page boundary
-        if (b.len > 1) {
-          ctx.strokeStyle = "rgba(30,36,42,0.5)";
-          ctx.lineWidth = 1;
-          for (let k = 1; k < b.len; k++) {
-            const px = x + k * CW;
-            ctx.beginPath();
-            ctx.moveTo(px, y - lift + 2);
-            ctx.lineTo(px, y + h - lift - 2);
-            ctx.stroke();
-          }
-        }
-        // while the block is sinking, it turns cold
-        if (f > 0.02) {
-          ctx.fillStyle = "rgba(12,14,17," + (f * 0.62) + ")";
-          ctx.fillRect(x + inset, y - lift + inset, w - inset * 2, h - inset * 2);
-        }
       }
     });
 
-    // --- the request: a long bar that needs one contiguous run
-    if (req.scanning) {
-      const canFit = req.canFit;
-      // the bar's length is what it needs
+    // --- the slab's frame
+    ctx.strokeStyle = "rgba(160,180,190,0.2)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(GX - 7, GY - 7, GW + 14, GH + 14);
+
+    // --- the request
+    if (p > 0.28) {
       const bw = REQ * CW;
-      // it settles into the best run once one is long enough
       let bx;
       let by;
-      let shown = bw;
-      if (canFit) {
-        bx = GX + req.best.col * CW;
-        by = GY + req.best.row * CH;
-        shown = bw;
+      if (st.canFit) {
+        // it slots into the coalesced hole
+        bx = GX + st.best.col * CW;
+        by = GY + st.best.row * CH;
       } else {
-        // it slides along the row it is probing, hunting
-        bx = GX + ((p * 3.1) % 1) * (GW - bw);
-        by = GY + req.probeRow * CH;
+        // it hunts: it slides along the row it is probing
+        const slide = ((p - 0.28) / 0.6) % 1;
+        bx = GX + slide * (GW - bw);
+        by = GY + st.probeRow * CH;
       }
+      const fit = st.canFit;
+      const col = fit ? "rgba(110,232,170," : "rgba(236,150,96,";
+
+      // the request's shadow, so it hovers above the slab
+      ctx.fillStyle = "rgba(0,0,0,0.34)";
+      ctx.fillRect(bx + 3, by + 7, bw - 6, CH - 6);
+
       ctx.save();
-      const col = canFit ? "rgba(120,220,170," : "rgba(224,150,110,";
-      ctx.shadowColor = canFit ? "rgba(90,230,160,0.75)" : "rgba(230,140,90,0.6)";
-      ctx.shadowBlur = canFit ? 22 : 12;
+      ctx.shadowColor = fit ? "rgba(90,240,160,0.8)" : "rgba(240,140,80,0.55)";
+      ctx.shadowBlur = fit ? 24 : 14;
       ctx.strokeStyle = col + "0.95)";
-      ctx.lineWidth = 2.5;
-      const bob = canFit ? 0 : Math.sin(t * 0.012) * 2;
-      ctx.strokeRect(bx + 1.5, by + 1.5 + bob, shown - 3, CH - 3);
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, CH - 4);
       // corner ticks: the bar's shape
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.4;
       ctx.beginPath();
-      ctx.moveTo(bx + 1.5, by + CH - 1.5 + bob);
-      ctx.lineTo(bx + 1.5, by + 1.5 + bob);
-      ctx.lineTo(bx + 9, by + 1.5 + bob);
-      ctx.moveTo(bx + shown - 9, by + 1.5 + bob);
-      ctx.lineTo(bx + shown - 1.5, by + 1.5 + bob);
-      ctx.lineTo(bx + shown - 1.5, by + CH - 1.5 + bob);
+      ctx.moveTo(bx + 2, by + CH - 2);
+      ctx.lineTo(bx + 2, by + 2);
+      ctx.lineTo(bx + 11, by + 2);
+      ctx.moveTo(bx + bw - 11, by + 2);
+      ctx.lineTo(bx + bw - 2, by + 2);
+      ctx.lineTo(bx + bw - 2, by + CH - 2);
       ctx.stroke();
       ctx.restore();
-
-      // the request's shadow on the slab, so it reads as hovering above
-      if (!canFit) {
-        ctx.fillStyle = "rgba(0,0,0,0.3)";
-        ctx.fillRect(bx + 2, by + 6, shown - 4, CH - 4);
-      }
     }
 
-    // --- the measure: the largest free run, as a bar along the bottom
-    const best = req.best ? req.best.len : 0;
-    const mx = 220;
-    const my = 618;
-    const mw = 840;
+    // --- the scale: total free space, largest single run, and what the
+    // request needs. Three bars, no labels.
+    const mx = 196;
+    const my = 606;
+    const mw = GW;
     ctx.save();
-    ctx.strokeStyle = "rgba(170,160,140,0.2)";
+    // the scale's own rule
+    ctx.strokeStyle = "rgba(170,190,200,0.16)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(mx, my);
     ctx.lineTo(mx + mw, my);
     ctx.stroke();
-    // the whole width is the total free space
-    let total = 0;
-    req.runs.forEach(function (r) {
-      total += r.len;
-    });
-    ctx.fillStyle = "rgba(150,140,120,0.2)";
-    ctx.fillRect(mx, my - 3, (total / COLS) * mw, 6);
-    // the bright segment is the largest single run
-    const fits = best >= REQ;
-    ctx.fillStyle = fits ? "rgba(110,225,165,0.9)" : "rgba(225,150,110,0.85)";
+
+    // the total free space
+    ctx.fillStyle = "rgba(120,180,200,0.28)";
+    ctx.fillRect(mx, my - 3, (st.total / COLS) * mw, 6);
+    // the largest contiguous run
+    const best = st.best ? st.best.len : 0;
+    ctx.fillStyle = st.canFit ? "rgba(110,232,170,0.95)" : "rgba(236,150,96,0.9)";
     ctx.fillRect(mx, my - 5, (best / COLS) * mw, 10);
-    // the request's required length, marked on the scale
-    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+
+    // the length the request needs
+    ctx.strokeStyle = "rgba(240,244,248,0.72)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(mx + (REQ / COLS) * mw, my - 12);
-    ctx.lineTo(mx + (REQ / COLS) * mw, my + 12);
+    ctx.moveTo(mx + (REQ / COLS) * mw, my - 15);
+    ctx.lineTo(mx + (REQ / COLS) * mw, my + 15);
     ctx.stroke();
     ctx.restore();
   }
