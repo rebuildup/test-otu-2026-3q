@@ -23,9 +23,28 @@
 // Determinism: Chrome's --virtual-time-budget advances the page's clock
 // without waiting in real time, so the same --url/--step/--frames always
 // yields the same frames. That is what makes the preview reproducible.
+//
+// MOTION MUST BE AUTHORED IN JS, NOT IN CSS @keyframes.
+//
+// --virtual-time-budget controls the page clock. It does NOT drive CSS
+// keyframe animations: a CSS-animated element renders at nearly the same
+// position in every captured frame, so the video does not advance.
+// Measured on this machine, 8 frames at --step 41:
+//   JS-driven (transform derived from performance.now()):
+//     x-centroid 64 86 110 126 149 170 187 211  -> +21px/frame, as expected
+//   CSS @keyframes:
+//     x-centroid 80 75 80 85 85 80 90 85        -> wobbles, does not advance
+//
+// So derive every moving value from an explicit elapsed time, e.g.
+//   const t = performance.now() - t0;  element.style.transform = `translateX(${t * 0.5}px)`
+// and drive it from requestAnimationFrame. CSS is fine for static styling.
+//
+// Use production/web/tools/check-frames.ts <frames-dir> to confirm a capture
+// really advances; it exits non-zero when the sequence does not.
 
-import { mkdirSync, existsSync, copyFileSync } from "node:fs";
+import { mkdirSync, existsSync, copyFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 
 interface Options {
@@ -110,28 +129,53 @@ function main(): void {
     // write nowhere (and hang on a zero budget).
     const screenshotArg = file.replace(/\\/g, "/");
     const budget = Math.max(1, index * options.step);
-    const result = spawnSync(
-      chrome,
-      [
-        "--headless",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--force-device-scale-factor=1",
-        // Chrome expects WIDTH,HEIGHT with a comma; the CLI accepts WxH.
-        `--window-size=${options.size.replace(/x/i, ",")}`,
-        `--virtual-time-budget=${budget}`,
-        `--screenshot=${screenshotArg}`,
-        target,
-      ],
-      { encoding: "utf8", timeout: 120_000 },
-    );
-    // Chrome writes benign notices (e.g. the TFLite delegate line) to stderr and
-    // may exit non-zero while still having written the image. The image is the
-    // artefact that matters, so its presence is the pass condition.
-    if (!existsSync(file)) {
-      throw new Error(
-        `frame ${index} failed: ${result.stderr ?? result.stdout ?? "unknown error"}`,
-      );
+
+    // Each Chrome launch gets a virgin profile. Without this a capture can
+    // fail intermittently — with no error message — while another Chrome is
+    // running with the default profile, because the new launch hands itself to
+    // the running instance instead of taking the screenshot. That happens
+    // exactly when several asset lanes capture at once, so the capture path
+    // has to be safe under parallel use.
+    let lastError = "unknown error";
+    let captured = false;
+    for (let attempt = 0; attempt < 3 && !captured; attempt += 1) {
+      const profile = mkdtempSync(join(tmpdir(), "capture-"));
+      try {
+        const result = spawnSync(
+          chrome,
+          [
+            "--headless",
+            "--disable-gpu",
+            "--hide-scrollbars",
+            "--force-device-scale-factor=1",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--disable-extensions",
+            "--disable-background-networking",
+            `--user-data-dir=${profile.replace(/\\/g, "/")}`,
+            // Chrome expects WIDTH,HEIGHT with a comma; the CLI accepts WxH.
+            `--window-size=${options.size.replace(/x/i, ",")}`,
+            `--virtual-time-budget=${budget}`,
+            `--screenshot=${screenshotArg}`,
+            target,
+          ],
+          { encoding: "utf8", timeout: 120_000 },
+        );
+        // Chrome writes benign notices (e.g. the TFLite delegate line) to
+        // stderr and may exit non-zero while still having written the image.
+        // The image is the artefact that matters, so its presence is the pass
+        // condition; absence is a real failure worth one more attempt.
+        if (existsSync(file)) {
+          captured = true;
+        } else {
+          lastError = result.stderr ?? result.stdout ?? "no image written";
+        }
+      } finally {
+        rmSync(profile, { recursive: true, force: true });
+      }
+    }
+    if (!captured) {
+      throw new Error(`frame ${index} failed after 3 attempts: ${lastError}`);
     }
     process.stdout.write(`captured ${file}\n`);
   }
