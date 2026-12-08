@@ -65,3 +65,19 @@
 - 再評価は **影響範囲に限定** する。新しい案を追加するたびに既存案すべてを同期的に再評価しない。
 - 字形ごとの探索チェックポイントで、比較対象が変わった案だけをまとめて再評価する。
 - 評価の未実施・stale を理由に、通常の素材探索・試作・制作 PR を止めない。
+
+## 6. 作業区分（track）と追跡 Issue
+
+探索は **独立して進められる track** に分ける。各 track は GitHub Issue で追跡し、正本の異なる場所へ書き込む。
+
+| Track | 対象 | 追跡 Issue | 書く先 |
+|---|---|---|---|
+| **T1** | 字形対応案の探索（軸A） | [#1](https://github.com/rebuildup/test-otu-2026-3q/issues/1) | `assets/proposals/` `assets/records/` `assets/evaluations/` |
+| **T2** | 字形非依存の素材探索（軸B） | [#2](https://github.com/rebuildup/test-otu-2026-3q/issues/2) | `assets/records/` |
+| **T3** | 試作・視覚検証 | [#3](https://github.com/rebuildup/test-otu-2026-3q/issues/3) | `assets/evaluations/` `preview` |
+| **T4** | 世界レイヤーの設計・制作（軸C・D） | [#4](https://github.com/rebuildup/test-otu-2026-3q/issues/4) | `assets/worlds/` `assets/records/` |
+| **T0** | 管理・整合（レジストリ・集計・台帳・ADR） | [#5](https://github.com/rebuildup/test-otu-2026-3q/issues/5) | `docs/decisions/` `docs/adr/` |
+
+- **各 track は相互に block しない。** T4 は T1 の完了を待たない。T1 の成立数が他の軸の達成を代替しない。
+- 集計（`bun run coverage`）は **Git に commit しない**。CI の job summary と artifact として公開する。
+- 素材1件は1 Issue / 1 PR とし、同時作業者は分離された作業ディレクトリを使う（`docs/policies/repo-policy.md`）。
