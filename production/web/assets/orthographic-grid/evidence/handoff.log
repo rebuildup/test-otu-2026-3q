@@ -1,0 +1,8 @@
+# handoff verification — orthographic-grid
+date: 2026-12-08T09:18:12.071Z
+command: bun run production/web/assets/orthographic-grid/render.ts
+exit: 0
+elapsed_s: 52.4
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\orthographic-grid\still.png sha256=a5ec57a94e4457a75187791e0b3a646d021d20f0b62ec9b9d896919bc48abbb3 size=536473
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\orthographic-grid\motion.mp4 sha256=d7c1e3237c097cd4639be1dbab7e62f6d0933747f78bf549a8556d44ccb7cc31 size=168721

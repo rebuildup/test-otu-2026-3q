@@ -61,16 +61,16 @@ preview:
   still: assets/previews/candidate-tree/still.png
   video: assets/previews/candidate-tree/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/candidate-tree/frames
+  - kind: preview-pair
+    path: assets/previews/candidate-tree
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/candidate-tree/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/candidate-tree/evidence/handoff.log (sha256=aef59985a9f893929fa6c002a25c335c50369cc03255f5080af01c3fca0a04ba)"
 regenerate:
   command: "bun run production/web/assets/candidate-tree/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

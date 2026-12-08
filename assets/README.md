@@ -17,6 +17,12 @@
 - プレビューは Git 管理。`.blend` / `.aep` / `.aepx` / `.psd` は LFS。
 - 集計結果（index 相当）は置かない。`bun run coverage` で求める。
 
-## 最初の素材を作るまで
+## 証跡ログ
 
-`records/` は空である。素材を作った時点で `bun run validate` が schema と参照を検査する。評価が無い素材は「未評価」であり、探索の成立数には算入されない。通常 PR は未評価でも統合できる。
+取得経路の実証は **素材ごとの** `production/<env>/assets/<asset-id>/evidence/handoff.log` に置く。1素材1ファイルなので、並列レーンが同じファイルを競合して編集しない。共有設定には置かない。
+
+## 現在の状態
+
+`records/` に25素材、`proposals/` に52案、`worlds/` に1世界レイヤーがある。`bun run validate` が schema と参照を検査し、`bun run coverage` が成立数を集計する。評価が無い素材は「未評価」であり、成立数には算入されない。通常 PR は未評価でも統合できる。
+
+素材一覧は **コンタクトシート** で視覚的に確認できる（`docs/preview-index/`）。索引であって順位付けではない。

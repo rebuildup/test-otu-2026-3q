@@ -1,0 +1,8 @@
+# handoff verification — decay-bar-stack
+date: 2026-12-08T09:07:32.111Z
+command: bun run production/web/assets/decay-bar-stack/render.ts
+exit: 0
+elapsed_s: 37.9
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\decay-bar-stack\still.png sha256=963a8f12ba439258b46a67cc8d8784941705f44c7a44faf3c055e112b4c88737 size=67261
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\decay-bar-stack\motion.mp4 sha256=f6004be82d36880fec047fcf250084398cc85019b8df8c476ae22972222676a2 size=63998

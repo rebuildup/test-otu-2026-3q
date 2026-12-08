@@ -50,16 +50,16 @@ preview:
   still: assets/previews/inheritance-fork/still.png
   video: assets/previews/inheritance-fork/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/inheritance-fork/frames
+  - kind: preview-pair
+    path: assets/previews/inheritance-fork
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/inheritance-fork/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/inheritance-fork/evidence/handoff.log (sha256=ecfff813cec0b325fdbd4f8be24323df39b3c141ec756074d656e3cbe2d8dd61)"
 regenerate:
   command: "bun run production/web/assets/inheritance-fork/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

@@ -50,16 +50,16 @@ preview:
   still: assets/previews/allocator-slots/still.png
   video: assets/previews/allocator-slots/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/allocator-slots/frames
+  - kind: preview-pair
+    path: assets/previews/allocator-slots
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/allocator-slots/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/allocator-slots/evidence/handoff.log (sha256=d256b3298e03966f44abcbe9391d7eae433ee4f11cd31eed2f9ca5c3cf20955f)"
 regenerate:
   command: "bun run production/web/assets/allocator-slots/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

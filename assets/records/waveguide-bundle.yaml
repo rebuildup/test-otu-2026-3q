@@ -54,16 +54,16 @@ preview:
   still: assets/previews/waveguide-bundle/still.png
   video: assets/previews/waveguide-bundle/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/waveguide-bundle/frames
+  - kind: preview-pair
+    path: assets/previews/waveguide-bundle
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/waveguide-bundle/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/waveguide-bundle/evidence/handoff.log (sha256=990317039d0cb6a5f92ce96d13b98af6208476e728237414f12e8e79c7d41af5)"
 regenerate:
   command: "bun run production/web/assets/waveguide-bundle/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

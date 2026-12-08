@@ -50,16 +50,16 @@ preview:
   still: assets/previews/dot-matrix-glyph/still.png
   video: assets/previews/dot-matrix-glyph/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/dot-matrix-glyph/frames
+  - kind: preview-pair
+    path: assets/previews/dot-matrix-glyph
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/dot-matrix-glyph/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/dot-matrix-glyph/evidence/handoff.log (sha256=bf64ffd88437c177fbc7d41316c10d3a5341ed46835bcbb354d98491f9ced13f)"
 regenerate:
   command: "bun run production/web/assets/dot-matrix-glyph/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

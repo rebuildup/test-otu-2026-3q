@@ -59,16 +59,16 @@ preview:
   still: assets/previews/heap-fragment/still.png
   video: assets/previews/heap-fragment/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/heap-fragment/frames
+  - kind: preview-pair
+    path: assets/previews/heap-fragment
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/heap-fragment/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/heap-fragment/evidence/handoff.log (sha256=a2badb3fdf3f0761265f5b1fc38c5956d1256eee830d5347b31294d158983d0e)"
 regenerate:
   command: "bun run production/web/assets/heap-fragment/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

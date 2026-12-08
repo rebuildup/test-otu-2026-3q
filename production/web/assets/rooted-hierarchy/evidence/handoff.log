@@ -1,0 +1,8 @@
+# handoff verification — rooted-hierarchy
+date: 2026-12-08T09:20:41.525Z
+command: bun run production/web/assets/rooted-hierarchy/capture.ts
+exit: 0
+elapsed_s: 56.5
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\rooted-hierarchy\still.png sha256=16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16 size=994035
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\rooted-hierarchy\motion.mp4 sha256=1eb525ab4deba423b6577745116f3312fb338d77ca816776d8d5d5b63d3637c9 size=45741

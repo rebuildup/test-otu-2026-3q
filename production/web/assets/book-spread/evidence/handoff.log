@@ -1,0 +1,8 @@
+# handoff verification — book-spread
+date: 2026-12-08T09:01:17.370Z
+command: bun run production/web/assets/book-spread/render.ts
+exit: 0
+elapsed_s: 125.2
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\book-spread\still.png sha256=14dfff8833224bc3732426a150843ff146d638236f5dbc08af2c6b5fa0f10bb8 size=376311
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\book-spread\motion.mp4 sha256=e18625243d3672c63fe84d2521308d372a319fbb8bcc99104cd92604f9c63e71 size=107043

@@ -64,16 +64,16 @@ preview:
   still: assets/previews/plate-field/still.png
   video: assets/previews/plate-field/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/plate-field/png
+  - kind: preview-pair
+    path: assets/previews/plate-field
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/plate-field/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/plate-field/evidence/handoff.log (sha256=c287ec6f5f765d67e945bf5ed1be0e60b2f83ccebc1deb7c3223ab2f31699abc)"
 regenerate:
   command: "bun run production/web/assets/plate-field/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

@@ -1,0 +1,8 @@
+# handoff verification — allocation-mesh
+date: 2026-12-08T08:59:04.425Z
+command: bun run production/web/assets/allocation-mesh/render.ts
+exit: 0
+elapsed_s: 80.9
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\allocation-mesh\still.png sha256=790e540a180f9ae609ef497da9e0d4a8b9193a8347ed2afbad7c2773894fda17 size=18762
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\allocation-mesh\motion.mp4 sha256=3b8e457a196d57da90668333a7dd8456f939fd7c5433b47b13fd272e7a90cc3c size=118289

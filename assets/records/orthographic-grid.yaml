@@ -57,16 +57,16 @@ preview:
   still: assets/previews/orthographic-grid/still.png
   video: assets/previews/orthographic-grid/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/orthographic-grid/frames
+  - kind: preview-pair
+    path: assets/previews/orthographic-grid
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/orthographic-grid/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/orthographic-grid/evidence/handoff.log (sha256=5eece8635264dcf17c837e9a3f98e621decc72e310194c294dced3e9831e52f0)"
 regenerate:
   command: "bun run production/web/assets/orthographic-grid/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

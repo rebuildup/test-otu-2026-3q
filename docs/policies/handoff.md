@@ -32,6 +32,20 @@
 | `regenerate` | 別マシンで `regenerate.command` を実行 | 成果物が再生成され、`reproducibility: verified` を満たす |
 | `external` | 別セッションまたは別マシンから取得 | URL・パスの記載だけでなく、実際に取得できた |
 
+### 再生成は「等価」であって「同一」ではない
+
+Web 素材の再生成コマンドを実行すると、生成された still / mp4 の sha256 は commit 済みと **一致しない**（実測: `plate-field` の still は `1b6505e1…` → `593d3f1a…`、mp4 は `b406c4bb…` → `3080a959…`）。Chrome の取り込み時刻が数フレーム分揺れるためである。
+
+したがって:
+
+- `obtain.verified: true` は **同一バイト** ではなく、**取得経路が実際に成果物を生成する** ことを意味する。
+- 来歴の担保はハッシュ一致ではなく **再生成コマンドと証跡ログ** による（`evaluation.md` §7 と同じ区別）。
+- 再生成は commit 済みのプレビューを上書きしてはならない。検証が生成した成果物は作業場に置き、commit 済みの blob が参照元である（`scripts/restore-previews.ts` が復元する）。
+
+### 証跡ログの置き場所
+
+取得の実証は **素材ごとの** `production/<env>/assets/<asset-id>/evidence/handoff.log` に置く。1素材1ファイルなので、並列レーンが同じファイルを競合して編集しない。共有設定（`production/shared/` など）には置かない。
+
 ## 4. AE 素材
 
 - AE 素材の `ae_execution` は (2)(3) とは独立した状態である。

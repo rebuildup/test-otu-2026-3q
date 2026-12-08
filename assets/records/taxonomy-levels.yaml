@@ -51,16 +51,16 @@ preview:
   still: assets/previews/taxonomy-levels/still.png
   video: assets/previews/taxonomy-levels/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/taxonomy-levels/frames
+  - kind: preview-pair
+    path: assets/previews/taxonomy-levels
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/taxonomy-levels/capture.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/taxonomy-levels/evidence/handoff.log (sha256=4b6acb526d05d9b9965867817d7bee7ad48155f38c1ac403492624b341f40e12)"
 regenerate:
   command: "bun run production/web/assets/taxonomy-levels/capture.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

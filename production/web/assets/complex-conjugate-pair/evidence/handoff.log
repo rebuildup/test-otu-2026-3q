@@ -1,0 +1,8 @@
+# handoff verification — complex-conjugate-pair
+date: 2026-12-08T09:05:06.195Z
+command: bun run production/web/assets/complex-conjugate-pair/render.ts
+exit: 0
+elapsed_s: 36.4
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\complex-conjugate-pair\still.png sha256=e051adad620e9a1d8c33786aba25024e0dbdd1375de9666cdf86469087229ad2 size=149679
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\complex-conjugate-pair\motion.mp4 sha256=8a2405a659fc8238d7c92706ba54ee977b81b5124a34d97c6e6d5b2be77e95a2 size=119919

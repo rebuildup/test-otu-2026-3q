@@ -1,0 +1,8 @@
+# handoff verification — layer-plane-stack
+date: 2026-12-08T09:14:48.955Z
+command: bun run production/web/assets/layer-plane-stack/render.ts
+exit: 0
+elapsed_s: 95.7
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\layer-plane-stack\still.png sha256=df71c9d800ec46cfd946482e5048d95b5d5a8e96f79e2d99c862ae978a3b5383 size=447540
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\layer-plane-stack\motion.mp4 sha256=fcc968bf4b3f2928d45325fe8d29a252fa54cf6897c5d53eda91bbc8afdda5ba size=141819

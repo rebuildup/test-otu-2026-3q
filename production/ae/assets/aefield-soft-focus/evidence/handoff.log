@@ -1,0 +1,11 @@
+# handoff verification — aefield-soft-focus
+date: 2026-12-08T09:03:56.025Z
+command: bash production/ae/assets/aefield-soft-focus/render.sh device-mac
+exit: 1
+elapsed_s: 336.1
+--- stderr ---
+scp: /Users/rebui/aenative-frames/*.png: No such file or directory
+
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\aefield-soft-focus\still.png sha256=4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8 size=111177
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\aefield-soft-focus\motion.mp4 sha256=5c17132d8fbc559bf835f6b67352296269df19e70536b76ebf93dcbeefd9567e size=62737

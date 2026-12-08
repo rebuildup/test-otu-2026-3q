@@ -60,7 +60,7 @@ deliverables:
       verified: false
       evidence: null
 regenerate:
-  command: "blender -b -P production/blender/assets/address-slabs/build.py -- --save production/blender/assets/address-slabs/scene.blend && blender -b production/blender/assets/address-slabs/scene.blend -P production/blender/assets/address-slabs/render.py -- --out assets/previews/address-slabs"
+  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/assets/address-slabs/build.py -- --save production/blender/assets/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/assets/address-slabs/scene.blend -P production/blender/assets/address-slabs/render.py -- --out assets/previews/address-slabs"
   verified: false
 ae_execution: not-applicable
 ae_evidence: []

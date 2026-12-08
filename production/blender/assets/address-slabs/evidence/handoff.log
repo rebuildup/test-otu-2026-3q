@@ -1,0 +1,12 @@
+# handoff verification — address-slabs
+date: 2026-12-08T08:58:09.381Z
+command: blender -b -P production/blender/assets/address-slabs/build.py -- --save production/blender/assets/address-slabs/scene.blend && blender -b production/blender/assets/address-slabs/scene.blend -P production/blender/assets/address-slabs/render.py -- --out assets/previews/address-slabs
+exit: 1
+elapsed_s: 0.1
+--- stderr ---
+'blender' is not recognized as an internal or external command,
+operable program or batch file.
+
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\address-slabs\still.png sha256=771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53 size=850372
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\address-slabs\motion.mp4 sha256=bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625 size=995925

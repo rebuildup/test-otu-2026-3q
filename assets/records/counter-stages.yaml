@@ -51,16 +51,16 @@ preview:
   still: assets/previews/counter-stages/still.png
   video: assets/previews/counter-stages/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/counter-stages/frames
+  - kind: preview-pair
+    path: assets/previews/counter-stages
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/counter-stages/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/counter-stages/evidence/handoff.log (sha256=da205d7a43b03364ab06b633992dc60dad82ffff3c637cf7d8b5ca3ee8403f1a)"
 regenerate:
   command: "bun run production/web/assets/counter-stages/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:

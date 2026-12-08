@@ -52,16 +52,16 @@ preview:
   still: assets/previews/layer-plane-stack/still.png
   video: assets/previews/layer-plane-stack/motion.mp4
 deliverables:
-  - kind: image-sequence
-    path: deliverables/layer-plane-stack/frames
+  - kind: preview-pair
+    path: assets/previews/layer-plane-stack
     obtain:
       kind: regenerate
       location: "bun run production/web/assets/layer-plane-stack/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/layer-plane-stack/evidence/handoff.log (sha256=673c0633c11972430e4982c0b40726b07006046604333e4c50042352539f4425)"
 regenerate:
   command: "bun run production/web/assets/layer-plane-stack/render.ts"
-  verified: false
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 constraints:
