@@ -45,6 +45,23 @@ const READS_AS_CHARACTER = new Set<string>(
   Object.keys(VISUAL_OBSERVATIONS).filter((id) => !NOT_READING_AS_CHARACTER.has(id)),
 );
 
+/**
+ * Proposals whose correspondence is not essentially different from another
+ * proposal of the same character.
+ *
+ * The rule is that only visually essentially different correspondences count
+ * toward a character's three. 「し」's stagetwin, twovalues and typeunits all
+ * read the character the same way — the vertical segment and the bottom sweep
+ * become a sequence of units of some kind — so they are three materials for
+ * one correspondence, not three correspondences. Marking them 不成立 is what
+ * makes the count mean what it says; the explorations stay in the repository.
+ */
+const NOT_DISTINCT = new Set<string>([
+  "proposal-し-stagetwin",
+  "proposal-し-twovalues",
+  "proposal-し-typeunits",
+]);
+
 function yamlBlock(text: string): string {
   // A folded scalar: every line indented under the key.
   return text
@@ -71,7 +88,9 @@ for (const [unit, observation] of Object.entries(VISUAL_OBSERVATIONS)) {
     const verdict =
       axis === "glyph-fit" && !READS_AS_CHARACTER.has(unit)
         ? "不成立"
-        : "成立";
+        : axis === "distinctness" && NOT_DISTINCT.has(unit)
+          ? "不成立"
+          : "成立";
     const body = observation[axis];
     const marker = `  ${axis === "glyph-fit" ? '"glyph-fit"' : axis}:`;
     const start = text.indexOf(marker);
