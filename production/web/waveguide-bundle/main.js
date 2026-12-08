@@ -160,3 +160,76 @@ function frame(now) {
 }
 draw(ctx, 0);
 requestAnimationFrame(frame);
+
+// ------------------------------------------------------------- reconstruct
+// window.MATERIAL hook for the correspondence diagram: rebuild a character
+// from this material's own vocabulary. Each stroke box is filled with
+// waveguide segments -- faint skeleton plus a standing wave whose width
+// and alpha follow the same |sin| * |cos| law -- repeated along the
+// stroke. The wave inks are the guide's cyans, deepened for the light
+// reconstruction panel.
+window.MATERIAL = window.MATERIAL || {};
+window.MATERIAL.reconstruct = function (ctx, boxes, phase) {
+  if (!ctx || !Array.isArray(boxes) || !boxes.length) return;
+  const ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+  // OMEGA * t = 2*pi*ph, so the temporal carrier closes on the loop
+  const t = ph * 2400;
+  const INK = [52, 110, 160];
+  const INK_HOT = [30, 130, 190];
+  const rgba = (c, a) => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+  try {
+    for (let b = 0; b < boxes.length; b++) {
+      const bx = boxes[b];
+      if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+      const n = Math.max(1, Math.floor(bx.count || 1));
+      const horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+      const len = horiz ? bx.w : bx.h;
+      const th = horiz ? bx.h : bx.w;
+      const pitch = len / n;
+      for (let i = 0; i < n; i++) {
+        const f = n === 1 ? 0.5 : (i + 0.5) / n;
+        const L = pitch * 0.80;
+        const amp = Math.min(th * 0.24, L * 0.10);
+        const cx = horiz ? bx.x + bx.w * f : bx.x + bx.w / 2;
+        const cy = horiz ? bx.y + bx.h / 2 : bx.y + bx.h * f;
+        const gphase = i * 0.9 + b * 0.4;
+        // sample the wandering guide in local stroke coordinates
+        const M = 10;
+        const pts = [];
+        for (let s = 0; s <= M; s++) {
+          const u = -L / 2 + (L * s) / M;
+          const v = Math.sin((u / L) * Math.PI * 2 * 1.2 + i * 1.7 + b) * amp;
+          pts.push([u, v]);
+        }
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (!horiz) ctx.rotate(Math.PI / 2);
+        // the faint guide skeleton
+        ctx.strokeStyle = "rgba(96,116,152,0.20)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let q = 1; q < pts.length; q++) ctx.lineTo(pts[q][0], pts[q][1]);
+        ctx.stroke();
+        // the standing wave riding the guide
+        for (let q2 = 1; q2 < pts.length; q2++) {
+          const a2 = pts[q2 - 1], c2 = pts[q2];
+          const sm = ((q2 - 0.5) / M) * L;
+          const I = intensity(sm, t, gphase);
+          if (I < 0.03) continue;
+          const ink = I > 0.72 ? INK_HOT : INK;
+          ctx.strokeStyle = rgba(ink, 0.15 + I * 0.8);
+          ctx.lineWidth = 0.7 + I * Math.min(3.0, th * 0.10);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(a2[0], a2[1]);
+          ctx.lineTo(c2[0], c2[1]);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+  } catch {
+    // reconstruction is best-effort: never break the host frame
+  }
+};

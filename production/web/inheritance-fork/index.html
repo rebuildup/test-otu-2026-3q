@@ -193,6 +193,64 @@
     ctx.stroke();
   }
 
+  // ------------------------------------------------------- reconstruct API
+  // The correspondence diagram asks each material to rebuild a character
+  // FROM its own vocabulary: window.MATERIAL.reconstruct(ctx, boxes, phase).
+  // Here each stroke box is filled with mini forks -- the same two-arm
+  // division the estate makes -- repeated along the stroke, each arm's
+  // length set by the same share law that moves the big tree.
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.reconstruct = function (rc, boxes, phase) {
+    if (!rc || !Array.isArray(boxes) || !boxes.length) return;
+    var ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+    var t = ph * SPAN;
+    try {
+      for (var b = 0; b < boxes.length; b++) {
+        var bx = boxes[b];
+        if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+        var n = Math.max(1, Math.floor(bx.count || 1));
+        var horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+        var len = horiz ? bx.w : bx.h;
+        var th = horiz ? bx.h : bx.w;
+        var pitch = len / n;
+        var size = Math.max(5, Math.min(20, th * 0.72, pitch * 0.8));
+        var baseA = horiz ? 0 : Math.PI / 2;
+        for (var i = 0; i < n; i++) {
+          var f = n === 1 ? 0.5 : (i + 0.5) / n;
+          var px = horiz ? bx.x + bx.w * f : bx.x + bx.w / 2;
+          var py = horiz ? bx.y + bx.h / 2 : bx.y + bx.h * f;
+          // the fork's division breathes on the share law, per element
+          var s = share((i * 2 + b) % 4, t);
+          var spread = 0.42 + 0.30 * Math.sin(2 * Math.PI * 2 * ph + i * 1.3 + b);
+          var L = size * (0.85 + 1.05 * Math.abs(s - 0.5) * 2);
+          var w = Math.max(1.4, size * 0.16);
+          for (var side = -1; side <= 1; side += 2) {
+            var ang = baseA + side * spread;
+            var ex = px + Math.cos(ang) * L;
+            var ey = py + Math.sin(ang) * L;
+            var nx = -Math.sin(ang), ny = Math.cos(ang);
+            rc.beginPath();
+            rc.moveTo(px + nx * w, py + ny * w);
+            rc.lineTo(ex + nx * w * 0.42, ey + ny * w * 0.42);
+            rc.lineTo(ex - nx * w * 0.42, ey - ny * w * 0.42);
+            rc.lineTo(px - nx * w, py - ny * w);
+            rc.closePath();
+            rc.fillStyle = rgba(BONE, 0.92);
+            rc.fill();
+            rc.strokeStyle = rgba(mixc(BONE, [255, 255, 255], 0.42), 0.8);
+            rc.lineWidth = 0.8;
+            rc.stroke();
+          }
+          // the partition node: gold, like the one at the trunk's fork
+          rc.fillStyle = rgba(GOLD, 0.95);
+          rc.beginPath();
+          rc.arc(px, py, Math.max(1.6, size * 0.14), 0, Math.PI * 2);
+          rc.fill();
+        }
+      }
+    } catch (e) { }
+  };
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

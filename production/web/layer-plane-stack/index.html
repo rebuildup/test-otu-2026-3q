@@ -273,6 +273,86 @@
     }
   }
 
+  // ------------------------------------------------------- reconstruct API
+  // window.MATERIAL.reconstruct(ctx, boxes, phase): rebuild a character
+  // from this material's own vocabulary -- here, the stacked planes. Each
+  // stroke box is filled with slabs repeated along the stroke; every slab
+  // carries the modal standing-wave displacement and the stack's colour
+  // ramp, so the reconstruction ripples like the medium itself.
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.reconstruct = function (rc, boxes, phase) {
+    if (!rc || !Array.isArray(boxes) || !boxes.length) return;
+    var ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+    var t = ph * SPAN;
+    try {
+      for (var b = 0; b < boxes.length; b++) {
+        var bx = boxes[b];
+        if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+        var n = Math.max(1, Math.floor(bx.count || 1));
+        var horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+        var len = horiz ? bx.w : bx.h;
+        var th = horiz ? bx.h : bx.w;
+        var pitch = len / n;
+        var pw = Math.min(pitch * 0.82, Math.max(7, th * 1.2));
+        for (var i = 0; i < n; i++) {
+          var f = n === 1 ? 0.5 : (i + 0.5) / n;
+          var cx = horiz ? bx.x + bx.w * f : bx.x + bx.w / 2;
+          var cy = horiz ? bx.y + bx.h / 2 : bx.y + bx.h * f;
+          // modal displacement of this slab, same eigen-shape law as the stack
+          var d = 0;
+          for (var m = 1; m <= 3; m++) {
+            d += A[m - 1] * Math.exp(-DECAY * i) *
+              Math.sin(m * Math.PI * (i + 0.5) / Math.max(3, n)) *
+              Math.sin(W0 * m * t + PSI[m - 1]);
+          }
+          var e = Math.max(-1, Math.min(1, d / 0.95));
+          var col = layerColour((i * 5 + b * 2) % 9, e);
+          var slTh = Math.max(2.2, Math.min(pitch * 0.6, th * 0.30 * (1 + 1.2 * Math.abs(e))));
+          var topH = slTh * 0.42;
+          var sk = pw * 0.16;
+          var off = d * th * 0.26;
+          rc.save();
+          rc.translate(cx, cy + off);
+          if (!horiz) rc.rotate(Math.PI / 2);
+          // top plane of the slab
+          rc.beginPath();
+          rc.moveTo(-pw / 2, -slTh / 2);
+          rc.lineTo(pw / 2, -slTh / 2);
+          rc.lineTo(pw / 2 + sk, -slTh / 2 + topH);
+          rc.lineTo(-pw / 2 + sk, -slTh / 2 + topH);
+          rc.closePath();
+          var gt = rc.createLinearGradient(-pw / 2, -slTh / 2, pw / 2 + sk, slTh / 2);
+          gt.addColorStop(0, rgba(mix(col, [255, 255, 255], 0.20), 0.94));
+          gt.addColorStop(0.5, rgba(col, 0.94));
+          gt.addColorStop(1, rgba(mix(col, [0, 0, 0], 0.22), 0.94));
+          rc.fillStyle = gt;
+          rc.fill();
+          // the sheet's thickness, seen edge-on
+          rc.beginPath();
+          rc.moveTo(-pw / 2 + sk, -slTh / 2 + topH);
+          rc.lineTo(pw / 2 + sk, -slTh / 2 + topH);
+          rc.lineTo(pw / 2 + sk, slTh / 2);
+          rc.lineTo(-pw / 2 + sk, slTh / 2);
+          rc.closePath();
+          var gf = rc.createLinearGradient(-pw / 2 + sk, -slTh / 2 + topH, -pw / 2 + sk, slTh / 2);
+          gf.addColorStop(0, rgba(mix(col, [0, 0, 0], 0.45), 1));
+          gf.addColorStop(1, rgba(mix(col, [0, 0, 0], 0.72), 1));
+          rc.fillStyle = gf;
+          rc.fill();
+          // the bright leading edge of the plane
+          var hot = Math.min(1, Math.abs(e));
+          rc.strokeStyle = rgba(mix(mix(col, [255, 255, 255], 0.55), HOT, hot * 0.42), 0.95);
+          rc.lineWidth = 1.3;
+          rc.beginPath();
+          rc.moveTo(-pw / 2 + sk, slTh / 2);
+          rc.lineTo(pw / 2 + sk, slTh / 2);
+          rc.stroke();
+          rc.restore();
+        }
+      }
+    } catch (e) { }
+  };
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

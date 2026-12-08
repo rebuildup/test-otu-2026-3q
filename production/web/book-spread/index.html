@@ -194,6 +194,71 @@
     }
   }
 
+  // ------------------------------------------------------- reconstruct API
+  // window.MATERIAL.reconstruct(ctx, boxes, phase): rebuild a character
+  // from this material's own vocabulary -- here, leaves. Each stroke box
+  // is filled with small page leaves repeated along the stroke, their
+  // outer edges curling on the same travelling wave the leaf block uses.
+  window.MATERIAL = window.MATERIAL || {};
+  window.MATERIAL.reconstruct = function (rc, boxes, phase) {
+    if (!rc || !Array.isArray(boxes) || !boxes.length) return;
+    var ph = (typeof phase === "number" && isFinite(phase)) ? phase : 0;
+    var t = ph * SPAN;
+    try {
+      for (var b = 0; b < boxes.length; b++) {
+        var bx = boxes[b];
+        if (!bx || !(bx.w > 0) || !(bx.h > 0)) continue;
+        var n = Math.max(1, Math.floor(bx.count || 1));
+        var horiz = bx.along !== "y" && (bx.along === "x" || bx.w >= bx.h);
+        var len = horiz ? bx.w : bx.h;
+        var th = horiz ? bx.h : bx.w;
+        var pitch = len / n;
+        var lw = Math.min(pitch * 0.84, Math.max(5, th * 1.15));
+        var lh = Math.min(th * 0.78, Math.max(3.5, pitch * 0.6));
+        for (var i = 0; i < n; i++) {
+          var f = n === 1 ? 0.5 : (i + 0.5) / n;
+          var cx = horiz ? bx.x + bx.w * f : bx.x + bx.w / 2;
+          var cy = horiz ? bx.y + bx.h / 2 : bx.y + bx.h * f;
+          // same curl law as the leaf block: a wave travelling down the leaves
+          var cAmt = Math.sin(2 * Math.PI * (3 * ph - ((i + b * 4) % 9) / 9)) * 0.5 + 0.5;
+          var lift = -cAmt * lh * 0.5;
+          var curlX = lw * 0.20 * cAmt;
+          rc.save();
+          rc.translate(cx, cy);
+          if (!horiz) rc.rotate(Math.PI / 2);
+          rc.beginPath();
+          rc.moveTo(-lw / 2, -lh / 2);
+          rc.lineTo(lw / 2, -lh / 2 + lift * 0.35);
+          rc.quadraticCurveTo(lw / 2 + curlX, 0, lw / 2, lh / 2 + lift);
+          rc.lineTo(-lw / 2, lh / 2);
+          rc.closePath();
+          var gr = rc.createLinearGradient(-lw / 2, -lh / 2, lw / 2, lh / 2);
+          gr.addColorStop(0, rgba(mixc(PAPER, PAPER_SH, 0.15), 1));
+          gr.addColorStop(0.6, rgba(PAPER, 1));
+          gr.addColorStop(1, rgba(mixc(PAPER, [255, 255, 255], 0.18), 1));
+          rc.fillStyle = gr;
+          rc.fill();
+          rc.strokeStyle = rgba(EDGE, 0.75);
+          rc.lineWidth = 0.9;
+          rc.stroke();
+          // the ruled lines of the page, riding the curl
+          rc.strokeStyle = "rgba(90,78,60,0.34)";
+          rc.lineWidth = 0.8;
+          for (var r = 1; r <= 2; r++) {
+            var fr = r / 3;
+            var ya = -lh / 2 + lh * fr;
+            var yb = -lh / 2 + lh * fr + lift * (fr + 0.35);
+            rc.beginPath();
+            rc.moveTo(-lw / 2 + lw * 0.08, ya);
+            rc.quadraticCurveTo(0, (ya + yb) / 2 + 1.5 * cAmt, lw / 2 - lw * 0.10, yb);
+            rc.stroke();
+          }
+          rc.restore();
+        }
+      }
+    } catch (e) { }
+  };
+
   function frame() {
     var t = performance.now() - t0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
