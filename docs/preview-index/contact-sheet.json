@@ -540,6 +540,13 @@
       "still": "assets/previews/waveguide-bundle/still.png"
     },
     {
+      "id": "world-depth-strata",
+      "name": "奥行きの地層 — 距離で速度と密度が変わる光の壁",
+      "kind": "world",
+      "glyph": null,
+      "still": "assets/previews/world-depth-strata/still.png"
+    },
+    {
       "id": "world-plate-field",
       "name": "印刷世界 — 紙面の上を走る方眼トラベラー",
       "kind": "world",
