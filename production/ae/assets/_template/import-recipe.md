@@ -22,4 +22,8 @@ AE 向け素材は、AE へ投入する実体（SVG / PNG 連番 / `.jsx`）と�
 - `ae_execution: unverified` — AE 必須機能（エクスプレッション、AE 固有エフェクト等）を含み、実機検証が未実施。
 - `ae_execution: verified` — AE 実機の証跡がある。`ae_evidence` にレンダ結果・ログ・AE バージョンを記録。
 
-本環境には AE が無いため、AE 必須機能を含む素材は `unverified` とする。Web/Blender のプレビューを `verified` の根拠にしない。
+AE 実機への経路は `device-mac`（After Effects 2027 / 2026、`aerender` 実行可、`@ido-bata/ae-a8n` で AE 実機を駆動できる）。`docs/verification/` の AE 記録を参照。
+
+- AE 必須機能（エクスプレッション、AE 固有エフェクト等）を含む素材は、**AE 実機でレンダした証跡**があるまで `unverified` とする。
+- Web/Blender のプレビューを `verified` の根拠にしない。
+- `verified` にする場合は `ae_evidence` に AE 実機のレンダ結果（path + sha256）と AE バージョンを記録する。
