@@ -5,14 +5,14 @@ produced_by: "agent:prod-glyph-re"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-れ-rootedbranch.yaml", sha256: "5714e5dfc82e3be962dbdbfddc829c100555bf017c814d87714a85d19b441b29"}
+    - {path: assets/proposals/proposal-れ-rootedbranch.yaml, sha256: "5714e5dfc82e3be962dbdbfddc829c100555bf017c814d87714a85d19b441b29"}
   previews:
-    - {path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}
+    - {path: assets/previews/proposal-れ-rootedbranch/correspondence.png, sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}
   materials:
-    - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
+    - {id: rooted-hierarchy, sha256: "6cddcbe8c88969d8ded54b4ce3688e9da553ef97ef7aa69d4adc39f041e5d93b"}
   compared_with:
-    - {proposal: "proposal-れ-conformal", sha256: "680ce4dbfa2b48a6d37ecd8e65aade41695e0c26c2c88774407662a2957ef771"}
-    - {proposal: "proposal-れ-refine", sha256: "e664ce464fbf7feb543a71c4d295eea20966dc2750a02050cb4cb4bd5d902379"}
+    - {proposal: proposal-れ-conformal, sha256: "680ce4dbfa2b48a6d37ecd8e65aade41695e0c26c2c88774407662a2957ef771"}
+    - {proposal: proposal-れ-refine, sha256: "e664ce464fbf7feb543a71c4d295eea20966dc2750a02050cb4cb4bd5d902379"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。whole 宣言どおり字形全体が強調され、一筆で流れる曲線→根から分岐する樹形という対応は、連続する一筆の字形に対して自然。枝の太さ=運筆強弱の対応も宣言内で具体的。", evidence: [{path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "一筆書きの連続性を成長の連続性に写すのは形の必然性が高く、分岐が『れ』の曲がりの変化点に対応し得る。", evidence: [{path: "assets/previews/proposal-れ-rootedbranch/correspondence.png", sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}]}

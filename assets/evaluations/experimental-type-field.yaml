@@ -5,14 +5,14 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/web/assets/experimental-type-field/index.html", sha256: "e0cefd3fa640668a7695dd98c7f6f2e5dff3a077ce37b93a7408dbe5b0518165"}
-    - {path: "production/web/assets/experimental-type-field/main.js", sha256: "ddadd50ed013ee86d9ea4177d6f67a5d4ab69d9036cca5ca470aa7aa03a01621"}
-    - {path: "production/web/assets/experimental-type-field/capture.ts", sha256: "fe81c5621eb6923b654d923e13dd3c03bc1ed58da2b83a6f3faaf8b61766d197"}
+    - {path: production/web/assets/experimental-type-field/index.html, sha256: "e0cefd3fa640668a7695dd98c7f6f2e5dff3a077ce37b93a7408dbe5b0518165"}
+    - {path: production/web/assets/experimental-type-field/main.js, sha256: "ddadd50ed013ee86d9ea4177d6f67a5d4ab69d9036cca5ca470aa7aa03a01621"}
+    - {path: production/web/assets/experimental-type-field/capture.ts, sha256: "fe81c5621eb6923b654d923e13dd3c03bc1ed58da2b83a6f3faaf8b61766d197"}
   spec:
-    - {path: "assets/records/experimental-type-field.yaml", sha256: "f5714036740e7a840c2525ff239845c087b025d82587cdf20561a2d324dfa524"}
+    - {path: assets/records/experimental-type-field.yaml, sha256: "d424c390e176cc6e5e6bda43b812f4e7209174a77f8c37eec6e73092a72b0aab"}
   previews:
-    - {path: "assets/previews/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}
-    - {path: "assets/previews/experimental-type-field/motion.mp4", sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}
+    - {path: assets/previews/experimental-type-field/still.png, sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}
+    - {path: assets/previews/experimental-type-field/motion.mp4, sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}
 axes:
   form: {verdict: 成立, method: still, observation: "ベースラインに揃った抽象化された字形単位が等間隔ピッチで反復し、各単位がステム・ボウル・肩ブロックの三要素に還元された幾何学的な形をなす。読める文字ではないが、組版の単位としての形が一貫している。", evidence: [{path: "assets/previews/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}]}
   composition: {verdict: 成立, method: still, observation: "単位の列が画面中央のバンドに水平に配列され、上下に十分な余白がある。レジストレーションマークが上下に配置され、印刷物の正確さを支える構成が読める。", evidence: [{path: "assets/previews/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}]}
@@ -21,8 +21,9 @@ axes:
   "motif-embedding": {verdict: 成立, method: still, observation: "組版・ベースライン・ピッチ・グリッドという概念が、等間隔の列への一つの単位の侵入という運動として表現されている。文字や数値を表示せず、構造だけで読める。", evidence: [{path: "assets/previews/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}, {path: "assets/previews/experimental-type-field/motion.mp4", sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}]}
   independence: {verdict: 成立, method: still, observation: "「等間隔の列の中の一つだけが規格を破る」緊張として、説明なしに独立した映像表現が成立する。印刷物の平坦さと動く対象の異質さが対比として読める。", evidence: [{path: "assets/previews/experimental-type-field/still.png", sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/assets/experimental-type-field/evidence/handoff.log, sha256: "d19f5fbbcb8ff9462388fffab90721c67d9f1bb35d4cc584a4b3e85549bfdc61"}

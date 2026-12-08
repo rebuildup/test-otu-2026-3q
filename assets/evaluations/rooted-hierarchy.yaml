@@ -5,14 +5,14 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/web/assets/rooted-hierarchy/index.html", sha256: "d192fa1f0f9091589105ef903b20ee2afa195cce7bba79933a2874f2b58ff89b"}
-    - {path: "production/web/assets/rooted-hierarchy/main.js", sha256: "860cae3f60cebf42dd0605897cc94f6b571e8e7410f8090801db0788eaa24005"}
-    - {path: "production/web/assets/rooted-hierarchy/capture.ts", sha256: "297139522293cd424856ea65e7e0e4b3df580f1426ca46be99b7bf9fb0b6f266"}
+    - {path: production/web/assets/rooted-hierarchy/index.html, sha256: "d192fa1f0f9091589105ef903b20ee2afa195cce7bba79933a2874f2b58ff89b"}
+    - {path: production/web/assets/rooted-hierarchy/main.js, sha256: "860cae3f60cebf42dd0605897cc94f6b571e8e7410f8090801db0788eaa24005"}
+    - {path: production/web/assets/rooted-hierarchy/capture.ts, sha256: "297139522293cd424856ea65e7e0e4b3df580f1426ca46be99b7bf9fb0b6f266"}
   spec:
-    - {path: "assets/records/rooted-hierarchy.yaml", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
+    - {path: assets/records/rooted-hierarchy.yaml, sha256: "6cddcbe8c88969d8ded54b4ce3688e9da553ef97ef7aa69d4adc39f041e5d93b"}
   previews:
-    - {path: "assets/previews/rooted-hierarchy/still.png", sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}
-    - {path: "assets/previews/rooted-hierarchy/motion.mp4", sha256: "4c1eea1ec1cb05df344bf1dc0b73385044d72593cd77b2f29237bd742a59de4f"}
+    - {path: assets/previews/rooted-hierarchy/still.png, sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}
+    - {path: assets/previews/rooted-hierarchy/motion.mp4, sha256: "4c1eea1ec1cb05df344bf1dc0b73385044d72593cd77b2f29237bd742a59de4f"}
 axes:
   form: {verdict: 成立, method: still, observation: "和紙の地に根元から上向きに育つ樹形が二次曲線状の枝で分岐し、枝の太さが先細り、末端に小円盤と分岐点に節が確認できる。樹形の輪郭に破綻は見えない。", evidence: [{path: "assets/previews/rooted-hierarchy/still.png", sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}]}
   composition: {verdict: 成立, method: still, observation: "根を下部中央に置き樹冠が上方へ広がる縦構図で、左の罫線領域と右上の朱印が「帳簿への記録」の読みを補助しつつ主従が明確。", evidence: [{path: "assets/previews/rooted-hierarchy/still.png", sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}]}
@@ -21,8 +21,9 @@ axes:
   "motif-embedding": {verdict: 成立, method: still, observation: "配分・継承・階層の構造が、枝の太さ=配分割合と分岐の成長という形と運動として埋め込まれており、記号への依存がない。", evidence: [{path: "assets/previews/rooted-hierarchy/still.png", sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}]}
   independence: {verdict: 成立, method: still, observation: "説明なしでも太い枝が多くを担う配分の樹として読み取れ、帳簿の時間性を含めて独立した映像表現として成立している。", evidence: [{path: "assets/previews/rooted-hierarchy/still.png", sha256: "16a56529e2aea35a875ecf7e956018e3f7625451215d76df7e681d05c1d1ec16"}]}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/assets/rooted-hierarchy/evidence/handoff.log, sha256: "3140feb301ee1c62d1f18e04747b9b0c4d3a4e67d7d47eddcd2404e710a398fd"}

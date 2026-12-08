@@ -5,16 +5,16 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-末-conjugate.yaml", sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
+    - {path: assets/proposals/proposal-末-conjugate.yaml, sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
   previews:
-    - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
+    - {path: assets/previews/proposal-末-conjugate/correspondence.png, sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
   materials:
-    - {id: "complex-conjugate-pair", sha256: "a0632b11f8c70412eef7a04ab5f24df8ab3437a2dde2a8c0ee09647ff5289df0"}
+    - {id: complex-conjugate-pair, sha256: "4f20c23f5208d9d1aedf61ab6c2605a7c9597afe8cb34c47e0cbfa91730c9ecc"}
   compared_with:
-    - {proposal: "proposal-末-counterstages", sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
-    - {proposal: "proposal-末-dotmatrix", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
-    - {proposal: "proposal-末-guidesend", sha256: "ee341b4d0c7c6747d4eb42d70819cb6da096b55e53873e10884dd3910bf22b78"}
-    - {proposal: "proposal-末-locusend", sha256: "6b4eb99513c02f41e47b5a4f376af68d81201ec6c4d8d6666bda184333b3d275"}
+    - {proposal: proposal-末-counterstages, sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
+    - {proposal: proposal-末-dotmatrix, sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
+    - {proposal: proposal-末-guidesend, sha256: "ee341b4d0c7c6747d4eb42d70819cb6da096b55e53873e10884dd3910bf22b78"}
+    - {proposal: proposal-末-locusend, sha256: "6b4eb99513c02f41e47b5a4f376af68d81201ec6c4d8d6666bda184333b3d275"}
 axes:
   correspondence:
     verdict: 成立

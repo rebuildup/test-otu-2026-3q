@@ -5,15 +5,15 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-お-shaftloop.yaml", sha256: "3b726258c46b9aa1f5561eaef078103833bf2c3d9a585fa7de2e5a9a88f77f72"}
+    - {path: assets/proposals/proposal-お-shaftloop.yaml, sha256: "3b726258c46b9aa1f5561eaef078103833bf2c3d9a585fa7de2e5a9a88f77f72"}
   previews:
-    - {path: "assets/previews/proposal-お-shaftloop/correspondence.png", sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
+    - {path: assets/previews/proposal-お-shaftloop/correspondence.png, sha256: "d10212b2900d9caf70b71cf7db7eeafaacfbd338a7a669ce65c4938995ec931a"}
   materials:
-    - {id: "light-shaft-field", sha256: "05e72217e9c93ea517304e44b2032d086f0bed6a93a46cd5790b0ed380b4ad5e"}
+    - {id: light-shaft-field, sha256: "02210ce814c1debc3c49c1eed891bb02f473e6be271fc4f4ef6f521161f0b289"}
   compared_with:
-    - {proposal: "proposal-お-ortho", sha256: "8a5206af4689ef214fb8e5699a1c255b77569bfb740cf47e098163b80ee9590b"}
-    - {proposal: "proposal-お-rooted", sha256: "be7ed434a77d00865d2ac6850db37d5a811cba1297136948892e977b30eaaa5a"}
-    - {proposal: "proposal-お-slabs", sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
+    - {proposal: proposal-お-ortho, sha256: "8a5206af4689ef214fb8e5699a1c255b77569bfb740cf47e098163b80ee9590b"}
+    - {proposal: proposal-お-rooted, sha256: "be7ed434a77d00865d2ac6850db37d5a811cba1297136948892e977b30eaaa5a"}
+    - {proposal: proposal-お-slabs, sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
 axes:
   correspondence:
     verdict: 成立

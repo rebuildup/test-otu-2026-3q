@@ -54,23 +54,42 @@ function resync(file: string, evaluation: Record<string, any>): { changed: boole
     previous.size !== current.size || [...previous].some((p) => !current.has(p));
 
   const lines: string[] = ["subject:"];
-  const section = (key: string, entries: { value: string; id?: boolean }[]) => {
+  // `materials` and `compared_with` are keyed by ID, not by path, but the hash
+  // is of the FILE. Hashing the bare id yields nothing, so the path has to be
+  // resolved first.
+  const section = (key: string, entries: { value: string; label: "id" | "path"; path: string }[]) => {
     if (entries.length === 0) return;
     lines.push(`  ${key}:`);
     for (const e of entries) {
-      const label = e.id ? "id" : "path";
-      lines.push(`    - {${label}: ${rel(e.value)}, sha256: "${shaOf(e.value)}"}`);
+      lines.push(`    - {${e.label}: ${rel(e.value)}, sha256: "${shaOf(e.path)}"}`);
     }
   };
-  section("sources", expected.sources.map((p) => ({ value: p })));
-  section("spec", expected.spec.map((p) => ({ value: p })));
-  section("previews", expected.previews.map((p) => ({ value: p })));
-  section("materials", expected.materials.map((m) => ({ value: m, id: true })));
+  section(
+    "sources",
+    expected.sources.map((p) => ({ value: p, label: "path" as const, path: p })),
+  );
+  section(
+    "spec",
+    expected.spec.map((p) => ({ value: p, label: "path" as const, path: p })),
+  );
+  section(
+    "previews",
+    expected.previews.map((p) => ({ value: p, label: "path" as const, path: p })),
+  );
+  section(
+    "materials",
+    expected.materials.map((m) => ({
+      value: m,
+      label: "id" as const,
+      path: repo.recordPaths[m] ?? m,
+    })),
+  );
   // compared_with entries are keyed by `proposal`, not `path`.
   if (expected.compared_with.length) {
     lines.push("  compared_with:");
     for (const p of expected.compared_with) {
-      lines.push(`    - {proposal: ${rel(p)}, sha256: "${shaOf(p)}"}`);
+      const path = repo.proposalPaths[p] ?? p;
+      lines.push(`    - {proposal: ${rel(p)}, sha256: "${shaOf(path)}"}`);
     }
   }
 

@@ -5,17 +5,17 @@ produced_by: "agent:prod-lane-7"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-験-fliptower.yaml", sha256: "5fe6806bd04f811d1e98357fe163258d4c47407e008c7454dba7159632aad225"}
+    - {path: assets/proposals/proposal-験-fliptower.yaml, sha256: "5fe6806bd04f811d1e98357fe163258d4c47407e008c7454dba7159632aad225"}
   previews:
-    - {path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "d342bfa1c2f9fc077a0ccb5152671d366cc6bad388edd736de7bd9f0c899c381"}
+    - {path: assets/previews/proposal-験-fliptower/correspondence.png, sha256: "d342bfa1c2f9fc077a0ccb5152671d366cc6bad388edd736de7bd9f0c899c381"}
   materials:
-    - {id: "flipflop-tower", sha256: "f83b8290e4a09ff94c5f7f26125fea745e0e2a0634883433659c7b0d6b21bcf2"}
+    - {id: flipflop-tower, sha256: "223cc0bf4823d1fac0e6844532c2e84091a183281cf98eb0740cbe021716df3d"}
   compared_with:
-    - {proposal: "proposal-験-flipverify", sha256: "b6aae6af858927f00bdcbcc92a0ed68cf50c7e3d59276f47aef17a755e0aaa5e"}
-    - {proposal: "proposal-験-mapweb", sha256: "4dd6559c614b1e17748e555ac0e003e41f75fa3041e3b7dfedf10f4a6c277b20"}
-    - {proposal: "proposal-験-orthoverify", sha256: "9069c32bb03fad9c4129f91f4a3c242e39777ef052a865c14c163846a079444b"}
-    - {proposal: "proposal-験-slabs", sha256: "f2a7afd5c375624de7f9a3221da4cd4c10ed1b9b0aa79d2c3d64c0f6650f3d76"}
-    - {proposal: "proposal-験-slabverify", sha256: "4e9c57b80582efe08672ed62f7cd2bd595c22c182e0683ee0b2135464287279a"}
+    - {proposal: proposal-験-flipverify, sha256: "b6aae6af858927f00bdcbcc92a0ed68cf50c7e3d59276f47aef17a755e0aaa5e"}
+    - {proposal: proposal-験-mapweb, sha256: "4dd6559c614b1e17748e555ac0e003e41f75fa3041e3b7dfedf10f4a6c277b20"}
+    - {proposal: proposal-験-orthoverify, sha256: "9069c32bb03fad9c4129f91f4a3c242e39777ef052a865c14c163846a079444b"}
+    - {proposal: proposal-験-slabs, sha256: "f2a7afd5c375624de7f9a3221da4cd4c10ed1b9b0aa79d2c3d64c0f6650f3d76"}
+    - {proposal: proposal-験-slabverify, sha256: "4e9c57b80582efe08672ed62f7cd2bd595c22c182e0683ee0b2135464287279a"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。glyph_scope=parts・coverage_complete=false の宣言どおり、『馬』下部の帯域にアクセントが限定され、僉側は強調されていない。四つの等しい印→4段のフリップフロップ塔という個数対応が宣言部位に対して一貫しており、右側の素材領域も非空白。", evidence: [{path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "d342bfa1c2f9fc077a0ccb5152671d366cc6bad388edd736de7bd9f0c899c381"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "馬下部に並ぶ四つの同型の点を、段数4の同型モジュール塔に写す対応は自然で、各段の反転間隔の階層化（2^k）が『四点』の等しさと矛盾しない。部分字形に対して形の必然性がある。", evidence: [{path: "assets/previews/proposal-験-fliptower/correspondence.png", sha256: "d342bfa1c2f9fc077a0ccb5152671d366cc6bad388edd736de7bd9f0c899c381"}]}

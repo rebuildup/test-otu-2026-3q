@@ -5,18 +5,18 @@ produced_by: "agent:world-lane-8"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: "production/web/worlds/world-plate-field/index.html", sha256: "c7177c133253ca79e6431e10ab303b8ee820827512000c2c2260c77b89e00e94"}
-    - {path: "production/web/worlds/world-plate-field/render.ts", sha256: "71dc174ebccbf4dc3fbf78c76667d21ce7089a83537dfb308499ccaf0b31c47e"}
-    - {path: "production/web/assets/plate-field/index.html", sha256: "ad1cb5abef834db0189e97088a22373bc23aee0ce625938f68acefb065cd0a48"}
-    - {path: "production/web/assets/orthographic-grid/index.html", sha256: "66531cbeba77a845ec21643b320e3e0a14a44ac49e5d4c7802e41ce4a5ff853c"}
+    - {path: production/web/worlds/world-plate-field/index.html, sha256: "c7177c133253ca79e6431e10ab303b8ee820827512000c2c2260c77b89e00e94"}
+    - {path: production/web/worlds/world-plate-field/render.ts, sha256: "71dc174ebccbf4dc3fbf78c76667d21ce7089a83537dfb308499ccaf0b31c47e"}
+    - {path: production/web/assets/plate-field/index.html, sha256: "ad1cb5abef834db0189e97088a22373bc23aee0ce625938f68acefb065cd0a48"}
+    - {path: production/web/assets/orthographic-grid/index.html, sha256: "66531cbeba77a845ec21643b320e3e0a14a44ac49e5d4c7802e41ce4a5ff853c"}
   spec:
-    - {path: "assets/worlds/world-plate-field.yaml", sha256: "e3cf364f3b83f16ce15c1ee47bb5511ea8db7f4875ff301c14060af8cbb2a2a7"}
+    - {path: assets/worlds/world-plate-field.yaml, sha256: "e3cf364f3b83f16ce15c1ee47bb5511ea8db7f4875ff301c14060af8cbb2a2a7"}
   previews:
-    - {path: "assets/previews/world-plate-field/still.png", sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
-    - {path: "assets/previews/world-plate-field/motion.mp4", sha256: "9e290e0e32ab4623208f127c554ddc96c43f36b500438a3caad3030c1af6a554"}
+    - {path: assets/previews/world-plate-field/still.png, sha256: "090c00dd7460b8b45cd6f448aed04819f61ef86e876efcfc212380a71e53f5b8"}
+    - {path: assets/previews/world-plate-field/motion.mp4, sha256: "9e290e0e32ab4623208f127c554ddc96c43f36b500438a3caad3030c1af6a554"}
   materials:
-    - {id: "plate-field", sha256: "e1fb7014b330081a24fba427fe318148987dd1fb74c977ab8ba76f0128e1668a"}
-    - {id: "orthographic-grid", sha256: "8def8ba284835cd30878930d490c7552f3a55ea68b810cce5b8101e45044b414"}
+    - {id: plate-field, sha256: "aea5677af68bd691f2e2a02922a0423b8e5234c8ad908109f49a980afba9c05f"}
+    - {id: orthographic-grid, sha256: "ef2b0edd6699482a031d9c29251a40a11d054d22cf8fd48f7245e01d0393a055"}
 axes:
   "visual-hierarchy":
     verdict: 成立

@@ -23,6 +23,7 @@ desktop.ini
 
 # Build / render caches
 .cache/
+.tmp/
 tmp/
 *.blend1
 

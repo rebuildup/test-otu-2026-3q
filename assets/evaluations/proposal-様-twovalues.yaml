@@ -5,17 +5,17 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   spec:
-    - {path: "assets/proposals/proposal-様-twovalues.yaml", sha256: "c5cca592e7103676fca336209e0b6249c9de699767e834371ea7b8160ff91d1f"}
+    - {path: assets/proposals/proposal-様-twovalues.yaml, sha256: "c5cca592e7103676fca336209e0b6249c9de699767e834371ea7b8160ff91d1f"}
   previews:
-    - {path: "assets/previews/proposal-様-twovalues/correspondence.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}
+    - {path: assets/previews/proposal-様-twovalues/correspondence.png, sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}
   materials:
-    - {id: "two-value-transition", sha256: "0450ad70dff170e60709dc2968fdeff647c31dba70d044b09aa5db176627d087"}
+    - {id: two-value-transition, sha256: "0c099cf4c3c06fb4423f57dde8711c64643aba1e9f9683ac405c27d77000e761"}
   compared_with:
-    - {proposal: "proposal-様-nestinglevels", sha256: "0e2915a2f59505f088a480abba7e5ccabce1c7e82eb8687ac707af38fc54bdd3"}
-    - {proposal: "proposal-様-shaftwhole", sha256: "677eed256a6c0abfa05218930e954a8184cfe139bb36744fdab3b25defd0bf7f"}
-    - {proposal: "proposal-様-swellunit", sha256: "e3667dfd8aa47df8492d7bbc95b41b242656d78a576a034c5d6da452794ee2fd"}
-    - {proposal: "proposal-様-taxwhole", sha256: "ddaa8a1d212cbe3d3db9a308414d058f11d12226efbd31e12de24604942a9366"}
-    - {proposal: "proposal-様-wavewhole", sha256: "45f336d7e1196acb2ef894e03aead98a855b50a958a8cbfee72753a2da979528"}
+    - {proposal: proposal-様-nestinglevels, sha256: "0e2915a2f59505f088a480abba7e5ccabce1c7e82eb8687ac707af38fc54bdd3"}
+    - {proposal: proposal-様-shaftwhole, sha256: "677eed256a6c0abfa05218930e954a8184cfe139bb36744fdab3b25defd0bf7f"}
+    - {proposal: proposal-様-swellunit, sha256: "e3667dfd8aa47df8492d7bbc95b41b242656d78a576a034c5d6da452794ee2fd"}
+    - {proposal: proposal-様-taxwhole, sha256: "ddaa8a1d212cbe3d3db9a308414d058f11d12226efbd31e12de24604942a9366"}
+    - {proposal: proposal-様-wavewhole, sha256: "45f336d7e1196acb2ef894e03aead98a855b50a958a8cbfee72753a2da979528"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言（礻と羊の二要素）に対し、二構成要素を二値セルの集合に対応させ、掃引波で両者の値が反転する。要素数2→値2の対応が明快で、宣言範囲内で一貫。", evidence: [{path: "assets/previews/proposal-様-twovalues/correspondence.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "左右二要素の対比を二値の状態遷移に写すのは、構成要素の対立構造を持つ字形部分に対して自然。", evidence: [{path: "assets/previews/proposal-様-twovalues/correspondence.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
