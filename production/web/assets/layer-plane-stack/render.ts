@@ -17,6 +17,7 @@ const result = renderPreview({
   size: "1280x720",
   step: 41,
   videoSize: "960x540",
+  keepFrames: true,
 });
 
 console.log(`still: ${result.still} (${result.stillBytes} bytes)`);

@@ -1,0 +1,66 @@
+id: nyquist-locus
+kind: material
+name: ナイキスト線図 — 周波数掃引が実軸を横切る点をレベルの棒に落とす
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-6
+intent: >-
+  「試」の言偏にある横棒群を、ナイキスト線図の軌跡群として置き換える素材。
+  閉ループ伝達関数のナイキスト軌跡 G(jω) を周波数で掃引すると、
+  曲線が実軸を有限回横切る。各交差は系が実軸上で取る値＝レベルであり、
+  その実部の座標を縦の棒へ落とす。横棒の列が「交差が報告するレベルの列」に対応する。
+subjects:
+  - subject: control-engineering-b
+    terms: [ナイキスト線図, 周波数応答, 実軸交差, レベル, 軌跡]
+    provenance: user-brief
+role: [glyph-component, generative-structure, mathematical-space]
+media: [2d, abstract-space]
+form_properties: [geometric, continuous, curve-based, measured]
+motion_properties: [cyclic, sweeping, progressive]
+form: >-
+  複素平面上のナイキスト軌跡（2極系）。周波数ωを0→∞へ掃引すると
+  曲線が描かれ、実軸との交差ごとにその実部の値が
+  下部の縦棒（レベル）として積まれる。棒は交差の順に並ぶ。
+motion: >-
+  掃引はキャプチャ区間（47*41=1927ms）で整数回のパスを完了し、
+  軌跡が先端から描き直され、交差点でレベル棒が順に立つ。
+  掃引が戻ると棒は畳まれ、ループに切れ目がない。
+local_composition: >-
+  1280×720。上部に複素平面と軌跡、下部にレベル棒の列。
+  交差点から棒への対応が垂直に読める配置。
+standalone_criteria:
+  - 文字を見なくても、曲線の実軸交差が棒として報告される計測の構造として成立する
+  - 掃引の進行と棒の出現が同期していることが動画で読み取れる
+  - 静止画で軌跡と棒列の対応が形だけで分かる
+parameters:
+  - {name: poles, type: int, default: 2, range: "1..4"}
+  - {name: sweepSpeed, type: float, default: 1.0, range: "0.3..3.0"}
+  - {name: levelCount, type: int, default: 4, range: "2..8"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/assets/nyquist-locus/index.html}
+  - {env: web, path: production/web/assets/nyquist-locus/render.ts}
+preview:
+  still: assets/previews/nyquist-locus/still.png
+  video: assets/previews/nyquist-locus/motion.mp4
+deliverables:
+  - kind: image-sequence
+    path: deliverables/nyquist-locus/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/assets/nyquist-locus/render.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/assets/nyquist-locus/render.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+constraints:
+  - 運動はJSの経過時間から算出する。CSS @keyframesは使わない
+  - 文字・ラベル・説明文を描かない

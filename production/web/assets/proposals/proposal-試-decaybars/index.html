@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>proposal-試-decaybars</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f7f4ee; overflow: hidden; }
+  canvas { display: block; }
+  .frame { position: absolute; overflow: hidden; border-radius: 4px; }
+  iframe { border: 0; display: block; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="mount"></div>
+<script>
+(function () {
+  "use strict";
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  var INK = "#22201d";
+  var SOFT = "#9c968a";
+  var ACC = "#b8452f";
+
+  function rgba(c, a) { return "rgba(" + c + "," + a + ")"; }
+
+  // The material's own motion, embedded live. The frame's size is set so the
+  // material renders at exactly the resolution it was authored for.
+  var MAT_W = 1280, MAT_H = 720;
+  var frames = [{"src":"../../decay-bar-stack/index.html","label":"式の横棒"}];
+
+  var mount = document.getElementById("mount");
+  var boxes = [];
+
+  function layout() {
+    mount.innerHTML = "";
+    boxes = [];
+    var parts = [{"label":"式の横棒","shape":"decay-bars","asset":"decay-bar-stack","assetPage":"production/web/assets/decay-bar-stack/index.html"}];
+    var n = parts.length;
+    for (var i = 0; i < n; i++) {
+      var wrap = document.createElement("div");
+      wrap.className = "frame";
+      var box = { x: 0, y: 0, w: 0, h: 0 };
+      if (n === 1) {
+        box = { x: 690, y: 92, w: 500, h: 281 };
+      } else {
+        box = { x: 690 + (i % 2) * 265, y: 92 + Math.floor(i / 2) * 290, w: 250, h: 141 };
+      }
+      wrap.style.left = box.x + "px";
+      wrap.style.top = box.y + "px";
+      wrap.style.width = box.w + "px";
+      wrap.style.height = box.h + "px";
+      wrap.style.border = "1px solid rgba(34,32,29,0.16)";
+      var f = document.createElement("iframe");
+      f.src = frames[i].src;
+      f.width = MAT_W;
+      f.height = MAT_H;
+      f.style.transform = "scale(" + box.w / MAT_W + ")";
+      wrap.appendChild(f);
+      mount.appendChild(wrap);
+      boxes.push(box);
+    }
+  }
+  layout();
+
+  function draw(t) {
+    ctx.fillStyle = "#f7f4ee";
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- the original character, as an outline only
+    ctx.save();
+    ctx.font = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = rgba(INK, 0.30);
+    ctx.strokeText("試", 300, 330);
+    ctx.restore();
+
+    // ---- the abstract shape: the region the part was reduced to
+    var parts = [{"label":"式の横棒","shape":"decay-bars","asset":"decay-bar-stack","assetPage":"production/web/assets/decay-bar-stack/index.html"}];
+    for (var i = 0; i < parts.length; i++) {
+      var b = boxes[i];
+      drawShape(ctx, parts[i].shape, b.x + b.w / 2 - 90, b.y - 84, 180, 180, rgba(INK, 0.62));
+    }
+
+    // ---- the correspondence: shape -> material
+    ctx.save();
+    ctx.strokeStyle = rgba(ACC, 0.55);
+    ctx.lineWidth = 1.6;
+    for (var j = 0; j < parts.length; j++) {
+      var bx = boxes[j];
+      ctx.beginPath();
+      ctx.moveTo(430, 330 + (j - (parts.length - 1) / 2) * 40);
+      ctx.lineTo(bx.x - 16, bx.y + bx.h / 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(bx.x - 16, bx.y + bx.h / 2);
+      ctx.lineTo(bx.x - 4, bx.y + bx.h / 2 - 6);
+      ctx.lineTo(bx.x - 4, bx.y + bx.h / 2 + 6);
+      ctx.closePath();
+      ctx.fillStyle = rgba(ACC, 0.55);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // ---- the caption
+    ctx.fillStyle = rgba(INK, 0.92);
+    ctx.font = "600 26px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("過渡応答の減衰としての「試」", 64, 74);
+    ctx.fillStyle = rgba(SOFT, 1);
+    ctx.font = "17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    wrapText(ctx, "「試」の式の横棒を、2次系の過渡応答の減衰に抽象する。棒長が変化し、オーバーシュートする。", 64, 636, 560, 26);
+
+    // ---- the part labels
+    for (var k = 0; k < parts.length; k++) {
+      var b2 = boxes[k];
+      ctx.fillStyle = rgba(INK, 0.80);
+      ctx.font = "600 17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+      ctx.fillText(parts[k].label, b2.x, b2.y + b2.h + 26);
+    }
+
+    // ---- the heading of the original
+    ctx.fillStyle = rgba(SOFT, 1);
+    ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText("原形（輪郭のみ）", 216, 566);
+    ctx.fillText("抽象形状", 760, 74);
+  }
+
+  function wrapText(c, text, x, y, maxW, lh) {
+    var chars = text.split("");
+    var line = "";
+    var yy = y;
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (c.measureText(test).width > maxW && line.length > 0) {
+        c.fillText(line, x, yy);
+        line = chars[i];
+        yy += lh;
+      } else {
+        line = test;
+      }
+    }
+    if (line.length > 0) c.fillText(line, x, yy);
+  }
+
+  function drawShape(ctx, shape, x, y, w, h, ink) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = ink;
+  ctx.fillStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  const cx = w / 2, cy = h / 2;
+  switch (shape) {
+    case "horizontal-plane-stack": {
+      for (let i = 0;i < 4; i++) {
+        const py = cy - 34 + i * 23, half = 52 - i * 5;
+        ctx.beginPath();
+        ctx.moveTo(cx - half, py);
+        ctx.lineTo(cx + half, py);
+        ctx.stroke();
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - half, py);
+        ctx.lineTo(cx - half + 9, py + 9);
+        ctx.moveTo(cx + half, py);
+        ctx.lineTo(cx + half + 9, py + 9);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
+    case "allocated-slots": {
+      for (let i = 0;i < 6; i++) {
+        const py = cy - 48 + i * 18;
+        if (i === 2 || i === 4) {
+          ctx.setLineDash([4, 4]);
+          ctx.globalAlpha = 0.85;
+        } else
+          ctx.globalAlpha = 1;
+        ctx.strokeRect(cx - 56, py, 112, 14);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
+    case "inheritance-fork": {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 46);
+      ctx.lineTo(cx, cy - 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 2);
+      ctx.lineTo(cx - 40, cy - 46);
+      ctx.moveTo(cx, cy - 2);
+      ctx.lineTo(cx + 46, cy - 40);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx - 40, cy - 46, 5, 0, Math.PI * 2);
+      ctx.arc(cx + 46, cy - 40, 5, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "stacked-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = cy + 40 - i * 24;
+        ctx.globalAlpha = 0.35 + i * 0.2;
+        ctx.strokeRect(cx - 46 + i * 6, py - 17, 92 - i * 12, 15);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "conjugate-pair": {
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx - 62, cy);
+      ctx.lineTo(cx + 62, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(cx - 18, cy + s * 22, 9, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + 34, cy + s * 16, 7, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      break;
+    }
+    case "dot-matrix": {
+      for (let r = 0;r < 4; r++)
+        for (let c = 0;c < 9; c++) {
+          const on = (r * 9 + c) % 3 !== 1;
+          ctx.globalAlpha = on ? 0.9 : 0.28;
+          ctx.beginPath();
+          ctx.arc(cx - 52 + c * 13, cy - 30 + r * 20, 4.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "nyquist-locus": {
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx - 62, cy - 10);
+      ctx.lineTo(cx + 62, cy - 10);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(cx - 56, cy + 26);
+      ctx.bezierCurveTo(cx - 20, cy - 44, cx + 18, cy + 40, cx + 58, cy - 22);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx - 6, cy + 2, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx - 6, cy + 6);
+      ctx.lineTo(cx - 6, cy + 40);
+      ctx.stroke();
+      break;
+    }
+    case "book-spread": {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 34);
+      ctx.lineTo(cx - 54, cy - 20);
+      ctx.lineTo(cx - 54, cy + 34);
+      ctx.lineTo(cx, cy + 44);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 34);
+      ctx.lineTo(cx + 54, cy - 20);
+      ctx.lineTo(cx + 54, cy + 34);
+      ctx.lineTo(cx, cy + 44);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+    }
+    case "decay-bars": {
+      const hs = [16, 30, 44, 52, 46, 34, 26];
+      for (let i = 0;i < hs.length; i++) {
+        const bx = cx - 58 + i * 17, over = i === 3;
+        ctx.globalAlpha = over ? 1 : 0.75;
+        ctx.strokeRect(bx, cy + 30 - hs[i], 12, hs[i]);
+      }
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(cx - 64, cy + 30 - 44);
+      ctx.lineTo(cx + 64, cy + 30 - 44);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      break;
+    }
+  }
+  ctx.restore();
+}
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

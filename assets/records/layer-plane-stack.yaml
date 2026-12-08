@@ -1,0 +1,69 @@
+id: layer-plane-stack
+kind: material
+name: 層平面スタック — 固有モードの重畳で立ち上がる積層面
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-6
+intent: >-
+  「期」の其の上部にある横棒群を、重なる水平面の階層として置き換える素材。
+  等角投影で描かれた積層面が、連続体の最初の3つの固有モードの重畳で
+  うねり、高さとともに振幅が減衰する。層構造と固有モードを一つの造形にする。
+subjects:
+  - subject: control-engineering-b
+    terms: [固有モード, 固有振動数, モード重畳, 減衰]
+    provenance: user-brief
+  - subject: system-programming-ii
+    terms: [層構造, 階層, 水平面]
+    provenance: user-brief
+role: [glyph-component, generative-structure, layered-system]
+media: [2d, abstract-space]
+form_properties: [geometric, layered, discrete, isometric]
+motion_properties: [cyclic, oscillatory, continuous]
+form: >-
+  底面から積み上がる等角投影の水平面の列。各層は薄い平面で、上に行くほど小さく・薄くなる。
+  層の変位は連続体の固有モード sin(m*pi*i/N)（m=1..3）の重畳で、
+  空間因子が層ごとの腹・節を決め、時間因子は1:2:3の高調波。
+  振幅は高さ方向に指数減衰する。
+motion: >-
+  変位 d_i(t) = Σ A_m e^(-decay*i) sin(m*pi*i/N) sin(ω_m t + ψ_m)。
+  基準角速度はキャプチャ区間（47*41=1927ms）で整数7周し、
+  全高調波も整数周するため48フレーム列が厳密にループする。
+local_composition: >-
+  1280×720。積層は画面中央やや下に据え、上部に空間を残して
+  各層のうねりの振幅差が読めるようにする。視点は等角投影の斜め上方。
+standalone_criteria:
+  - 文字を見なくても、積層した板が固有振動でうねる機構として成立する
+  - 上の層ほど振幅が小さい減衰構造が静止画で読み取れる
+  - 動画で、節を持つモードの重畳による複合的なうねりが観測できる
+parameters:
+  - {name: layers, type: int, default: 12, range: "6..20"}
+  - {name: modes, type: int, default: 3, range: "1..5"}
+  - {name: decay, type: float, default: 0.18, range: "0.05..0.4"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/assets/layer-plane-stack/index.html}
+  - {env: web, path: production/web/assets/layer-plane-stack/render.ts}
+preview:
+  still: assets/previews/layer-plane-stack/still.png
+  video: assets/previews/layer-plane-stack/motion.mp4
+deliverables:
+  - kind: image-sequence
+    path: deliverables/layer-plane-stack/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/assets/layer-plane-stack/render.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/assets/layer-plane-stack/render.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+constraints:
+  - 運動はJSの経過時間から算出する。CSS @keyframesは使わない
+  - 文字・ラベル・説明文を描かない

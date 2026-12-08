@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>decay-bar-stack</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f2ede3; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  // ------------------------------------------------------------- motion law
+  // The step response of a second-order system, and the bars that report it.
+  //
+  // For a unit step into a second-order system with damping ratio zeta and
+  // natural frequency wn, the response is
+  //
+  //   y(t) = 1 - e^(-zeta*wn*t) * ( cos(wd*t) + (zeta/sqrt(1-zeta^2))*sin(wd*t) )
+  //
+  // with wd = wn*sqrt(1-zeta^2). Because zeta < 1 the response OVERSHOOTS:
+  // it rises past 1, comes back, and settles. The picture shows that
+  // response sampled at a series of instants, one per bar, so the stack of
+  // bars is a slice through the transient: the overshoot is the longest
+  // bar in the stack, and it sits above the level of the steady state.
+  //
+  // The bars sweep through the transient continuously, so the overshoot
+  // travels up the stack and off the top.
+  //
+  // The capture samples 48 frames over 47*41 = 1927ms; the sweep completes
+  // an integer number of passes in that span, so the sequence closes.
+  var SPAN = 47 * 41;
+
+  var ZETA = 0.34;                 // damping ratio: underdamped, so it rings
+  var WN = 3.15;                  // natural frequency
+  var BARS = 26;
+  var PASSES = 2;
+
+  var X0 = 250, X1 = 1060;        // the bar area
+  var Y0 = 96, Y1 = 636;          // top and bottom of the bar area
+  var LEVEL_Y = 210;              // the steady-state level (y = 1)
+
+  var INK = [30, 28, 26];
+  var ACC = [196, 62, 44];
+  var SOFT = [176, 168, 152];
+
+  function rgba(c, a) {
+    return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+  }
+
+  // The second-order step response.
+  function response(t) {
+    var wd = WN * Math.sqrt(1 - ZETA * ZETA);
+    return 1 - Math.exp(-ZETA * WN * t) * (Math.cos(wd * t) + (ZETA / Math.sqrt(1 - ZETA * ZETA)) * Math.sin(wd * t));
+  }
+
+  // The overshoot, as a fraction of the steady state.
+  function peak() { return Math.exp(-Math.PI * ZETA / Math.sqrt(1 - ZETA * ZETA)); }
+
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#f6f1e8");
+    g.addColorStop(1, "#e9e2d4");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var p = ((t / SPAN) * PASSES) % 1;
+
+    // ---- the reference: the steady state, and the overshoot ceiling
+    var unit = (Y1 - LEVEL_Y);          // one unit of y in pixels
+    var overY = LEVEL_Y - peak() * unit;
+
+    ctx.strokeStyle = rgba(SOFT, 0.9);
+    ctx.lineWidth = 1;
+    ctx.setLineDash([7, 6]);
+    ctx.beginPath();
+    ctx.moveTo(X0 - 40, LEVEL_Y + 0.5);
+    ctx.lineTo(X1 + 40, LEVEL_Y + 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = rgba(ACC, 0.42);
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.moveTo(X0 - 40, overY + 0.5);
+    ctx.lineTo(X1 + 40, overY + 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // ---- the bars: one per sampled instant of the transient
+    var bw = (X1 - X0) / BARS;
+    for (var i = 0; i < BARS; i++) {
+      // the sampled time walks across the transient as the sweep advances
+      var f = (p + i / BARS) % 1;
+      var tt = f * 3.4;
+      var y = response(tt);
+
+      var x = X0 + i * bw;
+      var barTop = LEVEL_Y - y * unit;
+      var h = Y1 - barTop;
+
+      var isOver = y > 1;
+      var col = isOver ? ACC : INK;
+
+      // the bar rises from the baseline, so it reads as a level
+      ctx.fillStyle = rgba(col, isOver ? 0.96 : 0.88);
+      ctx.fillRect(x + bw * 0.16, barTop, bw * 0.68, h);
+
+      // the head of the bar is the value itself
+      ctx.fillStyle = rgba(isOver ? ACC : INK, 1);
+      ctx.fillRect(x + bw * 0.16, barTop, bw * 0.68, 2.6);
+
+      // a hairline at the bar's value, so it can be read against the level
+      ctx.strokeStyle = rgba(col, 0.9);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(x + bw * 0.06, barTop + 0.5);
+      ctx.lineTo(x + bw * 0.94, barTop + 0.5);
+      ctx.stroke();
+    }
+
+    // ---- the baseline
+    ctx.strokeStyle = rgba(INK, 0.85);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(X0 - 40, Y1 + 0.5);
+    ctx.lineTo(X1 + 40, Y1 + 0.5);
+    ctx.stroke();
+
+    // ---- the sweep head: a vertical rule at the current instant
+    var headX = X0 + p * (X1 - X0);
+    ctx.strokeStyle = rgba(ACC, 0.55);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(headX + 0.5, Y0 - 30);
+    ctx.lineTo(headX + 0.5, Y1 + 12);
+    ctx.stroke();
+
+    // ---- the envelope of the transient, drawn as a thin curve above the
+    //      bars so the shape of the response is legible
+    ctx.strokeStyle = rgba(INK, 0.30);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (var s = 0; s <= 240; s++) {
+      var tt2 = (s / 240) * 3.4;
+      var yy = LEVEL_Y - response(tt2) * unit;
+      var xx = X0 + (tt2 / 3.4) * (X1 - X0);
+      if (s === 0) ctx.moveTo(xx, yy);
+      else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+
+    // ---- the overshoot is called out where it happens
+    var overPeak = peak();
+    var overX = X0 + 0.30 * (X1 - X0);
+    ctx.fillStyle = rgba(ACC, 0.95);
+    ctx.beginPath();
+    ctx.arc(overX, LEVEL_Y - overPeak * unit, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>dot-matrix-glyph</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #120608; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  // ------------------------------------------------------------- motion law
+  // A field of dots, each dot carrying its own state, arranged in columns
+  // that blink out of phase with one another.
+  //
+  // The field is 32 columns by 18 rows. A dot's state is a three-level
+  // quantity (dark, lit, hot) produced by a travelling wave that moves
+  // DOWN each column, and each column starts that wave at a phase offset
+  // proportional to its index. The result is that the same wave crosses
+  // every column at a different moment, so the field carries a diagonal
+  // band of activity that never stands still.
+  //
+  // The capture samples 48 frames over 47*41 = 1927ms. The wave completes
+  // an integer number of cycles in that span and the column phase offsets
+  // are an exact fraction of it, so the field closes on itself.
+  var SPAN = 47 * 41;
+  var COLS = 32, ROWS = 18;
+  var DX = 36, DY = 36;
+  var OX = (W - (COLS - 1) * DX) / 2;
+  var OY = (H - (ROWS - 1) * DY) / 2;
+
+  var CYCLES = 3;                       // wave cycles per capture span
+  var COL_PHASE = 1 / COLS;             // phase step between adjacent columns
+
+  var DARK = [46, 16, 26];
+  var LIT = [236, 92, 72];
+  var HOT = [255, 214, 168];
+
+  function rgba(c, a) {
+    return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+  }
+
+  // The state of the dot at (column, row) at time t, in [0,1].
+  function level(col, row, t) {
+    var phase = (t / SPAN) * CYCLES - col * COL_PHASE;
+    var v = Math.sin(2 * Math.PI * (phase - row / ROWS * 0.5));
+    // a sharper crest: the wave has a bright core and a long dim tail
+    var e = (v * 0.5 + 0.5);
+    return Math.pow(e, 3.2);
+  }
+
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#16070c");
+    g.addColorStop(0.5, "#100509");
+    g.addColorStop(1, "#080306");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // a warm bloom that follows the band of activity
+    var bx = OX + COLS * DX * 0.5, by = OY + ROWS * DY * 0.5;
+    var bl = ctx.createRadialGradient(bx, by, 40, bx, by, 520);
+    bl.addColorStop(0, "rgba(180,60,44,0.20)");
+    bl.addColorStop(1, "rgba(180,60,44,0)");
+    ctx.fillStyle = bl;
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- the dots
+    for (var c = 0; c < COLS; c++) {
+      for (var r = 0; r < ROWS; r++) {
+        var v = level(c, r, t);
+        var x = OX + c * DX, y = OY + r * DY;
+
+        // the unlit dot: a socket in the panel
+        ctx.fillStyle = rgba(DARK, 0.85);
+        ctx.beginPath();
+        ctx.arc(x, y, 7.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (v > 0.012) {
+          var col = v > 0.62 ? HOT : LIT;
+          // bloom
+          var gg = ctx.createRadialGradient(x, y, 1, x, y, 17);
+          gg.addColorStop(0, rgba(col, 0.42 * v));
+          gg.addColorStop(1, rgba(col, 0));
+          ctx.fillStyle = gg;
+          ctx.fillRect(x - 18, y - 18, 36, 36);
+
+          ctx.fillStyle = rgba(col, 0.35 + 0.65 * v);
+          ctx.beginPath();
+          ctx.arc(x, y, 2.4 + 4.2 * v, 0, Math.PI * 2);
+          ctx.fill();
+
+          // the filament core
+          ctx.fillStyle = rgba([255, 246, 236], 0.55 * v * v);
+          ctx.beginPath();
+          ctx.arc(x, y, 1.1 + 1.5 * v, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // ---- the panel the dots are mounted on: a faint perforated sheet
+    ctx.strokeStyle = "rgba(220,140,120,0.055)";
+    ctx.lineWidth = 1;
+    for (var c2 = 0; c2 < COLS; c2++) {
+      var x2 = OX + c2 * DX;
+      ctx.beginPath();
+      ctx.moveTo(x2, OY - 26);
+      ctx.lineTo(x2, OY + (ROWS - 1) * DY + 26);
+      ctx.stroke();
+    }
+    for (var r2 = 0; r2 < ROWS; r2++) {
+      var y2 = OY + r2 * DY;
+      ctx.beginPath();
+      ctx.moveTo(OX - 26, y2);
+      ctx.lineTo(OX + (COLS - 1) * DX + 26, y2);
+      ctx.stroke();
+    }
+
+    // ---- the phase ladder on the right: one tick per column, showing the
+    //      offset of that column's wave
+    var lx = OX + (COLS - 1) * DX + 54;
+    for (var c3 = 0; c3 < COLS; c3++) {
+      var v3 = level(c3, 0, t);
+      var ly = OY + (COLS - 1 - c3) * 3.1;
+      ctx.fillStyle = rgba(v3 > 0.4 ? HOT : LIT, 0.20 + v3 * 0.7);
+      ctx.fillRect(lx, ly, 16, 2);
+    }
+  }
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

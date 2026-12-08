@@ -112,25 +112,40 @@
     ctx.fill();
     ctx.stroke();
 
-    // the stage label as a bit-weight bar: 1, 2, 4, 8
-    var bitW = 16;
-    var bx = x0 + 18;
+    // the stage's bit-weight: 1, 2, 4, 8 pips along the top of the body
+    var bitW = 13;
+    var bx = x0 + 20;
     for (var b = 0; b < (1 << k); b++) {
-      ctx.fillStyle = "rgba(124,226,178,0.30)";
-      ctx.fillRect(bx + b * (bitW + 3), y + 14, bitW, 8);
+      ctx.fillStyle = "rgba(124,226,178,0.34)";
+      ctx.fillRect(bx + b * (bitW + 3), y + 13, bitW, 7);
     }
 
-    // the state lamp
+    // the state plate: a latch that reads 0 or 1
     var state = bit(k, Math.floor(n));
-    var lampCol = state ? HOT : "rgba(90,100,96,0.9)";
-    var lg = ctx.createRadialGradient(x0 + 34, mid + 4, 1, x0 + 34, mid + 4, 26);
-    lg.addColorStop(0, rgba(state ? HOT : TRACE, 0.55));
+    var plx = x0 + 20, ply = y + 40, plw = 66, plh = 34;
+    ctx.fillStyle = "rgba(6,10,9,0.95)";
+    ctx.strokeStyle = state ? rgba(HOT, 0.80) : "rgba(124,226,178,0.30)";
+    ctx.lineWidth = 1.2;
+    roundRect(plx, ply, plw, plh, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = state ? rgba(HOT, 0.95) : "rgba(124,226,178,0.45)";
+    ctx.font = "600 22px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(state ? "1" : "0", plx + plw / 2, ply + plh / 2 + 1);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+
+    // the state lamp beside the plate
+    var lg = ctx.createRadialGradient(x0 + 112, mid + 4, 1, x0 + 112, mid + 4, 24);
+    lg.addColorStop(0, rgba(state ? HOT : TRACE, 0.50));
     lg.addColorStop(1, rgba(state ? HOT : TRACE, 0));
     ctx.fillStyle = lg;
-    ctx.fillRect(x0 + 8, mid - 22, 54, 52);
-    ctx.fillStyle = lampCol;
+    ctx.fillRect(x0 + 88, mid - 20, 48, 48);
+    ctx.fillStyle = state ? "rgba(232,106,92,0.95)" : "rgba(80,96,90,0.9)";
     ctx.beginPath();
-    ctx.arc(x0 + 34, mid + 4, 9, 0, Math.PI * 2);
+    ctx.arc(x0 + 112, mid + 4, 8, 0, Math.PI * 2);
     ctx.fill();
 
     // ---- the output waveform of this stage
@@ -203,9 +218,9 @@
       ctx.setLineDash([3, 4]);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(LX - 26, TOP + ROW * (k - 1) + 66);
+      ctx.moveTo(LX - 26, TOP + ROW * (k - 1) + 62);
       ctx.lineTo(LX - 26, mid - 40);
-      ctx.lineTo(LX - 4, mid - 40);
+      ctx.lineTo(LX - 2, mid - 40);
       ctx.stroke();
       ctx.setLineDash([]);
     }

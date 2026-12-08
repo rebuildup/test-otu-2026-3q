@@ -27,6 +27,8 @@ export interface PreviewOptions {
   step?: number;
   /** video size; the still is always captured at the full capture size */
   videoSize?: string;
+  /** keep the captured frames under .cache/frames/<id> for check-frames.ts */
+  keepFrames?: boolean;
 }
 
 export interface PreviewResult {
@@ -135,17 +137,25 @@ export function renderPreview(options: PreviewOptions): PreviewResult {
   if (encode.code !== 0) throw new Error(`ffmpeg failed for ${options.id}:\n${encode.out}`);
 
   const probe = run(
-    "ffprobe",
-    ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,width,height,nb_frames", "-of", "csv=p=0", video],
+    "ffmpeg",
+    ["-v", "error", "-i", video, "-f", "null", "-"],
     root,
   );
-  if (probe.code !== 0) throw new Error(`ffprobe failed for ${options.id}:\n${probe.out}`);
+  if (probe.code !== 0) throw new Error(`ffmpeg decode check failed for ${options.id}:\n${probe.out}`);
 
   const stillBytes = statSync(still).size;
   const videoBytes = statSync(video).size;
   if (stillBytes > LIMIT) throw new Error(`still.png exceeds 2MB for ${options.id}: ${stillBytes}`);
   if (videoBytes > LIMIT) throw new Error(`motion.mp4 exceeds 2MB for ${options.id}: ${videoBytes}`);
 
+  if (options.keepFrames) {
+    const keep = join(root, ".cache", "frames", options.id);
+    rmSync(keep, { recursive: true, force: true });
+    mkdirSync(keep, { recursive: true });
+    for (const name of captured) {
+      copyFileSync(join(frameDir, name), join(keep, name));
+    }
+  }
   rmSync(cache, { recursive: true, force: true });
 
   return {
