@@ -5,12 +5,12 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/world-slab-city/index.html, sha256: "afd200129875da61a6fef1c549d9cc4ffa3d8c78d2e4d18e41f2d0cd0e5a79fc"}
-    - {path: production/web/world-slab-city/render.ts, sha256: "e923f66cc49eb70ee45b8addf0c9cf42282cdbf74bdfbdb23cdcbc42ce4c837b"}
+    - {path: production/web/world-slab-city/index.html, sha256: "51a9af6e2e8384d22da9755f7b5028c4aa64a54b3f5cdc72b5c2d64778974ee2"}
+    - {path: production/web/world-slab-city/render.ts, sha256: "75b6293ffbf921dbfa8de860ddcedd8d9edc0259cdbbb13c1d052771b927eb0a"}
     - {path: production/web/layer-plane-stack/index.html, sha256: "094bf191b1ec580f2c4e1a5e040bfb5b91db9fd4050759a49bf28040c286824a"}
     - {path: production/web/light-shaft-field/index.html, sha256: "0406b4100ae385f82d1379ad793605d4cffdaf875f7cf2fe2a230727f076e441"}
   spec:
-    - {path: production/web/world-slab-city/record.yaml, sha256: "aaeae93d882ad80638c42c65f1cf52c092b24463d7123236de25b256e4213dd6"}
+    - {path: production/web/world-slab-city/record.yaml, sha256: "7d1260960c13052ab05451498b862e3ef9e72ea89955e821a5cde164567546a3"}
   previews:
     - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
     - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}

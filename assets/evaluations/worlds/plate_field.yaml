@@ -5,7 +5,7 @@ produced_by: "agent:world-lane-8"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/world-plate-field/index.html, sha256: "698b2c196a9066611b8ac542fb0575f0d01561db7bef61be76b5a9b6c1a90a73"}
+    - {path: production/web/world-plate-field/index.html, sha256: "e3c241f157eaae658ebcabb3fecdbc3a1848e767dfea0c71ea818fbc131abb79"}
     - {path: production/web/world-plate-field/render.ts, sha256: "4fc9fd856d599b77ba579e2fdb31303069efc8e0d9e72913e5a9d7be481e62cb"}
     - {path: production/web/plate-field/index.html, sha256: "e49ab00a5167d54c961cd32426519036b9294feb8b72ea1188ed0a7d1d5fdede"}
     - {path: production/web/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
