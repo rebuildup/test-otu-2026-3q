@@ -190,3 +190,46 @@ bun run production/web/tools/proposal-sheet.ts --out .cache/sheets --cols 2 --si
 ```
 
 目視監査は `proposal-sheet.ts` の索引を直接閲覧して行う。画素計測は補助に留める。
+
+---
+
+## 7. 帰属の訂正と世界レイヤーの増加
+
+### 7.1 他レーンの索引状態から混入した2ファイル
+
+PR #41 の commit に、`production/web/world-plate-field/record.yaml` と
+`production/web/world-plate-field/render.ts` が他レーンの進行中の索引状態から
+混入した。分離の操作は permission で拒否されたのでそのまま入ってしまった。
+
+中身は正しいことを確認したので、残す。ただし次の2点を確認した。
+
+- `record.yaml` の `verified: true` は `frames.log` の sha256
+  （8098d6b5…）を引用しており、その log の実物が手元にありハッシュが一致する
+- `render.ts` の `resolve(here, "../../..")` は PR #37 のレイアウト変更後の
+  配置への追随。`bun run production/web/world-plate-field/render.ts` を実行して
+  exit 0、生成物がバイト一致することを確認した
+
+### 7.2 「し」の対応数
+
+「し」の5案（stagetwin / twovalues / typeunits ほか）は「縦の区間と底の掃引」
+という同じ読み方の上に立っていた。**この三案の distinctness を不成立にした。**
+件数を保つための成立ではない。実体は 4 案（ribbon の一筆の帯、rootfork の分岐、
+litdots の臨界点、fracture の破断）で、coverage の 4/3 はこの数に一致する。
+
+### 7.3 印刷世界のレイヤー不在
+
+`world-plate-field` の index.html は `../../assets/…` を参照しており、PR #37 の
+レイアウト変更で `assets/` が移動したため両方のレイヤーが 404 になっていた。
+结果是レイヤーではなく**真っ白なページ**だった（対応図の索引で「ほぼ空欄」と
+読めたのはこのため）。
+
+参照を `../plate-field/` `../orthographic-grid/` に直し、印刷された版面の上に
+方眼の縦線が_screen 合成で重なった状態が読めるようになった。プレビューと
+評価の sha256 も現行に張り直した。
+
+### 7.4 世界レイヤー
+
+`world-slab-city`（積層の光廊）を追加し、world layer は 4 件、
+media は 2d / 3d / architecture / math / print になった。印刷世界・闇の
+ボリューム・数式が作る風景・建物の中に吊り灯が落ちる光のあいだに、
+.register の異なる空間がそろった。
