@@ -1,8 +1,8 @@
 # handoff verification — nyquist-locus
-date: 2026-12-08T09:17:38.231Z
-command: bun run production/web/assets/nyquist-locus/render.ts
+date: 2026-12-08T18:33:34.904Z
+command: bun run production/web/nyquist-locus/render.ts
 exit: 0
-elapsed_s: 33.8
+elapsed_s: 38.1
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\nyquist-locus\still.png sha256=513f9d4fbc68d6ba7e7cf268cc317cdf765682f15c666a4b39b87e5e273f81f1 size=27843
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\nyquist-locus\motion.mp4 sha256=bdaed599abefb1f0d98cf67b6700da0e3daa61c034676d28a982034f749b0298 size=16933
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\nyquist-locus\still.png sha256=35f093e685b3db8a53745f103c9d59eab121e529e80447aee496395f444a8641 size=27904
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\nyquist-locus\motion.mp4 sha256=6678f12d43be57009fcf50b1ce433e0c33a9c1e6decfec3216c1d8a8752793ef size=17093

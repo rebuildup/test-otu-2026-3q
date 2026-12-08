@@ -1,8 +1,8 @@
 # handoff verification — counter-stages
-date: 2026-12-08T09:06:54.655Z
-command: bun run production/web/assets/counter-stages/render.ts
+date: 2026-12-08T18:19:19.768Z
+command: bun run production/web/counter-stages/render.ts
 exit: 0
-elapsed_s: 37.5
+elapsed_s: 46.4
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\counter-stages\still.png sha256=89b415651dc2530829d5ff53b482ed2fbe204b514a8a4db92d7ac0375c9f5378 size=58487
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\counter-stages\motion.mp4 sha256=feb28eae2dce99c35bf73d6d70b3fd0053473cd065977b92f4cdc3c27027ca3a size=47756
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\counter-stages\still.png sha256=67bd879a102ac470444d1e3f878f0fd32ba3bea2ec33e2fedeb30e02bc004d24 size=58602
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\counter-stages\motion.mp4 sha256=3e35855371b58c5b67899ffbe11f2ccf2d54b74e7ba4ad2b5118097c3b654bda size=48028

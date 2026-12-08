@@ -1,0 +1,8 @@
+# handoff verification — ribbon-sweep
+date: 2026-12-08T18:37:04.435Z
+command: bun run production/web/ribbon-sweep/capture.ts
+exit: 0
+elapsed_s: 177.9
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\ribbon-sweep\still.png sha256=48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d size=338389
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\ribbon-sweep\motion.mp4 sha256=74ce1ae49cc98eb7ef15706f34f0ebe069960b6d3b09afc941a998ea13372d9a size=55202

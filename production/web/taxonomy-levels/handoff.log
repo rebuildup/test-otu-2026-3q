@@ -1,8 +1,8 @@
 # handoff verification — taxonomy-levels
-date: 2026-12-08T09:21:38.048Z
-command: bun run production/web/assets/taxonomy-levels/capture.ts
+date: 2026-12-08T18:41:02.468Z
+command: bun run production/web/taxonomy-levels/capture.ts
 exit: 0
-elapsed_s: 40.4
+elapsed_s: 44.8
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\taxonomy-levels\still.png sha256=227ef18d8f81d5e56f9dd44b8b9f74e5a1ca4c22922708bb38135b973581f410 size=229380
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\taxonomy-levels\motion.mp4 sha256=ca36456aa3be30eba92fd484ca423408578f524662b21cd7504187461487aafb size=60541
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\taxonomy-levels\still.png sha256=227ef18d8f81d5e56f9dd44b8b9f74e5a1ca4c22922708bb38135b973581f410 size=229380
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\taxonomy-levels\motion.mp4 sha256=4c8cabe9d4c7626a73df0393b808508c7db02ad66dc027f17c1cc25f0f846ab0 size=67611

@@ -1,8 +1,8 @@
 # handoff verification — light-shaft-field
-date: 2026-12-08T09:16:24.640Z
-command: bun run production/web/assets/light-shaft-field/render.ts
+date: 2026-12-08T18:32:21.278Z
+command: bun run production/web/light-shaft-field/render.ts
 exit: 0
 elapsed_s: 73.6
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\light-shaft-field\still.png sha256=5852d3d2616b664c8676071d66553eb6de6dbe9567b9a519bfc7e9226528724a size=645016
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\light-shaft-field\motion.mp4 sha256=b4d00bf9c70f8eb0ff9269394c26a1582f93e25eb6ec58e01c1d96fd85695889 size=118615
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\light-shaft-field\still.png sha256=bfff88a34bc5762fd9350da8544bc979c5d4c6ad423f09cf4a9d8b973e9ce0d9 size=644589
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\light-shaft-field\motion.mp4 sha256=f9b12d0ed12bb62b4216156c875552b2fc7a2c9a45ff3911f5eef13f464f3152 size=115991

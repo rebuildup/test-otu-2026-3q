@@ -1,8 +1,8 @@
 # handoff verification — plate-field
-date: 2026-12-08T09:19:04.478Z
-command: bun run production/web/assets/plate-field/render.ts
+date: 2026-12-08T18:35:09.518Z
+command: bun run production/web/plate-field/render.ts
 exit: 0
-elapsed_s: 47.0
+elapsed_s: 51.8
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\plate-field\still.png sha256=a1d255ed3bf2e02dd3974e6d026497cb5ff381112dbcec99052624186482f981 size=685765
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\plate-field\motion.mp4 sha256=d0139c980d9d7bc9d0582750bc017ea7ca6cd2c7956713aef5c223ab55915d9c size=246378
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\plate-field\still.png sha256=fc55f7031887df1456d6abe3d5e9d0d5ec84e271d596784e26166cb9361e7506 size=680579
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\plate-field\motion.mp4 sha256=458b96fb4619b7a14190a7d7bae364f7e22676fd3d3d81d6d1b63e4157bf2589 size=245816
