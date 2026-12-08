@@ -1,0 +1,60 @@
+id: world-slab-city
+kind: world-layer
+name: 積層の光廊 — 面のあいだを落ちる吊り灯の光
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:main
+intent: >-
+  紙面の世界と闇のボリュームの世界のあいだにある、**建物の中**の世界。
+  下層に積層する面（layer-plane-stack）、上層に吊り下げの照明から落ちる
+  光の筋（light-shaft-field）をスクリーン合成で重ねる。暗い室内では
+  光の筋だけが下層に残り、光の筋は面のあいだを落下而不是紙に刷られる。
+  面の厚みは固有モードで減衰振動し、光は面ごとに位相がずれるので、
+  二つの層は別々の時間で動いているように見える。
+media: [2d, architecture]
+space: >-
+  暗い室内。上端に吊り下げの照明が並び、光の筋が斜めに落ちて床の
+  反射帯に届く。中央には積層する面が浮いていて、光の筋がその間を通り
+  抜ける。左右は非対称で、光の筋の太さと傾きが照明ごとに違う。
+materials: [layer-plane-stack, light-shaft-field]
+standalone_criteria:
+  - 字形素材を置かなくても一つの情景として成立する
+  - 積層する面と光の筋が別々の層として読め、貼り合わせに見えない
+  - 光の筋が面と面のあいだを通り抜けることが読み取れる
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/world-slab-city/index.html}
+  - {env: web, path: production/web/world-slab-city/render.ts}
+  - {env: web, path: production/web/layer-plane-stack/index.html}
+  - {env: web, path: production/web/light-shaft-field/index.html}
+preview:
+  still: assets/previews/worlds/world-slab-city/still.png
+  video: assets/previews/worlds/world-slab-city/motion.mp4
+deliverables:
+  - kind: image-sequence
+    path: deliverables/world-slab-city/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/world-slab-city/render.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/world-slab-city/render.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/world-slab-city/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 構成は layer-plane-stack を下層、light-shaft-field を上層の iframe とし、上層に mix-blend-mode: screen を掛ける
+  - 各素材の運動はそれぞれのページ内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない
