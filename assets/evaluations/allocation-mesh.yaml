@@ -5,7 +5,7 @@ produced_by: "agent:world-lane-8"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/allocation-mesh/index.html, sha256: "a1950c6f887cc31a49fcb4a340c51ea0d69a07ab7d007e59b3ff8b5a1616faf6"}
+    - {path: production/web/assets/allocation-mesh/index.html, sha256: "abd1f92e56758b8ee1f493ac40c44e35fb5885939ae29e00e0f13d447e5f6d0f"}
     - {path: production/web/assets/allocation-mesh/main.js, sha256: "beee8e50e659b52decc66f901f3f24010a37e391239530c423e67887be2467f7"}
     - {path: production/web/assets/allocation-mesh/render.ts, sha256: "67e6dae48039cf39b1b38721890931e05328055939b9ec50755b8a6a7bb60f75"}
   spec:

@@ -5,7 +5,7 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/rooted-hierarchy/index.html, sha256: "d192fa1f0f9091589105ef903b20ee2afa195cce7bba79933a2874f2b58ff89b"}
+    - {path: production/web/assets/rooted-hierarchy/index.html, sha256: "4736c282a72504426bed9610f5918463313cac897e735e95df1f04634b00820c"}
     - {path: production/web/assets/rooted-hierarchy/main.js, sha256: "860cae3f60cebf42dd0605897cc94f6b571e8e7410f8090801db0788eaa24005"}
     - {path: production/web/assets/rooted-hierarchy/capture.ts, sha256: "297139522293cd424856ea65e7e0e4b3df580f1426ca46be99b7bf9fb0b6f266"}
   spec:

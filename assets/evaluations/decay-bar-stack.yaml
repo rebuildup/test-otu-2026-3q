@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/decay-bar-stack/index.html, sha256: "f2e139e4389f42bed198525b04ce278f597690cfa0e4586e23b328f4111e37ff"}
+    - {path: production/web/assets/decay-bar-stack/index.html, sha256: "1fa6ec60181344e45f0f79def0b2c0e489d20c8a04e5cc52df9ed0828377604e"}
     - {path: production/web/assets/decay-bar-stack/render.ts, sha256: "d3ef055d51e181b3888ef24ba30c9b7083fe9e7fb8da1dd36d0ae6e49c5a8608"}
   spec:
     - {path: assets/records/decay-bar-stack.yaml, sha256: "f1c29f701b9d575be9d457afd7554dad8437bf1d31dca06b00ca8bd14acf1073"}

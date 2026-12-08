@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/complex-conjugate-pair/index.html, sha256: "6c96d37dfedc377b1c14e6b00cc84f65d61e91c190c1d4e8e2ab80771a789dfd"}
+    - {path: production/web/assets/complex-conjugate-pair/index.html, sha256: "9290242429cd4fa12afb7cd0f41eb4c506466fe2af9feb15615c9ef536862fda"}
     - {path: production/web/assets/complex-conjugate-pair/render.ts, sha256: "7acc03e2fae74cf787cc16cb146d54bcce6dbee5326acb26b89974c957bef575"}
   spec:
     - {path: assets/records/complex-conjugate-pair.yaml, sha256: "8678cc61f9c61ef3573459cf0cb213b7e8e4b415edf2b596241ddeb7d1e0f56f"}

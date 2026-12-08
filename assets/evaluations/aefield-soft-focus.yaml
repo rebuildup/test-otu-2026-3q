@@ -5,8 +5,8 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/ae/assets/aefield-soft-focus/build.mjs, sha256: "19ce573d9bdb9dc4599457a7214e1f464c91e5bafe76b22b89e9133e50bd9a41"}
-    - {path: production/ae/assets/aefield-soft-focus/render.sh, sha256: "3d03dc787b0b3116ad62107e38a8f464277ac23b9473b35536d76fafa91901ad"}
+    - {path: production/ae/assets/aefield-soft-focus/build.mjs, sha256: "acd5bb79656b8befdbde6cf14881f1af9a39681d4337137600239d9dbd67c0c9"}
+    - {path: production/ae/assets/aefield-soft-focus/render.sh, sha256: "92e26909dddcaef83d2bc15587b984017f1f7e60d135eef25b32169dc93468d9"}
   spec:
     - {path: assets/records/aefield-soft-focus.yaml, sha256: "61268a87070374b856afb0f62ce98048c8164e7a5fe6308e08098ea99807f140"}
   previews:

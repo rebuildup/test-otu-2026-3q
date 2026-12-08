@@ -5,8 +5,8 @@ produced_by: "agent:prod-lane-7"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/blender/assets/flipflop-tower/build.py, sha256: "c989108fd8e6843d1d11e67cf3c8fc7deafa476ba0d8e1a770d67a464d263f00"}
-    - {path: production/blender/assets/flipflop-tower/render.py, sha256: "b2dd66743f2935f871576d725de228f5bae107661b7ac63273916dfb55677a51"}
+    - {path: production/blender/assets/flipflop-tower/build.py, sha256: "2659b53a78c02b08121273a549cb5298ccf227c46a5db8edb250e803099237b0"}
+    - {path: production/blender/assets/flipflop-tower/render.py, sha256: "6c38548655be0c39fef46aeee12282b149638878f19d4fb5ee9a7e0ebca4927c"}
     - {path: production/blender/assets/flipflop-tower/scene.blend, sha256: "4e2960cf1361c8a4d6b6abeac602477c19756fe1dfebba06319063ef03aa63e9"}
   spec:
     - {path: assets/records/flipflop-tower.yaml, sha256: "b76ce51e4361c763b3b8dca671097a276c0813ea8cac1f8d65a8a75cddb68945"}

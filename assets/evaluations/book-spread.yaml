@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/book-spread/index.html, sha256: "500c1056248a0615031e9a31e6a8c3b9d1873067c1f7bb0348459cc35fa93c09"}
+    - {path: production/web/assets/book-spread/index.html, sha256: "c30831a2b3e0f7d6b66da5de0ccb8fc9b41ca2bc27bb44b41c1c10b25c677f33"}
     - {path: production/web/assets/book-spread/render.ts, sha256: "a3c98d544d8e28768ac05c0ed236297d9a76f9911e74a862b06bd3f7a640b3d6"}
   spec:
     - {path: assets/records/book-spread.yaml, sha256: "1fad850c89584d9c79abbd4f31a3dd9027a7c9a5ecc7fd997ed53a45190f8d62"}

@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/two-value-transition/index.html, sha256: "562d6397f2f09e69a7df15d148824e5f95a681e8fea692bfaaf2402523ea89ca"}
+    - {path: production/web/assets/two-value-transition/index.html, sha256: "30ea6293e8f9976be0c6fcfc4b77718920897127ec5d0f1f7cb3182ed5fc1edd"}
     - {path: production/web/assets/two-value-transition/main.js, sha256: "73ff67f19f8adf342747d76c3c9233527b50050073a442643290702834f6182b"}
     - {path: production/web/assets/two-value-transition/capture.ts, sha256: "747ef534a63b4f4de7a12795eb5b671ab6872acdc7978780e77b13ca724edf41"}
   spec:

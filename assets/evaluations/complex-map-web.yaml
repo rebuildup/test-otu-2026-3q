@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-14"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/complex-map-web/index.html, sha256: "b051e4be61445753468c41491747c286f77014cdacdb53b6d520d4f469652f29"}
+    - {path: production/web/assets/complex-map-web/index.html, sha256: "7732a88b4bae04325ec0f18ec5566ea89864aaee00848f486ee6f6dea0d69971"}
     - {path: production/web/assets/complex-map-web/main.js, sha256: "d482edba727d21ed3170a4888f4610b8c45601b2fb4595419b93f5ce12646385"}
     - {path: production/web/assets/complex-map-web/render.ts, sha256: "cedef3d98c12d8d5c8f7cafeace7f8bb18ce6d19f1543fb6f2a7f67f3c42b4e9"}
   spec:

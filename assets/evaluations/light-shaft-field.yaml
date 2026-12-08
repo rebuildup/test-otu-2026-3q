@@ -5,7 +5,7 @@ produced_by: "agent:world-lane-8"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/light-shaft-field/index.html, sha256: "375968b9e6f4b58bc46f1caf3c7ca2e1686d62d7ea36c093519507e73cfd5132"}
+    - {path: production/web/assets/light-shaft-field/index.html, sha256: "0406b4100ae385f82d1379ad793605d4cffdaf875f7cf2fe2a230727f076e441"}
     - {path: production/web/assets/light-shaft-field/main.js, sha256: "9575e21644eabb5f7e4c77240fd685df5bd262d148dadeb228a00227e00a2ce4"}
     - {path: production/web/assets/light-shaft-field/render.ts, sha256: "2f760ccd7c51c4b08ff6a6cba41f3fa3576ef3385379798adb25815b6e0e6638"}
   spec:

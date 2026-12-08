@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/taxonomy-levels/index.html, sha256: "aba1f99cd5146e2e986b0c170c5772ae0191af68ba0aa9ac724fc8b04ba3147f"}
+    - {path: production/web/assets/taxonomy-levels/index.html, sha256: "8e1f290a7632f15eee4c252633b95abb2ea4ca17a5970642d0f6b88ed6818f2d"}
     - {path: production/web/assets/taxonomy-levels/main.js, sha256: "9c92ba6c35123834dc5f883811edf51d19f24956b82f17bd666c0dccc54418f2"}
     - {path: production/web/assets/taxonomy-levels/capture.ts, sha256: "2e908fa8617f21904c56b2ed6e7de3d23d1ff711895ec33d7416d5862c030a6d"}
   spec:

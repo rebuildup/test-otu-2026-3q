@@ -5,8 +5,8 @@ produced_by: "agent:prod-lane-7"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/blender/assets/address-slabs/build.py, sha256: "0206e37eada821992d8112e73f07b8ee0e4c2f916a509361fa3cc53338ec77ac"}
-    - {path: production/blender/assets/address-slabs/render.py, sha256: "92b8397b95840f321ffc556fe0db189bbc5c3854d47a365efb0f5cb189f11e2d"}
+    - {path: production/blender/assets/address-slabs/build.py, sha256: "1810da2b5fc847eb466a77f7ba154b7916354ce5120294dd5f639d5a41125eac"}
+    - {path: production/blender/assets/address-slabs/render.py, sha256: "c2d87011ddabe2bec58485e15ce9af9f84e691cd9e959c3bf8203c1a62dde558"}
     - {path: production/blender/assets/address-slabs/scene.blend, sha256: "662e5664e2df94d3a3b76cae33b1352e89139eff32a65989d8debd177968a65f"}
   spec:
     - {path: assets/records/address-slabs.yaml, sha256: "ddd9190960653a840f94011c31d3098725888ef6405c230c1d9ecae448bdd1f3"}

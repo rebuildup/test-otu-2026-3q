@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-14"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/candidate-tree/index.html, sha256: "f8694f9e4681a02a72b02250a861128b15d7eed807615c37f92b3543fadd26c6"}
+    - {path: production/web/assets/candidate-tree/index.html, sha256: "7e38e8d939abc86f2717fac24b418d86e8122c17ab1b84af86dc9565534b2e90"}
     - {path: production/web/assets/candidate-tree/main.js, sha256: "3463dbcb03f58fcb573610d82e236cb7a6dc80ec44ecbf918a5a391f906c7afa"}
     - {path: production/web/assets/candidate-tree/render.ts, sha256: "49df22b5cb87751540d73b4d51e1263afb9f620c62b326d6a2310d5d144f506f"}
   spec:

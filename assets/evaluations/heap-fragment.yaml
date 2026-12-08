@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-14"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/heap-fragment/index.html, sha256: "fa53d5d7d1971ba2b29c32f27482dd10e0989ee7d067a4ee0242ba6029981a1b"}
+    - {path: production/web/assets/heap-fragment/index.html, sha256: "a58bc356b5959e84135d70b92da572a7dd0c8df4cc7e371d88e640c6534750d8"}
     - {path: production/web/assets/heap-fragment/main.js, sha256: "aec5ab7ad77251b690960572a9d9b439d2ca048c3f7392c9a566da2957469da1"}
     - {path: production/web/assets/heap-fragment/render.ts, sha256: "28039f4de772b7217ee685942a41d735a08f673e89bd608e466fd975ff5ac3ec"}
   spec:

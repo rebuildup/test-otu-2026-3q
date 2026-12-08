@@ -5,7 +5,7 @@ produced_by: "agent:world-lane-8"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/waveguide-bundle/index.html, sha256: "53789e6b637f7afbf45639284f4629cd2906037553de3ce186a92345c22b80f4"}
+    - {path: production/web/assets/waveguide-bundle/index.html, sha256: "41b8cee45f10b1ef31ab52b0b7b51ada3f60774d1bf9e8e864cb9e2dfff00a07"}
     - {path: production/web/assets/waveguide-bundle/main.js, sha256: "b36a7757cb69cc2318d6ebac915ffa36fdf1e2b80dc707a2db8ee9f7ec2d6f29"}
     - {path: production/web/assets/waveguide-bundle/render.ts, sha256: "53d17d755169f74ca47a6ddbebea85bf1d5d3e979a36df63161117cf0284b0a0"}
   spec:

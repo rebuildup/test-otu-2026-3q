@@ -5,10 +5,10 @@ produced_by: "agent:world-lane-8"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/worlds/world-plate-field/index.html, sha256: "c7177c133253ca79e6431e10ab303b8ee820827512000c2c2260c77b89e00e94"}
+    - {path: production/web/worlds/world-plate-field/index.html, sha256: "0636675789eed5269e0e2de2af8a0358dee337f10617645c14295c34809c0b6a"}
     - {path: production/web/worlds/world-plate-field/render.ts, sha256: "71dc174ebccbf4dc3fbf78c76667d21ce7089a83537dfb308499ccaf0b31c47e"}
-    - {path: production/web/assets/plate-field/index.html, sha256: "ad1cb5abef834db0189e97088a22373bc23aee0ce625938f68acefb065cd0a48"}
-    - {path: production/web/assets/orthographic-grid/index.html, sha256: "66531cbeba77a845ec21643b320e3e0a14a44ac49e5d4c7802e41ce4a5ff853c"}
+    - {path: production/web/assets/plate-field/index.html, sha256: "e49ab00a5167d54c961cd32426519036b9294feb8b72ea1188ed0a7d1d5fdede"}
+    - {path: production/web/assets/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
   spec:
     - {path: assets/worlds/world-plate-field.yaml, sha256: "ec4071d9ba7b6a4327701fed21ef66dd5da2c90a805370b16144ffa58c1b74c0"}
   previews:

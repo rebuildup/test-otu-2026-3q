@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-14"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/question-refine/index.html, sha256: "ba8b86ec82018e55c770e4e3f1cca73698073ef847d25f7d5bb0944503618870"}
+    - {path: production/web/assets/question-refine/index.html, sha256: "c93e9df4d2e73fec2f0ac211e6f44f75b1320e9400f918d04db77dd06f38254d"}
     - {path: production/web/assets/question-refine/main.js, sha256: "0bf4ab3bedaaebe9f90f0579ec702175bcc5152d499d15e17edc820df9095fb7"}
     - {path: production/web/assets/question-refine/render.ts, sha256: "8c984f1fd05d97767cba777183b1a2b83c3dc07671aeb1c1fd267ab1e43a43c4"}
   spec:

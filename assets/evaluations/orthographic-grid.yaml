@@ -5,7 +5,7 @@ produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/orthographic-grid/index.html, sha256: "66531cbeba77a845ec21643b320e3e0a14a44ac49e5d4c7802e41ce4a5ff853c"}
+    - {path: production/web/assets/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
     - {path: production/web/assets/orthographic-grid/main.js, sha256: "22bc1b45353f8d97b3921941dc98e2947a46c47fa3fe4d7317eaf23363831a95"}
     - {path: production/web/assets/orthographic-grid/render.ts, sha256: "401c27ee6d17c1912026a871699b9c051964a3c284837a5bcd44a1d089fed7e4"}
   spec:

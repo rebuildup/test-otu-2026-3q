@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/counter-stages/index.html, sha256: "d5de510a85df45fc972a88e78df3fd2d9a2ea4dd689954e47e16897d80f38fc1"}
+    - {path: production/web/assets/counter-stages/index.html, sha256: "a78c4a0e0aac74fec6f7408adfd151069915bba3c5aff9ba00687f207146d5dd"}
     - {path: production/web/assets/counter-stages/render.ts, sha256: "83accc1826fb2c9bf940ea2895b3b2c3887c1ff7c0ce4e0a20edc779c6343eda"}
   spec:
     - {path: assets/records/counter-stages.yaml, sha256: "877ea9ebc609a5232fff55ede7af71a844dbc177a61cb4276f5f81f8ade1c71d"}

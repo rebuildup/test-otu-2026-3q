@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/experimental-type-field/index.html, sha256: "e0cefd3fa640668a7695dd98c7f6f2e5dff3a077ce37b93a7408dbe5b0518165"}
+    - {path: production/web/assets/experimental-type-field/index.html, sha256: "8a9174d49fd0e84b4c75e77c04723f0ac3435e8605aa8eb38b2c32ac3faf93fe"}
     - {path: production/web/assets/experimental-type-field/main.js, sha256: "ddadd50ed013ee86d9ea4177d6f67a5d4ab69d9036cca5ca470aa7aa03a01621"}
     - {path: production/web/assets/experimental-type-field/capture.ts, sha256: "fe81c5621eb6923b654d923e13dd3c03bc1ed58da2b83a6f3faaf8b61766d197"}
   spec:

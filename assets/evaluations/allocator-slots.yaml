@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/assets/allocator-slots/index.html, sha256: "dd5cb0323109d6120c6990028cabcbb0b5714228240e7021de9f4fa2aba5d263"}
+    - {path: production/web/assets/allocator-slots/index.html, sha256: "baf355aabaaf2475e2167c54a39f0b16338a45659b5399ed8269efb309657d9a"}
     - {path: production/web/assets/allocator-slots/render.ts, sha256: "733bad6e4fdccf8e283fa2a93ce0ad3da620e679fce12c7736fdf945c521f2b8"}
   spec:
     - {path: assets/records/allocator-slots.yaml, sha256: "cab154d3166a8160a41f7a752ec83765ffb6095fb70819211de8dfbdb6af6415"}
