@@ -1,0 +1,29 @@
+unit: "allocator-slots"
+unit_kind: material
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/allocator-slots/index.html, sha256: "baf355aabaaf2475e2167c54a39f0b16338a45659b5399ed8269efb309657d9a"}
+    - {path: production/web/allocator-slots/render.ts, sha256: "b96eef9308da07cbfb337e9a9b4a3e187ac9e6295e572434362dbd6c90128702"}
+  spec:
+    - {path: production/web/allocator-slots/record.yaml, sha256: "f3c2bbe733fcdd28d86ff3dbd222c09f825de426d059068d475600a127199749"}
+  previews:
+    - {path: assets/previews/materials/allocator-slots/still.png, sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}
+    - {path: assets/previews/materials/allocator-slots/motion.mp4, sha256: "c813d0bd31b67e8b87517f8009bdb6a50289870cf774fa2c374b5971624aaf0d"}
+axes:
+  form: {verdict: 成立, method: still, observation: "16本のスロットが等間隔の縦列として整い、各セルが浅い軸測投影の棚に収まる構造が確認できる。確保済みセルは暖色のべた塗り、未確保・解放済みは窪んだ暗いセルとして形で区別される。", evidence: [{path: "assets/previews/materials/allocator-slots/still.png", sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}]}
+  composition: {verdict: 成立, method: still, observation: "スロット列が画面中央に垂直に据えられ、上下に起点・到達を暗示する構造と左右の余白がある。列の中を降りる動きの方向が上下軸と一致して読み取れる。", evidence: [{path: "assets/previews/materials/allocator-slots/still.png", sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}]}
+  motion: {verdict: 成立, method: frames, observation: "フレームを追うと列の中でセルが上から順に暖色に塗られていき、途中で上位のブロックが解放されて暗い穴に戻る系列が確認できる。充填と解放が時間方向に一貫して進行する。", evidence: [{path: "assets/previews/materials/allocator-slots/motion.mp4", sha256: "c813d0bd31b67e8b87517f8009bdb6a50289870cf774fa2c374b5971624aaf0d"}]}
+  design: {verdict: 成立, method: still, observation: "暖色の充填ブロックと暗い穴・棚のコントラストが一貫し、機械的な反復リズムを持つ配色設計になっている。要素は単純な幾何形に限定され階層が明瞭。", evidence: [{path: "assets/previews/materials/allocator-slots/still.png", sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "バンプアロケータによる確保・解放と、併合されない穴として残る外部断片化が、ポインタの降下とセルの塗り・穴化という運動そのもので表現されている。", evidence: [{path: "assets/previews/materials/allocator-slots/still.png", sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}, {path: "assets/previews/materials/allocator-slots/motion.mp4", sha256: "c813d0bd31b67e8b87517f8009bdb6a50289870cf774fa2c374b5971624aaf0d"}]}
+  independence: {verdict: 成立, method: still, observation: "「降りて塗り、所々が穴に戻る」機構として、説明なしに独立した映像表現が成立する。字形や外部文脈への依存がない。", evidence: [{path: "assets/previews/materials/allocator-slots/still.png", sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}]}
+handoff:
+  readiness: verified
+  reproducibility: verified
+  checked_by: agent:eval-main
+  checked_at: 2026-12-08
+  evidence:
+    - {path: production/web/allocator-slots/handoff.log, sha256: "d256b3298e03966f44abcbe9391d7eae433ee4f11cd31eed2f9ca5c3cf20955f"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

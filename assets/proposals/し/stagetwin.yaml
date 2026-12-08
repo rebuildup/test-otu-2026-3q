@@ -1,0 +1,23 @@
+id: proposal-し-stagetwin
+kind: glyph-proposal
+name: 二段カウンタとしての「し」
+target_glyph: し
+glyph_scope: whole
+approach_key: whole-glyph-twin-stages
+status: prototyped
+produced_by: agent:integrator-main
+created: 2026-12-08
+updated: 2026-12-08
+abstraction: >-
+  「し」の離れた二画を周期の異なる二段のカウンタに抽象する。縦に流れる主画が下位段に、短い払いが上位段に対応し、段ごとに独立した周期で反転する。
+parts:
+  - asset: counter-stages
+    region: "字形全体"
+    contribution: 「し」の離れた二画を周期の異なる二段のカウンタに抽象する。縦に流れる主画が下位段に、短い払いが上位段に対応し、段ごとに独立した周期で反転する。
+    role: primary
+preview:
+  still: assets/previews/proposals/し/stagetwin.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形全体を一つの素材の生成規則に対応させた案。"

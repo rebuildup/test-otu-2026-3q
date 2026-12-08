@@ -1,0 +1,46 @@
+unit: "proposal-疲-refine"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/疲/refine.yaml, sha256: "664f41934611c0119ff07e3ba0aa35efab31e2eb497a3a03c1e62ab600b742aa"}
+  previews:
+    - {path: assets/previews/proposals/疲/refine.png, sha256: "99b1d97ff0053f7011e95edf690ea4747037549f82ac2484b1c22c126a237c2f"}
+  materials:
+    - {id: question-refine, sha256: "1704f038f64d16d53e999216cc3a6fc6a385ee32bd732bb3d48c682c47f1cc81"}
+  compared_with:
+    - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
+    - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
+    - {proposal: proposal-疲-heapfrag, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
+    - {proposal: proposal-疲-heapload, sha256: "ba3c0ba73ac900d09794aad0a1b3d28753380d8f33ef2fe8a28be24cdd0fab78"}
+    - {proposal: proposal-疲-refineload, sha256: "91f99ee6c37e2c611d394b06beb936a7d1dee38ffe7bcbce224d2c30107765ea"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      parts宣言(疲の画の構成、下部領域)。アクセントは右下の皮領域に載る(acc約1926px、region x0.45-0.30..0.98,0.98相当)。反復する画→精緻化の階梯という対応が宣言領域をカバー。shape/materialパネル非空白。
+    evidence:
+      - {path: "assets/previews/proposals/疲/refine.png", sha256: "99b1d97ff0053f7011e95edf690ea4747037549f82ac2484b1c22c126a237c2f"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      複雑で反復する画構成を深さへ収束する問いに対応させるのはやや比喩的だが、密な下部の画→内側へ正確になる階梯として破綻はない。
+    evidence:
+      - {path: "assets/previews/proposals/疲/refine.png", sha256: "99b1d97ff0053f7011e95edf690ea4747037549f82ac2484b1c22c126a237c2f"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他案はflipflop塔・断片化・decay・slots・two-valueで、螺旋収束の問いは別表現。
+    evidence:
+      - {path: "assets/previews/proposals/疲/refine.png", sha256: "99b1d97ff0053f7011e95edf690ea4747037549f82ac2484b1c22c126a237c2f"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

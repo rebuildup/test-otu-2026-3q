@@ -1,0 +1,46 @@
+unit: "proposal-試-decaybars"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/試/decaybars.yaml, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}
+  previews:
+    - {path: assets/previews/proposals/試/decaybars.png, sha256: "bfa7da3b6cc852421fffba6971be072fd27bccba4ba7b6c539f754295dc84a53"}
+  materials:
+    - {id: decay-bar-stack, sha256: "f9684508ff804d21880061804335aacb7f65e6f50fdd1e0e536e3cb51e1f991d"}
+  compared_with:
+    - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
+    - {proposal: proposal-試-nyquist, sha256: "94ef23e67c2de20db2b487f02aed7713f58db93ba32833250d0331d2febe4b02"}
+    - {proposal: proposal-試-rootglyph, sha256: "b7e312d25944eb209db9e35976f080ddaafc019e67cc8a91930c447d40c47304"}
+    - {proposal: proposal-試-typefield, sha256: "af144168348a8688a78d9ccefcf55116a9996e0fc0b74ac34c1ad77f279df935"}
+    - {proposal: proposal-試-valuesplit, sha256: "35627006a700d47148f2a7913475b5c7a3d05b6b1f665bc742bef7e83078e679"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。アクセント 256px+73px が x238-281 y340-367(字形右中部の細い帯)に集中し、宣言領域「式の横棒」(インクボックス比 x0.56-0.98, y0.52-0.70)と一致。式の横画だけが強調され、言偏と他の部位は輪郭のまま。parts・coverage_complete:false の宣言と整合。素材 iframe は減衰バースタックの描画で非空白(素材自身のアクセント色バーを含む)。
+    evidence:
+      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "bfa7da3b6cc852421fffba6971be072fd27bccba4ba7b6c539f754295dc84a53"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。式の横棒の列を「2次系の過渡応答曲線の断面グラフの棒列」に対応させる読みは、水平に並ぶ画の反復を棒の列に写す直接的な対応で、オーバーシュート=最も高い棒という時間的表情も横棒の長短リズムに自然に乗る。
+    evidence:
+      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "bfa7da3b6cc852421fffba6971be072fd27bccba4ba7b6c539f754295dc84a53"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他案(ナイキスト軌跡・開いた本・typefield・valuesplit・rootglyph 等)のいずれとも異なり、過渡応答の減衰を棒列の断面として再生する独自の計測表示・媒体。
+    evidence:
+      - {path: "assets/previews/proposals/試/decaybars.png", sha256: "bfa7da3b6cc852421fffba6971be072fd27bccba4ba7b6c539f754295dc84a53"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

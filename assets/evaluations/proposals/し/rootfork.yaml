@@ -1,0 +1,44 @@
+unit: "proposal-し-rootfork"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/し/rootfork.yaml, sha256: "bd3c5544a5665d2363b7e5bba49f2600e006e3843e0ad3eac542ca05b677b70a"}
+  previews:
+    - {path: assets/previews/proposals/し/rootfork.png, sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+  materials:
+    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+  compared_with:
+    - {proposal: proposal-し-stagetwin, sha256: "ecb313dde26c008f1a26f4f378926416957b8dbee0203e6687e6d23f9083123c"}
+    - {proposal: proposal-し-twovalues, sha256: "a68a873ce05868bcf49a0c4cfd01110b8c9d500476844fb7c77b062d4929f521"}
+    - {proposal: proposal-し-typeunits, sha256: "92f7cda5877000a58ceb6c2441fd18be6caa5390499dadaf54083b7fa33d1f15"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、二画領域をカバー。shape/materialパネル非空白(中約2400・右約4190)。主画→根・払い→二股という写像は対応図上では読めるが、宣言された「二股の形」「分岐点の節」は字形に実在しない接続を前提としている点に注意。
+    evidence:
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      手法: still。しの二画は同字他案(し-twovalues / し-typeunits)が明記する通り「離れて置かれた」非接続の画であり、主画から払いへ「分かれる」分岐点・接続は字形に存在しない。分岐点の節が残る樹形への写像は、字形が持たない接続構造を輸入する恣意的な対応であり、glyph-fit の必然性を満たさない。
+    evidence:
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他3案は二値遷移・組版単位・二段カウンタで、根分岐樹形という生成規則・媒体は独立(お-rooted と素材共有だが比較対象は同字案のみ)。
+    evidence:
+      - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

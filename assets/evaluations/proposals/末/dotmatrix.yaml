@@ -1,0 +1,45 @@
+unit: "proposal-末-dotmatrix"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-6"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/末/dotmatrix.yaml, sha256: "8a3e86d6bd3732bffd9f12fbce5593f613bb1e379d9201358f5ddfa308bd60c5"}
+  previews:
+    - {path: assets/previews/proposals/末/dotmatrix.png, sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
+  materials:
+    - {id: dot-matrix-glyph, sha256: "f69a0ba4b5300fe0e24283460186c1cec886e0410069591b32c24001f63e08ef"}
+  compared_with:
+    - {proposal: proposal-末-conjugate, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
+    - {proposal: proposal-末-counterstages, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}
+    - {proposal: proposal-末-guidesend, sha256: "1e27b3c97bdf478ddc23e7f4460c3e8b8377e6e8d9669db551236f77f4cc7f00"}
+    - {proposal: proposal-末-locusend, sha256: "a6c0d0c554fb7424c0372761fdee5a2e817e774e2377cc93238621f9a1714b1d"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約785pxが x154-308 y262-410 の字形全域をカバーし、帯状の偏りはない。shape/materialパネル非空白(中約2600・右約4170)。ドット格子の点灯パターンとして字形全体を再現する対応は宣言どおりで、位相のずれた点滅が時間的表情を担う説明も一貫。
+    evidence:
+      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。文字をドットグラフィックの点灯パターンとして表示する手法はドットマトリクス表示という実在の表現形式であり、字形をそのまま格子に写す必然性が高い。位相ずれの点滅が画ごとの独立状態に対応する解釈も字形の多画構成と整合。
+    evidence:
+      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他4案は複素螺旋・段カウンタ・ナイキスト軌跡・波導束で、ドット格子の点滅表示という媒体と生成規則は明確に異なる。
+    evidence:
+      - {path: "assets/previews/proposals/末/dotmatrix.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

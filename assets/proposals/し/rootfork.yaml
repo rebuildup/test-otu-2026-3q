@@ -1,0 +1,24 @@
+id: proposal-し-rootfork
+kind: glyph-proposal
+name: 分岐する二股としての「し」
+target_glyph: し
+glyph_scope: parts
+coverage_complete: true
+abstraction: >-
+  「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。
+parts:
+  - asset: rooted-hierarchy
+    region: "しの二股の形"
+    contribution: 「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。
+    role: primary
+approach_key: stroke-as-root-fork
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/し/rootfork.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

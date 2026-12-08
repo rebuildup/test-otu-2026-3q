@@ -1,0 +1,89 @@
+id: question-refine
+kind: material
+name: 問いの精錬 — ドリルが降りるほど抽象度を増す6段の螺旋列
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-14
+intent: >-
+  AI活用の「質問と再質問・文脈参照」を、記号なしの形の変化として見せる。
+  一つの問いが6段の深さへ降りるとき、各段は同じ螺旋のより薄い版として現れる。
+  上位は波打つ密な螺旋、下位はなめらかな半周、最深部は一つの短い印。
+  未到達の段はノイズで暴れる未解決の走り書き、ドリルが通ると正確な形へ収束し、
+  冷たい灰色から燻りへ暖まる。深い段ほど多くの参照弧を背負い、
+  「文脈を参照しながら問いを深める」構造が弧の層として積み上がる。
+subjects:
+  - subject: ai-usage
+    terms: [AI活用, 質問と再質問, 文脈参照, 抽象化, 深掘り]
+    provenance: user-brief
+  - subject: evaluation-set-ai
+    terms: [AI活用, 質問と再質問, 異なる表現形式への変換, 文脈参照]
+    provenance: user-brief
+role: [glyph-independent, generative-structure, layered-system]
+media: [2d, abstract-space]
+form_properties: [organic, continuous, stratified, line-based]
+motion_properties: [cyclic, convergent, progressive]
+form: >-
+  縦に6段（TOP=92、STEP=100）の問いの列。各段は同一螺旋の異なる解像度版:
+  L0は2.25回転・波紋振幅2.6の最も具体的な姿、L5は0.11回転の一つの短い印。
+  未解決の段は同じ経路の制御点をスムーズノイズで散らした走り書き。
+  各段iは上位の全段j<iへ左右に膨らむ参照弧で結ばれ、深い段ほど弧が多く遠くまで張り出す。
+motion: >-
+  1840ms周期。ドリル深度が周期の前半60%で0→最深へ降り、各段が順に
+  走り書きから正確な形へ収束し色を暖める。60〜74%で最深部に保持、
+  74%以降にドリルが上がり、各段が逆順に走り書きへ戻るためループに切れ目がない。
+  参照弧は段が解決するほど実線に近づき、未解決の間は薄く揺れる。
+local_composition: >-
+  1280×720。中央（x=640）に6段の問いの列を縦に配し、左（x=470）と右（x=810）へ
+  参照弧の族を開く。弧は段ごとに左右対称に張り、深い段ほど外側へ大きく膨らむため、
+  「深さ＝背負う文脈の量」が画面の左右の空間として読める。
+standalone_criteria:
+  - 説明や題字なしで、上から下へ形が薄れていく列が「問いの精錬・抽象化」に見える
+  - 走り書きが収束する瞬間と、弧が結ばれていく瞬間が同じ深さで起きることが読み取れる
+  - 最深部の短い印が、上位の螺旋と同じ曲線の縮小版であることが形だけで分かる
+  - 周期末尾で全段が走り書きへ戻り、ループに切れ目がない
+parameters:
+  - {name: levels, type: int, default: 6, range: "4..8"}
+  - {name: periodMs, type: int, default: 1840, range: "1200..3000"}
+  - {name: descentFraction, type: float, default: 0.6, range: "0.4..0.8"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/question-refine/index.html}
+  - {env: web, path: production/web/question-refine/main.js}
+  - {env: web, path: production/web/question-refine/render.ts}
+preview:
+  still: assets/previews/materials/question-refine/still.png
+  video: assets/previews/materials/question-refine/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/question-refine
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/question-refine/render.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/question-refine/handoff.log (sha256=404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8)"
+  - kind: frame-sequence
+    path: deliverables/question-refine/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/question-refine/index.html --out deliverables/question-refine --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/question-refine/render.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/question-refine/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - ラベル・文字・数値テキストを一切描かない

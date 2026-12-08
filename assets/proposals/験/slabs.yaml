@@ -1,0 +1,24 @@
+id: proposal-験-slabs
+kind: glyph-proposal
+name: スロットの積層としての「験」
+target_glyph: 験
+glyph_scope: parts
+coverage_complete: false
+abstraction: >-
+  「僉」の積み重なる横画群を、ページを確保・解放するスラブの柱に抽象する。横画の各段が独立したリズムで光り・消え、同期しない共有空間の構造になる。
+parts:
+  - asset: address-slabs
+    region: "僉の横画群"
+    contribution: 「僉」の積み重なる横画群を、ページを確保・解放するスラブの柱に抽象する。横画の各段が独立したリズムで光り・消え、同期しない共有空間の構造になる。
+    role: primary
+approach_key: strokes-as-alloc-slabs
+status: prototyped
+produced_by: agent:prod-lane-7
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/験/slabs.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "「馬」は未対応。"

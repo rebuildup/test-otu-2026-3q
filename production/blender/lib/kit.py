@@ -3,7 +3,7 @@
 Pure Blender-Python (no external packages beyond bpy/mathutils). Imported by
 each asset's ``build.py`` and by each proposal's correspondence-diagram
 script. Nothing in here is asset specific; the assets live under
-``production/blender/assets/<asset-id>/``.
+``production/blender/<asset-id>/``.
 
 Conventions
 -----------

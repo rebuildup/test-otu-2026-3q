@@ -1,0 +1,46 @@
+unit: "proposal-試-rootglyph"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/試/rootglyph.yaml, sha256: "b7e312d25944eb209db9e35976f080ddaafc019e67cc8a91930c447d40c47304"}
+  previews:
+    - {path: assets/previews/proposals/試/rootglyph.png, sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+  materials:
+    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+  compared_with:
+    - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
+    - {proposal: proposal-試-decaybars, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}
+    - {proposal: proposal-試-nyquist, sha256: "94ef23e67c2de20db2b487f02aed7713f58db93ba32833250d0331d2febe4b02"}
+    - {proposal: proposal-試-typefield, sha256: "af144168348a8688a78d9ccefcf55116a9996e0fc0b74ac34c1ad77f279df935"}
+    - {proposal: proposal-試-valuesplit, sha256: "35627006a700d47148f2a7913475b5c7a3d05b6b1f665bc742bef7e83078e679"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole宣言でアクセントが「試」全体を広くカバー。書き順の流れ→根からの樹形という対応は、字形の分岐する画構成と樹形の分岐が形として対応し、対応図上も破綻なく読める。素材iframe非空白(stddev 36.3)。
+    evidence:
+      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「試」の複雑で分岐の多い画列を根付き樹形に対応させるのは字形の分岐構造と整合的。言偏の点の連打=短い枝、式の横画=主幹という部位対応も具体的で恣意性は低い。
+    evidence:
+      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他案に rooted-hierarchy を使うものはなく、樹形成長の生成規則・媒体は独立。bookspread/decaybars/nyquist/typefield/valuesplit とは別系統。
+    evidence:
+      - {path: "assets/previews/proposals/試/rootglyph.png", sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

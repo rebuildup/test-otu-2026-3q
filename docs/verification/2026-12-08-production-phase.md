@@ -13,12 +13,12 @@
 そこで `scripts/handoff-verify.ts` を追加し、25素材すべての再生成コマンドを **実際に実行** した。
 
 1. 各素材の `regenerate.command` を実行する（素材固有のコマンドであり、共有設定は編集しない）。
-2. 実行結果（exit code、所要時間、生成されたプレビュー対の sha256 と size）を、素材ごとの `production/<env>/assets/<asset-id>/evidence/handoff.log` に記録する。1素材1ファイルなので、並列レーンが同じファイルを競合して編集しない。
+2. 実行結果（exit code、所要時間、生成されたプレビュー対の sha256 と size）を、素材ごとの `production/<env>/assets/<asset-id>/handoff.log` に記録する。1素材1ファイルなので、並列レーンが同じファイルを競合して編集しない。
 3. 生成されたプレビューは commit 済みと **バイト一致しない**（§1.3）。したがって検証実行は commit 済みのプレビューと証跡を **上書きしない**。`scripts/restore-previews.ts` が commit 済みの blob を復元する。
 
 ### 1.2 結果
 
-各素材の結果は `production/<env>/assets/<asset-id>/evidence/handoff.log` に残っている。サマリ: **23 / 25 成功**。
+各素材の結果は `production/<env>/assets/<asset-id>/handoff.log` に残っている。サマリ: **23 / 25 成功**。
 
 - Web 素材（`bun run production/web/assets/<id>/render.ts`）: **成功**。静止画と動画が生成され、プレビューとして commit されている。
 - Blender 素材: 初回は **Blender が PATH に無く** 記録どおりには実行できなかった（§3.4）。`production/blender/lib/blender.ts` で解決し、**再検証で成功**した。
@@ -61,7 +61,7 @@ Chrome の取り込み時刻が数フレーム分揺れるためである。 vis
 
 - 環境: After Effects 2027（`27.0x78`）、`aerender 27.0x78`、`@ido-bata/ae-a8n` 0.7.0。
 - 経路: `ssh device-mac` → `AfterEffects.launch()` → `project.createComp()` → `comp.addTextLayer()` → `layer.effects.apply("ADBE Gaussian Blur 2")` → フレームごとに `fx.parameter("ADBE Gaussian Blur 2-0001").set(value)` → `comp.renderFrame(f)`。
-- 成果: 24フレーム（960×540 / 24fps）を **After Effects 自身がレンダ** した PNG。証跡は `production/ae/assets/aefield-soft-focus/evidence/build.log` と `assets/previews/aefield-soft-focus/still.png` で、記録の `ae_evidence` の sha256 と一致する。
+- 成果: 24フレーム（960×540 / 24fps）を **After Effects 自身がレンダ** した PNG。証跡は `production/ae/aefield-soft-focus/build.log` と `assets/previews/materials/aefield-soft-focus/still.png` で、記録の `ae_evidence` の sha256 と一致する。
 - `ae_execution: verified`。**Web/Blender の代替プレビューは根拠に使っていない。**
 
 途中で判明した実装上の要点:
@@ -157,7 +157,7 @@ exploration: COMPLETE
 
 ## 5. 残っている未確定
 
-`docs/decisions/open-questions.md` を参照。制作フェーズで新たに生じたもの:
+`docs/open-questions.md` を参照。制作フェーズで新たに生じたもの:
 
 - **Q-009** AE 実レンダーの連続性（§2.2）。初回の描画は成功し証跡あり。再レンダは AE のモーダルに遮られる。
 - **Q-012** Web プレビューの bit 再現性。**未確定ではなく「同一ではない」と確定**した（§1.3）。来歴は再生成コマンドと証跡ログで担保する。

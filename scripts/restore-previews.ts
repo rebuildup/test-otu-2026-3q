@@ -33,55 +33,58 @@ function headBlob(relPath: string): Buffer | null {
 let restored = 0;
 let missing = 0;
 
-// Committed evidence logs are references too: a verification run may produce a
-// new one, but the committed blob is what the record's sha256 refers to.
-async function restoreTree(dir: string, relBase: string): Promise<void> {
+// Preview files live at assets/previews/<kind>/<unit>/... — walk recursively.
+function* walkFiles(dir: string): Generator<string> {
   if (!existsSync(dir)) return;
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
-    const rel = `${relBase}/${name}`;
-    const blob = headBlob(rel);
-    if (!blob) {
-      missing += 1;
-      continue;
-    }
-    if (!Bun.file(full).size) continue;
-    const current = new Uint8Array(await Bun.file(full).arrayBuffer());
-    if (current.length === blob.length && current.every((b, i) => b === blob[i])) continue;
-    writeFileSync(full, blob);
-    restored += 1;
+    if (statSync(full).isDirectory()) yield* walkFiles(full);
+    else yield full;
   }
 }
 
-for (const id of readdirSync(previewDir)) {
-  const dir = join(previewDir, id);
-  if (!existsSync(dir) || !statSync(dir).isDirectory()) continue;
-  for (const file of readdirSync(dir)) {
-    const full = join(dir, file);
-    if (statSync(full).isDirectory()) continue; // e.g. a frames/ subdirectory
-    const rel = `assets/previews/${id}/${file}`;
-    const blob = headBlob(rel);
-    if (!blob) {
-      missing += 1;
-      continue;
-    }
-    const current = Bun.file(full);
-    const currentBytes = current.size ? new Uint8Array(await current.arrayBuffer()) : null;
-    if (currentBytes) {
-      const same = currentBytes.length === blob.length && currentBytes.every((b, i) => b === blob[i]);
-      if (same) continue;
-    }
-    writeFileSync(join(dir, file), blob);
-    restored += 1;
+for (const full of walkFiles(previewDir)) {
+  const rel = full.slice(root.length + 1).replace(/\\/g, "/");
+  const blob = headBlob(rel);
+  if (!blob) {
+    missing += 1;
+    continue;
+  }
+  const current = Bun.file(full);
+  const currentBytes = current.size ? new Uint8Array(await current.arrayBuffer()) : null;
+  if (currentBytes) {
+    const same = currentBytes.length === blob.length && currentBytes.every((b, i) => b === blob[i]);
+    if (same) continue;
+  }
+  writeFileSync(full, blob);
+  restored += 1;
+}
+
+// Committed evidence logs sit beside the asset sources:
+// production/<env>/<unit>/handoff.log (and build.log for ae). Restore them the
+// same way as previews — a verification run may produce a new one, but the
+// committed blob is what the record's sha256 refers to.
+function* walkFiles(dir: string): Generator<string> {
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) yield* walkFiles(full);
+    else if (/^(handoff|build)\.log$/.test(name)) yield full;
   }
 }
 
-// Evidence directories beside the asset sources.
 for (const env of ["ae", "blender", "web"]) {
-  const base = join(root, "production", env, "assets");
-  if (!existsSync(base)) continue;
-  for (const id of readdirSync(base)) {
-    await restoreTree(join(base, id, "evidence"), `production/${env}/assets/${id}/evidence`);
+  for (const logPath of walkFiles(join(root, "production", env))) {
+    const rel = logPath.slice(root.length + 1).replace(/\\/g, "/");
+    const blob = headBlob(rel);
+    if (!blob) {
+      missing += 1;
+      continue;
+    }
+    const currentBytes = new Uint8Array(await Bun.file(logPath).arrayBuffer());
+    if (currentBytes.length === blob.length && currentBytes.every((b, i) => b === blob[i])) continue;
+    writeFileSync(logPath, blob);
+    restored += 1;
   }
 }
 

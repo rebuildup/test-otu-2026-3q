@@ -1,0 +1,43 @@
+unit: "proposal-で-rootbranch"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/で/rootbranch.yaml, sha256: "3b7f8f4699a039ce18b8874461b1141cc0897f8b4b9ddf881d176f88674510de"}
+  previews:
+    - {path: assets/previews/proposals/で/rootbranch.png, sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+  materials:
+    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+  compared_with:
+    - {proposal: proposal-で-sweepfront, sha256: "71bb97908d6ca5eed2f28fb8cd2d4f66a62be484cabf55c8e7a25ce7d1cb3e6a"}
+    - {proposal: proposal-で-typeunits, sha256: "9bedc909f0969b452f3b5549c5c772548326ce93020575c0e57db86fd3a1f93d"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      whole-glyph宣言。アクセントが「で」全体をカバー(acc約2049px)。抽象は払い出しを主幹、濁点二画を根元の短い二股に対応させ、濁点の扱いを明示。字形全体の特徴を素材集合が保持。shape/materialパネル非空白。
+    evidence:
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      払いの流れ→主幹は自然。濁点→根元の二股は位置的には字形右上の濁点を根元に置く点でやや弱いが、二画→二股という構造対応としては説明可能で、完全な恣意ではない。
+    evidence:
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他2案は掃引前線と組版単位で、根からの分岐樹形という生成規則が異なる。
+    evidence:
+      - {path: "assets/previews/proposals/で/rootbranch.png", sha256: "54671cbe19442a2bb1343edf023fc9577789dbfcbeb79fcb5d17e0ad962de29f"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

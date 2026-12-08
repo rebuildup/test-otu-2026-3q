@@ -1,7 +1,7 @@
 # 初期構築の検証結果
 
 - 日付: 2026-12-08
-- 対象: `test-otu-2026-3q` 初期構築（設計書 `docs/superpowers/specs/2026-12-08-project-bootstrap-design.md` §13.2）
+- 対象: `test-otu-2026-3q` 初期構築（設計書 `docs/superpowers/2026-12-08-project-bootstrap-design.md` §13.2）
 - 判定手段の区分: **機械的**（fixture / コマンドで Pass/Fail が決まる）と **視覚判断**（評価主体の判断でしか決まらない）を区別して記録する（設計書 §0.1）。
 
 ## 1. 結果サマリ
@@ -78,7 +78,7 @@ ok   writing-discipline	rebuildup/writing-skills@15b4c08344be	416298fe07a2
 vendored-skills: 27 skill(s), 0 error(s)
 ```
 
-27 個すべてが `skills-lock.json` の `computedHash` と一致し、lock の `commit` が配布元の公式ピンと一致する（`scripts/vendored-skills-contract.ts` が公式ピン表と照合する）。
+27 個すべてが `skills-lock.json` の `computedHash` と一致し、lock の `commit` が配布元の公式ピンと一致する（`scripts/skills-contract.ts` が公式ピン表と照合する）。
 
 ### 3.3 V3 採用版と tag commit
 
@@ -127,7 +127,7 @@ $ echo $?
 
 - `docs/policies/` に 7 本（agent-boundary / expression-principles / exploration / evaluation / asset-spec / handoff / repo-policy）が存在し、`AGENTS.md` の「正本（policy documents）」表と1対1で対応している。
 - `docs/adr/` に 4 本（0001 Linear 不使用 / 0002 coverage を commit しない / 0003 三状態 / 0004 AE 実行状態）。
-- `docs/brief/creative-brief.md` は **制作ブリーフ原本**。設計書 §2・§5.1・§5.5 から参照される。科目別表現資源が原本の記載と一致し、原本に無い語句が混入していないことを再確認した。
+- `docs/creative-brief.md` は **制作ブリーフ原本**。設計書 §2・§5.1・§5.5 から参照される。科目別表現資源が原本の記載と一致し、原本に無い語句が混入していないことを再確認した。
 
 ### 3.7 V8 LFS と成果物
 
@@ -242,7 +242,7 @@ worktree による2レーンの並行動作は **本セッションで未実施*
 
 repository settings: merge commit のみ許可（squash / rebase は不可）、merge 後の branch 削除は自動。`main` は PR 必須。
 
-## 5. 残る未決（`docs/decisions/open-questions.md` を参照）
+## 5. 残る未決（`docs/open-questions.md` を参照）
 
 Q-001（最終仕様）/ Q-002・Q-003（軸の最低数）/ Q-004（LICENSE）/ Q-006（素材固有出力条件の既定値）/ Q-007（記法と台帳の同期リスク）/ Q-009（AE 実レンダー）/ Q-010（同時レンダー上限）/ Q-011（探索完了ゲートの運用）。
 

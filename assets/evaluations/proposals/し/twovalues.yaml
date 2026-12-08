@@ -1,0 +1,44 @@
+unit: "proposal-し-twovalues"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/し/twovalues.yaml, sha256: "a68a873ce05868bcf49a0c4cfd01110b8c9d500476844fb7c77b062d4929f521"}
+  previews:
+    - {path: assets/previews/proposals/し/twovalues.png, sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
+  materials:
+    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+  compared_with:
+    - {proposal: proposal-し-rootfork, sha256: "bd3c5544a5665d2363b7e5bba49f2600e006e3843e0ad3eac542ca05b677b70a"}
+    - {proposal: proposal-し-stagetwin, sha256: "ecb313dde26c008f1a26f4f378926416957b8dbee0203e6687e6d23f9083123c"}
+    - {proposal: proposal-し-typeunits, sha256: "92f7cda5877000a58ceb6c2441fd18be6caa5390499dadaf54083b7fa33d1f15"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画の双方をカバー。shape/materialパネル非空白(中約2540・右約4210)。二画→値の異なる二セル群、掃引ごとの値の入れ替えという対応は宣言内で一貫。
+    evidence:
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。しの二つの画を値の異なる二領域に写し、掃引で値を入れ替える対応は、二画という字形の実在の特徴をそのまま使い必然性がある。た-twovalues / 様-twovalues と同系の手法だが字形側の対応は独立に成立。
+    evidence:
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他3案は組版単位のピッチ保持・根分岐樹形・二段カウンタで、二値遷移という生成規則・媒体は独立。
+    evidence:
+      - {path: "assets/previews/proposals/し/twovalues.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

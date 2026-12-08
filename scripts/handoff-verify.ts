@@ -16,9 +16,11 @@
 //
 // Usage: bun run scripts/handoff-verify.ts [--only <asset-id>]
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, copyFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { createHash } from "node:crypto";
+
+import { loadRepo } from "./lib/model";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -29,21 +31,16 @@ function sha256(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 
-function parseRecord(path: string): Record<string, any> {
-  return (Bun as any).YAML.parse(readFileSync(path, "utf8"));
-}
-
-const recordDir = join(root, "assets/records");
-const records = readdirSync(recordDir)
-  .filter((f) => f.endsWith(".yaml"))
-  .map((f) => join(recordDir, f))
-  .filter((p) => (only ? parseRecord(p).id === only : true));
+const repo = loadRepo(root);
+const records = Object.entries(repo.records)
+  .filter(([id]) => (only ? id === only : true))
+  .map(([id]) => repo.recordPaths[id]);
 
 let ok = 0;
 let failed = 0;
 
 for (const path of records) {
-  const rec = parseRecord(path);
+  const rec = (Bun as any).YAML.parse(readFileSync(path, "utf8"));
   const id = String(rec.id);
   const cmd = String(rec.regenerate?.command ?? "");
   if (!cmd) {
@@ -56,10 +53,7 @@ for (const path of records) {
   // config directory, so parallel lanes never touch the same file.
   const sources = (rec.sources ?? []) as { env: string; path: string }[];
   const src = sources[0]?.path ?? "";
-  const assetDir = src ? join(root, src, "..") : "";
-  const evidenceDir = assetDir ? join(assetDir, "evidence") : "";
-  if (evidenceDir) mkdirSync(evidenceDir, { recursive: true });
-  const logPath = evidenceDir ? join(evidenceDir, "handoff.log") : "";
+  const logPath = src ? join(root, src, "..", "handoff.log") : "";
 
   const started = new Date();
   const t0 = Date.now();
@@ -72,8 +66,9 @@ for (const path of records) {
   });
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
 
-  const stillPath = join(root, "assets/previews", id, "still.png");
-  const videoPath = join(root, "assets/previews", id, "motion.mp4");
+  const previewPaths = [rec.preview?.still, rec.preview?.video]
+    .filter(Boolean)
+    .map((p) => join(root, String(p)));
   const lines: string[] = [];
   lines.push(`# handoff verification — ${id}`);
   lines.push(`date: ${started.toISOString()}`);
@@ -85,7 +80,7 @@ for (const path of records) {
     lines.push((run.stderr ?? "").slice(0, 4000));
   }
   lines.push("--- produced preview pair ---");
-  for (const p of [stillPath, videoPath]) {
+  for (const p of previewPaths) {
     if (existsSync(p)) {
       lines.push(`${p.replace(root + "/", "")} sha256=${sha256(p)} size=${statSync(p).size}`);
     } else {
@@ -94,7 +89,8 @@ for (const path of records) {
   }
   if (logPath) writeFileSync(logPath, lines.join("\n") + "\n", "utf8");
 
-  if (run.status === 0 && existsSync(stillPath)) {
+  const stillPath = rec.preview?.still ? join(root, String(rec.preview.still)) : "";
+  if (run.status === 0 && stillPath && existsSync(stillPath)) {
     ok += 1;
     console.log(`${id}: OK (${elapsed}s) -> ${logPath.replace(root + "/", "")}`);
   } else {

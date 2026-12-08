@@ -1,0 +1,80 @@
+id: dot-matrix-glyph
+kind: material
+name: ドットマトリクス・フィールド — 位相のずれた点滅が斜めの帯を運ぶ
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-6
+intent: >-
+  「末」全体を、背景付きドットグラフィックとして置き換える素材。
+  32×18のドット格子の各点が独立した状態（暗・点灯・高輝）を持ち、
+  各列で位相の異なる進行波が下へ走る。列の位相差により、
+  活動の斜めの帯が常に動き続けるドットマトリクス表示の構造そのもの。
+subjects:
+  - subject: display-matrix
+    terms: [ドットマトリクス, 背景付き, 位相差, 進行波, 走査]
+    provenance: user-brief
+role: [glyph-component, generative-structure, display-field]
+media: [2d, abstract-space]
+form_properties: [geometric, discrete, gridded, luminous]
+motion_properties: [cyclic, traveling-wave, sequential]
+form: >-
+  32列×18行のドット格子。各ドットは3段階の輝度状態を持つ。
+  ドットの明滅は列ごとに位相がずれた進行波で決まり、
+  格子全体が一つの表示フィールドとして振る舞う。
+motion: >-
+  各ドットの状態は3値（dark/lit/hot）の進行波。波は各列を上から下へ進み、
+  列kの開始位相はkに比例する。結果として斜めの活動帯が流れる。
+  キャプチャ区間（47*41=1927ms）で波が整数周し、位相差もその厳密な約数なので
+  フィールドがループに閉じる。
+local_composition: >-
+  1280×720。ドット格子を画面中央に据え、周囲に暗い背景を残して
+  輝度の対比を強める。格子の外周にわずかな余白。
+standalone_criteria:
+  - 文字を見なくても、位相のずれた点滅が作る斜めの帯として成立する
+  - 各ドットが独立した状態を持つことが動画で観測できる
+  - 静止画でも格子状の輝度分布が「表示フィールド」として読める
+parameters:
+  - {name: cols, type: int, default: 32, range: "16..64"}
+  - {name: rows, type: int, default: 18, range: "8..36"}
+  - {name: waveSpeed, type: float, default: 1.0, range: "0.2..3.0"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/dot-matrix-glyph/index.html}
+  - {env: web, path: production/web/dot-matrix-glyph/render.ts}
+preview:
+  still: assets/previews/materials/dot-matrix-glyph/still.png
+  video: assets/previews/materials/dot-matrix-glyph/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/dot-matrix-glyph
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/dot-matrix-glyph/render.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/dot-matrix-glyph/handoff.log (sha256=bf64ffd88437c177fbc7d41316c10d3a5341ed46835bcbb354d98491f9ced13f)"
+  - kind: frame-sequence
+    path: deliverables/dot-matrix-glyph/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/dot-matrix-glyph/index.html --out deliverables/dot-matrix-glyph --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/dot-matrix-glyph/render.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/dot-matrix-glyph/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 運動はJSの経過時間から算出する。CSS @keyframesは使わない
+  - 文字・ラベル・説明文を描かない

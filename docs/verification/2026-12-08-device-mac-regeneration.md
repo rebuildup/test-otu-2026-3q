@@ -17,7 +17,7 @@
 | book-spread | `a9b8aba2b8b90d04…` | 362995 | `9c0250083e852829…` | 108920 |
 | candidate-tree | `950024bfbeabea99…` | 515830 | `991b38bf99281e28…` | 277223 |
 | complex-conjugate-pair | `380068014be370f1…` | 154966 | `44cf1f1d5864e8d8…` | 122466 |
-| complex-map-web | `4f8d8970e1417381…` | 555599 | `46213796000ecf46…` | 151139 |
+| complex-map | `4f8d8970e1417381…` | 555599 | `46213796000ecf46…` | 151139 |
 | counter-stages | `2f77f85bf3cb7893…` | 58209 | `afb4ea67de65f06c…` | 47315 |
 | decay-bar-stack | `4a17a32b29aca478…` | 67208 | `6c8fcedaad57c6bf…` | 61123 |
 | dot-matrix-glyph | `4b28cb330475185a…` | 685427 | `13913e8e1aefb9c8…` | 463982 |

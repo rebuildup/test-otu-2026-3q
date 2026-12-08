@@ -1,0 +1,28 @@
+unit: "proposal-様-twovalues"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-13"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/様/twovalues.yaml, sha256: "e1c6e72b4bc7687f4ed28a15ecf6e949810c3facd63c1c02034f784b878a636c"}
+  previews:
+    - {path: assets/previews/proposals/様/twovalues.png, sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}
+  materials:
+    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+  compared_with:
+    - {proposal: proposal-様-nestinglevels, sha256: "d4945284012fc471e09d2386c86fcff68755342d7c3721f9751761710f018ece"}
+    - {proposal: proposal-様-shaftwhole, sha256: "60c1d86021678a7386864610ba765dc287aa5181e7cba0fbcd3da86e6ff31067"}
+    - {proposal: proposal-様-swellunit, sha256: "9649de35cc044e2acaf185c25dab5823850c886533b0d26562b4ca4897b2b818"}
+    - {proposal: proposal-様-taxwhole, sha256: "a048594ee983ed3fc53ae7e6adbf182c3ef95278d4cdacdf9811bcd7b6a69dd4"}
+    - {proposal: proposal-様-wavewhole, sha256: "53de8b5422fdfb82d98a1ccdf3074ce7d63cc1e90d7b97927aeb0ecf24747020"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言（礻と羊の二要素）に対し、二構成要素を二値セルの集合に対応させ、掃引波で両者の値が反転する。要素数2→値2の対応が明快で、宣言範囲内で一貫。", evidence: [{path: "assets/previews/proposals/様/twovalues.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "左右二要素の対比を二値の状態遷移に写すのは、構成要素の対立構造を持つ字形部分に対して自然。", evidence: [{path: "assets/previews/proposals/様/twovalues.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他の様5案とは対象部位・素材・運動意味が異なる。", evidence: [{path: "assets/previews/proposals/様/twovalues.png", sha256: "98ff85814de05453713f55486dfb5faaf219b84402fb2d053667031f136d9a5e"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

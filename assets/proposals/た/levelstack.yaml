@@ -1,0 +1,24 @@
+id: proposal-た-levelstack
+kind: glyph-proposal
+name: 積層する横画としての「た」
+target_glyph: た
+glyph_scope: parts
+coverage_complete: true
+abstraction: >-
+  「た」の横画の連なりを、深さが分類レベル・高さが頻度の入れ子の箱に抽象する。横画が積み重なる構造がそのまま包含の階層になる。
+parts:
+  - asset: taxonomy-levels
+    region: "たの横画の連なり"
+    contribution: 「た」の横画の連なりを、深さが分類レベル・高さが頻度の入れ子の箱に抽象する。横画が積み重なる構造がそのまま包含の階層になる。
+    role: primary
+approach_key: stroke-stack-as-levels
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/た/levelstack.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

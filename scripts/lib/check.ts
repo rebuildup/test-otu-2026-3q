@@ -19,6 +19,10 @@ import {
   axesFor,
   isCoreAxis,
   sha256,
+  productionRecordPath,
+  proposalRecordPath,
+  proposalParts,
+  evalRelPath,
 } from "./model";
 
 export interface Issue {
@@ -30,11 +34,19 @@ export interface Issue {
 
 const ID_RE = /^[\p{L}\p{N}][\p{L}\p{N}_-]*$/u;
 
-function recordKindLocation(kind: string): { dir: string; keys: Set<string> } {
-  if (kind === "material") return { dir: "assets/records", keys: MATERIAL_KEYS };
-  if (kind === "glyph-proposal") return { dir: "assets/proposals", keys: PROPOSAL_KEYS };
-  if (kind === "world-layer") return { dir: "assets/worlds", keys: WORLD_KEYS };
-  return { dir: "", keys: new Set() };
+function recordKindLocation(kind: string): { keys: Set<string> } {
+  if (kind === "material") return { keys: MATERIAL_KEYS };
+  if (kind === "glyph-proposal") return { keys: PROPOSAL_KEYS };
+  if (kind === "world-layer") return { keys: WORLD_KEYS };
+  return { keys: new Set() };
+}
+
+// Canonical record path per kind (asset-spec.md §0). Returns null when the
+// kind is unknown so callers can skip the path check.
+function expectedRecordPath(kind: string, id: string, rec: AnyRecord): string | null {
+  if (kind === "material" || kind === "world-layer") return productionRecordPath(id, rec);
+  if (kind === "glyph-proposal") return proposalRecordPath(id);
+  return null;
 }
 
 function recById(repo: Repo, id: string): { rec: AnyRecord; path: string; kind: string } | null {
@@ -247,16 +259,19 @@ export function validateRepo(repo: Repo): Issue[] {
       if (!allowed.has(k)) issues.push({ code: "C2", severity: "error", file: path, message: `unknown key '${k}'` });
     }
 
-    // C3 id / filename / directory
+    // C3 id / canonical path
     if (!ID_RE.test(String(rec.id))) {
       issues.push({ code: "C3", severity: "error", file: path, message: `invalid id format '${rec.id}'` });
     }
-    const expectedDir = recordKindLocation(kind).dir;
-    if (!path.startsWith(expectedDir + "/")) {
-      issues.push({ code: "C3", severity: "error", file: path, message: `file is not under ${expectedDir}/` });
+    const expectedPath = expectedRecordPath(kind, String(rec.id ?? id), rec);
+    if (expectedPath && path !== expectedPath) {
+      issues.push({ code: "C3", severity: "error", file: path, message: `file is not at canonical path '${expectedPath}'` });
     }
-    if (path.slice(path.lastIndexOf("/") + 1) !== `${rec.id}.yaml`) {
-      issues.push({ code: "C3", severity: "error", file: path, message: `filename does not match id '${rec.id}'` });
+    if (kind === "glyph-proposal") {
+      const { glyph } = proposalParts(String(rec.id ?? id));
+      if (glyph && glyph !== String(rec.target_glyph)) {
+        issues.push({ code: "C3", severity: "error", file: path, message: `id glyph '${glyph}' does not match target_glyph '${rec.target_glyph}'` });
+      }
     }
 
     // C4 referenced evidence / previews / sources exist
@@ -339,8 +354,9 @@ export function validateRepo(repo: Repo): Issue[] {
     if (!ID_RE.test(String(ev.unit))) {
       issues.push({ code: "C3", severity: "error", file, message: `invalid unit id '${ev.unit}'` });
     }
-    if (file.slice(file.lastIndexOf("/") + 1) !== `${unit}.yaml`) {
-      issues.push({ code: "C3", severity: "error", file, message: `evaluation filename does not match unit '${unit}'` });
+    const expectedEval = evalRelPath(String(ev.unit_kind ?? target.kind), String(ev.unit ?? unit), target.rec);
+    if (file !== expectedEval) {
+      issues.push({ code: "C3", severity: "error", file, message: `evaluation is not at canonical path '${expectedEval}'` });
     }
     if (String(ev.unit_kind) !== target.kind) {
       issues.push({ code: "C12", severity: "error", file, message: `unit_kind '${ev.unit_kind}' does not match record kind '${target.kind}'` });
@@ -584,9 +600,9 @@ export function handoffComplete(repo: Repo, id: string): boolean {
 
 export interface CoverageReport {
   glyphs: Record<string, { counted_proposals: string[]; count: number; complete: boolean; shortfall: number }>;
-  glyph_independent: string[];
-  world_materials: string[];
-  world_layers: string[];
+  glyphIndependent: string[];
+  worldMaterials: string[];
+  worldLayers: string[];
   world_media: string[];
   handoff: {
     materials: number;
@@ -607,24 +623,24 @@ export function computeCoverage(repo: Repo): CoverageReport {
     glyphs[g] = { counted_proposals: counted, count: counted.length, complete: counted.length >= 3, shortfall: Math.max(0, 3 - counted.length) };
   }
 
-  const glyph_independent = Object.keys(repo.records).filter((id) => {
+  const glyphIndependent = Object.keys(repo.records).filter((id) => {
     const role = repo.records[id].role ?? [];
     return Array.isArray(role) && role.includes("glyph-independent") && materialEstablished(repo, id);
   });
 
-  const world_materials = Object.keys(repo.records).filter((id) => {
+  const worldMaterials = Object.keys(repo.records).filter((id) => {
     const role = repo.records[id].role ?? [];
     return Array.isArray(role) && role.includes("world-structure") && materialEstablished(repo, id);
   });
 
-  const world_layers = Object.keys(repo.worlds).filter((id) => worldEstablished(repo, id));
+  const worldLayers = Object.keys(repo.worlds).filter((id) => worldEstablished(repo, id));
 
   // The world layers must not all sit in one expression medium: one world
   // layer is not completion. The count itself is NOT fixed here — the owner
   // has not set a minimum — so what is required is that the exploration does
   // not collapse into a single medium.
   const worldMedia = new Set<string>();
-  for (const id of world_layers) {
+  for (const id of worldLayers) {
     for (const m of (repo.worlds[id].media ?? []) as string[]) worldMedia.add(String(m));
   }
 
@@ -650,16 +666,16 @@ export function computeCoverage(repo: Repo): CoverageReport {
 
   return {
     glyphs,
-    glyph_independent,
-    world_materials,
-    world_layers,
+    glyphIndependent,
+    worldMaterials,
+    worldLayers,
     world_media: [...worldMedia].sort(),
     handoff: { materials: Object.keys(repo.records).length, production_complete: pc, handoff_complete: hc, items },
     all_complete:
       GLYPHS.every((g) => glyphs[g].complete) &&
-      glyph_independent.length > 0 &&
-      world_materials.length > 0 &&
-      world_layers.length > 0 &&
+      glyphIndependent.length > 0 &&
+      worldMaterials.length > 0 &&
+      worldLayers.length > 0 &&
       worldMedia.size > 1,
     warnings,
   };

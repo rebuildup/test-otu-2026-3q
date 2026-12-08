@@ -1,0 +1,28 @@
+unit: "proposal-験-slabs"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/験/slabs.yaml, sha256: "00ae527cb97609968cdd175933bab8cc49c0688f769fa595bdb34fc15aaae8c6"}
+  previews:
+    - {path: assets/previews/proposals/験/slabs.png, sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}
+  materials:
+    - {id: address-slabs, sha256: "9bbcf3b5ca7add45832404f8b3456ffd12dc086d522dd19d67e4f4b3ade91f00"}
+  compared_with:
+    - {proposal: proposal-験-fliptower, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
+    - {proposal: proposal-験-flipverify, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
+    - {proposal: proposal-験-mapweb, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
+    - {proposal: proposal-験-orthoverify, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
+    - {proposal: proposal-験-slabverify, sha256: "922c718c1354fde884c3595971b2ade15a90032a06805a114c29756fd9de3898"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "対応図PNGを画素解析（左の字形パネルでアクセント強調領域と墨の分布を計測、中・右パネルの非空白画素と色情報を確認）。parts 宣言どおりアクセントが字形上部（僉側の横画群）に集中し、馬側は強調されていない。横画の各段が独立リズムで光るスラブ柱という対応は、積層する横画という宣言部位に対して一貫している。", evidence: [{path: "assets/previews/proposals/験/slabs.png", sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "横画の積層をそのままスラブの積層に写す対応は形の必然性が高く、同期しない共有空間という意味づけも等間隔だが独立な横画群と整合する。", evidence: [{path: "assets/previews/proposals/験/slabs.png", sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}]}
+  distinctness: {verdict: 成立, method: still, observation: "slabverify は字形全体の水平構造を等角投影の固有モード面に対応させる別素材・別スコープの案で、対象範囲と運動意味（確保/解放 vs 固有モード減衰）が異なる。他案とも重複しない。", evidence: [{path: "assets/previews/proposals/験/slabs.png", sha256: "60c22614b778db9bcb3f2e27bcff65ac111e560d4571f90adc36ef6ac39057b5"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

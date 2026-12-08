@@ -20,7 +20,7 @@ import {
   makeTestRepo,
   proposalRec,
   worldRec,
-} from "./helpers";
+} from "./repo-fixture";
 
 const GLYPHS = ["期", "末", "試", "験", "お", "疲", "れ", "様", "で", "し", "た"];
 
@@ -251,7 +251,7 @@ describe("E11 concurrent work isolation", () => {
 
 describe("E12 stale evaluation after source change", () => {
   test("the old evaluation is not counted", () => {
-    const extra = "production/blender/assets/mat/extra.blend";
+    const extra = "production/blender/mat/extra.blend";
     const repo = makeTestRepo({
       records: { mat: materialRec("mat") },
       files: { [extra]: "extra" },

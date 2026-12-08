@@ -1,0 +1,109 @@
+unit: "world-plate-field"
+unit_kind: "world-layer"
+evaluator: agent:eval-01
+produced_by: "agent:world-lane-8"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/web/world-plate-field/index.html, sha256: "0636675789eed5269e0e2de2af8a0358dee337f10617645c14295c34809c0b6a"}
+    - {path: production/web/world-plate-field/render.ts, sha256: "6c614837168bffb9f358e43aaa432669d3c8cf0ff6debde4b48fca9b34361140"}
+    - {path: production/web/plate-field/index.html, sha256: "e49ab00a5167d54c961cd32426519036b9294feb8b72ea1188ed0a7d1d5fdede"}
+    - {path: production/web/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
+  spec:
+    - {path: production/web/world-plate-field/record.yaml, sha256: "08949dc9db8d88a35155cc78fa5919f5b07e16bd1516a85fe1bd18b7d6b1fe26"}
+  previews:
+    - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+    - {path: assets/previews/worlds/world-plate-field/motion.mp4, sha256: "9dbc7c8663e4ade4f85ee8c191b746fa1fb42040e49df9d27d989db90e4086d5"}
+  materials:
+    - {id: plate-field, sha256: "d22911057c3f3746fe9582aec295223128016923d1f4174ab520541942917c6d"}
+    - {id: orthographic-grid, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
+axes:
+  "visual-hierarchy":
+    verdict: 成立
+    method: still
+    observation: >-
+      再評価(現行 still.png, 1280x720)。全面が紙色 #e8e1d2 系
+      (実測 232-233,225-227,211-214)で、版面左上に濃い墨版
+      (輝度 65-95、藍・青緑・朱のインク)が主版として載り、
+      右側・下側にハーフトーンのトーンブロックと格子線の領域が続く。
+      暗い墨の内側にはスクリーン合成で明るい線群が透けて見える
+      (墨領域内で輝度の高い縦線群 x≈102-564、横線群 y≈161-398 を画素走査で確認)。
+      紙 < 墨 < 光のインクという三層の重み差が読め、主導は刷り面の版構成、
+      従属は走る格子光。全面同列の破綻はない。
+    evidence:
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+  "information-density":
+    verdict: 成立
+    method: still
+    observation: >-
+      ソースと画素の両面で確認。版は 12x8 モジュール格子上の五版
+      (主版・重なり境界を持つ入れ子版・縦柱・トーンブロック・錘)に、
+      幾何級数で疎密が変わる直交二線族(横30本・縦34本、左上疎→右下密)、
+      ステップスケールとヘアラインが重なる高密度の版面。
+      輝度の粗いマップ(24x14)では大きな墨版・構造化された右側領域・
+      周縁の紙面が別領域として分かれ、全面均等のノイズではない。
+      トリム84pxの余白と紙の縁が空白として機能している。
+    evidence:
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+  "scale-relations":
+    verdict: 成立
+    method: still
+    observation: >-
+      全要素が一枚の紙面上の同一縮尺。版の寸法はモジュール格子
+      (CW≈93px, RH≈69px)の整数単位で、トーンブロックのドット半径も
+      同一軸上の規則で増減する。格子線は幾何級数の間隔
+      (ソース: 横 ratio 0.966・縦 ratio 0.983)で、実測でも下側の
+      横線群は約24-29px間隔の規則的な並びとして読める。
+      トラベラーの帯幅は線ピッチに対し一定のクリアランス。
+      大きさ比は偶然ではなく版面・格子の規則から導かれ、
+      不釣り合いな跳躍は見えない。
+    evidence:
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+  "motion-relation":
+    verdict: 成立
+    method: video
+    observation: >-
+      motion.mp4(960x540, 24fps, 2.0s, 48フレーム)をフレーム抽出して
+      連続フレーム差分を計測。隣接フレームの平均絶対差は約5.3-11.3
+      (0-255スケール)、変化画素(差>20)は全体の約6-13%。
+      変化は画面右上〜中央に集中し(6x4ブロック平均 5.6-49.5)、
+      左下はほぼ静止で、全面が同一運動の平行移動ではない。
+      ソース上も下層 plate-field は各版の登録ドリフト(最大6px、位相各異)
+      とローラー帯の通過、上層 orthographic-grid は垂直トラベラー族の
+      水平せん断と水平線の消費で、運動法則・周期(1926ms/1928ms)・位相が
+      別物。二層の相対運動として読める。
+    evidence:
+      - {path: "assets/previews/worlds/world-plate-field/motion.mp4", sha256: "9dbc7c8663e4ade4f85ee8c191b746fa1fb42040e49df9d27d989db90e4086d5"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: >-
+      字形素材なしで「刷られた紙面の上を情報(格子の光)が走る」
+      一つの情景として still の時点で成立する。上層 orthographic-grid の
+      地はほぼ黒(#0d0f12)だが mix-blend-mode: screen・opacity 0.9 により
+      暗部が紙面に溶け、明るい線だけが刷り重ねとして残る。
+      別レイヤーの貼り合わせではなく一枚の刷り物に見える。
+      両素材の main.js に fillText/strokeText 等の文字描画はなく、
+      ラベル・数値テキストは存在しない。部品の羅列や背景一枚ではない。
+    evidence:
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+  "spatial-composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      印刷物の基準で判定。版面は紙全面(#e8e1d2)の上にトリム84pxの
+      ヘアライン矩形として置かれ(実測 y≈81-87 に罫線を確認)、
+      グリッドは幾何級数の直交二線族で左上疎→右下密の密度勾配を持つ。
+      インクの重なりは入れ子版が主版の下縁を横切る境界(墨の上の朱)と、
+      スクリーン合成による格子光の刷り重ね。紙面の縁は全面 bleed の
+      紙そのもので、見当(レジスタ)は登録ドリフトとして題材化されている。
+      2D印刷物であり遠近・視差の不在は欠陥ではない。
+    evidence:
+      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "29374ce07ace3df127be02b2a39c6ed767bba3450b4a673269d59009db557f32"}
+handoff:
+  readiness: incomplete
+  reproducibility: verified
+  checked_by: agent:eval-01
+  checked_at: 2026-12-08
+  evidence:
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

@@ -1,0 +1,82 @@
+id: experimental-type-field
+kind: material
+name: 字格フィールドの膨張 — ベースライン上の単位が一つだけはみ出す
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-13
+intent: >-
+  組版・書体の単位を、記号なしのスイスモダニスト的な印刷物として見せる。
+  ベースラインに揃った抽象化された字形単位（ステム・ボウル・肩ブロックの
+  三要素に還元され、読める文字ではない）の列があり、そのうち一つだけが
+  スキャンに合わせてキャップラインを越えて余白へ膨張する。
+  他のすべての単位のピッチは一切変わらないため、膨張は「行の組み替え」
+  ではなく「格子への侵入」として読める。信号色の赤が侵入している単位だけを
+  標し、レジストレーションマークが印刷物の正確さを支える。
+subjects:
+  - subject: typography-experimentation
+    terms: [組版, ベースライン, ピッチ, グリッド, 文字単位]
+    provenance: agent-exploration
+role: [generative-structure, typographic, grid]
+media: [2d, print-like]
+form_properties: [orthogonal, baseline-aligned, minimal, high-contrast]
+form: >-
+  1280×720。生成り色のストックに黒の輪郭線で描かれた字形単位の列。
+  各単位はステム・ボウル・肩ブロックの三要素のみで構成され、
+  ベースラインとキャップラインに揃う。等間隔ピッチ、上下にレジストレーション
+  マーク。膨張中の単位だけ信号赤で塗られる。
+motion: >-
+  1968ms周期、位相の純関数。スキャンが列を左から右へ走り、
+  スキャン下の単位が膨張→保持→収縮する。ピッチは不変なので
+  膨張は常に「一つの単位の逸脱」として見える。
+local_composition: >-
+  単位の列を画面中央のバンドに水平に配列し、上下に十分な余白を取る。
+  膨張が上下両方向へ抜けても枠に当たらない構成。
+standalone_criteria:
+  - 説明なしで「等間隔の列の中の一つだけが規格を破る」緊張が見える
+  - 膨張が行のリフローではなく局所的な侵入だと形だけで分かる
+  - 印刷物のような平坦さと正確さが、動く対象の異質さを際立たせる
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1200..4000"}
+  - {name: units, type: int, default: 14, range: "8..24"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/experimental-type-field/index.html}
+  - {env: web, path: production/web/experimental-type-field/main.js}
+  - {env: web, path: production/web/experimental-type-field/capture.ts}
+preview:
+  still: assets/previews/materials/experimental-type-field/still.png
+  video: assets/previews/materials/experimental-type-field/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/experimental-type-field
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/experimental-type-field/capture.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/experimental-type-field/handoff.log (sha256=d19f5fbbcb8ff9462388fffab90721c67d9f1bb35d4cc584a4b3e85549bfdc61)"
+  - kind: frame-sequence
+    path: deliverables/experimental-type-field/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/experimental-type-field/index.html --out deliverables/experimental-type-field --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/experimental-type-field/capture.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/experimental-type-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 描画は位相 phase の純関数。?phase=<0..1> で任意位相の静止画を再現できる
+  - 文字・数値・ラベルを一切描かない（単位は読める文字ではない）

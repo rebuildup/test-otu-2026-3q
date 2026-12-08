@@ -1,0 +1,81 @@
+id: taxonomy-levels
+kind: material
+name: 分類階層の入れ子 — 深さが分類・高さが頻度の箱
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-13
+intent: >-
+  分類学・階層構造を、ダイアグラムではなく文字通りの包含として見せる。
+  入れ子の箱の深さが分類レベルであり、親の中の各子箱の高さがその
+  カテゴリの頻度に比例する。根から外側へ階層が構築され、葉の高さが
+  右側のスケールへ測定投影され、やがて逆順に撤収する。
+  「分類は図ではなく物理的な包含である」という構造を、
+  冷たい建築プレートの面と発光するシアンの罫線で描く。
+subjects:
+  - subject: taxonomy-visualization
+    terms: [分類, 階層, 頻度, 包含, ツリー]
+    provenance: agent-exploration
+role: [generative-structure, hierarchy, containment]
+media: [2d, diagrammatic]
+form_properties: [nested, orthogonal, measured, architectural]
+form: >-
+  1280×720。暗いスレートの地に微かな測量グリッド。根の枠から始まり、
+  レベルごとに子箱が共通ベースラインから頻度比例の高さまで伸びる。
+  各子箱は親の矩形の内側に完全に収まる。シアンの細い罫線が階層を示し、
+  測定スイープ時にアクセント色が葉の高さを右のスケールへ投影する。
+motion: >-
+  1968ms周期、位相の純関数。根枠の描画→各レベルの箱がスタガード波で
+  上方へ伸長→0.52以降に測定スイープが葉の高さを右スケールへ投影→
+  逆順撤収で周期が閉じる。
+local_composition: >-
+  根を下部に、階層が上方へ積み上がる縦構図。右側に測定スケールの
+  余白を確保し、投影線が階層とスケールを結ぶ。
+standalone_criteria:
+  - 説明なしで「箱の中に箱があり、高さが量を担う」構造が読める
+  - 構築→測定→撤収のサイクルが分類作業の時間性として感じられる
+  - 包含関係が矢印や線ではなく幾何そのもので示される
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1200..4000"}
+  - {name: levels, type: int, default: 4, range: "2..6"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/taxonomy-levels/index.html}
+  - {env: web, path: production/web/taxonomy-levels/main.js}
+  - {env: web, path: production/web/taxonomy-levels/capture.ts}
+preview:
+  still: assets/previews/materials/taxonomy-levels/still.png
+  video: assets/previews/materials/taxonomy-levels/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/taxonomy-levels
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/taxonomy-levels/capture.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/taxonomy-levels/handoff.log (sha256=4b6acb526d05d9b9965867817d7bee7ad48155f38c1ac403492624b341f40e12)"
+  - kind: frame-sequence
+    path: deliverables/taxonomy-levels/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/taxonomy-levels/index.html --out deliverables/taxonomy-levels --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/taxonomy-levels/capture.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/taxonomy-levels/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 描画は位相 phase の純関数。?phase=<0..1> で任意位相の静止画を再現できる
+  - 文字・数値・ラベルを一切描かない

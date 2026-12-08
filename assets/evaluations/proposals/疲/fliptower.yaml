@@ -1,0 +1,46 @@
+unit: "proposal-疲-fliptower"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/疲/fliptower.yaml, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
+  previews:
+    - {path: assets/previews/proposals/疲/fliptower.png, sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+  materials:
+    - {id: flipflop-tower, sha256: "d4f5f681ab46d57ddafbe2971eb9f6cb6f84d5410e763e4df298b92dec9e75f2"}
+  compared_with:
+    - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
+    - {proposal: proposal-疲-heapfrag, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
+    - {proposal: proposal-疲-heapload, sha256: "ba3c0ba73ac900d09794aad0a1b3d28753380d8f33ef2fe8a28be24cdd0fab78"}
+    - {proposal: proposal-疲-refine, sha256: "664f41934611c0119ff07e3ba0aa35efab31e2eb497a3a03c1e62ab600b742aa"}
+    - {proposal: proposal-疲-refineload, sha256: "91f99ee6c37e2c611d394b06beb936a7d1dee38ffe7bcbce224d2c30107765ea"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      parts宣言(疒の点と横画、coverage_complete:false・下部未対応と一致)。アクセントは字形左上の疒領域(点々+横画)に正確に載る(acc約884px、region x0.02-0.50,y0.02-0.42相当)。shape/materialパネル非空白。
+    evidence:
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      疒の反復する点と横画を位相のずれた段構造に対応させるのは、複数の小さな状態要素という字形特徴と整合。疒=病の部首→疲労の階層という主題も自然。
+    evidence:
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他4案+whole2案はheap-fragment/question-refine/decay-bars/allocator-slots/two-valueで、分周フリップフロップ塔は別の生成規則。
+    evidence:
+      - {path: "assets/previews/proposals/疲/fliptower.png", sha256: "89b1031716e465f4897cb2b7a7353cbbc51bddbfc0dd973ca8bf2106740b8ad1"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

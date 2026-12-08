@@ -9,16 +9,24 @@
 // unrelated record's structural problem.
 
 import type { Repo } from "./model";
+import { proposalParts } from "./model";
 
-const RECORD_DIR = "assets/records/";
-const PROPOSAL_DIR = "assets/proposals/";
-const WORLD_DIR = "assets/worlds/";
-const EVAL_DIR = "assets/evaluations/";
+const uscore = (s: string) => s.replaceAll("-", "_");
 
-function idFromYaml(dir: string, path: string): string | null {
-  if (!path.startsWith(dir) || !path.endsWith(".yaml")) return null;
-  const id = path.slice(dir.length, -".yaml".length);
-  return id.includes("/") ? null : id;
+// Canonical file path -> unit id, covering record files, proposal records,
+// generated proposal pages and evaluations.
+function pathToUnitMaps(repo: Repo): { unit: Map<string, string>; evalUnit: Map<string, string> } {
+  const unit = new Map<string, string>();
+  const evalUnit = new Map<string, string>();
+  for (const [id, p] of Object.entries(repo.recordPaths)) unit.set(p, id);
+  for (const [id, p] of Object.entries(repo.worldPaths)) unit.set(p, id);
+  for (const [id, p] of Object.entries(repo.proposalPaths)) {
+    unit.set(p, id);
+    const { glyph, slug } = proposalParts(id);
+    unit.set(`production/web/proposals/${glyph}/${uscore(slug)}.html`, id);
+  }
+  for (const [id, p] of Object.entries(repo.evalPaths)) evalUnit.set(p, id);
+  return { unit, evalUnit };
 }
 
 export function affectedFiles(repo: Repo, changed: string[]): Set<string> {
@@ -33,14 +41,11 @@ export function affectedFiles(repo: Repo, changed: string[]): Set<string> {
     if (isRecord(id) || isProposal(id) || isWorld(id)) units.add(id);
   };
 
+  const maps = pathToUnitMaps(repo);
   for (const path of changed) {
-    const recId = idFromYaml(RECORD_DIR, path);
-    const propId = idFromYaml(PROPOSAL_DIR, path);
-    const worldId = idFromYaml(WORLD_DIR, path);
-    const evId = idFromYaml(EVAL_DIR, path);
-    if (recId) addUnit(recId);
-    if (propId) addUnit(propId);
-    if (worldId) addUnit(worldId);
+    const unitId = maps.unit.get(path);
+    if (unitId) addUnit(unitId);
+    const evId = maps.evalUnit.get(path);
     if (evId && (isRecord(evId) || isProposal(evId) || isWorld(evId))) {
       addUnit(evId);
       evalUnits.add(evId);

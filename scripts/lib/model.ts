@@ -2,7 +2,7 @@
 // No external dependencies. YAML parsing uses Bun.YAML.
 
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
-import { join, posix, relative, extname, basename } from "node:path";
+import { join, posix, basename, dirname, extname } from "node:path";
 
 export const GLYPHS = ["期", "末", "試", "験", "お", "疲", "れ", "様", "で", "し", "た"] as const;
 
@@ -160,38 +160,128 @@ export function parseYaml(text: string): AnyRecord {
   return parsed ?? {};
 }
 
-function loadYamlDir(root: string, dir: string): { byId: Record<string, AnyRecord>; paths: Record<string, string> } {
+function loadYamlTree(root: string, dir: string): { byId: Record<string, AnyRecord>; paths: Record<string, string> } {
   const byId: Record<string, AnyRecord> = {};
   const paths: Record<string, string> = {};
   const abs = join(root, dir);
   if (!existsSync(abs)) return { byId, paths };
-  for (const name of readdirSync(abs)) {
-    if (!name.endsWith(".yaml") && !name.endsWith(".yml")) continue;
-    const rel = posix.join(dir, name);
-    const text = readFileSync(join(root, rel), "utf8");
-    const rec = parseYaml(text);
-    const id = String(rec.id ?? rec.unit ?? basename(name, extname(name)));
-    byId[id] = rec;
-    paths[id] = rel;
-  }
+  const walk = (sub: string) => {
+    for (const name of readdirSync(join(root, sub))) {
+      const rel = posix.join(sub, name);
+      const st = statSync(join(root, rel));
+      if (st.isDirectory()) {
+        walk(rel);
+        continue;
+      }
+      if (!name.endsWith(".yaml") && !name.endsWith(".yml")) continue;
+      const text = readFileSync(join(root, rel), "utf8");
+      const rec = parseYaml(text);
+      const fallback =
+        basename(name) === "record.yaml" ? basename(dirname(rel)) : basename(name, extname(name));
+      const id = String(rec.id ?? rec.unit ?? fallback);
+      byId[id] = rec;
+      paths[id] = rel;
+    }
+  };
+  walk(dir);
   return { byId, paths };
 }
 
+// ---- canonical unit path conventions (asset-spec.md) ----
+
+export function envOf(rec: AnyRecord | undefined): string {
+  return String(rec?.sources?.[0]?.env ?? "web");
+}
+
+// material / world-layer records live next to their production sources.
+export function productionRecordPath(id: string, rec: AnyRecord): string {
+  return `production/${envOf(rec)}/${id}/record.yaml`;
+}
+
+export function proposalParts(id: string): { glyph: string; slug: string } {
+  const m = String(id).match(/^proposal-(.+?)-(.+)$/);
+  return m ? { glyph: m[1], slug: m[2] } : { glyph: "", slug: String(id) };
+}
+
+const uscore = (s: string) => s.replaceAll("-", "_");
+
+export function proposalRecordPath(id: string): string {
+  const { glyph, slug } = proposalParts(id);
+  return `assets/proposals/${glyph}/${uscore(slug)}.yaml`;
+}
+
+export function proposalPreviewPath(id: string): string {
+  const { glyph, slug } = proposalParts(id);
+  return `assets/previews/proposals/${glyph}/${uscore(slug)}.png`;
+}
+
+export function materialPreviewDir(id: string): string {
+  return `assets/previews/materials/${id}`;
+}
+
+export function worldPreviewDir(id: string): string {
+  return `assets/previews/worlds/${id}`;
+}
+
+function materialRoleBucket(rec: AnyRecord): string {
+  const role = rec?.role ?? [];
+  if (role.includes("world-structure")) return "world-structure";
+  if (role.includes("glyph-independent")) return "glyph-independent";
+  return "component";
+}
+
+function materialMediaFamily(rec: AnyRecord): string {
+  const f = (rec?.media ?? [])[1];
+  return f === "abstract-space" || f === "diagrammatic" ? f : "";
+}
+
+// rec is the evaluated unit's record (needed for material env/role/media).
+export function evalRelPath(unitKind: string, unitId: string, rec?: AnyRecord): string {
+  if (unitKind === "glyph-proposal") {
+    const { glyph, slug } = proposalParts(unitId);
+    return `assets/evaluations/proposals/${glyph}/${uscore(slug)}.yaml`;
+  }
+  if (unitKind === "world-layer") {
+    return `assets/evaluations/worlds/${uscore(String(unitId).replace(/^world-/, ""))}.yaml`;
+  }
+  const file = `${uscore(unitId)}.yaml`;
+  const r = rec ?? {};
+  if (envOf(r) !== "web") return `assets/evaluations/materials/native/${file}`;
+  const bucket = materialRoleBucket(r);
+  if (bucket !== "component") return `assets/evaluations/materials/web/${bucket}/${file}`;
+  const mf = materialMediaFamily(r);
+  return mf
+    ? `assets/evaluations/materials/web/component/${mf}/${file}`
+    : `assets/evaluations/materials/web/component/${file}`;
+}
+
 export function loadRepo(root: string): Repo {
-  const records = loadYamlDir(root, "assets/records");
-  const proposals = loadYamlDir(root, "assets/proposals");
-  const worlds = loadYamlDir(root, "assets/worlds");
-  const evaluations = loadYamlDir(root, "assets/evaluations");
+  const prod = loadYamlTree(root, "production");
+  const records: Record<string, AnyRecord> = {};
+  const recordPaths: Record<string, string> = {};
+  const worlds: Record<string, AnyRecord> = {};
+  const worldPaths: Record<string, string> = {};
+  for (const [id, rec] of Object.entries(prod.byId)) {
+    if (kindOf(rec) === "world-layer") {
+      worlds[id] = rec;
+      worldPaths[id] = prod.paths[id];
+    } else {
+      records[id] = rec;
+      recordPaths[id] = prod.paths[id];
+    }
+  }
+  const proposals = loadYamlTree(root, "assets/proposals");
+  const evaluations = loadYamlTree(root, "assets/evaluations");
   let gitattributes = "";
   const ga = join(root, ".gitattributes");
   if (existsSync(ga)) gitattributes = readFileSync(ga, "utf8");
   return {
-    records: records.byId,
-    recordPaths: records.paths,
+    records,
+    recordPaths,
     proposals: proposals.byId,
     proposalPaths: proposals.paths,
-    worlds: worlds.byId,
-    worldPaths: worlds.paths,
+    worlds,
+    worldPaths,
     evaluations: evaluations.byId,
     evalPaths: evaluations.paths,
     readBytes(rel: string) {
@@ -225,13 +315,19 @@ export function makeRepo(input: {
   const worlds = input.worlds ?? {};
   const evaluations = input.evaluations ?? {};
   const recordPaths: Record<string, string> = {};
-  for (const id of Object.keys(records)) recordPaths[id] = `assets/records/${id}.yaml`;
+  for (const [id, rec] of Object.entries(records)) recordPaths[id] = productionRecordPath(id, rec);
   const proposalPaths: Record<string, string> = {};
-  for (const id of Object.keys(proposals)) proposalPaths[id] = `assets/proposals/${id}.yaml`;
+  for (const id of Object.keys(proposals)) proposalPaths[id] = proposalRecordPath(id);
   const worldPaths: Record<string, string> = {};
-  for (const id of Object.keys(worlds)) worldPaths[id] = `assets/worlds/${id}.yaml`;
+  for (const [id, rec] of Object.entries(worlds)) worldPaths[id] = productionRecordPath(id, rec);
   const evalPaths: Record<string, string> = {};
-  for (const id of Object.keys(evaluations)) evalPaths[id] = `assets/evaluations/${id}.yaml`;
+  for (const [id, ev] of Object.entries(evaluations)) {
+    const unit = String(ev.unit ?? id);
+    const kind = String(ev.unit_kind ?? "");
+    const target =
+      kind === "material" ? records[unit] : kind === "world-layer" ? worlds[unit] : proposals[unit];
+    evalPaths[id] = evalRelPath(kind, unit, target);
+  }
   return {
     records,
     recordPaths,

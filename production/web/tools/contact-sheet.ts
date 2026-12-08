@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Contact sheet: a visual index of everything produced so far.
 //
-// Reads the still previews under `assets/previews/<unit-id>/still.png` and
+// Reads the still previews under `assets/previews/<kind>/<unit>/still.png` and
 // renders them into a single labelled grid image, so the whole collection
 // can be looked at in one image instead of one file at a time.
 //
@@ -18,9 +18,11 @@
 //   <dir>/contact-sheet.png    the rendered sheet
 //   <dir>/contact-sheet.json   { units: [{id, name, kind, glyph, still}] }
 
-import { mkdirSync, readdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve, basename } from "node:path";
+import { mkdirSync, existsSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+
+import { loadRepo } from "../../../scripts/lib/model";
 
 interface Unit {
   id: string;
@@ -53,18 +55,6 @@ function parseArgs(argv: string[]): { out: string; root: string; cols: number; s
   };
 }
 
-function readYamlRecords(dir: string): Record<string, any> {
-  const out: Record<string, any> = {};
-  if (!existsSync(dir)) return out;
-  for (const name of readdirSync(dir)) {
-    if (!name.endsWith(".yaml")) continue;
-    const text = readFileSync(join(dir, name), "utf8");
-    const parsed = (Bun as any).YAML.parse(text);
-    if (parsed && typeof parsed === "object") out[String(parsed.id ?? basename(name, ".yaml"))] = parsed;
-  }
-  return out;
-}
-
 function chromeBinary(): string {
   const candidates = [
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -81,9 +71,10 @@ function main(): void {
   const outDir = resolve(options.out);
   mkdirSync(outDir, { recursive: true });
 
-  const records = readYamlRecords(join(root, "assets/records"));
-  const proposals = readYamlRecords(join(root, "assets/proposals"));
-  const worlds = readYamlRecords(join(root, "assets/worlds"));
+  const repo = loadRepo(root);
+  const records = repo.records;
+  const proposals = repo.proposals;
+  const worlds = repo.worlds;
 
   const units: Unit[] = [];
   const push = (id: string, rec: any, kind: string, glyph: string | null) => {

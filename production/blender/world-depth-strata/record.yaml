@@ -1,0 +1,67 @@
+id: world-depth-strata
+kind: world-layer
+name: 奥行きの地層 — 距離で速度と密度が変わる光の壁
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-world3d
+intent: >-
+  闇の空間の中に、発光する輪郭帯を持つ薄い層（ストラタ）が
+  奥行き方向へ階段状に並ぶ世界。各層は水平・斜め・垂直と異なる
+  帯の方向、異なる線密度・線幅・色温度を持ち、近い層ほど速く
+  大きく揺れ、遠い層ほど遅く静かに漂う。視差と霧が距離を作り、
+  カメラの緩いドリーが層の間をすり抜ける。素材を置かなくても
+  「光の地層の中を進む」情景として自立する。
+media: [3d]
+space: >-
+  闇のボリューム空間。カメラは低い位置から層の列を正面〜斜めに
+  見下ろし、5枚の発光スラブが下から上へ階段状に奥へ退く。
+  手前は暖色で速く揺れ、奥は寒色で遅く、遠景は霧に溶ける。
+  上部と下部に大きな闇の余白があり、層のシルエットが抜ける。
+materials: []
+standalone_criteria:
+  - 字形素材や他素材を置かなくても一つの情景として成立する
+  - 層ごとの運動速度・線の密度・色が距離と対応して読める
+  - カメラドリーと層のドリフトが独立した時間として追える
+output_conditions:
+  fps: 24
+  resolution: 960x540
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: blender, path: production/blender/world-depth-strata/build.py}
+  - {env: blender, path: production/blender/world-depth-strata/render.py}
+  - {env: blender, path: production/blender/world-depth-strata/scene.blend}
+preview:
+  still: assets/previews/worlds/world-depth-strata/still.png
+  video: assets/previews/worlds/world-depth-strata/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/world-depth-strata
+    obtain:
+      kind: regenerate
+      location: "bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/world-depth-strata"
+      verified: false
+      evidence: null
+  - kind: frame-sequence
+    path: deliverables/world-depth-strata/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out deliverables/world-depth-strata --deliverables deliverables/world-depth-strata"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/world-depth-strata"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/blender/world-depth-strata/build.py
+  ae_notes: Blender 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 960x540。
+constraints:
+  - 運動はすべてキーフレーム（正弦の等間隔サンプル）で記述し、全周期が 144 フレームを割り切る。レンダーは 145 フレーム目に 1 フレーム目を重複させるためループは継ぎ目なく閉じる
+  - 各層の帯模様は Wave Texture → ColorRamp → Emission のみで構成し、外部テクスチャを使わない
+  - シーンはヘッドレスで再生成可能（build.py → scene.blend → render.py）

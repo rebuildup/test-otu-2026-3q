@@ -1,0 +1,46 @@
+unit: "proposal-疲-heapfrag"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:prod-lane-7"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/疲/heapfrag.yaml, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
+  previews:
+    - {path: assets/previews/proposals/疲/heapfrag.png, sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+  materials:
+    - {id: heap-fragment, sha256: "55879d6a9a927c7e967217434fe963718f64c375e2e746483438052cc6370591"}
+  compared_with:
+    - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
+    - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
+    - {proposal: proposal-疲-heapload, sha256: "ba3c0ba73ac900d09794aad0a1b3d28753380d8f33ef2fe8a28be24cdd0fab78"}
+    - {proposal: proposal-疲-refine, sha256: "664f41934611c0119ff07e3ba0aa35efab31e2eb497a3a03c1e62ab600b742aa"}
+    - {proposal: proposal-疲-refineload, sha256: "91f99ee6c37e2c611d394b06beb936a7d1dee38ffe7bcbce224d2c30107765ea"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      parts宣言(疲の下部構成、疒未対応と一致)。アクセントは右下の皮の密な領域に載る(acc約1577px、region x0.45-0.98,y0.35-0.98相当)。密な画→断片化・穴という対応が宣言領域に一致。shape/materialパネル非空白。
+    evidence:
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      画が密に集まる下部構成を連続空間の喪失・穴の散在に対応させるのは、密度→断片化という構造的に説明可能な対応。
+    evidence:
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他案はflipflop塔・螺旋問い・decay・slots・two-valueで、ヒープ断片化の持ち上がり沈下運動は別手法。
+    evidence:
+      - {path: "assets/previews/proposals/疲/heapfrag.png", sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

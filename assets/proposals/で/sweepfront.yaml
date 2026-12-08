@@ -1,0 +1,24 @@
+id: proposal-で-sweepfront
+kind: glyph-proposal
+name: 掃引する値の前線としての「で」
+target_glyph: で
+glyph_scope: parts
+coverage_complete: true
+abstraction: >-
+  「で」の一筆の流れる曲線と濁点を、二値フィールドを横切る掃引前線に抽象する。曲線の進行方向がそのまま値の伝播方向になり、濁点は前線の先に置かれる二つの値として扱う。
+parts:
+  - asset: two-value-transition
+    region: "での一筆の曲線"
+    contribution: 「で」の一筆の流れる曲線と濁点を、二値フィールドを横切る掃引前線に抽象する。曲線の進行方向がそのまま値の伝播方向になり、濁点は前線の先に置かれる二つの値として扱う。
+    role: primary
+approach_key: stroke-as-sweep-front
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposals/で/sweepfront.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

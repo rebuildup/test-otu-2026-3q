@@ -1,0 +1,23 @@
+id: proposal-期-locusfield
+kind: glyph-proposal
+name: 筆の軌跡群としての「期」
+target_glyph: 期
+glyph_scope: whole
+approach_key: whole-glyph-locus-traces
+status: prototyped
+produced_by: agent:integrator-main
+created: 2026-12-08
+updated: 2026-12-08
+abstraction: >-
+  「期」の全画の流れをナイキスト線図の軌跡群に抽象する。其の屈曲と月の囲いが実軸との交差として現れる。
+parts:
+  - asset: nyquist-locus
+    region: "字形全体"
+    contribution: 「期」の全画の流れをナイキスト線図の軌跡群に抽象する。其の屈曲と月の囲いが実軸との交差として現れる。
+    role: primary
+preview:
+  still: assets/previews/proposals/期/locusfield.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "字形全体を一つの素材の生成規則に対応させた案。"

@@ -1,0 +1,85 @@
+id: flipflop-tower
+kind: material
+name: フリップフロップタワー — 4段の非同期リップルカウンタ
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-7
+intent: >-
+  デジタル回路の分周とリップル伝播を、記号なしの機械模型として見せる。
+  4段のフリップフロップが塔状に積まれ、各段は前段のキャリーをラッチして
+  半周期ずつ位相がずれる。各段には半回転するダイヤル（対向する二本の針）、
+  出力を示すテールランプ、キャリー通過で点くパイプ、そして 2^k 本の
+  目盛りを持つコンブがある。「反転間隔」と「出力波形周期」という
+  二つの時間量が、ダイヤルのステップ速度とランプの点灯時間の差として
+  そのまま視覚化される。キャリーの点滅が塔を駆け上がるリップルが
+  時間構造の主役。
+subjects:
+  - subject: digital-logic
+    terms: [フリップフロップ, 分周, リップルキャリー, 非同期カウンタ, デジタル回路]
+    provenance: agent-exploration
+role: [mechanism, sequential-logic, tower]
+media: [3d, mechanical]
+form_properties: [stacked-modules, brass-instrument, dial-indicators, engraved]
+form: >-
+  4つの同型モジュールが垂直に積まれ、背面のスパインが一体化する。
+  各モジュールは文字盤状のダイヤル（針2本・index mark）、脇のテールランプ、
+  キャリーパイプ、左頬の目盛りコンブ（2^k本）を持つ。真鍮と暗色アルミの
+  計器筐体、無限シームレスのスタジオサイクロラマ内。
+motion: >-
+  384フレーム@24fps（16秒、3クロック/秒、48クロック）。
+  ステージkの反転間隔は2^kクロック。ダイヤルは反転ごとに半回転し、
+  ランプは出力高の間だけ点灯、キャリーパイプは段を駆け上がって点滅。
+  カメラは全編ゆっくりとドリフトする。
+local_composition: >-
+  塔を画面左寄り（x=-0.30）に置き、スパインとリング状の位相テールランプが
+  右側の空間を使う。ダイヤルの段が下から順に読める縦構成。
+standalone_criteria:
+  - 説明なしで「下の段が速く上の段が遅い」分周の階層が見える
+  - ダイヤルの回転とランプの点滅の周期差が「二つの時間量」として読める
+  - キャリーの点滅が下から上へ駆け上がるリップルが追える
+parameters:
+  - {name: stages, type: int, default: 4, range: "2..6"}
+  - {name: clocksPerSecond, type: float, default: 3.0, range: "1..6"}
+  - {name: carryDelayFrames, type: int, default: 2, range: "1..6"}
+output_conditions:
+  fps: 24
+  resolution: 960x540
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: blender, path: production/blender/flipflop-tower/build.py}
+  - {env: blender, path: production/blender/flipflop-tower/render.py}
+  - {env: blender, path: production/blender/flipflop-tower/scene.blend}
+preview:
+  still: assets/previews/materials/flipflop-tower/still.png
+  video: assets/previews/materials/flipflop-tower/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/flipflop-tower
+    obtain:
+      kind: regenerate
+      location: "blender -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out deliverables/flipflop-tower"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/blender/flipflop-tower/handoff.log (sha256=79a12ee22cdeffeba65c23bf5792442e5e5889c82ffe42158a9f786c2e5bdffc)"
+  - kind: frame-sequence
+    path: deliverables/flipflop-tower/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/flipflop-tower/build.py -- --save production/blender/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out assets/previews/flipflop-tower --out deliverables/flipflop-tower"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/flipflop-tower/build.py -- --save production/blender/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out assets/previews/flipflop-tower"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/blender/flipflop-tower/build.py
+  ae_notes: Blender 制作。連番 PNG はそのまま AE の footage として読み込める。背景は transparent（Premultiplied で読み込むこと）。
+constraints:
+  - 運動はすべてBlenderのキーフレームとドライバで記述し、位相は決定的
+  - シーンはヘッドレスで再生成可能（build.py → scene.blend → render.py）

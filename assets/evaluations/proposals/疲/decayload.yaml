@@ -1,0 +1,46 @@
+unit: "proposal-疲-decayload"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: assets/proposals/疲/decayload.yaml, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
+  previews:
+    - {path: assets/previews/proposals/疲/decayload.png, sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
+  materials:
+    - {id: decay-bar-stack, sha256: "f9684508ff804d21880061804335aacb7f65e6f50fdd1e0e536e3cb51e1f991d"}
+  compared_with:
+    - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
+    - {proposal: proposal-疲-heapfrag, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
+    - {proposal: proposal-疲-heapload, sha256: "ba3c0ba73ac900d09794aad0a1b3d28753380d8f33ef2fe8a28be24cdd0fab78"}
+    - {proposal: proposal-疲-refine, sha256: "664f41934611c0119ff07e3ba0aa35efab31e2eb497a3a03c1e62ab600b742aa"}
+    - {proposal: proposal-疲-refineload, sha256: "91f99ee6c37e2c611d394b06beb936a7d1dee38ffe7bcbce224d2c30107765ea"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      whole宣言。アクセントが疒(左の点・画)と皮(右の複雑な画)を含む字形全体をカバー(acc約4728px)。抽象は疒の垂れ→立ち上がり、皮の複雑な画→オーバーシュート・減衰尾と字形の部位別に対応を説明。shape/materialパネル非空白。
+    evidence:
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      「疲」=疲労という字義そのものが減衰応答と強く結びつき、疒/皮の画密度差→過渡応答の形という対応は字形特徴に根ざす。
+    evidence:
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同字他案はflipflop塔・断片化・螺旋・slots・two-valueで、2次系過渡応答のバー積層は別手法。
+    evidence:
+      - {path: "assets/previews/proposals/疲/decayload.png", sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -21,7 +21,7 @@ import {
   proposalRec,
   recText,
   worldRec,
-} from "./helpers";
+} from "./repo-fixture";
 
 const enc = new TextEncoder();
 const tempDirs: string[] = [];
@@ -151,7 +151,7 @@ describe("V17 core axes cannot be evaded with 該当なし", () => {
 
 describe("V18 freshness affects only the exploration-complete gate", () => {
   test("a stale evaluation is a warning, not a thrown failure", () => {
-    const extra = "production/blender/assets/mat/extra.blend";
+    const extra = "production/blender/mat/extra.blend";
     const repo = makeTestRepo({
       records: { mat: materialRec("mat") },
       files: { [extra]: "extra" },
@@ -168,15 +168,14 @@ describe("V18 freshness affects only the exploration-complete gate", () => {
   test("the CLI warns in normal mode and fails only with --gate", () => {
     const dir = mkdtempSync(join(tmpdir(), "otu-gate-"));
     tempDirs.push(dir);
-    mkdirSync(join(dir, "assets/records"), { recursive: true });
-    mkdirSync(join(dir, "assets/previews/mat"), { recursive: true });
-    mkdirSync(join(dir, "production/blender/assets/mat"), { recursive: true });
+    mkdirSync(join(dir, "production/blender/mat"), { recursive: true });
+    mkdirSync(join(dir, "assets/previews/materials/mat"), { recursive: true });
 
     const rec = materialRec("mat", { status: "exploring" });
-    writeFileSync(join(dir, "assets/records/mat.yaml"), recText(rec));
-    writeFileSync(join(dir, "assets/previews/mat/still.png"), "preview");
-    writeFileSync(join(dir, "assets/previews/mat/motion.mp4"), "preview");
-    writeFileSync(join(dir, "production/blender/assets/mat/scene.blend"), "scene");
+    writeFileSync(join(dir, "production/blender/mat/record.yaml"), recText(rec));
+    writeFileSync(join(dir, "assets/previews/materials/mat/still.png"), "preview");
+    writeFileSync(join(dir, "assets/previews/materials/mat/motion.mp4"), "preview");
+    writeFileSync(join(dir, "production/blender/mat/scene.blend"), "scene");
     writeFileSync(join(dir, ".gitattributes"), "*.blend filter=lfs diff=lfs merge=lfs -text\n");
 
     const script = join(import.meta.dir, "..", "scripts", "coverage.ts");

@@ -1,0 +1,91 @@
+id: candidate-tree
+kind: material
+name: 候補木 — 比較淘汰と遺伝子継承の放射樹
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-14
+intent: >-
+  AI活用の「生成・比較・修正・複数候補」を、記号ではなく一個体の形と集合の運動として見せる。
+  放射状の系統樹のなかに40個の候補が並び、回転する判定線が候補を順に裁き、生存した候補は琥珀に灯り、
+  淘汰された候補は親へ沈んで空の輪郭だけが残る。勝者は冠され、その枝の系統が根本から発光し、
+  勝者の頂点数という遺伝子が次の世代へ引き継がれて新節を生む。
+  候補どうしの比較の結果が次の世代に効くという関係を、造形の継承という形そのものにして見せる。
+subjects:
+  - subject: ai-usage
+    terms: [AI活用, 生成, 比較, 修正, 複数候補, 再帰的試行, 候補の淘汰, 遺伝子の継承]
+    provenance: user-brief
+  - subject: evaluation-set-ai
+    terms: [AI活用, 質問と再質問, 異なる表現形式への変換, 文脈参照]
+    provenance: user-brief
+role: [glyph-independent, generative-structure, collective-system]
+media: [2d, abstract-space]
+form_properties: [geometric, discrete, radial, symmetric]
+motion_properties: [periodic, mechanical, rotational]
+form: >-
+  中心の一点から4本の主枝が伸び、各主枝から3本、その各々から2本と、扇状に3世代・40候補を配した放射樹。
+  すべての候補は多角形の細胞で、頂点数(3〜7)が遺伝子の表現である。同じ主枝の候補は扇の一区画を独占し、
+  枝どうしは交差しない。外周には各扇区画の結果を示す測定環が了一圈する。
+motion: >-
+  判定線が1周ごとに全候補を一度ずつ通過し、通過した瞬間にその候補が裁かれる。生存した候補は琥珀に灯り
+  得点弧を描く。淘汰された候補は親的方向へ退縮し、空の破線輪郭だけが残る。扇区画は生存数に応じて灯る。
+  1周目の後に勝者が冠され、系統が根本から発光し、勝者の頂点数を継いだ5つの新節が芽生える。
+  2周目では判定線が新節を裁き、その中の最良が次の世代の勝者として冠される。全要素は周期1760msの
+  経過時間tの関数として描画され、周期末尾で未判定状態へ連続的に戻るためループに切れ目がない。
+local_composition: >-
+  画面中央に樹の hubs。有機的な円形ではなく縦0.84倍に潰した楕円として配置し、16:9の枠に収める。
+  判定線と扇区画の測定環は外周を囲む円環を作り、樹の半径方向に伸びる枝がそこへ到达する構造で、
+  「中心から周囲へ候補が散り peripherals に結果が集束する」重心移動を画面内で読めるようにする。
+standalone_criteria:
+  - 説明や題字なしで、回転する判定線と候補の灯・消が「比較と淘汰」に見えたとき成立する
+  - 外周の測定環を数えるだけで、扇区画ごとに生存数が異なることが読み取れる
+  - 勝者の冠と、その頂点数を継いだ新節の芽生えが「勝者が次の世代を決める」ことを形だけで示す
+  - 周期が途切れた箇所がない: 末尾の40フレームが冒頭の1フレームと視覚的に連続する
+parameters:
+  - {name: generations, type: int, default: 3, range: "2..4"}
+  - {name: branchesPerAnchor, type: int, default: 3, range: "2..4"}
+  - {name: childrenPerBranch, type: int, default: 2, range: "1..3"}
+  - {name: genomeVertices, type: int, default: 5, range: "3..7"}
+  - {name: rejectionThreshold, type: float, default: 0.42, range: "0.2..0.6"}
+  - {name: periodMs, type: int, default: 1760, range: "1200..3000"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/candidate-tree/index.html}
+  - {env: web, path: production/web/candidate-tree/main.js}
+  - {env: web, path: production/web/candidate-tree/render.ts}
+preview:
+  still: assets/previews/materials/candidate-tree/still.png
+  video: assets/previews/materials/candidate-tree/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/candidate-tree
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/candidate-tree/render.ts"
+      verified: true
+      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/candidate-tree/handoff.log (sha256=aef59985a9f893929fa6c002a25c335c50369cc03255f5080af01c3fca0a04ba)"
+  - kind: frame-sequence
+    path: deliverables/candidate-tree/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/candidate-tree/index.html --out deliverables/candidate-tree --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/candidate-tree/render.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: collective
+  alpha: opaque
+  matte: null
+  editable_source: production/web/candidate-tree/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - 判定線・扇区画・枝の三次元的位置は扇の角度区画を互いに重ならないように配分する

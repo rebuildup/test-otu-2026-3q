@@ -8,6 +8,6 @@
     "validate": "bun run scripts/validate.ts",
     "coverage": "bun run scripts/coverage.ts",
     "test": "bun test",
-    "check:skills": "bun run scripts/vendored-skills-contract.ts"
+    "check:skills": "bun run scripts/skills-contract.ts"
   }
 }
