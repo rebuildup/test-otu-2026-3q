@@ -1,6 +1,6 @@
 unit: "proposal-し-twovalues"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-02
 produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
@@ -16,24 +16,24 @@ subject:
     - {proposal: proposal-し-typeunits, sha256: "92f7cda5877000a58ceb6c2441fd18be6caa5390499dadaf54083b7fa33d1f15"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画の双方をカバー。shape/materialパネル非空白(中約2540・右約4210)。二画→値の異なる二セル群、掃引ごとの値の入れ替えという対応は宣言内で一貫。
+      対応HTML(production/web/proposals/し/twovalues.html)の PARTS は regions=字形全体・strokes=空配列。面4「再構成」に置く筆の指定が無く、素材 two-value-transition の main.js の window.MATERIAL にも reconstruct は無いため、面4は「再構成なし」が出る。PNG下段の再構成パネルは文字以外ほぼ無地で、字形局所へのセル群配置は確認できない。前提の「縦に流れる主画と短い払い」という二画も、しが1画の連続曲線である事実と矛盾。全体→全体の比喩のみで局所対応・再構成ともに欠けるため不成立。
     evidence:
       - {path: "assets/previews/proposals/し/twovalues.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still。しの二つの画を値の異なる二領域に写し、掃引で値を入れ替える対応は、二画という字形の実在の特徴をそのまま使い必然性がある。た-twovalues / 様-twovalues と同系の手法だが字形側の対応は独立に成立。
+      「し」には二つの独立した画が存在しない(1画の連続曲線)。「二画→値の異なる二セル群」という写像は字形に無い画の分割を前提としており、値の入れ替わりが字形構造に固有の対応にならない。面2の二値セル図は誤前提の図式化。
     evidence:
       - {path: "assets/previews/proposals/し/twovalues.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は組版単位のピッチ保持・根分岐樹形・二段カウンタで、二値遷移という生成規則・媒体は独立。
+      two-value-transition(二値のセル群と掃引による値遷移)は同字他3案の樹形・二段カウンタ・組版単位と生成規則・媒体・構造が異なる。対応の正否とは別に多様性は満たす。
     evidence:
       - {path: "assets/previews/proposals/し/twovalues.png", sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
 handoff:

@@ -1,6 +1,6 @@
 unit: "proposal-し-stagetwin"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-02
 produced_by: "agent:integrator-main"
 evaluated_at: 2026-12-08
 subject:
@@ -16,24 +16,24 @@ subject:
     - {proposal: proposal-し-typeunits, sha256: "92f7cda5877000a58ceb6c2441fd18be6caa5390499dadaf54083b7fa33d1f15"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画全体をカバー。shape/materialパネル非空白(中約2420・右約4230)。縦に流れる主画→下位段、短い払い→上位段、段ごとに独立周期という対応は宣言内で一貫。
+      対応HTML(production/web/proposals/し/stagetwin.html)の PARTS は regions=字形全体・strokes=空配列。面4「再構成」に置く筆の指定が無く、素材 counter-stages は index.html がインライン描画のみで window.MATERIAL を公開していない(reconstruct も無し)ため、面4は「再構成なし」が出る仕様。PNG下段の再構成パネルは文字以外ほぼ無地で、字形の局所への素材配置は確認できない。前提の「縦に流れる主画」「短い払い」という二画構造も、しが1画の連続曲線である事実と矛盾する。全体→全体の比喩のみで局所対応・再構成ともに欠けるため不成立。
     evidence:
       - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "aa091e4dcc0cc62df81cc4766bbe9853f8fbc1a17689d1c5cd9f2a782904bf43"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still。しの離れた二画を周期の異なる二段に写す対応は、字形の分離した二単位構造と各画の独立性を使っており説明可能。ただしカウンタ段という概念自体は字形からやや恣意的(末-counterstages / 期-stagecounter と同種の緩い対応)で、破綻ではないため成立とする。
+      「し」は一筆の連続曲線であり「離れた二画」は存在しない。主画→下位段・払い→上位段という写像は、字形に無い第二の画を前提にしており、周期の異なる二段カウンタへの対応は実字形の構造に固有ではない。面2の二段矩形図は誤前提の図式化。
     evidence:
       - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "aa091e4dcc0cc62df81cc4766bbe9853f8fbc1a17689d1c5cd9f2a782904bf43"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は二値遷移・組版単位・根分岐樹形で、周期の異なる二段カウンタという生成規則は独立。counter-stages 素材は末-counterstages と共有するが比較対象は同字案のみ。
+      counter-stages(周期の異なる二段カウンタ)は同字他3案の樹形・二値遷移・組版単位と生成規則・媒体・構造が異なる。対応の正否とは別に多様性は満たす。
     evidence:
       - {path: "assets/previews/proposals/し/stagetwin.png", sha256: "aa091e4dcc0cc62df81cc4766bbe9853f8fbc1a17689d1c5cd9f2a782904bf43"}
 handoff:

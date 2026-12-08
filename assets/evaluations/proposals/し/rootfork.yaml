@@ -1,6 +1,6 @@
 unit: "proposal-し-rootfork"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-02
 produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
@@ -16,24 +16,24 @@ subject:
     - {proposal: proposal-し-typeunits, sha256: "92f7cda5877000a58ceb6c2441fd18be6caa5390499dadaf54083b7fa33d1f15"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、二画領域をカバー。shape/materialパネル非空白(中約2400・右約4190)。主画→根・払い→二股という写像は対応図上では読めるが、宣言された「二股の形」「分岐点の節」は字形に実在しない接続を前提としている点に注意。
+      対応HTML(production/web/proposals/し/rootfork.html)の PARTS を確認すると regions は字形全体(0.02-0.98)で strokes は空配列。面4「再構成」には置く筆が1本も指定されておらず、かつ素材 rooted-hierarchy の main.js は window.MATERIAL に reconstruct を実装していないため、面4は「再構成なし（素材に reconstruct がない）」が出る仕様(correspondence.ts L186)。PNG下段(再構成パネル相当)は見出し文字以外ほぼ無地で、字形の局所へ素材要素を置いた再現は存在しない。面1の字形は上から下へ流れて底で折れる一筆の連続曲線であり、「主画から払いへ分かれる二股」という前提自体が字形に存在しない接続を仮定している。全体→全体の比喩のみで局所対応が無く、再構成も無いため不成立。
     evidence:
       - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   "glyph-fit":
     verdict: 不成立
     method: still
     observation: >-
-      手法: still。しの二画は同字他案(し-twovalues / し-typeunits)が明記する通り「離れて置かれた」非接続の画であり、主画から払いへ「分かれる」分岐点・接続は字形に存在しない。分岐点の節が残る樹形への写像は、字形が持たない接続構造を輸入する恣意的な対応であり、glyph-fit の必然性を満たさない。
+      「し」は1画の連続曲線(上端から下ろし、底で左へ回り右へ掃引/はねる)であり、離れた二画でも分岐する二股でもない。案の抽象「根から二股に分岐する樹形」は、字形が持たない「主画→払いへの分岐点・接続」を輸入する前提に立つ。面2に描かれる樹形図はその誤った前提の図式化であり、実字形の構造に固有の対応にならない。
     evidence:
       - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は二値遷移・組版単位・二段カウンタで、根分岐樹形という生成規則・媒体は独立(お-rooted と素材共有だが比較対象は同字案のみ)。
+      素材 rooted-hierarchy(分岐樹形の3D的構造)は同字他3案の counter-stages / two-value-transition / experimental-type-field と生成規則・媒体・構造が実質的に異なる。対応の正否とは別に、多様性の要件は満たす。
     evidence:
       - {path: "assets/previews/proposals/し/rootfork.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
 handoff:

@@ -1,6 +1,6 @@
 unit: "proposal-し-typeunits"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-01
+evaluator: agent:eval-02
 produced_by: "agent:prod-lane-13"
 evaluated_at: 2026-12-08
 subject:
@@ -16,24 +16,24 @@ subject:
     - {proposal: proposal-し-twovalues, sha256: "a68a873ce05868bcf49a0c4cfd01110b8c9d500476844fb7c77b062d4929f521"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画をカバー。shape/materialパネル非空白(中約2400・右約2290とやや小さいが空白ではない)。二画→ベースライン上の二つの字形単位、ピッチ保持という対応は宣言内で一貫。
+      対応HTML(production/web/proposals/し/typeunits.html)の PARTS は regions=字形全体・strokes=空配列。面4「再構成」に置く筆の指定が無く、素材 experimental-type-field の main.js の window.MATERIAL にも reconstruct は無いため、面4は「再構成なし」が出る。PNG下段の再構成パネルは文字以外ほぼ無地で、ベースライン上への字形単位配置は確認できない。前提の「離れて置かれた二つの画」も、しが1画の連続曲線である事実と矛盾。全体→全体の比喩のみで局所対応・再構成ともに欠けるため不成立。
     evidence:
       - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
     observation: >-
-      手法: still。しの離れて置かれた二画を、読める文字ではなく輪郭と接続関係だけを残す二つの字形単位に写す対応は、字形の分離した二単位構造をそのまま使い必然性が高い。
+      「し」には離れた二つの画が存在しない(1画の連続曲線)。「二単位→ベースライン上の二つの字形単位」という写像は、字形に無い画の分割とピッチ構造を前提としており、実字形に固有の対応にならない。面2の単位列図は誤前提の図式化。
     evidence:
       - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他3案は二値遷移・根分岐樹形・二段カウンタで、実験的組版フィールド上の単位配置という生成規則・媒体は独立。た-typeunits と同系だが対象字形と比較集合は別。
+      experimental-type-field(ベースライン上の組版単位フィールド)は同字他3案の樹形・二値遷移・二段カウンタと生成規則・媒体・構造が異なる。対応の正否とは別に多様性は満たす。
     evidence:
       - {path: "assets/previews/proposals/し/typeunits.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
 handoff:
