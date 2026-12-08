@@ -27,4 +27,4 @@ handoff:
   checked_at: 2026-12-08
   evidence:
     - {path: production/web/assets/question-refine/evidence/handoff.log, sha256: "404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8"}
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "aecd5cba0a8277e0bd3fde1cd909e444e11981f8b1653aa22cbac042e4a64c50"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

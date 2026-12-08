@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "「下の段が速く上の段が遅い」分周の塔として、説明なしに独立した映像表現が成立する。機械模型としての魅力があり、回路の知識がなくても速度差が読める。", evidence: [{path: "assets/previews/flipflop-tower/still.png", sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/blender/assets/flipflop-tower/evidence/handoff.log, sha256: "79a12ee22cdeffeba65c23bf5792442e5e5889c82ffe42158a9f786c2e5bdffc"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}

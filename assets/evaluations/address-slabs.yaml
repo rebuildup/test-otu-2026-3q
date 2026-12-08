@@ -22,8 +22,9 @@ axes:
   independence: {verdict: 成立, method: still, observation: "「板が列に収まって光り、抜けて暗くなる」循環だけで、説明なしに独立した映像素材として成立する。字形や文脈への依存が見られない。", evidence: [{path: "assets/previews/address-slabs/still.png", sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}]}
 handoff:
   readiness: verified
-  reproducibility: unverified
+  reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
     - {path: production/blender/assets/address-slabs/evidence/handoff.log, sha256: "254b502e4d42071823767d3e2717a85b18acff8a535898336c3c4c966d101aed"}
+    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "f59b28fb2b3a5e79d9da84c10d1635ca8278e3af63a69195cb801762142535de"}
