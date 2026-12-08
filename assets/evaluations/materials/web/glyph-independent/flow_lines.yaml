@@ -17,36 +17,42 @@ axes:
   form:
     verdict: 成立
     method: still
+    observation: >-
       深い紺の地に細い白の筋が一面に走り、暖色の光点を中心に渦を巻いている。筋は一本ずつが曲線として読め、光点はぼんやりと滲んでいて、周りの筋だけが鮮明である。
     evidence:
       - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
   composition:
     verdict: 成立
     method: still
+    observation: >-
       光点が三つ四つ散り、筋はそのまわりを弧を描いて迂回する。点が視線を引き、筋が点の周りを埋める。
     evidence:
       - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
   motion:
     verdict: 成立
     method: video
+    observation: >-
       5コマを並べると、光点の位置が移り、筋の向きもそれに合わせて変わる。点は少しずつ位置を移動し、そのまわりを筋が追いかけている。周期の切れ目は読めない。
     evidence:
       - {path: assets/previews/materials/flow-lines/motion.mp4, sha256: "0afcf586a356cb9074c2097ed6b14f6f4a030c9e8d50b32f80ec5351dab9a9ae"}
   design:
     verdict: 成立
     method: still
+    observation: >-
       地の青と筋の白、そして暖色の点という三色の対比だけ。筋は細く、点だけが暖色で、ほかは無彩色に寄せている。
     evidence:
       - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
   "motif-embedding":
     verdict: 成立
     method: still
+    observation: >-
       「流れ」という運動が、筋の向きと点の移動という幾何そのものとして現れている。
     evidence:
       - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
   independence:
     verdict: 成立
     method: still
+    observation: >-
       説明なしでも「何かを避けて回り続ける力学」の場が見え、独立した表現として成立している。
     evidence:
       - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
