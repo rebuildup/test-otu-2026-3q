@@ -1,0 +1,53 @@
+unit: "world-depth-strata"
+unit_kind: "world-layer"
+evaluator: agent:eval-01
+produced_by: "agent:prod-world3d"
+evaluated_at: 2026-12-08
+subject:
+  sources:
+    - {path: production/blender/worlds/world-depth-strata/build.py, sha256: "1899cd9600e2416352058cd8932b5a1317bc894d324731eb7c5cc3d060d2c226"}
+    - {path: production/blender/worlds/world-depth-strata/render.py, sha256: "e54d7970807340af2a2a7bbc0678ca9dcf63ed40a1fb54b9790e6e4095ed8641"}
+    - {path: production/blender/worlds/world-depth-strata/scene.blend, sha256: "aa46961ef1b92b0a1c3cfacc7b3fe882ad3f02c3a440cc01bcdf8a479407a8ac"}
+  spec:
+    - {path: assets/worlds/world-depth-strata.yaml, sha256: "58dbd4a5cdbb2b03706519a1fcc781fb3ed9531397a49e2c2105a534afc9bae2"}
+  previews:
+    - {path: assets/previews/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
+    - {path: assets/previews/world-depth-strata/motion.mp4, sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"}
+  materials: []
+axes:
+  "visual-hierarchy":
+    verdict: 未評価
+    method: still
+    observation: null
+    evidence: []
+  "information-density":
+    verdict: 未評価
+    method: still
+    observation: null
+    evidence: []
+  "scale-relations":
+    verdict: 未評価
+    method: still
+    observation: null
+    evidence: []
+  "motion-relation":
+    verdict: 未評価
+    method: video
+    observation: null
+    evidence: []
+  independence:
+    verdict: 未評価
+    method: still
+    observation: null
+    evidence: []
+  "spatial-composition":
+    verdict: 未評価
+    method: still
+    observation: null
+    evidence: []
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
