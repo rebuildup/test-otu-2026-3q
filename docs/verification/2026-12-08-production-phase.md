@@ -104,6 +104,53 @@ a modal window may be blocking After Effects
 | 5 | AE のコンポジション名が実行ごとに同じで、**前回の項目と衝突して失敗** | AE ネイティブ素材の再レンダが不可 | コンポジション名を実行ごとに一意化 |
 | 6 | 検証実行が commit 済みのプレビューを上書きすると、**プレビューの sha256 に绑定された評価が stale** になり、素材が静かに成立数から落ちる | 検証が成功后 coverage が INCOMPLETE に化ける | `scripts/restore-previews.ts` を追加し、検証後に commit 済み blob を復元する |
 
+## 3.5 最終集計
+
+`bun run coverage`（探索完了ゲート `bun run coverage --gate` は exit 0）:
+
+```
+glyph coverage (expression_established / 3):
+  期: 3/3 OK   末: 3/3 OK   試: 3/3 OK   験: 3/3 OK   お: 4/3 OK
+  疲: 3/3 OK   れ: 3/3 OK   様: 3/3 OK   で: 3/3 OK   し: 3/3 OK   た: 3/3 OK
+glyph-independent materials: 4
+world-structure materials:   4
+world layers:                1
+handoff: materials=25 production_complete=24 handoff_complete=23
+exploration: COMPLETE
+```
+
+`validator: 0 error(s), 0 warning(s)` / `bun test`: 63 pass, 0 fail。
+
+### 字ごとの成立数
+
+| 字 | 成立 | 未評価 | 不成立 | 字全体でない案 |
+|---|---|---|---|---|
+| 期 | **3** | 0 | 0 | 3 |
+| 末 | **3** | 0 | 0 | 2 |
+| 試 | **3** | 0 | 0 | 3 |
+| 験 | **3** | 0 | 0 | 3 |
+| お | **4** | 0 | 0 | 0 |
+| 疲 | **3** | 0 | 0 | 3 |
+| れ | **3** | 0 | 0 | 0 |
+| 様 | **3** | 0 | 0 | 3 |
+| で | **3** | 0 | 0 | 0 |
+| し | **3** | 0 | 1 | 0 |
+| た | **3** | 0 | 0 | 0 |
+
+「字全体でない案」は `glyph_scope: parts` かつ `coverage_complete: false` の案で、**字全体への対応を成立させていないため設計上一次にも数えない**（`proposalEstablished` の規定）。これらは同じ字の別案として制作されたものだが、字全体には使われない。
+
+### 評価の再判定で見つかった不整合（要検討）
+
+| 字 | 内容 |
+|---|---|
+| 期 | `allocslots` と `memmesh` が対応図の「抽象形状」パネルを **ピクセル同一** で共有（図のテンプレートの使い回し）。素材パネルは別（琥珀の縦スロット列 / シアンの2D格子） |
+| 様 | `taxwhole` と `wavewhole` が「抽象形状」パネルと字形パネルを **ピクセル同一** で共有（同じ shape key を同じ領域に使っている）。同一字形でこの抽象形状が2案で使われるのはこの字だけ |
+| 疲 | `heapfrag` と `heapload` はどちらも断片化として字形を捉えており、表現は決定的に異なる（断片が **結合する** / **結合しない**）が、記述上は重複に見えうる |
+| 験 | `mapweb` は `glyph-fit: 不成立`。極座標の複素写像という読みはどの対称字形にも適用できるため、験 に固有な必然性が乏しい |
+| し | `rootfork` は `glyph-fit: 不成立`。し の二画は連結していないため、「枝分かれ点」という読みが持ち越される |
+
+いずれも「素材と運動則は決定的に異なる」ため `distinctness` は成立としたが、**対応図の作り込みが同じ手仕事になっている**。図の列だけ読んでも別物に見えないPairsが2組ある。
+
 ## 4. 並列制作
 
 別文書を参照: [`2026-12-08-parallel-execution.md`](./2026-12-08-parallel-execution.md)。

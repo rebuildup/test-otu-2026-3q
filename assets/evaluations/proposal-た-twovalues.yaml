@@ -32,7 +32,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      同字他2案は積層箱と組版単位で、領域別の値反転という手法は別。
+      抽象形状パネルは3×6の環と円盤からなる二値セル格子。素材パネルは16×9の格子で、掃引前線が左から右へ進みセルを順に反転させ、中間で全反転を保持し、右から左へ戻る。運動法則は「値が波として伝播する」ことそのもので、levelstackの包含箱の構築→測定投影→撤収、typeunitsの走査位置の1単位だけが膨張する逸脱とは別の手法である。
     evidence:
       - {path: "assets/previews/proposal-た-twovalues/correspondence.png", sha256: "cb17aeb5c45a65b32e4c07154b9e343f05d40e532a7bb5ee4d080281948a40d9"}
 handoff:

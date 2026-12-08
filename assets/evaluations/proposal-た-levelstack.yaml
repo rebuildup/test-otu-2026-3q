@@ -32,7 +32,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      同字他2案は組版単位と二領域二値で、階層分類の入れ子箱という表現は別。
+      抽象形状パネルは4重の入れ子矩形で、深さが階層レベルを示す包含そのものを図形化。素材パネルはtaxonomy-levelsの暗色の板に根の枠が出ており、生成規則は「箱の中に箱が入り、高さが量を担う」包含である。twovaluesは二値セルの格子で掃引波が値を反転させる状態遷移、typeunitsはベースライン上の等間隔単位列で1つだけ膨張する組版の逸脱であり、いずれも造形の生成規則・運動法則・表現手段が別で、色や数値・尺度の差ではない。
     evidence:
       - {path: "assets/previews/proposal-た-levelstack/correspondence.png", sha256: "8879d15965e853b4a5578ab99aacfc42e0b172f47ea283e206f1aea435bb3885"}
 handoff:
