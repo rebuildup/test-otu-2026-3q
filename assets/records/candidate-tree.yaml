@@ -68,11 +68,24 @@ deliverables:
       location: "bun run production/web/assets/candidate-tree/render.ts"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/candidate-tree/evidence/handoff.log (sha256=aef59985a9f893929fa6c002a25c335c50369cc03255f5080af01c3fca0a04ba)"
+  - kind: frame-sequence
+    path: deliverables/candidate-tree/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/assets/candidate-tree/index.html --out deliverables/candidate-tree --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/assets/candidate-tree/render.ts"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: collective
+  alpha: opaque
+  matte: null
+  editable_source: production/web/assets/candidate-tree/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
   - 判定線・扇区画・枝の三次元的位置は扇の角度区画を互いに重ならないように配分する

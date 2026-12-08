@@ -52,7 +52,10 @@ function evidenceFor(id: string): { path: string; sha: string; summary: string }
   if (!existsSync(logPath)) return null;
   const log = readFileSync(logPath, "utf8");
   if (!/^exit:\s*0$/m.test(log)) return null;
-  const rel = logPath.replace(`${root}/`, "").replace(/\\/g, "/");
+  // Repo-relative: the root uses the platform separator, so a plain
+  // `${root}/` prefix never matches and the absolute path leaks into the
+  // record — where it does not exist in a fresh clone.
+  const rel = logPath.replace(/\\/g, "/").replace(`${root.replace(/\\/g, "/")}/`, "");
   const still = log.match(/assets\/previews\/[^\s]+still\.png sha256=(\w+) size=(\d+)/);
   const video = log.match(/assets\/previews\/[^\s]+motion\.mp4 sha256=(\w+) size=(\d+)/);
   const summary = [

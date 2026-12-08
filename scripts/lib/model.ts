@@ -77,6 +77,7 @@ export const MATERIAL_KEYS = new Set([
   "ae_execution",
   "ae_evidence",
   "constraints",
+  "usage",
 ]);
 
 export const PROPOSAL_KEYS = new Set([
@@ -120,6 +121,7 @@ export const WORLD_KEYS = new Set([
   "ae_execution",
   "ae_evidence",
   "constraints",
+  "usage",
 ]);
 
 export const EVAL_KEYS = new Set([

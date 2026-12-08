@@ -81,6 +81,35 @@ constraints: []
 - `regenerate.command` は repository 内で実行可能なコマンド。`verified: true` は別マシンで再現を確認した事実のみ。
 - `ae_execution`: `not-applicable` は Web/Blender 等で制作した AE 向けの汎用素材（AE 実機検証が不要なもの）。`unverified` は AE 必須機能が未検証の AE ネイティブ素材。`verified` は AE 実機の証跡がある場合のみ。`unverified` の素材は制作完了を主張できない。
 
+### `usage` — 素材固有の利用条件
+
+プレビューと「実際に downstream へ持ち込む実素材」は別のものなので、素材ごとに利用条件を明記する。
+
+```yaml
+usage:
+  unit: individual          # individual（個体）| collective（集合）| world（世界）
+  alpha: opaque             # opaque | straight | premultiplied | matte-required
+  matte: null                # matte が要るときはその種類（例: luminance-matte）
+  editable_source: production/web/assets/<id>/index.html   # 編集できる実体
+  ae_notes: "…"
+```
+
+- `unit`: 素材が個体・集合・世界のどれとして設計されているか。集合の場合は1素材が複数個体を含む。
+- `alpha`: 合成時の透過条件。`matte-required` のときは `matte` に種類を書く。
+- `editable_source`: **編集できる実体**。プレビュー画像ではない。持ち込むならここが元になる。
+- `ae_notes`: 持ち込むときの注意（サイズ、色、向き、矩形の原点など）。
+
+`usage` は各素材に1つ。`status: prototyped` の素材には記入されていること（未記入分は `scripts/backfill-usage.ts` が埋める）。
+
+### `deliverables` の2種
+
+| `kind` | 何 | 誰の証拠か |
+|---|---|---|
+| `preview-pair` | 静止画と動画の組。**評価の証跡** | 評価者はこれを見る |
+| `frame-sequence` / `editable-source` | **実素材**。連番の PNG、使用可能な編集可能な実体 | 受け取る人がこれを使う |
+
+プレビューの組だけでは受け渡しとはいわない。実素材の所在と取得経路が要る。
+
 ## 2. 案（glyph-proposal）
 
 ```yaml

@@ -59,11 +59,24 @@ deliverables:
       location: "bun run production/web/assets/layer-plane-stack/render.ts"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/layer-plane-stack/evidence/handoff.log (sha256=673c0633c11972430e4982c0b40726b07006046604333e4c50042352539f4425)"
+  - kind: frame-sequence
+    path: deliverables/layer-plane-stack/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/assets/layer-plane-stack/index.html --out deliverables/layer-plane-stack --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/assets/layer-plane-stack/render.ts"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/assets/layer-plane-stack/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 運動はJSの経過時間から算出する。CSS @keyframesは使わない
   - 文字・ラベル・説明文を描かない

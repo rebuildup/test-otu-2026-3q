@@ -58,11 +58,24 @@ deliverables:
       location: "bun run production/web/assets/taxonomy-levels/capture.ts"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/taxonomy-levels/evidence/handoff.log (sha256=4b6acb526d05d9b9965867817d7bee7ad48155f38c1ac403492624b341f40e12)"
+  - kind: frame-sequence
+    path: deliverables/taxonomy-levels/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/assets/taxonomy-levels/index.html --out deliverables/taxonomy-levels --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/assets/taxonomy-levels/capture.ts"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/assets/taxonomy-levels/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 描画は位相 phase の純関数。?phase=<0..1> で任意位相の静止画を再現できる
   - 文字・数値・ラベルを一切描かない

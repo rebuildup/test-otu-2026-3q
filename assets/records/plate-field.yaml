@@ -71,11 +71,24 @@ deliverables:
       location: "bun run production/web/assets/plate-field/render.ts"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/plate-field/evidence/handoff.log (sha256=c287ec6f5f765d67e945bf5ed1be0e60b2f83ccebc1deb7c3223ab2f31699abc)"
+  - kind: frame-sequence
+    path: deliverables/plate-field/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/assets/plate-field/index.html --out deliverables/plate-field --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/assets/plate-field/render.ts"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: world
+  alpha: opaque
+  matte: null
+  editable_source: production/web/assets/plate-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 1280x720 静止画 / 960x540 24fps 動画。1 ファイル 2MB 上限。
   - 運動は JS 駆動（performance.now() 由来の経過時間から算出）。CSS は静的な見た目の指定にのみ使う。

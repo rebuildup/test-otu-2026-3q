@@ -56,11 +56,24 @@ deliverables:
       location: "bun run production/web/assets/book-spread/render.ts"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/book-spread/evidence/handoff.log (sha256=c164a86ee0a648e2f5a7f7bb47bdc3fd6ce408cde2e60c34571371f1805eb912)"
+  - kind: frame-sequence
+    path: deliverables/book-spread/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/assets/book-spread/index.html --out deliverables/book-spread --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/assets/book-spread/render.ts"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/assets/book-spread/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 運動はJSの経過時間から算出する。CSS @keyframesは使わない
   - 文字・ラベル・説明文を描かない（頁に文字を印刷しない）

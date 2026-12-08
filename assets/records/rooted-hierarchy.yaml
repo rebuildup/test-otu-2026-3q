@@ -59,11 +59,24 @@ deliverables:
       location: "bun run production/web/assets/rooted-hierarchy/capture.ts"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/rooted-hierarchy/evidence/handoff.log (sha256=3140feb301ee1c62d1f18e04747b9b0c4d3a4e67d7d47eddcd2404e710a398fd)"
+  - kind: frame-sequence
+    path: deliverables/rooted-hierarchy/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/assets/rooted-hierarchy/index.html --out deliverables/rooted-hierarchy --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/assets/rooted-hierarchy/capture.ts"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/assets/rooted-hierarchy/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 描画は位相 phase の純関数。?phase=<0..1> で任意位相の静止画を再現できる
   - 文字・数値・ラベルを一切描かない

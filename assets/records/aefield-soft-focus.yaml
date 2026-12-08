@@ -61,6 +61,13 @@ deliverables:
       location: "bash production/ae/assets/aefield-soft-focus/render.sh device-mac"
       verified: true
       evidence: "2026-12-08 device-mac (AE 27.0x78) で24フレームを取得し deliverables/aefield-soft-focus/frames/ へ配置。still.png は af_.00012.png と同一 (sha256=4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8)。証跡: evidence/build.log"
+  - kind: frame-sequence
+    path: deliverables/aefield-soft-focus/frames
+    obtain:
+      kind: regenerate
+      location: "bash production/ae/assets/aefield-soft-focus/render.sh device-mac --out deliverables/aefield-soft-focus"
+      verified: false
+      evidence: null
 regenerate:
   command: "bash production/ae/assets/aefield-soft-focus/render.sh device-mac"
   verified: false
@@ -68,6 +75,12 @@ ae_execution: verified
 ae_evidence:
   - {path: production/ae/assets/aefield-soft-focus/evidence/build.log, sha256: "fd831b508c06e55c01e8909eee694b515574dcc870fae629e18f8217a3dbed71"}
   - {path: assets/previews/aefield-soft-focus/still.png, sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}
+usage:
+  unit: individual
+  alpha: straight (transparent ground; the AE render is RGBA, PNG colour type 6)
+  matte: null
+  editable_source: production/ae/assets/aefield-soft-focus/build.mjs
+  ae_notes: AE ネイティブ制作。After Effects 2027 で直接開ける .aep を正とする。
 constraints:
   - AE 実機（device-mac, After Effects 2027 27.0x78, ae-a8n 0.7.0）でレンダしたフレームのみを成果物とする
   - Web/Blender の代替プレビューを verified の根拠にしない

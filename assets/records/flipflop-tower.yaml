@@ -62,11 +62,24 @@ deliverables:
       location: "blender -b production/blender/assets/flipflop-tower/scene.blend -P production/blender/assets/flipflop-tower/render.py -- --out deliverables/flipflop-tower"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/blender/assets/flipflop-tower/evidence/handoff.log (sha256=79a12ee22cdeffeba65c23bf5792442e5e5889c82ffe42158a9f786c2e5bdffc)"
+  - kind: frame-sequence
+    path: deliverables/flipflop-tower/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/assets/flipflop-tower/build.py -- --save production/blender/assets/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/assets/flipflop-tower/scene.blend -P production/blender/assets/flipflop-tower/render.py -- --out assets/previews/flipflop-tower --out deliverables/flipflop-tower"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/assets/flipflop-tower/build.py -- --save production/blender/assets/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/assets/flipflop-tower/scene.blend -P production/blender/assets/flipflop-tower/render.py -- --out assets/previews/flipflop-tower"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/blender/assets/flipflop-tower/build.py
+  ae_notes: Blender 制作。連番 PNG はそのまま AE の footage として読み込める。背景は transparent（Premultiplied で読み込むこと）。
 constraints:
   - 運動はすべてBlenderのキーフレームとドライバで記述し、位相は決定的
   - シーンはヘッドレスで再生成可能（build.py → scene.blend → render.py）

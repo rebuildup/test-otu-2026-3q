@@ -47,6 +47,12 @@ regenerate:
   verified: false
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/worlds/world-plate-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 構成は plate-field を下層、orthographic-grid を上層の iframe とし、上層に mix-blend-mode: screen を掛ける。グリッド側の暗い地はスクリーン合成で紙面に溶け、明るい線だけが刷り重ねとして残る
   - 各素材の運動はそれぞれのページ内JSが経過時間から算出する。CSSの@keyframesは使わない

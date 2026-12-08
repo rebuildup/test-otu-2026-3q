@@ -59,11 +59,24 @@ deliverables:
       location: "bun run production/web/assets/experimental-type-field/capture.ts"
       verified: true
       evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/assets/experimental-type-field/evidence/handoff.log (sha256=d19f5fbbcb8ff9462388fffab90721c67d9f1bb35d4cc584a4b3e85549bfdc61)"
+  - kind: frame-sequence
+    path: deliverables/experimental-type-field/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/assets/experimental-type-field/index.html --out deliverables/experimental-type-field --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/assets/experimental-type-field/capture.ts"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/assets/experimental-type-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
   - 描画は位相 phase の純関数。?phase=<0..1> で任意位相の静止画を再現できる
   - 文字・数値・ラベルを一切描かない（単位は読める文字ではない）
