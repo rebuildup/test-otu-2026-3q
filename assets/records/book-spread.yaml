@@ -1,0 +1,66 @@
+id: book-spread
+kind: material
+name: 開いた本 — 見開きの頁が捩れ、表紙が開閉する書物の造形
+created: 2026-12-08
+updated: 2026-12-08
+status: prototyped
+produced_by: agent:prod-lane-6
+intent: >-
+  「試」の言偏下にある口を、矩形の外形ではなく本そのものとして置き換える素材。
+  背から見た開いた本で、中央に背、左右に表紙、
+  頁の束はそれぞれ固有の捩れを持つ四辺形の集まり。
+  捩れの波が頁の束を上から下へ通り、表紙は独自の周期で開閉する。
+subjects:
+  - subject: book-form
+    terms: [開いた本, 見開き, 頁, 表紙, 背, 捩れ]
+    provenance: user-brief
+role: [glyph-component, generative-structure, physical-object]
+media: [2d, abstract-space]
+form_properties: [organic, layered, physical, curved]
+motion_properties: [cyclic, continuous, traveling-wave]
+form: >-
+  上からやや手前に見た開いた本。中央に背の折り目、
+  左右に表紙、表紙の内側に頁の束。各頁は固有のカールを持つ
+  四辺形で、束の縁が扇状に開く。頁は質感ではなく一枚ずつの面。
+motion: >-
+  頁のカールの波が束を上から下へ通過する。表紙は独立した周期で開閉し、
+  開閉に合わせて本全体がわずかに上下する。
+  キャプチャ区間（47*41=1927ms）の約数で全周期が閉じ、厳密にループする。
+local_composition: >-
+  1280×720。本を画面中央に据え、背を縦の対称軸として左右の見開きを
+  均等に見せる。周囲に暗い余白を残し、本の輪郭を際立たせる。
+standalone_criteria:
+  - 文字を見なくても、開閉する本として成立する
+  - 頁の捩れの波が「紙の束」として観測できる
+  - 表紙の開閉と本の上下動が独立した運動として読める
+parameters:
+  - {name: leaves, type: int, default: 14, range: "6..30"}
+  - {name: openAmount, type: float, default: 0.7, range: "0.2..1.0"}
+  - {name: coverPeriod, type: float, default: 1.0, range: "0.5..2.0"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/assets/book-spread/index.html}
+  - {env: web, path: production/web/assets/book-spread/render.ts}
+preview:
+  still: assets/previews/book-spread/still.png
+  video: assets/previews/book-spread/motion.mp4
+deliverables:
+  - kind: image-sequence
+    path: deliverables/book-spread/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/assets/book-spread/render.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/assets/book-spread/render.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+constraints:
+  - 運動はJSの経過時間から算出する。CSS @keyframesは使わない
+  - 文字・ラベル・説明文を描かない（頁に文字を印刷しない）

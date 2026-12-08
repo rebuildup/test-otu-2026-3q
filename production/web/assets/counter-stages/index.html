@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>counter-stages</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0d10; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  // ------------------------------------------------------------- motion law
+  // A four-stage binary counter, drawn as four stacked logic stages.
+  //
+  // Each stage holds one bit. Stage 0 (the LSB) advances on every clock
+  // edge. Stage k advances on the FALLING edge of stage k-1, so the stages
+  // form a ripple: the period of stage k's OUTPUT WAVEFORM is 2^(k+1)
+  // clock ticks, while the stage's own TOGGLE INTERVAL (the time between
+  // two flips of its state) is 2^k clock ticks. These two numbers are
+  // different and the picture keeps them apart: the flip interval is drawn
+  // as the gap between flip markers on the stage's own rail, and the output
+  // period is the width of one full square-wave cycle on the trace.
+  //
+  // The capture samples 48 frames over 47*41 = 1927ms. 16 clock ticks fit
+  // in that span, so every stage completes an integer number of output
+  // cycles and the sequence closes on itself.
+  var SPAN = 47 * 41;
+  var TICKS = 16;              // clock ticks per capture span
+  var STAGES = 4;
+
+  var LX = 300, RX = 1130;     // the trace area
+  var TOP = 96, ROW = 128;     // the four stage rows
+
+  var GRID = [70, 82, 96];
+  var TRACE = [124, 226, 178];
+  var ACC = [236, 176, 96];
+  var HOT = [232, 106, 92];
+
+  function rgba(c, a) {
+    return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+  }
+
+  // The state of stage k at clock count n: the bit n>>k.
+  function bit(k, n) { return (n >> k) & 1; }
+
+  // Continuous clock position, in ticks, over the capture span.
+  function clock(t) { return (t / SPAN) * TICKS; }
+
+  function draw(t) {
+    var n = clock(t);
+
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0c0f13");
+    g.addColorStop(0.6, "#090b0e");
+    g.addColorStop(1, "#050608");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- time grid: one column per clock tick
+    var cw = (RX - LX) / TICKS;
+    for (var i = 0; i <= TICKS; i++) {
+      var x = LX + i * cw;
+      ctx.strokeStyle = i % 4 === 0 ? "rgba(124,226,178,0.16)" : "rgba(124,226,178,0.07)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, TOP - 40);
+      ctx.lineTo(x + 0.5, TOP + ROW * (STAGES - 1) + 96);
+      ctx.stroke();
+    }
+
+    // ---- the clock edge marker
+    var cx = LX + (n % TICKS) * cw;
+    ctx.strokeStyle = "rgba(236,176,96,0.55)";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx + 0.5, TOP - 46);
+    ctx.lineTo(cx + 0.5, TOP + ROW * (STAGES - 1) + 96);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(236,176,96,0.9)";
+    ctx.beginPath();
+    ctx.moveTo(cx, TOP - 54);
+    ctx.lineTo(cx - 6, TOP - 64);
+    ctx.lineTo(cx + 6, TOP - 64);
+    ctx.closePath();
+    ctx.fill();
+
+    // ---- the four stages
+    for (var k = 0; k < STAGES; k++) drawStage(k, n, cw, t);
+  }
+
+  function drawStage(k, n, cw, t) {
+    var y = TOP + ROW * k;
+    var mid = y + 44;
+
+    // the stage's own rail: a flip-flop body
+    var x0 = LX - 216, x1 = LX - 26;
+
+    ctx.fillStyle = "rgba(18,24,22,0.92)";
+    ctx.strokeStyle = "rgba(124,226,178,0.34)";
+    ctx.lineWidth = 1;
+    roundRect(x0, y, x1 - x0, 88, 7);
+    ctx.fill();
+    ctx.stroke();
+
+    // the stage's bit-weight: 1, 2, 4, 8 pips along the top of the body
+    var bitW = 13;
+    var bx = x0 + 20;
+    for (var b = 0; b < (1 << k); b++) {
+      ctx.fillStyle = "rgba(124,226,178,0.34)";
+      ctx.fillRect(bx + b * (bitW + 3), y + 13, bitW, 7);
+    }
+
+    // the state plate: a latch that reads 0 or 1
+    var state = bit(k, Math.floor(n));
+    var plx = x0 + 20, ply = y + 40, plw = 66, plh = 34;
+    ctx.fillStyle = "rgba(6,10,9,0.95)";
+    ctx.strokeStyle = state ? rgba(HOT, 0.80) : "rgba(124,226,178,0.30)";
+    ctx.lineWidth = 1.2;
+    roundRect(plx, ply, plw, plh, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = state ? rgba(HOT, 0.95) : "rgba(124,226,178,0.45)";
+    ctx.font = "600 22px ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(state ? "1" : "0", plx + plw / 2, ply + plh / 2 + 1);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+
+    // the state lamp beside the plate
+    var lg = ctx.createRadialGradient(x0 + 112, mid + 4, 1, x0 + 112, mid + 4, 24);
+    lg.addColorStop(0, rgba(state ? HOT : TRACE, 0.50));
+    lg.addColorStop(1, rgba(state ? HOT : TRACE, 0));
+    ctx.fillStyle = lg;
+    ctx.fillRect(x0 + 88, mid - 20, 48, 48);
+    ctx.fillStyle = state ? "rgba(232,106,92,0.95)" : "rgba(80,96,90,0.9)";
+    ctx.beginPath();
+    ctx.arc(x0 + 112, mid + 4, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // ---- the output waveform of this stage
+    // The waveform is the state of the bit as a function of time. Its period
+    // is 2^(k+1) ticks; its toggle interval is 2^k ticks -- half the period.
+    var period = 1 << (k + 1);
+    var toggle = 1 << k;
+
+    // the output trace
+    ctx.strokeStyle = rgba(TRACE, 0.92);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    var started = false;
+    var steps = TICKS * 8;
+    for (var s = 0; s <= steps; s++) {
+      var tn = (s / steps) * TICKS;
+      var b = bit(k, Math.floor(tn));
+      var px = LX + (tn / TICKS) * (RX - LX);
+      var py = b ? mid - 22 : mid + 22;
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // ---- the flip markers: one per TOGGLE of the stage state
+    // (the toggle interval is half the waveform period; the picture shows
+    // both so the two cannot be confused)
+    for (var f = 0; f <= TICKS; f += toggle) {
+      var fx = LX + (f / TICKS) * (RX - LX);
+      if (fx > RX) break;
+      ctx.strokeStyle = "rgba(236,176,96,0.55)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(fx + 0.5, mid + 30);
+      ctx.lineTo(fx + 0.5, mid + 44);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(236,176,96,0.85)";
+      ctx.beginPath();
+      ctx.moveTo(fx, mid + 30);
+      ctx.lineTo(fx - 4.5, mid + 24);
+      ctx.lineTo(fx + 4.5, mid + 24);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // the rail that carries the flip markers
+    ctx.strokeStyle = "rgba(236,176,96,0.20)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(LX, mid + 44.5);
+    ctx.lineTo(RX, mid + 44.5);
+    ctx.stroke();
+
+    // ---- the period bracket: one full cycle of the OUTPUT waveform
+    var bw = (period / TICKS) * (RX - LX);
+    ctx.strokeStyle = "rgba(124,226,178,0.42)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(LX, mid - 34);
+    ctx.lineTo(LX + bw, mid - 34);
+    ctx.moveTo(LX, mid - 38);
+    ctx.lineTo(LX, mid - 30);
+    ctx.moveTo(LX + bw, mid - 38);
+    ctx.lineTo(LX + bw, mid - 30);
+    ctx.stroke();
+
+    // ---- the ripple connection from the previous stage's falling edge
+    if (k > 0) {
+      ctx.strokeStyle = "rgba(232,106,92,0.42)";
+      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(LX - 26, TOP + ROW * (k - 1) + 62);
+      ctx.lineTo(LX - 26, mid - 40);
+      ctx.lineTo(LX - 2, mid - 40);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

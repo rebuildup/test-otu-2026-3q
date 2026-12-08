@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>proposal-期-layerstack</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f7f4ee; overflow: hidden; }
+  canvas { display: block; }
+  .frame { position: absolute; overflow: hidden; border: 1px solid rgba(34,32,29,0.18); border-radius: 3px; }
+  iframe { border: 0; display: block; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="mount"></div>
+<script>
+(function () {
+  "use strict";
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  var INK = "34,32,29";
+  var SOFT = "150,144,132";
+  var ACC = "184,69,47";
+
+  var PARTS = [{"label":"其の上部の横棒群","shape":"horizontal-plane-stack","regions":[{"x0":0.02,"y0":0.02,"x1":0.52,"y1":0.2}]}];
+  var SOURCES = ["../../layer-plane-stack/index.html"];
+  var GLYPH = "期";
+
+  var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
+
+  // ---- layout: [glyph]  ->  [abstract shape]  ->  [material]
+  var GLYPH_CX = 232, GLYPH_CY = 336, GLYPH_SIZE = 300;
+  var SHAPE_CX = 640, SHAPE_CY = 300;
+  var MAT = { x: 812, y: 122, w: 416, h: 234 };
+
+  var MAT_W = 1280, MAT_H = 720;
+
+  var mount = document.getElementById("mount");
+  var wrap = document.createElement("div");
+  wrap.className = "frame";
+  wrap.style.left = MAT.x + "px";
+  wrap.style.top = MAT.y + "px";
+  wrap.style.width = MAT.w + "px";
+  wrap.style.height = MAT.h + "px";
+  var f = document.createElement("iframe");
+  f.src = SOURCES[0];
+  f.width = MAT_W;
+  f.height = MAT_H;
+  f.style.transform = "scale(" + MAT.w / MAT_W + ")";
+  wrap.appendChild(f);
+  mount.appendChild(wrap);
+
+  // The glyph is rendered to an offscreen canvas so the region highlight can
+  // be masked exactly onto the strokes.
+  var glyphCv = document.createElement("canvas");
+  glyphCv.width = 520; glyphCv.height = 520;
+  var gx = glyphCv.getContext("2d");
+
+  function paintGlyph() {
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    gx.clearRect(0, 0, 520, 520);
+    gx.font = FONT;
+    gx.textAlign = "center";
+    gx.textBaseline = "middle";
+    gx.fillStyle = "#000";
+    gx.fillText(GLYPH, 260, 260);
+  }
+  paintGlyph();
+
+  // the ink box of the glyph, measured
+  var inkBox = { x: 0, y: 0, w: 1, h: 1 };
+  function measureGlyph() {
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+    var m = gx.measureText(GLYPH);
+    var l = m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight;
+    var a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
+    inkBox = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
+  }
+  measureGlyph();
+
+  // map glyph-box fractions onto the drawn glyph
+  function regionPath(g, region) {
+    g.beginPath();
+    g.rect(
+      inkBox.x + region.x0 * inkBox.w,
+      inkBox.y + region.y0 * inkBox.h,
+      (region.x1 - region.x0) * inkBox.w,
+      (region.y1 - region.y0) * inkBox.h
+    );
+  }
+
+  function draw(t) {
+    ctx.fillStyle = "#f7f4ee";
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- 1. the original character: outline only, region filled
+    ctx.save();
+    ctx.translate(GLYPH_CX, GLYPH_CY);
+    var scale = 300 / 520;
+    ctx.scale(scale, scale);
+    ctx.translate(-260, -260);
+
+    ctx.lineWidth = 2.4 / scale;
+    ctx.strokeStyle = "rgba(" + INK + ",0.34)";
+    ctx.font = FONT;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.strokeText(GLYPH, 260, 260);
+
+    // the highlighted region: the real glyph, masked to the region
+    var mask = document.createElement("canvas");
+    mask.width = 520; mask.height = 520;
+    var m2 = mask.getContext("2d");
+    m2.drawImage(glyphCv, 0, 0);
+    m2.globalCompositeOperation = "source-in";
+    m2.fillStyle = "rgba(" + ACC + ",0.92)";
+    for (var q = 0; q < PARTS.length; q++) regionPath(m2, PARTS[q].regions[0]);
+    m2.fill();
+    // a second region of the same part, if any
+    for (var q2 = 1; q2 < PARTS[0].regions.length; q2++) {
+      m2.globalCompositeOperation = "source-in";
+      m2.fillStyle = "rgba(" + ACC + ",0.92)";
+      regionPath(m2, PARTS[0].regions[q2]);
+      m2.fill();
+      m2.globalCompositeOperation = "source-over";
+    }
+    ctx.drawImage(mask, 0, 0);
+    ctx.restore();
+
+    // ---- 2. the abstract shape
+    for (var i = 0; i < PARTS.length; i++) {
+      drawShape(ctx, PARTS[i].shape, SHAPE_CX, SHAPE_CY, "rgba(" + INK + ",0.66)");
+    }
+
+    // ---- 3. the correspondence arrows
+    ctx.save();
+    ctx.strokeStyle = "rgba(" + ACC + ",0.60)";
+    ctx.fillStyle = "rgba(" + ACC + ",0.60)";
+    ctx.lineWidth = 1.8;
+    for (var j = 0; j < PARTS.length; j++) {
+      var ay = SHAPE_CY + (j - (PARTS.length - 1) / 2) * 210;
+      ctx.beginPath();
+      ctx.moveTo(GLYPH_CX + 200, ay);
+      ctx.lineTo(SHAPE_CX - 132, ay);
+      ctx.stroke();
+      arrow(ctx, SHAPE_CX - 132, ay, 1);
+      ctx.beginPath();
+      ctx.moveTo(SHAPE_CX + 132, ay);
+      ctx.lineTo(MAT.x - 16, ay);
+      ctx.stroke();
+      arrow(ctx, MAT.x - 16, ay, 1);
+    }
+    ctx.restore();
+
+    // ---- headings
+    ctx.fillStyle = "rgba(" + SOFT + ",1)";
+    ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("原形（輪郭のみ・抽象部位を強調）", GLYPH_CX, 552);
+    ctx.fillText("抽象形状", SHAPE_CX, 96);
+    ctx.fillText("素材の自身の運動", MAT.x + MAT.w / 2, 96);
+
+    // ---- the part label under the material
+    ctx.fillStyle = "rgba(" + INK + ",0.86)";
+    ctx.font = "600 19px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText(PARTS[0].label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 32);
+
+    // ---- the title and the abstraction
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(" + INK + ",0.94)";
+    ctx.font = "600 27px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText("重なる水平面の階層としての「期」", 60, 66);
+    ctx.fillStyle = "rgba(" + SOFT + ",1)";
+    ctx.font = "17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    wrapText(ctx, "「其」の上部の横棒群を、重なる水平面の階層に抽象する。面は等角投影で積層し、面の厚みが固有モードで減衰振動する。", 60, 620, 1160, 26);
+
+    // ---- the asset id, small
+    ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
+    ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillText("proposal-期-layerstack  /  layer-plane-stack", 60, 690);
+  }
+
+  function arrow(c, x, y, dir) {
+    c.beginPath();
+    c.moveTo(x, y - 6);
+    c.lineTo(x + 11 * dir, y);
+    c.lineTo(x, y + 6);
+    c.closePath();
+    c.fill();
+  }
+
+  function wrapText(c, text, x, y, maxW, lh) {
+    var chars = text.split("");
+    var line = "";
+    var yy = y;
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (c.measureText(test).width > maxW && line.length > 0) {
+        c.fillText(line, x, yy);
+        line = chars[i];
+        yy += lh;
+      } else {
+        line = test;
+      }
+    }
+    if (line.length > 0) c.fillText(line, x, yy);
+  }
+
+  function drawShape(ctx, shape, cx, cy, ink) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = ink;
+  ctx.fillStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  switch (shape) {
+    case "horizontal-plane-stack": {
+      for (let i = 0;i < 4; i++) {
+        const py = -52 + i * 34, half = 62 - i * 6;
+        ctx.globalAlpha = 1 - i * 0.14;
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(half, py);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(-half + 11, py + 11);
+        ctx.moveTo(half, py);
+        ctx.lineTo(half + 11, py + 11);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "allocated-slots": {
+      for (let i = 0;i < 6; i++) {
+        const py = -72 + i * 26;
+        if (i === 1 || i === 4) {
+          ctx.setLineDash([5, 4]);
+          ctx.globalAlpha = 0.9;
+        } else
+          ctx.globalAlpha = 1;
+        ctx.strokeRect(-66, py, 132, 20);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
+    case "inheritance-fork": {
+      ctx.beginPath();
+      ctx.moveTo(0, 66);
+      ctx.lineTo(0, -6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -6);
+      ctx.lineTo(-52, -60);
+      ctx.moveTo(0, -6);
+      ctx.lineTo(58, -50);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-52, -60, 6, 0, Math.PI * 2);
+      ctx.arc(58, -50, 6, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "stacked-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = 54 - i * 34;
+        ctx.globalAlpha = 0.34 + i * 0.2;
+        ctx.strokeRect(-52 + i * 7, py - 26, 104 - i * 14, 22);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "conjugate-pair": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-74, 0);
+      ctx.lineTo(74, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(-24, s * 34, 12, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(42, s * 24, 9, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      break;
+    }
+    case "dot-matrix": {
+      for (let r = 0;r < 4; r++)
+        for (let c = 0;c < 10; c++) {
+          const on = (r * 10 + c) % 3 !== 1;
+          ctx.globalAlpha = on ? 0.92 : 0.26;
+          ctx.beginPath();
+          ctx.arc(-66 + c * 15, -42 + r * 28, 5.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "nyquist-locus": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-74, -14);
+      ctx.lineTo(74, -14);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(-68, 40);
+      ctx.bezierCurveTo(-26, -56, 22, 52, 70, -30);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-8, 4, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-8, 9);
+      ctx.lineTo(-8, 56);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.strokeRect(-14, 56, 12, 40);
+      break;
+    }
+    case "book-spread": {
+      ctx.beginPath();
+      ctx.moveTo(0, -46);
+      ctx.lineTo(-66, -28);
+      ctx.lineTo(-66, 40);
+      ctx.lineTo(0, 54);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -46);
+      ctx.lineTo(66, -28);
+      ctx.lineTo(66, 40);
+      ctx.lineTo(0, 54);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+    }
+    case "decay-bars": {
+      const hs = [22, 40, 58, 66, 58, 44, 32];
+      for (let i = 0;i < hs.length; i++) {
+        const bx = -70 + i * 21;
+        ctx.globalAlpha = i === 3 ? 1 : 0.72;
+        ctx.strokeRect(bx, 44 - hs[i], 14, hs[i]);
+      }
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-78, -14);
+      ctx.lineTo(78, -14);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      break;
+    }
+  }
+  ctx.restore();
+}
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

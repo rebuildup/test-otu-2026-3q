@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>inheritance-fork</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0d14; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  // ------------------------------------------------------------- motion law
+  // The division of an estate.
+  //
+  // One trunk rises from the settlement mark at the base. At the partition
+  // it divides into EXACTLY TWO branches -- no more, no fewer. The rule that
+  // makes it an inheritance rather than a tree is the length of the limbs:
+  // a branch's length IS its share of the estate.
+  //
+  //   share_k(t) = 0.5 + A_k * sin(2*pi*m_k*t/T + phi_k)
+  //   length of left arm  = TOTAL * share_k
+  //   length of right arm = TOTAL * (1 - share_k)
+  //
+  // so the two arms always partition one constant quantity, and what moves
+  // is the division of it. Each generation redivides its own share between
+  // its own two children.
+  //
+  // The capture samples 48 frames over 47*41 = 1927ms. Every temporal term
+  // completes an integer number of cycles in that span, so the drawing
+  // closes on itself.
+  var SPAN = 47 * 41;
+
+  var BASE_X = 640, BASE_Y = 662;
+  var TRUNK = 138;             // length of the common trunk
+  var ARM = 226;               // total length an arm may reach
+  var ARM_W = 19;              // width of an arm at its root
+
+  // share taken by the left arm at generation k
+  function share(k, t) {
+    var amp = 0.34 - k * 0.07;
+    var m = 1 + k;                       // each generation redivides faster
+    var ph = 0.9 * k + 0.35;
+    return 0.5 + amp * Math.sin(2 * Math.PI * m * t / SPAN + ph);
+  }
+
+  var BONE = [236, 230, 216];
+  var BONE_DIM = [168, 162, 148];
+  var GOLD = [232, 178, 92];
+  var SEAL = [186, 54, 42];
+  var RULE = [150, 146, 136];
+
+  function mixc(a, b, u) {
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+  }
+  function rgba(c, a) {
+    return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+  }
+
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0b0f18");
+    g.addColorStop(0.55, "#080b12");
+    g.addColorStop(1, "#05070c");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // ruled ground: a legal plate, drawn as faint horizontal rules
+    ctx.strokeStyle = "rgba(150,146,136,0.075)";
+    ctx.lineWidth = 1;
+    for (var r = 0; r < 22; r++) {
+      var y = 40 + r * 30;
+      ctx.beginPath();
+      ctx.moveTo(70, y + 0.5);
+      ctx.lineTo(1210, y + 0.5);
+      ctx.stroke();
+    }
+    // the baseline the estate stands on
+    ctx.strokeStyle = "rgba(" + RULE[0] + "," + RULE[1] + "," + RULE[2] + ",0.55)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(96, BASE_Y + 0.5);
+    ctx.lineTo(1184, BASE_Y + 0.5);
+    ctx.stroke();
+
+    // the settlement mark
+    ctx.save();
+    ctx.translate(BASE_X, BASE_Y - 2);
+    ctx.fillStyle = "rgba(" + SEAL[0] + "," + SEAL[1] + "," + SEAL[2] + ",0.95)";
+    ctx.fillRect(-13, -26, 26, 26);
+    ctx.strokeStyle = "rgba(255,214,196,0.62)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-8.5, -21.5, 17, 17);
+    ctx.restore();
+
+    // the trunk
+    var topY = BASE_Y - TRUNK;
+    ribbon(BASE_X, BASE_Y, BASE_X, topY, 30, 17, BONE);
+
+    // the partition, and the two arms that carry the whole estate
+    var s0 = share(0, t);
+    var spread = 0.60 + 0.10 * Math.sin(2 * Math.PI * 2 * t / SPAN);
+    arm(BASE_X, topY, -Math.PI / 2 - spread, ARM * s0 * 2, ARM_W, 0, t);
+    arm(BASE_X, topY, -Math.PI / 2 + spread, ARM * (1 - s0) * 2, ARM_W, 0, t);
+
+    // the partition node
+    ctx.fillStyle = "rgba(" + GOLD[0] + "," + GOLD[1] + "," + GOLD[2] + ",0.95)";
+    ctx.beginPath();
+    ctx.arc(BASE_X, topY, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(10,13,20,0.9)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  // One arm: a tapered ribbon from its root to its tip, then its own two
+  // children, whose lengths partition the arm's share.
+  function arm(x, y, ang, len, w, gen, t) {
+    var ex = x + Math.cos(ang) * len;
+    var ey = y + Math.sin(ang) * len;
+    var col = gen === 0 ? BONE : mixc(BONE, BONE_DIM, 0.28 + gen * 0.16);
+
+    ribbon(x, y, ex, ey, w, w * 0.52, col);
+
+    if (gen >= 2) {
+      // the tip carries the share: a gold disc whose size is the share
+      var s = share(gen, t);
+      var r = 7 + 7 * Math.abs(s - 0.5) * 2;
+      var gg = ctx.createRadialGradient(ex, ey, 1, ex, ey, r * 2.6);
+      gg.addColorStop(0, "rgba(" + GOLD[0] + "," + GOLD[1] + "," + GOLD[2] + ",0.55)");
+      gg.addColorStop(1, "rgba(" + GOLD[0] + "," + GOLD[1] + "," + GOLD[2] + ",0)");
+      ctx.fillStyle = gg;
+      ctx.fillRect(ex - r * 2.6, ey - r * 2.6, r * 5.2, r * 5.2);
+      ctx.fillStyle = "rgba(" + GOLD[0] + "," + GOLD[1] + "," + GOLD[2] + ",0.95)";
+      ctx.beginPath();
+      ctx.arc(ex, ey, r, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    // this arm's own share is divided between its two children
+    var s = share(gen + 1, t);
+    var sp = 0.58;
+    var child = len * 0.52;
+    arm(ex, ey, ang - sp, child * (0.55 + 0.85 * s), w * 0.60, gen + 1, t);
+    arm(ex, ey, ang + sp, child * (0.55 + 0.85 * (1 - s)), w * 0.60, gen + 1, t);
+  }
+
+  // A flat tapered ribbon with a hard edge: an engraved shape, not a tube.
+  function ribbon(x0, y0, x1, y1, w0, w1, col) {
+    var dx = x1 - x0, dy = y1 - y0;
+    var len = Math.hypot(dx, dy) || 1;
+    var nx = -dy / len, ny = dx / len;
+
+    // a hard cast shadow gives the shape weight on the plate
+    ctx.save();
+    ctx.translate(7, 9);
+    ctx.beginPath();
+    ctx.moveTo(x0 + nx * w0, y0 + ny * w0);
+    ctx.lineTo(x1 + nx * w1, y1 + ny * w1);
+    ctx.lineTo(x1 - nx * w1, y1 - ny * w1);
+    ctx.lineTo(x0 - nx * w0, y0 - ny * w0);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(0,0,0,0.42)";
+    ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.moveTo(x0 + nx * w0, y0 + ny * w0);
+    ctx.lineTo(x1 + nx * w1, y1 + ny * w1);
+    ctx.lineTo(x1 - nx * w1, y1 - ny * w1);
+    ctx.lineTo(x0 - nx * w0, y0 - ny * w0);
+    ctx.closePath();
+
+    var gr = ctx.createLinearGradient(x0 + nx * w0, y0 + ny * w0, x0 - nx * w0, y0 - ny * w0);
+    gr.addColorStop(0, rgba(mixc(col, [0, 0, 0], 0.52), 1));
+    gr.addColorStop(0.40, rgba(col, 1));
+    gr.addColorStop(1, rgba(mixc(col, [255, 255, 255], 0.26), 1));
+    ctx.fillStyle = gr;
+    ctx.fill();
+
+    ctx.strokeStyle = rgba(mixc(col, [255, 255, 255], 0.42), 0.85);
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

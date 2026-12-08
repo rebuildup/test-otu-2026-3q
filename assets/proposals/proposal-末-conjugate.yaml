@@ -1,0 +1,25 @@
+id: proposal-末-conjugate
+kind: glyph-proposal
+name: 共役点対としての「末」
+target_glyph: 末
+glyph_scope: parts
+coverage_complete: false
+abstraction: >-
+  「末」の左右の払を、複素平面の共役点対 z と z̄ に抽象する。
+  z→z² の写像で対称運動し、実軸対称の対数螺旋の軌跡を残す。
+parts:
+  - asset: complex-conjugate-pair
+    region: "左右の払"
+    contribution: 左右に開く払の形が実軸対称の2点に対応し、その螺旋運動が払の左右対称な動きになる
+    role: primary
+approach_key: conjugate-pair-spiral
+status: prototyped
+produced_by: agent:prod-lane-6
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-末-conjugate/correspondence.png
+standalone_criteria:
+  - 字形を見なくても、実軸対称の2点が螺旋を描く運動として成立する
+  - 対応図で「末」の左右の払が共役点対に対応することが1枚で読める
+notes: "末の中央部は未対応。"

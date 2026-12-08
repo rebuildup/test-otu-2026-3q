@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>nyquist-locus</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #07110f; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  // ------------------------------------------------------------- motion law
+  // The Nyquist locus of a closed-loop transfer function, swept by the
+  // frequency.
+  //
+  // The locus is the curve G(j*w) traced as w runs from 0 to infinity.
+  // It is drawn here for a two-pole system, whose locus crosses the real
+  // axis a finite number of times. EVERY CROSSING OF THE REAL AXIS IS A
+  // LEVEL: the crossing's real coordinate is a value the system takes on
+  // the real axis, and the drawing drops that value down into a vertical
+  // bar. The bars are the levels the locus reports, stacked in the order
+  // the crossings occur.
+  //
+  // The capture samples 48 frames over 47*41 = 1927ms; the sweep completes
+  // an integer number of passes in that span, so the sequence closes.
+  var SPAN = 47 * 41;
+  var PASSES = 2;
+
+  var CX = 470, CY = 300;          // origin of the Nyquist plane
+  var SC = 108;                    // pixels per unit of |G|
+
+  var PLANE = [10, 22, 26];
+  var LOCUS = [122, 226, 214];
+  var AXIS = [86, 150, 152];
+  var BAR = [226, 168, 84];
+  var MARK = [232, 96, 84];
+
+  function rgba(c, a) {
+    return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+  }
+
+  // G(jw) for a two-pole system:  K / ((1 - w^2 a^2) + j*2*zeta*a*w)
+  // Written in polar-ish terms so the locus has the familiar shape.
+  function locus(w) {
+    var a2 = 1.0;
+    var re = 1 - w * w * a2;
+    var im = 2 * 0.42 * w;
+    var d = re * re + im * im;
+    return { x: re / d, y: -im / d };
+  }
+
+  // The real-axis crossings of the locus, as the level values they carry.
+  function crossings() {
+    var out = [];
+    var prev = locus(0.0001);
+    for (var i = 1; i <= 4000; i++) {
+      var w = (i / 4000) * 14;
+      var cur = locus(w);
+      if (prev.y * cur.y < 0) {
+        // linear interpolation onto the real axis
+        var f = prev.y / (prev.y - cur.y);
+        var x = prev.x + (cur.x - prev.x) * f;
+        out.push({ x: x, w: w });
+      }
+      prev = cur;
+    }
+    return out;
+  }
+  var CROSS = crossings();
+
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#08130f");
+    g.addColorStop(0.6, "#061009");
+    g.addColorStop(1, "#040806");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- the Nyquist plane
+    ctx.fillStyle = "rgba(9,20,22,0.85)";
+    ctx.fillRect(CX - 300, CY - 230, 600, 460);
+    ctx.strokeStyle = "rgba(122,226,214,0.20)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(CX - 299.5, CY - 229.5, 599, 459);
+
+    // grid
+    ctx.strokeStyle = "rgba(122,226,214,0.07)";
+    for (var gx = -3; gx <= 3; gx++) {
+      ctx.beginPath();
+      ctx.moveTo(CX + gx * SC, CY - 230);
+      ctx.lineTo(CX + gx * SC, CY + 230);
+      ctx.stroke();
+    }
+    for (var gy = -2; gy <= 2; gy++) {
+      ctx.beginPath();
+      ctx.moveTo(CX - 300, CY + gy * SC);
+      ctx.lineTo(CX + 300, CY + gy * SC);
+      ctx.stroke();
+    }
+
+    // the real axis: the axis the locus crosses
+    ctx.strokeStyle = rgba(AXIS, 0.85);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(CX - 300, CY + 0.5);
+    ctx.lineTo(CX + 300, CY + 0.5);
+    ctx.stroke();
+
+    // the negative-real part is where the locus must encircle -1
+    ctx.strokeStyle = "rgba(232,96,84,0.55)";
+    ctx.setLineDash([4, 5]);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(CX - SC, CY - 240);
+    ctx.lineTo(CX - SC, CY + 240);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // ---- the locus, swept by the frequency
+    // The sweep head runs around the locus; the part already swept is drawn
+    // brighter, so the drawing reads as a trace being made.
+    var phase = (t / SPAN) * PASSES;
+    var p = phase % 1;
+    var wMax = p * 14;
+
+    ctx.lineWidth = 2.1;
+    ctx.strokeStyle = rgba(LOCUS, 0.92);
+    ctx.beginPath();
+    var started = false;
+    for (var i = 0; i <= 900; i++) {
+      var w = (i / 900) * 14;
+      var p2 = locus(w);
+      var x = CX + p2.x * SC, y = CY + p2.y * SC;
+      if (w > wMax) break;
+      if (!started) { ctx.moveTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // the still part of the locus, faint
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = rgba(LOCUS, 0.20);
+    ctx.beginPath();
+    started = false;
+    for (var j = 0; j <= 600; j++) {
+      var w2 = (j / 600) * 14;
+      var p3 = locus(w2);
+      var x2 = CX + p3.x * SC, y2 = CY + p3.y * SC;
+      if (!started) { ctx.moveTo(x2, y2); started = true; }
+      else ctx.lineTo(x2, y2);
+    }
+    ctx.stroke();
+
+    // ---- the sweep head
+    var hp = locus(wMax);
+    var hx = CX + hp.x * SC, hy = CY + hp.y * SC;
+    var hg = ctx.createRadialGradient(hx, hy, 1, hx, hy, 26);
+    hg.addColorStop(0, rgba(LOCUS, 0.55));
+    hg.addColorStop(1, rgba(LOCUS, 0));
+    ctx.fillStyle = hg;
+    ctx.fillRect(hx - 28, hy - 28, 56, 56);
+    ctx.fillStyle = "rgba(240,255,252,0.95)";
+    ctx.beginPath();
+    ctx.arc(hx, hy, 4.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // ---- the crossings: each real-axis crossing is a LEVEL
+    // The level is dropped down into a bar; the bars stack in the order the
+    // crossings are met.
+    var BX = 862, BY = 92, BW = 62, BH = 400;
+    var drawn = 0;
+    for (var c = 0; c < CROSS.length; c++) {
+      var cr = CROSS[c];
+      // the crossing counts once the sweep has reached it
+      var seen = (cr.w / 14) <= p + 0.0001;
+      var mx = CX + cr.x * SC;
+
+      if (seen) {
+        // the crossing marked on the real axis
+        ctx.fillStyle = rgba(MARK, 0.95);
+        ctx.beginPath();
+        ctx.arc(mx, CY, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = rgba(MARK, 0.35);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(mx, CY);
+        ctx.lineTo(mx, CY + 46);
+        ctx.stroke();
+      }
+
+      // the level dropped into a bar: the bar's length is the magnitude of
+      // the crossing, measured from the axis
+      var mag = Math.abs(cr.x);
+      var hgt = Math.min(BH, mag * SC * 0.9);
+      var by = BY + BH - hgt;
+      var age = seen ? 1 : 0.16;
+
+      ctx.fillStyle = rgba(BAR, 0.30 + 0.62 * age);
+      ctx.fillRect(BX + c * (BW + 10), by, BW - 12, hgt);
+      ctx.strokeStyle = rgba(BAR, 0.25 + 0.5 * age);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(BX + c * (BW + 10) + 0.5, by + 0.5, BW - 13, hgt - 1);
+
+      // the drop line from the crossing to the bar
+      if (seen) {
+        ctx.strokeStyle = rgba(MARK, 0.28);
+        ctx.setLineDash([3, 4]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(mx, CY + 46);
+        ctx.lineTo(BX + c * (BW + 10) + (BW - 12) / 2, by);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // the baseline of the level bars
+    ctx.strokeStyle = rgba(BAR, 0.45);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(BX - 10, BY + BH + 0.5);
+    ctx.lineTo(BX + CROSS.length * (BW + 10), BY + BH + 0.5);
+    ctx.stroke();
+
+    // ---- the real axis of the level chart
+    ctx.strokeStyle = rgba(AXIS, 0.55);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(BX - 10, CY + 0.5);
+    ctx.lineTo(BX + CROSS.length * (BW + 10), CY + 0.5);
+    ctx.stroke();
+  }
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

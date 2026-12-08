@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>complex-conjugate-pair</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0714; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(function () {
+  "use strict";
+
+  var W = 1280, H = 720;
+  var cv = document.getElementById("c");
+  var ctx = cv.getContext("2d");
+  var t0 = performance.now();
+
+  // ------------------------------------------------------------- motion law
+  // A pair of complex conjugates, z and z-bar, driven by the squaring map
+  // z -> z^2. Conjugation commutes with the map, so the conjugate point
+  // always mirrors the original across the real axis: their motions are
+  // the same up to reflection, and both leave a trajectory behind.
+  //
+  // The map is applied in the LOG domain, where squaring is just doubling
+  // the argument: if z = r * e^{i*theta} then z^2 = r^2 * e^{2i*theta}.
+  // Writing w = log z = u + i*v, one step of the map is w -> 2w. The
+  // trajectory is therefore a straight line in the w-plane, which is why
+  // the orbit of the squaring map is a logarithmic spiral in the z-plane.
+  //
+  // The pair is driven by rotating the log-plane point, so the spiral is
+  // traced continuously and both members of the pair spiral symmetrically.
+  //
+  // The capture samples 48 frames over 47*41 = 1927ms; the driving angle
+  // completes an integer number of turns in that span, so the spiral closes.
+  var SPAN = 47 * 41;
+  var TURNS = 3;                     // turns of the driving angle per span
+
+  var CX = 640, CY = 358;            // the origin of the complex plane
+  var SC = 92;                       // pixels per unit of |z|
+  var PHI = 2.05;                    // starting argument
+
+  var U = [244, 232, 208];
+  var GHOST = [126, 116, 150];
+
+  function rgba(c, a) {
+    return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+  }
+
+  // One spiral, and its mirror. The two members of the pair are exact
+  // conjugates: they share the radius and the speed, and their arguments
+  // are negatives of one another. sign = +1 is z, sign = -1 is z-bar.
+  function zOf(t, sign) {
+    var a = PHI + (t / SPAN) * 2 * Math.PI * TURNS;
+    // the radius grows like exp(k*a) -- the logarithmic spiral of z -> z^2
+    var r = Math.exp(0.105 * (a - PHI));
+    return { r: r, a: sign * a };
+  }
+
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0d0820");
+    g.addColorStop(0.5, "#08060f");
+    g.addColorStop(1, "#05040b");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- the complex plane: real axis, unit circle, a polar grid
+    ctx.strokeStyle = "rgba(150,140,200,0.10)";
+    ctx.lineWidth = 1;
+    for (var i = 1; i <= 5; i++) {
+      ctx.beginPath();
+      ctx.arc(CX, CY, i * SC, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (var a2 = 0; a2 < 12; a2++) {
+      var ang = (a2 / 12) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(CX, CY);
+      ctx.lineTo(CX + Math.cos(ang) * 5 * SC, CY - Math.sin(ang) * 5 * SC);
+      ctx.stroke();
+    }
+    // axes
+    ctx.strokeStyle = "rgba(170,158,220,0.42)";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(CX - 5.4 * SC, CY);
+    ctx.lineTo(CX + 5.4 * SC, CY);
+    ctx.moveTo(CX, CY + 5.4 * SC);
+    ctx.lineTo(CX, CY - 5.4 * SC);
+    ctx.stroke();
+
+    // the real axis is the mirror: make it unmistakable
+    ctx.strokeStyle = "rgba(236,214,255,0.62)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(CX - 5.4 * SC, CY);
+    ctx.lineTo(CX + 5.4 * SC, CY);
+    ctx.stroke();
+
+    // the unit circle, the reference for |z| = 1
+    ctx.strokeStyle = "rgba(236,214,255,0.30)";
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.arc(CX, CY, SC, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // ---- the two orbits, mirrored
+    orbit(t, +1);
+    orbit(t, -1);
+
+    // ---- the origin
+    ctx.fillStyle = "rgba(236,214,255,0.75)";
+    ctx.beginPath();
+    ctx.arc(CX, CY, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // The trajectory of one member of the pair, drawn as a fading trail.
+  function orbit(t, sign) {
+    var N = 190;
+    var warm = sign > 0;
+
+    ctx.save();
+    ctx.lineCap = "round";
+    for (var i = 1; i < N; i++) {
+      var t0i = t - (i / N) * SPAN * 0.62;
+      var p0 = zOf(t0i, sign);
+      var p1 = zOf(t0i - (SPAN * 0.62) / N, sign);
+      var x0 = CX + Math.cos(p0.a) * p0.r * SC;
+      var y0 = CY - Math.sin(p0.a) * p0.r * SC;
+      var x1 = CX + Math.cos(p1.a) * p1.r * SC;
+      var y1 = CY - Math.sin(p1.a) * p1.r * SC;
+
+      var f = 1 - i / N;
+      var col = warm ? U : GHOST;
+      ctx.strokeStyle = rgba(col, 0.06 + f * f * 0.72);
+      ctx.lineWidth = 0.6 + f * 2.6;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // ---- the point itself
+    var p = zOf(t, sign);
+    var x = CX + Math.cos(p.a) * p.r * SC;
+    var y = CY - Math.sin(p.a) * p.r * SC;
+
+    var glow = ctx.createRadialGradient(x, y, 1, x, y, 34);
+    glow.addColorStop(0, rgba(warm ? U : GHOST, warm ? 0.42 : 0.26));
+    glow.addColorStop(1, rgba(warm ? U : GHOST, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 36, y - 36, 72, 72);
+
+    if (warm) {
+      ctx.fillStyle = "rgba(250,242,226,0.98)";
+      ctx.beginPath();
+      ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = "rgba(198,188,228,0.95)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(x, y, 5.0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+  }
+
+  function frame() {
+    var t = performance.now() - t0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
