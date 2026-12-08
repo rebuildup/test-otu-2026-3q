@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>proposal-试-decaybars</title>
+<title>proposal-期-memmesh</title>
 <style>
   html, body { margin: 0; padding: 0; background: #f7f4ee; overflow: hidden; }
   canvas { display: block; }
@@ -25,9 +25,9 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"式の横棒","shape":"decay-bars","regions":[{"x0":0.56,"y0":0.52,"x1":0.98,"y1":0.7}]}];
-  var SOURCES = ["../../decay-bar-stack/index.html"];
-  var GLYPH = "試";
+  var PARTS = [{"label":"字形全体","shape":"allocated-slots","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}]}];
+  var SOURCES = ["../../allocation-mesh/index.html"];
+  var GLYPH = "期";
 
   var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
 
@@ -127,9 +127,9 @@
     }
     m2.globalCompositeOperation = "source-in";
     m2.drawImage(regionCv, 0, 0);
-    m2.globalCompositeOperation = "source-over";
     m2.fillStyle = "rgba(" + ACC + ",0.92)";
     m2.fillRect(0, 0, 520, 520);
+    m2.globalCompositeOperation = "source-over";
     ctx.drawImage(mask, 0, 0);
     ctx.restore();
 
@@ -175,15 +175,15 @@
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(" + INK + ",0.94)";
     ctx.font = "600 27px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText("過渡応答の減衰としての「試」", 60, 66);
+    ctx.fillText("領域確保としての「期」", 60, 66);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「試」の式の横棒を、2次系の過渡応答の減衰に抽象する。棒長が変化し、オーバーシュートする。", 60, 620, 1160, 26);
+    wrapText(ctx, "「期」の画の分布を、再帰分割された領域格子の確保・解放に抽象する。其と月の二要素が異なる充填周期を持つ領域になる。", 60, 620, 1160, 26);
 
     // ---- the asset id, small
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
-    ctx.fillText("proposal-试-decaybars  /  decay-bar-stack", 60, 690);
+    ctx.fillText("proposal-期-memmesh  /  allocation-mesh", 60, 690);
   }
 
   function arrow(c, x, y, dir) {
@@ -467,6 +467,24 @@
         ctx.stroke();
         ctx.setLineDash([]);
       }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "grid-lines": {
+      ctx.setLineDash([4, 4]);
+      for (let i = -3;i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 26, -72);
+        ctx.lineTo(i * 26, 72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-84, i * 22);
+        ctx.lineTo(84, i * 22);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(-84, -9, 168, 18);
       ctx.globalAlpha = 1;
       break;
     }

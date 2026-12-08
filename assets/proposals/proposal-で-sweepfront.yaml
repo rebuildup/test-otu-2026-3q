@@ -3,7 +3,7 @@ kind: glyph-proposal
 name: 掃引する値の前線としての「で」
 target_glyph: で
 glyph_scope: parts
-coverage_complete: false
+coverage_complete: true
 abstraction: >-
   「で」の一筆の流れる曲線を、二値フィールドを横切る掃引前線に抽象する。曲線の進行方向がそのまま値の伝播方向になる。
 parts:

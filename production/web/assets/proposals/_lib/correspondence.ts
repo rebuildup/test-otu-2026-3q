@@ -172,7 +172,7 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
-    id: "proposal-试-decaybars",
+    id: "proposal-試-decaybars",
     glyph: "試",
     title: "過渡応答の減衰としての「試」",
     abstraction:
@@ -571,7 +571,246 @@ const PROPOSALS: Proposal[] = [
       },
     ],
   },
-
+  {
+    id: "proposal-期-stagecounter",
+    glyph: "期",
+    title: "積層カウンタとしての「期」",
+    abstraction:
+      "「期」全体の横画の連なりと縦構造を、周期の異なる4段のカウンタに抽象する。其の横画群が下位段に、月の外枠が上位の出力段に対応する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "stacked-stages",
+        asset: "counter-stages",
+        assetPage: "production/web/assets/counter-stages/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-期-locusfield",
+    glyph: "期",
+    title: "筆の軌跡群としての「期」",
+    abstraction:
+      "「期」の全画の流れをナイキスト線図の軌跡群に抽象する。其の屈曲と月の囲いが実軸との交差として現れる。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "nyquist-locus",
+        asset: "nyquist-locus",
+        assetPage: "production/web/assets/nyquist-locus/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-期-memmesh",
+    glyph: "期",
+    title: "領域確保としての「期」",
+    abstraction:
+      "「期」の画の分布を、再帰分割された領域格子の確保・解放に抽象する。其と月の二要素が異なる充填周期を持つ領域になる。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "allocated-slots",
+        asset: "allocation-mesh",
+        assetPage: "production/web/assets/allocation-mesh/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-試-typefield",
+    glyph: "試",
+    title: "字形単位の集合としての「試」",
+    abstraction:
+      "「試」全体をベースライン上の等間隔の字形単位に抽象する。言偏の点と式の画が単位の連なりになり、スキャンが通ると一つだけが規格を破って膨張する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "type-units",
+        asset: "experimental-type-field",
+        assetPage: "production/web/assets/experimental-type-field/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-試-valuesplit",
+    glyph: "試",
+    title: "二要素の値対比としての「試」",
+    abstraction:
+      "「試」を言偏と式の二領域に分け、二値を取るセル集合に抽象する。掃引が通るたびに二領域の値が反転し、偏旁の対比が状態遷移になる。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "two-value-field",
+        asset: "two-value-transition",
+        assetPage: "production/web/assets/two-value-transition/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-試-rootglyph",
+    glyph: "試",
+    title: "筆順の樹形としての「試」",
+    abstraction:
+      "「試」の書き順の流れを、根から分岐して伸びる樹形に抽象する。言偏の点の連打が短い枝に、式の横画が主幹に対応する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "rooted-branch",
+        asset: "rooted-hierarchy",
+        assetPage: "production/web/assets/rooted-hierarchy/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-験-orthoverify",
+    glyph: "験",
+    title: "方眼トラベラーとしての「験」",
+    abstraction:
+      "「験」全体を走査するトラベラーの方眼として抽象する。僉の複雑な画構成が交差する経路群に、馬の四画が大きなトラベラー帯に対応する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "grid-lines",
+        asset: "orthographic-grid",
+        assetPage: "production/web/assets/orthographic-grid/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-験-slabverify",
+    glyph: "験",
+    title: "積層面としての「験」",
+    abstraction:
+      "「験」の画の水平構造を、等角投影で積層する水平面の集合に抽象する。僉の横画群が薄い面に、馬の縦長構造が厚い面に対応し、面の厚みが固有モードで減衰振動する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "horizontal-plane-stack",
+        asset: "layer-plane-stack",
+        assetPage: "production/web/assets/layer-plane-stack/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-験-flipverify",
+    glyph: "験",
+    title: "段積み機構としての「験」",
+    abstraction:
+      "「験」全体を4段の非同期カウンタに抽象する。僉の画の層が下位段に、馬の四画が上位段の出力に対応し、段ごとに独立した周期で反転する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "stacked-stages",
+        asset: "counter-stages",
+        assetPage: "production/web/assets/counter-stages/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-decayload",
+    glyph: "疲",
+    title: "疲労の減衰としての「疲」",
+    abstraction:
+      "「疲」全体の画密度を2次系の過渡応答に抽象する。疒の垂れが立ち上がりに、皮の複雑な画がオーバーシュートと減衰尾に対応する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "decay-bars",
+        asset: "decay-bar-stack",
+        assetPage: "production/web/assets/decay-bar-stack/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-heapload",
+    glyph: "疲",
+    title: "断片化した割当としての「疲」",
+    abstraction:
+      "「疲」の画をメモリアロケータのスロット列に抽象する。疒の点々が小さなスロットに、皮の密な画が大きなスロットに対応し、上から順に確保・解放されて穴が残る。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "allocated-slots",
+        asset: "allocator-slots",
+        assetPage: "production/web/assets/allocator-slots/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-refineload",
+    glyph: "疲",
+    title: "覚醒と疲労の対比としての「疲」",
+    abstraction:
+      "「疲」を覚醒側と疲労側の二領域に分け、二値を取るセル集合に抽象する。疒の重なりが疲労側に、皮の引き締まった画が覚醒側に対応し、掃引が通るたびに値が反転する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "two-value-field",
+        asset: "two-value-transition",
+        assetPage: "production/web/assets/two-value-transition/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-様-taxwhole",
+    glyph: "様",
+    title: "根からの分類としての「様」",
+    abstraction:
+      "「様」全体を根から分岐する樹形に抽象する。木偏の縦画が根元の幹に、ヨと水の画が枝分かれする分類経路に対応し、成長・保持・溶解の周期で記録される。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "rooted-branch",
+        asset: "rooted-hierarchy",
+        assetPage: "production/web/assets/rooted-hierarchy/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-様-shaftwhole",
+    glyph: "様",
+    title: "光の筋としての「様」",
+    abstraction:
+      "「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、ヨと水の反復する画が平行に走る副次的な筋に対応する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "horizontal-plane-stack",
+        asset: "light-shaft-field",
+        assetPage: "production/web/assets/light-shaft-field/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-様-wavewhole",
+    glyph: "様",
+    title: "波導の束としての「様」",
+    abstraction:
+      "「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、ヨと水の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "rooted-branch",
+        asset: "waveguide-bundle",
+        assetPage: "production/web/assets/waveguide-bundle/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  }
 ];
 
 /** The abstract shape each region is reduced to, drawn as line art. */
@@ -853,6 +1092,25 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.globalAlpha = 1;
       break;
     }
+    case "grid-lines": {
+      // a traveller grid: orthogonal lines plus one highlighted scan band
+      ctx.setLineDash([4, 4]);
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 26, -72);
+        ctx.lineTo(i * 26, 72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-84, i * 22);
+        ctx.lineTo(84, i * 22);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(-84, -9, 168, 18);
+      ctx.globalAlpha = 1;
+      break;
+    }
   }
   ctx.restore();
 }
@@ -986,9 +1244,9 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     }
     m2.globalCompositeOperation = "source-in";
     m2.drawImage(regionCv, 0, 0);
-    m2.globalCompositeOperation = "source-over";
     m2.fillStyle = "rgba(" + ACC + ",0.92)";
     m2.fillRect(0, 0, 520, 520);
+    m2.globalCompositeOperation = "source-over";
     ctx.drawImage(mask, 0, 0);
     ctx.restore();
 

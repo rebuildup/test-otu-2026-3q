@@ -3,7 +3,7 @@ kind: glyph-proposal
 name: 分岐する二股としての「し」
 target_glyph: し
 glyph_scope: parts
-coverage_complete: false
+coverage_complete: true
 abstraction: >-
   「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。
 parts:

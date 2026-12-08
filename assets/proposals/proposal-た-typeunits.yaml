@@ -3,7 +3,7 @@ kind: glyph-proposal
 name: 横画の単位列としての「た」
 target_glyph: た
 glyph_scope: parts
-coverage_complete: false
+coverage_complete: true
 abstraction: >-
   「た」を構成する横画と縦画を、ベースラインに揃った等間隔の字形単位に抽象する。スキャンが列を走り、一つの単位だけが規格を破って膨張する。
 parts:

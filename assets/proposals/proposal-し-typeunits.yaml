@@ -3,7 +3,7 @@ kind: glyph-proposal
 name: 離れた二単位としての「し」
 target_glyph: し
 glyph_scope: parts
-coverage_complete: false
+coverage_complete: true
 abstraction: >-
   「し」の離れて置かれた二つの画を、ベースライン上でピッチを保つ二つの字形単位に抽象する。単位は読める文字ではなく輪郭と接続関係だけを残す。
 parts:

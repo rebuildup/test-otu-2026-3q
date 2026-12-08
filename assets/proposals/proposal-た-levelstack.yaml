@@ -3,7 +3,7 @@ kind: glyph-proposal
 name: 積層する横画としての「た」
 target_glyph: た
 glyph_scope: parts
-coverage_complete: false
+coverage_complete: true
 abstraction: >-
   「た」の横画の連なりを、深さが分類レベル・高さが頻度の入れ子の箱に抽象する。横画が積み重なる構造がそのまま包含の階層になる。
 parts:
