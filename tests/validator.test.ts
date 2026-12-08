@@ -300,3 +300,31 @@ describe("C16 AE execution claims", () => {
     expect(errorCodes(validateRepo(repo))).toEqual([]);
   });
 });
+
+// The distinction the policy states in words, pinned by a test: a stale
+// evaluation (the target changed after the evaluation was made) is a WARNING
+// and never blocks a normal PR, while invalid evidence (the recorded sha no
+// longer matches the file it names) is an ERROR and fails the build.
+describe("stale vs invalid evidence", () => {
+  test("a stale subject is a warning and produces no errors", () => {
+    const base = makeTestRepo({ records: { mat: materialRec("mat") } });
+    const ev = buildEvaluation(base, "mat", "material");
+    // The record file changed after the evaluation was written.
+    const stale = makeTestRepo({
+      records: { mat: materialRec("mat") },
+      evaluations: { mat: ev },
+      files: { "assets/records/mat.yaml": "changed after the evaluation was made" },
+    });
+    const issues = validateRepo(stale);
+    expect(issues.some((i) => i.code === "C12" && i.severity === "warning")).toBe(true);
+    expect(errorCodes(issues)).toEqual([]);
+  });
+
+  test("evidence whose sha no longer matches is an error, not a warning", () => {
+    const base = makeTestRepo({ records: { mat: materialRec("mat") } });
+    const ev = buildEvaluation(base, "mat", "material");
+    ev.axes.form.evidence[0].sha256 = "0".repeat(64);
+    const broken = makeTestRepo({ records: { mat: materialRec("mat") }, evaluations: { mat: ev } });
+    expect(errorCodes(validateRepo(broken))).toContain("C5");
+  });
+});
