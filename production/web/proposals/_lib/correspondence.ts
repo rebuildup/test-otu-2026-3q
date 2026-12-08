@@ -569,6 +569,14 @@ const PROPOSALS: Proposal[] = [
         asset: "flipflop-tower",
         assetPage: "production/web/asset-previews/flipflop-tower.html",
         regions: [{ x0: 0.02, y0: 0.55, x1: 0.45, y1: 0.95 }],
+        strokes: [
+          {
+            region: { x0: 0.03, y0: 0.62, x1: 0.40, y1: 0.98 },
+            count: 4,
+            along: "x",
+            note: "馬下部の四点（灬の4画）",
+          },
+        ],
       },
     ],
   },
@@ -584,7 +592,15 @@ const PROPOSALS: Proposal[] = [
         shape: "allocated-slots",
         asset: "address-slabs",
         assetPage: "production/web/asset-previews/address-slabs.html",
-        regions: [{ x0: 0.50, y0: 0.10, x1: 0.98, y1: 0.60 }],
+        regions: [{ x0: 0.44, y0: 0.18, x1: 0.98, y1: 0.80 }],
+        strokes: [
+          {
+            region: { x0: 0.44, y0: 0.20, x1: 0.97, y1: 0.75 },
+            count: 4,
+            along: "x",
+            note: "僉の積み重なる横画群（口と木の横）",
+          },
+        ],
       },
     ],
   },
@@ -601,6 +617,18 @@ const PROPOSALS: Proposal[] = [
         asset: "complex-map",
         assetPage: "production/web/complex-map/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.02, y0: 0.02, x1: 0.42, y1: 0.98 },
+            count: 10,
+            note: "馬偏10画（縦横の上部構造と下部四点）",
+          },
+          {
+            region: { x0: 0.40, y0: 0.02, x1: 0.98, y1: 0.98 },
+            count: 8,
+            note: "僉8画（人・口・木の構成）",
+          },
+        ],
       },
     ],
   },
@@ -682,7 +710,24 @@ const PROPOSALS: Proposal[] = [
         shape: "stacked-stages",
         asset: "flipflop-tower",
         assetPage: "production/web/asset-previews/flipflop-tower.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.50, y1: 0.42 }],
+        regions: [
+          { x0: 0.14, y0: 0.10, x1: 0.95, y1: 0.26 },
+          { x0: 0.0, y0: 0.46, x1: 0.38, y1: 0.88 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.15, y0: 0.12, x1: 0.92, y1: 0.24 },
+            count: 1,
+            along: "x",
+            note: "疒の横画（やまいだれ上部の横）",
+          },
+          {
+            region: { x0: 0.02, y0: 0.48, x1: 0.36, y1: 0.85 },
+            count: 3,
+            along: "y",
+            note: "疒の点3つ（上1点・下の二点）",
+          },
+        ],
       },
     ],
   },
@@ -698,7 +743,14 @@ const PROPOSALS: Proposal[] = [
         shape: "dot-matrix",
         asset: "heap-fragment",
         assetPage: "production/web/heap-fragment/index.html",
-        regions: [{ x0: 0.45, y0: 0.35, x1: 0.98, y1: 0.98 }],
+        regions: [{ x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 },
+            count: 5,
+            note: "皮5画（下部の音符・撇横竖と折れ）",
+          },
+        ],
       },
     ],
   },
@@ -714,7 +766,22 @@ const PROPOSALS: Proposal[] = [
         shape: "nyquist-locus",
         asset: "question-refine",
         assetPage: "production/web/question-refine/index.html",
-        regions: [{ x0: 0.45, y0: 0.30, x1: 0.98, y1: 0.98 }],
+        regions: [
+          { x0: 0.02, y0: 0.02, x1: 0.60, y1: 0.90 },
+          { x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 },
+        ],
+        strokes: [
+          {
+            region: { x0: 0.02, y0: 0.08, x1: 0.55, y1: 0.90 },
+            count: 5,
+            note: "疒5画（点・横・左はらい・二点）",
+          },
+          {
+            region: { x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 },
+            count: 5,
+            note: "皮5画（撇・横・竖・折れ・払）",
+          },
+        ],
       },
     ],
   },
@@ -947,6 +1014,18 @@ const PROPOSALS: Proposal[] = [
         asset: "orthographic-grid",
         assetPage: "production/web/orthographic-grid/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.02, y0: 0.02, x1: 0.42, y1: 0.98 },
+            count: 10,
+            note: "馬偏10画（上部6画＋下部四点）",
+          },
+          {
+            region: { x0: 0.40, y0: 0.02, x1: 0.98, y1: 0.98 },
+            count: 8,
+            note: "僉8画（交差する経路群）",
+          },
+        ],
       },
     ],
   },
@@ -963,6 +1042,20 @@ const PROPOSALS: Proposal[] = [
         asset: "layer-plane-stack",
         assetPage: "production/web/layer-plane-stack/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.44, y0: 0.20, x1: 0.97, y1: 0.75 },
+            count: 4,
+            along: "x",
+            note: "僉の横画群（薄い面）",
+          },
+          {
+            region: { x0: 0.02, y0: 0.02, x1: 0.42, y1: 0.98 },
+            count: 10,
+            along: "y",
+            note: "馬偏の縦長構造（厚い面・下部四点含む）",
+          },
+        ],
       },
     ],
   },
@@ -979,6 +1072,19 @@ const PROPOSALS: Proposal[] = [
         asset: "counter-stages",
         assetPage: "production/web/counter-stages/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.40, y0: 0.02, x1: 0.98, y1: 0.98 },
+            count: 8,
+            note: "僉8画（下位段に対応させる画の層）",
+          },
+          {
+            region: { x0: 0.03, y0: 0.60, x1: 0.40, y1: 0.98 },
+            count: 4,
+            along: "x",
+            note: "馬下部の四点（上位段の出力に対応させる4画）",
+          },
+        ],
       },
     ],
   },
@@ -995,6 +1101,19 @@ const PROPOSALS: Proposal[] = [
         asset: "decay-bar-stack",
         assetPage: "production/web/decay-bar-stack/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.02, y0: 0.15, x1: 0.40, y1: 0.90 },
+            count: 3,
+            along: "y",
+            note: "疒の左はらいと点（立ち上がりの垂れ）",
+          },
+          {
+            region: { x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 },
+            count: 5,
+            note: "皮5画（オーバーシュートと減衰尾の複雑な画）",
+          },
+        ],
       },
     ],
   },
@@ -1011,6 +1130,19 @@ const PROPOSALS: Proposal[] = [
         asset: "allocator-slots",
         assetPage: "production/web/allocator-slots/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.02, y0: 0.45, x1: 0.40, y1: 0.90 },
+            count: 3,
+            along: "y",
+            note: "疒の点3つ（小さなスロット）",
+          },
+          {
+            region: { x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 },
+            count: 5,
+            note: "皮5画（大きなスロットの密な画）",
+          },
+        ],
       },
     ],
   },
@@ -1027,6 +1159,18 @@ const PROPOSALS: Proposal[] = [
         asset: "two-value-transition",
         assetPage: "production/web/two-value-transition/index.html",
         regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        strokes: [
+          {
+            region: { x0: 0.02, y0: 0.08, x1: 0.55, y1: 0.90 },
+            count: 5,
+            note: "疒5画（疲労側の領域）",
+          },
+          {
+            region: { x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 },
+            count: 5,
+            note: "皮5画（覚醒側の引き締まった画）",
+          },
+        ],
       },
     ],
   },
