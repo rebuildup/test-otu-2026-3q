@@ -1,0 +1,24 @@
+id: proposal-様-swellunit
+kind: glyph-proposal
+name: ベースライン上の単位としての「様」
+target_glyph: 様
+glyph_scope: parts
+coverage_complete: false
+abstraction: >-
+  「羊」を構成する反復する横画の連なりを、ベースラインに揃った等間隔の字形単位に抽象する。一つの単位だけがキャップラインを越えて膨張する。
+parts:
+  - asset: experimental-type-field
+    region: "羊の横画の連なり"
+    contribution: 「羊」を構成する反復する横画の連なりを、ベースラインに揃った等間隔の字形単位に抽象する。一つの単位だけがキャップラインを越えて膨張する。
+    role: primary
+approach_key: baseline-unit-swell
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-様-swellunit/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "「礻」は未対応。"

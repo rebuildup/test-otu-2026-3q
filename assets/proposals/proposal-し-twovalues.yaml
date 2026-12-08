@@ -1,0 +1,24 @@
+id: proposal-し-twovalues
+kind: glyph-proposal
+name: 二画の値対比としての「し」
+target_glyph: し
+glyph_scope: parts
+coverage_complete: false
+abstraction: >-
+  「し」の二つの画（縦に流れる主画と短い払い）を、値の異なる二つのセル群に抽象する。掃引が渡るたびに主画と払いの値が入れ替わる。
+parts:
+  - asset: two-value-transition
+    region: "しの二画"
+    contribution: 「し」の二つの画（縦に流れる主画と短い払い）を、値の異なる二つのセル群に抽象する。掃引が渡るたびに主画と払いの値が入れ替わる。
+    role: primary
+approach_key: two-stroke-value-contrast
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-し-twovalues/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

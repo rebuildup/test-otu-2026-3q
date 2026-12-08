@@ -1,0 +1,24 @@
+id: proposal-た-twovalues
+kind: glyph-proposal
+name: 上部と下部の二領域としての「た」
+target_glyph: た
+glyph_scope: parts
+coverage_complete: false
+abstraction: >-
+  「た」を上部の横画群と下部の縦画・払いの二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。
+parts:
+  - asset: two-value-transition
+    region: "たの上下二領域"
+    contribution: 「た」を上部の横画群と下部の縦画・払いの二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。
+    role: primary
+approach_key: upper-lower-two-regions
+status: prototyped
+produced_by: agent:prod-lane-13
+created: 2026-12-08
+updated: 2026-12-08
+preview:
+  still: assets/previews/proposal-た-twovalues/correspondence.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+notes: "かな一字全体の抽象。"

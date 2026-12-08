@@ -187,6 +187,198 @@ const PROPOSALS: Proposal[] = [
       },
     ],
   },
+  {
+    id: "proposal-様-nestinglevels",
+    glyph: "様",
+    title: "分類の入れ子としての「様」",
+    abstraction:
+      "「羊」の三段の横画を、深さが分類レベル・高さが頻度の入れ子の箱に抽象する。横画の積層がそのまま包含の階層になる。",
+    parts: [
+      {
+        label: "羊の三段の横画",
+        shape: "nested-levels",
+        asset: "taxonomy-levels",
+        assetPage: "production/web/assets/taxonomy-levels/index.html",
+        regions: [{ x0: 0.55, y0: 0.40, x1: 0.98, y1: 0.95 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-様-swellunit",
+    glyph: "様",
+    title: "ベースライン上の単位としての「様」",
+    abstraction:
+      "「羊」を構成する反復する横画の連なりを、ベースラインに揃った等間隔の字形単位に抽象する。一つの単位だけがキャップラインを越えて膨張する。",
+    parts: [
+      {
+        label: "羊の横画の連なり",
+        shape: "type-units",
+        asset: "experimental-type-field",
+        assetPage: "production/web/assets/experimental-type-field/index.html",
+        regions: [{ x0: 0.52, y0: 0.05, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-様-twovalues",
+    glyph: "様",
+    title: "二要素の値遷移としての「様」",
+    abstraction:
+      "「礻」と「羊」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。",
+    parts: [
+      {
+        label: "礻と羊の二要素",
+        shape: "two-value-field",
+        asset: "two-value-transition",
+        assetPage: "production/web/assets/two-value-transition/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-で-sweepfront",
+    glyph: "で",
+    title: "掃引する値の前線としての「で」",
+    abstraction:
+      "「で」の一筆の流れる曲線を、二値フィールドを横切る掃引前線に抽象する。曲線の進行方向がそのまま値の伝播方向になる。",
+    parts: [
+      {
+        label: "での一筆の曲線",
+        shape: "two-value-field",
+        asset: "two-value-transition",
+        assetPage: "production/web/assets/two-value-transition/index.html",
+        regions: [{ x0: 0.18, y0: 0.22, x1: 0.82, y1: 0.82 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-で-typeunits",
+    glyph: "で",
+    title: "組版の単位としての「で」",
+    abstraction:
+      "「で」の丸みを帯びた一画を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、スキャンが通ると一つだけが膨張する。",
+    parts: [
+      {
+        label: "での一画",
+        shape: "type-units",
+        asset: "experimental-type-field",
+        assetPage: "production/web/assets/experimental-type-field/index.html",
+        regions: [{ x0: 0.20, y0: 0.20, x1: 0.80, y1: 0.80 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-で-rootbranch",
+    glyph: "で",
+    title: "根から伸びる枝としての「で」",
+    abstraction:
+      "「で」の払い出しを、根元から分岐して伸びる樹形の枝に抽象する。枝の太さが担う配分を表し、成長→保持→溶解の周期で記録される。",
+    parts: [
+      {
+        label: "での払い出し",
+        shape: "rooted-branch",
+        asset: "rooted-hierarchy",
+        assetPage: "production/web/assets/rooted-hierarchy/index.html",
+        regions: [{ x0: 0.20, y0: 0.25, x1: 0.80, y1: 0.80 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-し-twovalues",
+    glyph: "し",
+    title: "二画の値対比としての「し」",
+    abstraction:
+      "「し」の二つの画（縦に流れる主画と短い払い）を、値の異なる二つのセル群に抽象する。掃引が渡るたびに主画と払いの値が入れ替わる。",
+    parts: [
+      {
+        label: "しの二画",
+        shape: "two-value-field",
+        asset: "two-value-transition",
+        assetPage: "production/web/assets/two-value-transition/index.html",
+        regions: [{ x0: 0.22, y0: 0.18, x1: 0.78, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-し-typeunits",
+    glyph: "し",
+    title: "離れた二単位としての「し」",
+    abstraction:
+      "「し」の離れて置かれた二つの画を、ベースライン上でピッチを保つ二つの字形単位に抽象する。単位は読める文字ではなく輪郭と接続関係だけを残す。",
+    parts: [
+      {
+        label: "しの二画",
+        shape: "type-units",
+        asset: "experimental-type-field",
+        assetPage: "production/web/assets/experimental-type-field/index.html",
+        regions: [{ x0: 0.22, y0: 0.18, x1: 0.78, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-し-rootfork",
+    glyph: "し",
+    title: "分岐する二股としての「し」",
+    abstraction:
+      "「し」の主画から払いへ分かれる形を、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。",
+    parts: [
+      {
+        label: "しの二股の形",
+        shape: "rooted-branch",
+        asset: "rooted-hierarchy",
+        assetPage: "production/web/assets/rooted-hierarchy/index.html",
+        regions: [{ x0: 0.22, y0: 0.18, x1: 0.78, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-た-levelstack",
+    glyph: "た",
+    title: "積層する横画としての「た」",
+    abstraction:
+      "「た」の横画の連なりを、深さが分類レベル・高さが頻度の入れ子の箱に抽象する。横画が積み重なる構造がそのまま包含の階層になる。",
+    parts: [
+      {
+        label: "たの横画の連なり",
+        shape: "nested-levels",
+        asset: "taxonomy-levels",
+        assetPage: "production/web/assets/taxonomy-levels/index.html",
+        regions: [{ x0: 0.20, y0: 0.20, x1: 0.80, y1: 0.85 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-た-typeunits",
+    glyph: "た",
+    title: "横画の単位列としての「た」",
+    abstraction:
+      "「た」を構成する横画と縦画を、ベースラインに揃った等間隔の字形単位に抽象する。スキャンが列を走り、一つの単位だけが規格を破って膨張する。",
+    parts: [
+      {
+        label: "たの画の構成",
+        shape: "type-units",
+        asset: "experimental-type-field",
+        assetPage: "production/web/assets/experimental-type-field/index.html",
+        regions: [{ x0: 0.20, y0: 0.18, x1: 0.80, y1: 0.88 }],
+      },
+    ],
+  },
+  {
+    id: "proposal-た-twovalues",
+    glyph: "た",
+    title: "上部と下部の二領域としての「た」",
+    abstraction:
+      "「た」を上部の横画群と下部の縦画・払いの二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。",
+    parts: [
+      {
+        label: "たの上下二領域",
+        shape: "two-value-field",
+        asset: "two-value-transition",
+        assetPage: "production/web/assets/two-value-transition/index.html",
+        regions: [{ x0: 0.20, y0: 0.18, x1: 0.80, y1: 0.88 }],
+      },
+    ],
+  },
 ];
 
 /** The abstract shape each region is reduced to, drawn as line art. */
@@ -346,6 +538,88 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.lineTo(78, 44 - 58);
       ctx.stroke();
       ctx.setLineDash([]);
+      break;
+    }
+    case "nested-levels": {
+      // containment drawn as literal nesting: each level inside its parent
+      for (let i = 0; i < 4; i++) {
+        const pad = 8 + i * 15;
+        const w = 132 - pad * 2;
+        const h = 96 - i * 20;
+        const y = 40 - i * 6;
+        ctx.globalAlpha = 0.35 + i * 0.18;
+        ctx.strokeRect(-w / 2, y - h / 2 + 44, w, h);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "type-units": {
+      // a baseline row of abstract units; the middle one swells past cap
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-78, 44);
+      ctx.lineTo(78, 44);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(-78, -44);
+      ctx.lineTo(78, -44);
+      ctx.stroke();
+      for (let i = 0; i < 5; i++) {
+        const ux = -56 + i * 28;
+        const swell = i === 2 ? 16 : 0;
+        ctx.globalAlpha = i === 2 ? 1 : 0.6;
+        ctx.strokeRect(ux - 8, -30 - swell, 16, 58 + swell * 2);
+        ctx.beginPath();
+        ctx.arc(ux, 22 + swell, 5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "two-value-field": {
+      // a small grid of ring/disc cells — the two values of the material
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 6; c++) {
+          const cx = -62 + c * 25;
+          const cy = -32 + r * 32;
+          const disc = (r * 6 + c) % 3 === 0;
+          ctx.globalAlpha = disc ? 0.9 : 0.55;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+          ctx.stroke();
+          if (disc) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "rooted-branch": {
+      // a small branching tree: trunk splitting into limbs with joints
+      ctx.beginPath();
+      ctx.moveTo(0, 62);
+      ctx.lineTo(0, -10);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -10);
+      ctx.lineTo(-46, -52);
+      ctx.moveTo(0, -10);
+      ctx.lineTo(14, -58);
+      ctx.moveTo(14, -58);
+      ctx.lineTo(48, -44);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -10, 4, 0, Math.PI * 2);
+      ctx.arc(14, -58, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-46, -52, 5, 0, Math.PI * 2);
+      ctx.arc(48, -44, 5, 0, Math.PI * 2);
+      ctx.stroke();
       break;
     }
   }
