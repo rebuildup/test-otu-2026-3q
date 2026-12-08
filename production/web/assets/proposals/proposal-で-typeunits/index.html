@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"での一画","shape":"type-units","regions":[{"x0":0.2,"y0":0.2,"x1":0.8,"y1":0.8}]}];
+  var PARTS = [{"label":"での一画","shape":"type-units","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}]}];
   var SOURCES = ["../../experimental-type-field/index.html"];
   var GLYPH = "で";
 
@@ -178,7 +178,7 @@
     ctx.fillText("組版の単位としての「で」", 60, 66);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「で」の丸みを帯びた一画を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、スキャンが通ると一つだけが膨張する。", 60, 620, 1160, 26);
+    wrapText(ctx, "「で」の丸みを帯びた一画と濁点を、ベースライン上の抽象化された字形単位に抽象する。単位はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。", 60, 620, 1160, 26);
 
     // ---- the asset id, small
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";

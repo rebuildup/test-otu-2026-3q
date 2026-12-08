@@ -25,7 +25,7 @@
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = [{"label":"での一筆の曲線","shape":"two-value-field","regions":[{"x0":0.18,"y0":0.22,"x1":0.82,"y1":0.82}]}];
+  var PARTS = [{"label":"での一筆の曲線","shape":"two-value-field","regions":[{"x0":0.02,"y0":0.02,"x1":0.98,"y1":0.98}]}];
   var SOURCES = ["../../two-value-transition/index.html"];
   var GLYPH = "で";
 
@@ -178,7 +178,7 @@
     ctx.fillText("掃引する値の前線としての「で」", 60, 66);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「で」の一筆の流れる曲線を、二値フィールドを横切る掃引前線に抽象する。曲線の進行方向がそのまま値の伝播方向になる。", 60, 620, 1160, 26);
+    wrapText(ctx, "「で」の一筆の流れる曲線と濁点を、二値フィールドを横切る掃引前線に抽象する。曲線の進行方向がそのまま値の伝播方向になり、濁点は前線の先に置かれる二つの値として扱う。", 60, 620, 1160, 26);
 
     // ---- the asset id, small
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
