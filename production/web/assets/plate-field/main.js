@@ -33,7 +33,7 @@
 
 const W = 1280;
 const H = 720;
-const PERIOD = 1927; // 48 frames x 41 ms of virtual time (measured)
+const PERIOD = 1926; // exactly the frame-0 to frame-47 budget span (47 x 41 ms)
 const MARGIN = 84;
 
 const TRIM = { x: MARGIN, y: MARGIN, w: W - MARGIN * 2, h: H - MARGIN * 2 };
@@ -98,7 +98,7 @@ function buildLayout(seed) {
     rect: { x: col(0), y: row(0), w: col(7) - col(0), h: row(5) - row(0) },
     alpha: 0.78,
     texture: { kind: "tint", axis: rng() > 0.5 ? 1 : 0, flip: rng() > 0.5 },
-    reg: 13.0,
+    reg: 22.0,
     phase: rng() * Math.PI * 2,
   });
 
@@ -109,7 +109,7 @@ function buildLayout(seed) {
     rect: { x: col(1), y: row(3), w: col(4) - col(1), h: row(6) - row(3) },
     alpha: 0.74,
     texture: null,
-    reg: 19.0,
+    reg: 34.0,
     phase: rng() * Math.PI * 2,
   });
 
@@ -120,7 +120,7 @@ function buildLayout(seed) {
     rect: { x: col(9), y: row(0), w: col(10) - col(9), h: row(8) - row(0) },
     alpha: 0.6,
     texture: null,
-    reg: 9.0,
+    reg: 15.0,
     phase: rng() * Math.PI * 2,
   });
 
@@ -131,7 +131,7 @@ function buildLayout(seed) {
     rect: { x: col(8), y: row(1), w: col(12) - col(8), h: row(5) - row(1) },
     alpha: 0.85,
     texture: { kind: "ramp", amp: 1, axis: rampAxis, flip: rampFlip },
-    reg: 6.5,
+    reg: 11.0,
     phase: rng() * Math.PI * 2,
   });
 
@@ -142,7 +142,7 @@ function buildLayout(seed) {
     rect: { x: col(10), y: row(6), w: col(12) - col(10), h: row(8) - row(6) },
     alpha: 0.82,
     texture: null,
-    reg: 7.5,
+    reg: 13.0,
     phase: rng() * Math.PI * 2,
   });
 
@@ -157,7 +157,7 @@ function buildLayout(seed) {
       w: s,
       h: s,
       ink: stepInks[i % stepInks.length],
-      reg: 5.0,
+      reg: 8.0,
       phase: rng() * Math.PI * 2,
     };
     sx += s + 14;
@@ -182,7 +182,7 @@ function buildLayout(seed) {
       w,
       h: strip.h,
       ink: INK_ORDER[i % INK_ORDER.length],
-      reg: 4.2,
+      reg: 6.5,
       phase: rng() * Math.PI * 2,
     });
     bx += w + 7;
@@ -374,11 +374,14 @@ const furnitureLayer = buildFurniture();
 function render(ctx, layout, t) {
   ctx.drawImage(paperLayer, 0, 0);
 
+  // The roller reciprocates: it runs down the sheet in the first half of the
+  // loop and back up in the second half, so the sheet is printed once per
+  // cycle and the state at the end of the loop matches the state at the
+  // start.
   const phase = (t / PERIOD) * Math.PI * 2;
-  // The roller pressure sweep travels down the page once per loop. It is a
-  // band of extra ink density, so it shows up only where ink already is.
-  const bandY = -180 + (H + 360) * (t / PERIOD);
-
+  const u = (t / PERIOD) % 1;
+  const tri = u < 0.5 ? u * 2 : (1 - u) * 2;
+  const headY = -46 + (H + 118) * tri;
   // drift: zero at t = 0 (perfect register), growing through the loop
   const drift = (plate) => {
     const dx = plate.reg * (Math.cos(phase + plate.phase) - Math.cos(plate.phase));
@@ -420,18 +423,24 @@ function render(ctx, layout, t) {
     ctx.fillRect(bar.x + dx, bar.y + dy, bar.w, bar.h);
   }
 
-  // --- the pressure sweep ------------------------------------------------
-  // A band of extra ink density travelling down the sheet. The band is
-  // clipped to the ink itself, so it reads as the roller pressing the ink
-  // down: the parts of the print the roller has crossed are visibly deeper
-  // than the parts it has not reached yet.
-  if (bandY > -160 && bandY < H + 160) {
-    const g = ctx.createLinearGradient(0, bandY - 120, 0, bandY + 120);
-    g.addColorStop(0, "rgba(44,34,22,0)");
-    g.addColorStop(0.4, "rgba(44,34,22,0.2)");
-    g.addColorStop(0.5, "rgba(44,34,22,0.42)");
-    g.addColorStop(0.6, "rgba(44,34,22,0.2)");
-    g.addColorStop(1, "rgba(44,34,22,0)");
+  // --- the roller impression --------------------------------------------
+  // The roller lays a band of extra ink density that travels down the sheet
+  // and back up again. The band is clipped to the ink itself, so it reads
+  // as the press passing over the print: the ink inside the band is
+  // visibly deeper than the ink outside it, and the band edge is a moving
+  // tonal boundary across the plates.
+  if (headY > -180 && headY < H + 180) {
+    const bandTop = headY - 210;
+    const bandBot = headY + 210;
+    // hard-edged in the middle, feathered only over the last 26 px, so the
+    // band reads as a roller impression with a definite nip edge rather
+    // than as a soft vignette
+    const g = ctx.createLinearGradient(0, bandTop, 0, bandBot);
+    g.addColorStop(0, "rgba(38,29,19,0)");
+    g.addColorStop(0.4, "rgba(38,29,19,0.3)");
+    g.addColorStop(0.5, "rgba(38,29,19,0.36)");
+    g.addColorStop(0.6, "rgba(38,29,19,0.3)");
+    g.addColorStop(1, "rgba(38,29,19,0)");
 
     ctx.save();
     ctx.globalCompositeOperation = "multiply";
@@ -442,7 +451,7 @@ function render(ctx, layout, t) {
       ctx.rect(plate.rect.x + dx, plate.rect.y + dy, plate.rect.w, plate.rect.h);
       ctx.clip();
       ctx.fillStyle = g;
-      ctx.fillRect(0, bandY - 120, W, 240);
+      ctx.fillRect(0, bandTop, W, bandBot - bandTop);
       ctx.restore();
     }
     for (const sq of layout.squares) {
@@ -452,7 +461,17 @@ function render(ctx, layout, t) {
       ctx.rect(sq.x + dx, sq.y + dy, sq.w, sq.h);
       ctx.clip();
       ctx.fillStyle = g;
-      ctx.fillRect(0, bandY - 120, W, 240);
+      ctx.fillRect(0, bandTop, W, bandBot - bandTop);
+      ctx.restore();
+    }
+    for (const bar of layout.strip.bars) {
+      const [dx, dy] = drift(bar);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(bar.x + dx, bar.y + dy, bar.w, bar.h);
+      ctx.clip();
+      ctx.fillStyle = g;
+      ctx.fillRect(0, bandTop, W, bandBot - bandTop);
       ctx.restore();
     }
     ctx.restore();
@@ -480,8 +499,12 @@ const layout = buildLayout(20261208);
 for (const plate of layout.plates) bakePlate(plate);
 
 const t0 = performance.now();
-function frame(now) {
-  render(ctx, layout, now - t0);
+function frame() {
+  // The rAF timestamp argument is the frame's START time, which lags far
+  // behind under Chrome's virtual clock. performance.now() read inside the
+  // callback is the true current time, so the elapsed value must come from
+  // there.
+  render(ctx, layout, performance.now() - t0);
   requestAnimationFrame(frame);
 }
 render(ctx, layout, 0);
