@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/guidesend.yaml, sha256: "1e27b3c97bdf478ddc23e7f4460c3e8b8377e6e8d9669db551236f77f4cc7f00"}
   previews:
-    - {path: assets/previews/proposals/末/guidesend.png, sha256: "87b919a12590c89baf13db575e5ebec9a5633b5f261b45c1a7aaadd18ab9cb8d"}
+    - {path: assets/previews/proposals/末/guidesend.png, sha256: "526ba5fade28dcfdad2a73582842c978c5d2b0f1e65f4157d9925cf92a8032cd"}
   materials:
     - {id: waveguide-bundle, sha256: "18e694d0ee422fcb1ea1199b3109c521118ed234b78a651ebb8c5ce89f0908d6"}
   compared_with:

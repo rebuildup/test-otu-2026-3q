@@ -7,12 +7,12 @@ subject:
   spec:
     - {path: assets/proposals/た/typeunits.yaml, sha256: "df8c2a04b843a5de25c2461c52eaca4b99c79a76554dc936b291e7978d2201ab"}
   previews:
-    - {path: assets/previews/proposals/た/typeunits.png, sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
+    - {path: assets/previews/proposals/た/typeunits.png, sha256: "1bbb07cd3fd0e16306b8bd1468af0e11afcbdcb5bd62138b2d6bcc6da778a494"}
   materials:
     - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
   compared_with:
     - {proposal: proposal-た-levelstack, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
-    - {proposal: proposal-た-twovalues, sha256: "14a4f71897c07100268ff25188cc46a3de77744d42c80c2aa59da5ce959a63e8"}
+    - {proposal: proposal-た-twovalues, sha256: "9772527aca00d9a0269ba8e036e4aea9eb1aecd8a52288792587dc0b90728689"}
 axes:
   correspondence:
     verdict: 成立

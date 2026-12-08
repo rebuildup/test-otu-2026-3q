@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/memmesh.yaml, sha256: "9f9c6f2e41d8b7d2dd16151984d0b3e409781dcf5148deab5bb24ddacf993c4c"}
   previews:
-    - {path: assets/previews/proposals/期/memmesh.png, sha256: "f7af84b35d90630cbaf37abfb85131d1117be4a94599eb679ccdc8ee90991e47"}
+    - {path: assets/previews/proposals/期/memmesh.png, sha256: "78ae72be23272089ab4289b736d2e590cfd42cacd20e34adcd84231a8f4d9589"}
   materials:
     - {id: allocation-mesh, sha256: "83fb5734e772c50e2fab3985cbd68bc216f740bda0524e2d9bb7ede7d98fefa0"}
   compared_with:

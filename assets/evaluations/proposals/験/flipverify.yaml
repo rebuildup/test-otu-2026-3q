@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/flipverify.yaml, sha256: "2e1c93ed6fe011cdce3bb09ad0f436cd96eabd1fe84a1752f8bc8cb1525f724d"}
   previews:
-    - {path: assets/previews/proposals/験/flipverify.png, sha256: "f9fafab475564ac6a5b801ef05fe959b7793e42126fc456e8e86d5ac53d032fe"}
+    - {path: assets/previews/proposals/験/flipverify.png, sha256: "7d5ebf8f3712fe6b89adfcd92cdb044cc2af082b130eea5677c6e87018baf38a"}
   materials:
     - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
   compared_with:

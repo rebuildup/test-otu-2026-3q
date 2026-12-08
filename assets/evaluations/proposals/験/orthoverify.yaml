@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/orthoverify.yaml, sha256: "82413bfe65ae3d99bedb937ecc8cb4b349997af0ac8103bfd0f2665db8b48029"}
   previews:
-    - {path: assets/previews/proposals/験/orthoverify.png, sha256: "51fbae1741d15ccb5d7dbb8376ac70e550fb8ec2de4f12ed7e27294e1cfd7cd9"}
+    - {path: assets/previews/proposals/験/orthoverify.png, sha256: "b4b533ee96d2097580aa785d9b8bd2abf44fe81aacf75f6e3146853a13182488"}
   materials:
     - {id: orthographic-grid, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
   compared_with:

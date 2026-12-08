@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/allocation-mesh/index.html, sha256: "abd1f92e56758b8ee1f493ac40c44e35fb5885939ae29e00e0f13d447e5f6d0f"}
-    - {path: production/web/allocation-mesh/main.js, sha256: "3e876775cd6c3b2620c2a1924ba49d75177f148b36a3ab1a98b46d9b936cb7a6"}
+    - {path: production/web/allocation-mesh/main.js, sha256: "d1c5f954b3b09c98cb3b5e879e3a92640ef28ec7ace239caba0ae613e05d9560"}
     - {path: production/web/allocation-mesh/render.ts, sha256: "4b1142cba46f75c0ee2d78d8e1e22d073a36fe0b676197916cdd06d30b1a4809"}
   spec:
     - {path: production/web/allocation-mesh/record.yaml, sha256: "83fb5734e772c50e2fab3985cbd68bc216f740bda0524e2d9bb7ede7d98fefa0"}

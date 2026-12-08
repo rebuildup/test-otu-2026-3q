@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/inheritance-fork/index.html, sha256: "dc32e8a6469eca86bfb8700b25419452e1483b626a44f7c49b50caed9f0f8963"}
+    - {path: production/web/inheritance-fork/index.html, sha256: "91333abe59385c75488d69a33b8321c72d60940bca800378d858452395ae26cc"}
     - {path: production/web/inheritance-fork/render.ts, sha256: "dced9a4e933f67ffcb98289a05ac63a9a47687d50ab0307f1308bd3a72324da2"}
   spec:
     - {path: production/web/inheritance-fork/record.yaml, sha256: "c44d814e0fe3eaa8146e5af2ad8f0f21cd78f3c69db125a4a18c9261aa2adc82"}

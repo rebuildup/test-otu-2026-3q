@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/mapweb.yaml, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}
   previews:
-    - {path: assets/previews/proposals/験/mapweb.png, sha256: "a85cc597f48a998c96f7cd50b43d163992d9240d18f83283374093c91005967e"}
+    - {path: assets/previews/proposals/験/mapweb.png, sha256: "31dac6c208953d2a7f8547820998038e8201859509e60f33335788ef434f96f1"}
   materials:
     - {id: complex-map, sha256: "a4ca8ddc3c37902b4eee639c9f2d3b01d9209b2683008ff11bd5e50f872f2ea9"}
   compared_with:

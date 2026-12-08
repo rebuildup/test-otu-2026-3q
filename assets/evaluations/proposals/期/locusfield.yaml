@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/locusfield.yaml, sha256: "fdc272fa963c781052f92acdeb7d2d1e52cb2c37dd9593135ad08e3068296ea9"}
   previews:
-    - {path: assets/previews/proposals/期/locusfield.png, sha256: "33c372572d7b11092dcc27a84a03e8b6af3e980a8844e26c235341f6e0130895"}
+    - {path: assets/previews/proposals/期/locusfield.png, sha256: "67da423a21238e0765580de62946b5c14a952f1f6f350846f90074377ac87e32"}
   materials:
     - {id: nyquist-locus, sha256: "3e15e74aa3638592038f4573d9f1f6b3db6951f78dca774869b1d2ca1b0091be"}
   compared_with:

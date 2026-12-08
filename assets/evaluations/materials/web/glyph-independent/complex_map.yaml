@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/complex-map/index.html, sha256: "4ba7bb1f424b49faa30c33c92a0946f4ecd6089ad27d29c8807f62c924e285f4"}
-    - {path: production/web/complex-map/main.js, sha256: "b533c881a54c2b65e176dab2ae3938dce06caaa647dcff022aa094796fdc2e99"}
+    - {path: production/web/complex-map/main.js, sha256: "1e85321d4835d0633f2557dbd62f49b8afac01086a8b7b39640506b252384342"}
     - {path: production/web/complex-map/render.ts, sha256: "d626af8f1a283c855d863fd00c99075e9c8d4ba0e80e1de1e0f3a2718000f64a"}
   spec:
     - {path: production/web/complex-map/record.yaml, sha256: "a4ca8ddc3c37902b4eee639c9f2d3b01d9209b2683008ff11bd5e50f872f2ea9"}

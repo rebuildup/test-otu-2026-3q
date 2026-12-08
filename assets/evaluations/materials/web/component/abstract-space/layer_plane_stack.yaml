@@ -5,7 +5,7 @@ produced_by: "agent:prod-lane-6"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/web/layer-plane-stack/index.html, sha256: "364234543869642fb5484b728768b65a4c7a6a319a448e478afc69a217daae91"}
+    - {path: production/web/layer-plane-stack/index.html, sha256: "094bf191b1ec580f2c4e1a5e040bfb5b91db9fd4050759a49bf28040c286824a"}
     - {path: production/web/layer-plane-stack/render.ts, sha256: "8e2e95707f3202ab5658fadd8a9956174d1a813503f041008aa9ee1299d5de3c"}
   spec:
     - {path: production/web/layer-plane-stack/record.yaml, sha256: "01c50c319bf869ffcf582b14d3bd18a72e53cd6e5cc0e26b8ca1b7b759b96d2b"}

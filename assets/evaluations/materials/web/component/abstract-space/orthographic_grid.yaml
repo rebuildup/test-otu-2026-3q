@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/orthographic-grid/index.html, sha256: "48fb78fa1a6428c0aa00667c9aee41bec76bc7a908c5d32cb3d404a0586e437c"}
-    - {path: production/web/orthographic-grid/main.js, sha256: "22bc1b45353f8d97b3921941dc98e2947a46c47fa3fe4d7317eaf23363831a95"}
+    - {path: production/web/orthographic-grid/main.js, sha256: "1e7dcb5e1faf9980f43f118f2967db11e167894dfd14a3ddef2a9df49168f19b"}
     - {path: production/web/orthographic-grid/render.ts, sha256: "3128d870bdb30c735054f4c655e5af19034819919e59f4d455f42542873683af"}
   spec:
     - {path: production/web/orthographic-grid/record.yaml, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}

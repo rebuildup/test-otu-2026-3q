@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/rooted-hierarchy/index.html, sha256: "4736c282a72504426bed9610f5918463313cac897e735e95df1f04634b00820c"}
-    - {path: production/web/rooted-hierarchy/main.js, sha256: "b85eb4ae7652672519808b9c633e94071ad2f370477e839e1c5778b722989df0"}
+    - {path: production/web/rooted-hierarchy/main.js, sha256: "8011cab9d052cfa40abdd08298f932b6aeb31d54fe9d677068c9c82b6988b4ba"}
     - {path: production/web/rooted-hierarchy/capture.ts, sha256: "e0f2dd26fad5e411ec25a9da65c88c0deb5294e9a9be5968835701500e689187"}
   spec:
     - {path: production/web/rooted-hierarchy/record.yaml, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}

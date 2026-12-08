@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/heapfrag.yaml, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}
   previews:
-    - {path: assets/previews/proposals/疲/heapfrag.png, sha256: "b7e746b2622b1fae9df270f587411598391e6f7fab2541c1bfadc396c665ac5e"}
+    - {path: assets/previews/proposals/疲/heapfrag.png, sha256: "0cef565d7da242aa1b95d3a279161228cfb7b7f54468419dc24c5b74ba2c8aaa"}
   materials:
     - {id: heap-fragment, sha256: "55879d6a9a927c7e967217434fe963718f64c375e2e746483438052cc6370591"}
   compared_with:

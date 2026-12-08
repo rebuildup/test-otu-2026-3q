@@ -6,7 +6,7 @@ evaluated_at: 2026-12-08
 subject:
   sources:
     - {path: production/web/heap-fragment/index.html, sha256: "a58bc356b5959e84135d70b92da572a7dd0c8df4cc7e371d88e640c6534750d8"}
-    - {path: production/web/heap-fragment/main.js, sha256: "215bb57db5f32bed86a5c92318f0f2bd7c14111230d8e527a8d638b469191a05"}
+    - {path: production/web/heap-fragment/main.js, sha256: "388c813d708483daafc1fd50d172cec9c6ab429d5add3c03f19e7a37bc6ef4d1"}
     - {path: production/web/heap-fragment/render.ts, sha256: "dd99dc3133cf3ede46638b73d449cf86bb2d88aae9d14eaa26e85377f4c272b9"}
   spec:
     - {path: production/web/heap-fragment/record.yaml, sha256: "55879d6a9a927c7e967217434fe963718f64c375e2e746483438052cc6370591"}
