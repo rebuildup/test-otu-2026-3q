@@ -11,6 +11,12 @@ permissions:
   contents: read
   pull-requests: read
 
+# Superseded runs on the same ref are cancelled; the release branch keeps its
+# own run so a release candidate is never cut short by a newer push.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   validate:
     runs-on: ubuntu-latest
