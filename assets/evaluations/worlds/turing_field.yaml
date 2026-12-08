@@ -1,0 +1,90 @@
+unit: "world-turing-field"
+unit_kind: "world-layer"
+evaluator: agent:eval-36b
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: production/web/world-turing-field/index.html, sha256: "0410e5187cf9ca3cbb0529ee16e9a9190dc247a4f0f0d844402579dec14f1ff6"}
+    - {path: production/web/world-turing-field/main.js, sha256: "8a641f790cd99181a4b8ae2ccc60ecf2cec520c73fda745cb9f86bd968b8f039"}
+    - {path: production/web/world-turing-field/render.ts, sha256: "c8c43ca84109efda7f0ae12deeb2acd187f55a562a3fb1843ddaedb86022df5d"}
+  spec:
+    - {path: production/web/world-turing-field/record.yaml, sha256: "31d0edb135cbf6502f2713a6778fa1dfde7d1914798062090d1e77da08cf6480"}
+  previews:
+    - {path: assets/previews/worlds/world-turing-field/still.png, sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
+    - {path: assets/previews/worlds/world-turing-field/motion.mp4, sha256: "ac372d1ee539d515c120420c50373b423294d9338e36e8a638b889c16277a4f7"}
+  materials: []
+axes:
+  "visual-hierarchy":
+    verdict: 成立
+    method: still
+    observation: >-
+      灰白の空、暖色の地平線光、霧に消える遠景、手前の稜線という四段の
+      値の階層が上下に並んでいる。地平線の暖色の一筋だけが空と地面の境を
+      示し、その上下で明度が反転するので、境目が消えずに残る。稜線の頂点に
+      ある淡いハイライトが最も明るい要素で、谷が中間値になる。値の序列が
+      空→光→遠景→稜線と一方向で読め、視線はそこに留まる。
+    evidence:
+      - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
+  "information-density":
+    verdict: 成立
+    method: still
+    observation: >-
+      稜線の本数は手前で密で奥で疎になる。情報の単位は「面」であり、
+      手前の数本の太い稜線、遠方の細い帯、地平線の帯。画面全体の
+      1/3 は空と地平線光で埋まり、情報は残りの2/3 に集中している。空が
+      広すぎずに済んでいるのは、地平線光の一筋が空を区切っているから。
+    evidence:
+      - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
+  "scale-relations":
+    verdict: 成立
+    method: still
+    observation: >-
+      格子は最遠点を中心に放射状に並ぶ。奥の一格は 1 ピクセルあまりの
+      幅で、手前の一格は 30 ピクセルを超える。同じ尺度の模様が距離で
+      何倍も変わっている。稜線の高さも手前のほうが大きい。ただし 地平線
+      付近に同じ幅の格子が横一列で並ぶ部分があり、そこだけ階段的に
+      途切れて見える。距離の連続は奥へ行くほど細かくなって途切れる。
+    evidence:
+      - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
+  "motion-relation":
+    verdict: 成立
+    method: video
+    observation: >-
+      5コマ（0/12/24/36/47）を並べると、稜線の形が別物に変わっている。
+      frame 0 の細かいとがった稜線は frame 12 で長く流れる帯になり、
+      frame 24 では縦の長い斜めの筋へ組み替わり、frame 36 で再び横へ
+      倒れ、frame 47 では別の刻み方になる。画面内の位置（距離）は
+      変わらず、模様だけが入れ替わる。これは地形が動くのではなく
+      化学反応が進行していることであり、遠近の線と模様の進行方向は
+      別物として同時に読める。
+    evidence:
+      - {path: "assets/previews/worlds/world-turing-field/motion.mp4", sha256: "ac372d1ee539d515c120420c50373b423294d9338e36e8a638b889c16277a4f7"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「何かが一面成長して、その手前に丘がある」情景として
+      読める。文字も計器も記号も出ていない。見ている側は方程式に
+      気づかないが、「自然的に生えた地形」という独立した映像表現に
+      なっている。
+    evidence:
+      - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
+  "spatial-composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      水平の三分割。地平線が画面の上 1/3 を区切り、面の空間が下 2/3 を
+      占める。中心は地平線よりわずかに下にあり、模様の放射線がそちらへ
+      集まっていく。左右は対称ではなく、稜線の太い数が左右で違っていて
+      不均衡がそのまま見える。上端の余白は空の灰白、下端は手前の稜線が
+      画面外へ切れていて、上下で余白の作り方が違う。
+    evidence:
+      - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
+handoff:
+  readiness: ready
+  reproducibility: unverified
+  checked_by: agent:eval-36b
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/world-turing-field/frames.log, sha256: "dc2452abcf7e830c83ffab53eac6c13409f6503ca90a8f3729b50222ab79f492"}
