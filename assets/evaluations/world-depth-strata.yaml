@@ -5,11 +5,11 @@ produced_by: "agent:prod-world3d"
 evaluated_at: 2026-12-08
 subject:
   sources:
-    - {path: production/blender/worlds/world-depth-strata/build.py, sha256: "1899cd9600e2416352058cd8932b5a1317bc894d324731eb7c5cc3d060d2c226"}
+    - {path: production/blender/worlds/world-depth-strata/build.py, sha256: "94c74626b04fc443fc7e0e660c05b04e8b156505a06ca6158b2cda5deadb02d7"}
     - {path: production/blender/worlds/world-depth-strata/render.py, sha256: "e54d7970807340af2a2a7bbc0678ca9dcf63ed40a1fb54b9790e6e4095ed8641"}
     - {path: production/blender/worlds/world-depth-strata/scene.blend, sha256: "aa46961ef1b92b0a1c3cfacc7b3fe882ad3f02c3a440cc01bcdf8a479407a8ac"}
   spec:
-    - {path: assets/worlds/world-depth-strata.yaml, sha256: "58dbd4a5cdbb2b03706519a1fcc781fb3ed9531397a49e2c2105a534afc9bae2"}
+    - {path: assets/worlds/world-depth-strata.yaml, sha256: "4ac164a6a985b9564d9a8aa54637b0d8b2059bb8550ba28c6c32fb2e5b48bbac"}
   previews:
     - {path: assets/previews/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
     - {path: assets/previews/world-depth-strata/motion.mp4, sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"}
@@ -66,8 +66,6 @@ axes:
       運動法則とも整合する。
     evidence:
       - {path: assets/previews/world-depth-strata/motion.mp4, sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"}
-      - {path: deliverables/world-depth-strata/frames/frame_0001.png, sha256: "5aac3a27fc8ae4b92505e31085a89806d15a7877d300e85e35d9bf6106ea2764"}
-      - {path: deliverables/world-depth-strata/frames/frame_0145.png, sha256: "7c2e196080f6b031ea5c57644edd727899bd2ef303c85a70eeed29f172b1051f"}
   independence:
     verdict: 成立
     method: video
