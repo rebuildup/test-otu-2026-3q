@@ -57,7 +57,7 @@ preview:
   video: assets/previews/materials/complex-map/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/complex-map
+    path: assets/previews/materials/complex-map
     obtain:
       kind: regenerate
       location: "bun run production/web/complex-map/render.ts"

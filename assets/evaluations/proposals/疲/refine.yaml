@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/疲/refine.png, sha256: "99b1d97ff0053f7011e95edf690ea4747037549f82ac2484b1c22c126a237c2f"}
   materials:
-    - {id: question-refine, sha256: "1704f038f64d16d53e999216cc3a6fc6a385ee32bd732bb3d48c682c47f1cc81"}
+    - {id: question-refine, sha256: "2186c4e3cacc889381829c3bfb2ecf3ef632c30487ef13ca0766b299423da234"}
   compared_with:
     - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
     - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}

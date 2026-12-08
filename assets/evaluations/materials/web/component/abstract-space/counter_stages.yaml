@@ -8,7 +8,7 @@ subject:
     - {path: production/web/counter-stages/index.html, sha256: "a78c4a0e0aac74fec6f7408adfd151069915bba3c5aff9ba00687f207146d5dd"}
     - {path: production/web/counter-stages/render.ts, sha256: "89f6b54b33144623955a8c0c4ef0596824947bbf05db03c80c3a68484fb3894e"}
   spec:
-    - {path: production/web/counter-stages/record.yaml, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {path: production/web/counter-stages/record.yaml, sha256: "c7a993f6d344a681d3e69892ce65b892dfd51cdc08272d4bdd6174daf6f7d8aa"}
   previews:
     - {path: assets/previews/materials/counter-stages/still.png, sha256: "3455ce90f0c935aa3fd47db79e84e02cbb4a26149970bbfeeb9223b25701ec0d"}
     - {path: assets/previews/materials/counter-stages/motion.mp4, sha256: "b5d388c9b5ea2341e9caab86af10ced824665954c196fd0f81ebba1111fba1c9"}

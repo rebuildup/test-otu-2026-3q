@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/れ/rootedbranch.png, sha256: "487923217dbb101889770f2a44e336da12e0ced24c21582d3905879e12314d6a"}
   materials:
-    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+    - {id: rooted-hierarchy, sha256: "52721a3e33fac7fea9b4dbe8296734d1bccd92612f254466be88ed2ce96aa437"}
   compared_with:
     - {proposal: proposal-れ-conformal, sha256: "705f6085706f0d82004f86dc2f08377968da9e5aab853b72eaa7e301cc454a50"}
     - {proposal: proposal-れ-refine, sha256: "f676f3d7a32782043a24c13852bc1214e1f4fe93c27e777f7c964141df1942c0"}

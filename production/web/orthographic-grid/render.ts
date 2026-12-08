@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/orthographic-grid/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/orthographic-grid/:
+// Produces, under assets/previews/materials/orthographic-grid/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -24,13 +24,13 @@ const SIZE = "1280x720";
 const VIDEO_SIZE = "960x540";
 
 const here = resolve(import.meta.dir);
-const repoRoot = resolve(here, "../../../..");
+const repoRoot = resolve(here, "../../..");
 const tool = join(repoRoot, "production/web/tools/capture.ts");
 const page = join(repoRoot, "production/web/orthographic-grid/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/orthographic-grid"),
+    : join(repoRoot, "assets/previews/materials/orthographic-grid"),
 );
 const work = join(repoRoot, "tmp/capture-orthographic-grid");
 

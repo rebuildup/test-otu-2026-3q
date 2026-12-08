@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/期/layerstack.png, sha256: "11eb9bb9e813ec4ff638399aa0d95e0a009961007a1513f9907fdafa60e75cce"}
   materials:
-    - {id: layer-plane-stack, sha256: "01c50c319bf869ffcf582b14d3bd18a72e53cd6e5cc0e26b8ca1b7b759b96d2b"}
+    - {id: layer-plane-stack, sha256: "df8b0c76494881f599d1d01b7482c1b481201a3fccc249e36b2afb601cce688d"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
     - {proposal: proposal-期-inheritfork, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}

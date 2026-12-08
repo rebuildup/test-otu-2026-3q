@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/allocation-mesh/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/allocation-mesh/:
+// Produces, under assets/previews/materials/allocation-mesh/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -24,13 +24,13 @@ const SIZE = "1280x720";
 const VIDEO_SIZE = "960x540";
 
 const here = resolve(import.meta.dir);
-const repoRoot = resolve(here, "../../../..");
+const repoRoot = resolve(here, "../../..");
 const tool = join(repoRoot, "production/web/tools/capture.ts");
 const page = join(repoRoot, "production/web/allocation-mesh/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/allocation-mesh"),
+    : join(repoRoot, "assets/previews/materials/allocation-mesh"),
 );
 const work = join(repoRoot, "tmp/capture-allocation-mesh");
 

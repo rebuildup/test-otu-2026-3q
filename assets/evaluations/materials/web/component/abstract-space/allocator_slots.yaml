@@ -8,7 +8,7 @@ subject:
     - {path: production/web/allocator-slots/index.html, sha256: "baf355aabaaf2475e2167c54a39f0b16338a45659b5399ed8269efb309657d9a"}
     - {path: production/web/allocator-slots/render.ts, sha256: "b96eef9308da07cbfb337e9a9b4a3e187ac9e6295e572434362dbd6c90128702"}
   spec:
-    - {path: production/web/allocator-slots/record.yaml, sha256: "f3c2bbe733fcdd28d86ff3dbd222c09f825de426d059068d475600a127199749"}
+    - {path: production/web/allocator-slots/record.yaml, sha256: "e44e886ef5744fc3ac33dec1d2b7ccfe51c202c85c6e071215d50c44f96b2c39"}
   previews:
     - {path: assets/previews/materials/allocator-slots/still.png, sha256: "d926fa8d1a7c99399a039fb510204bf5b8426c62964a0656afc7cf920098f099"}
     - {path: assets/previews/materials/allocator-slots/motion.mp4, sha256: "c813d0bd31b67e8b87517f8009bdb6a50289870cf774fa2c374b5971624aaf0d"}

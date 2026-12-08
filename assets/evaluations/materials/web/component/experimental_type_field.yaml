@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/experimental-type-field/index.html, sha256: "8a9174d49fd0e84b4c75e77c04723f0ac3435e8605aa8eb38b2c32ac3faf93fe"}
     - {path: production/web/experimental-type-field/main.js, sha256: "4960da42b92a89f677acda73b1ae77ae555be370bc0408f09cf35f6dcaaae46b"}
-    - {path: production/web/experimental-type-field/capture.ts, sha256: "fce243bc710a6d7030d986ffd1db2b21518fb5eed1756570cab984c10f751850"}
+    - {path: production/web/experimental-type-field/capture.ts, sha256: "ad2a1d84de87b0b0403f21ca4b42ab1f1f9ac74fe59e5a5353d092ab4a58e507"}
   spec:
-    - {path: production/web/experimental-type-field/record.yaml, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {path: production/web/experimental-type-field/record.yaml, sha256: "c5f10a753cbc0f776ba6435b7dc7d24ab1fcc4691ec5722ba0cea4e3cdb8ee88"}
   previews:
     - {path: assets/previews/materials/experimental-type-field/still.png, sha256: "248e03e8989a74ebff04556f30fbed6ade1cc208f48bd7db571c90cdd9ffd9c9"}
     - {path: assets/previews/materials/experimental-type-field/motion.mp4, sha256: "a6722abce2ba98c91e5d7f0b639490da7e571f768fd6b6dbddddf2d8a57d019f"}

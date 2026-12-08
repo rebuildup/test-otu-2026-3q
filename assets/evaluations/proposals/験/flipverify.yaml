@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/験/flipverify.png, sha256: "f9fafab475564ac6a5b801ef05fe959b7793e42126fc456e8e86d5ac53d032fe"}
   materials:
-    - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {id: counter-stages, sha256: "c7a993f6d344a681d3e69892ce65b892dfd51cdc08272d4bdd6174daf6f7d8aa"}
   compared_with:
     - {proposal: proposal-験-fliptower, sha256: "831e4e058801e5f2bb32e37f623163629e393b4c9b1ae77f0161087022685480"}
     - {proposal: proposal-験-mapweb, sha256: "a77d2f526351b968adf32ec57e5c8f3a739c20ccefec1a95f233f023ed3fd5dc"}

@@ -48,6 +48,7 @@ interface Part {
     region: Region;
     count?: number;
     along?: "x" | "y";
+    curve?: "straight" | "sweep";
     note?: string;
   }[];
 }
@@ -881,6 +882,37 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
+    id: "proposal-し-ribbon",
+    glyph: "し",
+    title: "一筆の連続としての「し」",
+    abstraction:
+      "「し」は離れた二画ではない。上端の短い縦から下降し、底で一度だけ折れてから右へ長い掃引をする一筆の連続曲線である。その連続を、位相が流れながら一本をなす発光する帯に抽象する。帯の長さに沿った位相のずれが掃引の進行を示す。",
+    parts: [
+      {
+        label: "一筆の帯",
+        shape: "ribbon-traversal",
+        asset: "ribbon-sweep",
+        assetPage: "production/web/ribbon-sweep/index.html",
+        regions: [{ x0: 0, y0: 0, x1: 1, y1: 1 }],
+        strokes: [
+          {
+            region: { x0: 0, y0: 0, x1: 0.13, y1: 0.78 },
+            count: 16,
+            along: "y",
+            note: "上端から左寄りに下降する縦。下降とともにわずかに左へ傾く",
+          },
+          {
+            region: { x0: 0, y0: 0.72, x1: 1, y1: 1 },
+            count: 20,
+            along: "x",
+            curve: "sweep",
+            note: "底を右へなぞり、左三分の一で最深になり、右端で持ち上がって先に尖る",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "proposal-し-stagetwin",
     glyph: "し",
     title: "二段カウンタとしての「し」",
@@ -1177,6 +1209,28 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.globalAlpha = 1;
       break;
     }
+    case "ribbon-traversal": {
+      // one unbroken band: down the left, then a long sweep to the right,
+      // with the colour phase shifting along its length
+      const pts: Array<[number, number]> = [];
+      for (let q = 0; q <= 40; q++) {
+        const t = q / 40;
+        pts.push([-150 + t * 300, -104 + Math.sin(t * 2.1) * 118 + t * 44]);
+      }
+      for (let q = 1; q < pts.length; q++) {
+        const u = (q - 1) / (pts.length - 1);
+        const r = Math.round(96 + 159 * u);
+        const g = Math.round(226 - 134 * u);
+        const b = Math.round(255 - 69 * u);
+        ctx.strokeStyle = `rgba(${r},${g},${b},0.9)`;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(pts[q - 1][0], pts[q - 1][1]);
+        ctx.lineTo(pts[q][0], pts[q][1]);
+        ctx.stroke();
+      }
+      break;
+    }
     case "grid-lines": {
       // a traveller grid: orthogonal lines plus one highlighted scan band
       ctx.setLineDash([4, 4]);
@@ -1297,6 +1351,16 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   }
   paintGlyph();
 
+  // The two offscreen canvases are allocated ONCE. Creating them inside draw()
+  // allocated a fresh 520x520 pair every frame, and the renderer was killed
+  // for the unbounded allocation once a live iframe was on the page.
+  var maskCv = document.createElement("canvas");
+  maskCv.width = 520; maskCv.height = 520;
+  var maskCtx = maskCv.getContext("2d");
+  var regionCv = document.createElement("canvas");
+  regionCv.width = 520; regionCv.height = 520;
+  var regionCtx = regionCv.getContext("2d");
+
   var inkBox = { x: 0, y: 0, w: 1, h: 1 };
   function measureGlyph() {
     gx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1321,7 +1385,7 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
   // the glyph's ink box into the reconstruction cell, so the reconstruction
   // sits where the character would.
-  var REC_SCALE = 150 / 520;
+  var REC_SCALE = 215 / 520;
   var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
   var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
 
@@ -1336,6 +1400,7 @@ const PAGE = (p: Proposal): string => `<!doctype html>
         h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
         count: st.count,
         along: st.along,
+        curve: st.curve,
         note: st.note
       });
     }
@@ -1408,13 +1473,15 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     ctx.textBaseline = "middle";
     ctx.strokeText(GLYPH, 260, 260);
 
-    var mask = document.createElement("canvas");
-    mask.width = 520; mask.height = 520;
-    var m2 = mask.getContext("2d");
+    var mask = maskCv;
+    var m2 = maskCtx;
+    m2.setTransform(1, 0, 0, 1, 0, 0);
+    m2.clearRect(0, 0, 520, 520);
+    m2.globalCompositeOperation = "source-over";
     m2.drawImage(glyphCv, 0, 0);
-    var regionCv = document.createElement("canvas");
-    regionCv.width = 520; regionCv.height = 520;
-    var rc = regionCv.getContext("2d");
+    var rc = regionCtx;
+    rc.setTransform(1, 0, 0, 1, 0, 0);
+    rc.clearRect(0, 0, 520, 520);
     rc.fillStyle = "#000";
     for (var q = 0; q < PARTS.length; q++) {
       for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {

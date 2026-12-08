@@ -37,10 +37,10 @@ preview:
   video: assets/previews/worlds/world-depth-strata/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/world-depth-strata
+    path: assets/previews/worlds/world-depth-strata
     obtain:
       kind: regenerate
-      location: "bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/world-depth-strata"
+      location: "bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/worlds/world-depth-strata"
       verified: false
       evidence: null
   - kind: frame-sequence
@@ -51,7 +51,7 @@ deliverables:
       verified: false
       evidence: null
 regenerate:
-  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/world-depth-strata"
+  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/world-depth-strata/build.py -- --save production/blender/world-depth-strata/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/world-depth-strata/scene.blend -P production/blender/world-depth-strata/render.py -- --out assets/previews/worlds/world-depth-strata"
   verified: false
 ae_execution: not-applicable
 ae_evidence: []

@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/期/locusfield.png, sha256: "33c372572d7b11092dcc27a84a03e8b6af3e980a8844e26c235341f6e0130895"}
   materials:
-    - {id: nyquist-locus, sha256: "3e15e74aa3638592038f4573d9f1f6b3db6951f78dca774869b1d2ca1b0091be"}
+    - {id: nyquist-locus, sha256: "4f9a30dd05aace9364873dadb1aa3bbc055d5975d2b453ae2be4034e79bd5860"}
   compared_with:
     - {proposal: proposal-期-allocslots, sha256: "78d211200490a86301a7d851ff9923ea4fad5067ea5b189a16cac5ae17028221"}
     - {proposal: proposal-期-inheritfork, sha256: "589021c4f7962fa31f9027a450b911c1a62c21b151053b3185d3154ac6d816bb"}

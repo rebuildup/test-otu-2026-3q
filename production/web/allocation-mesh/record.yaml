@@ -55,7 +55,7 @@ preview:
   video: assets/previews/materials/allocation-mesh/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/allocation-mesh
+    path: assets/previews/materials/allocation-mesh
     obtain:
       kind: regenerate
       location: "bun run production/web/allocation-mesh/render.ts"

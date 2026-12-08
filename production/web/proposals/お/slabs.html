@@ -26,7 +26,7 @@
   var ACC = "184,69,47";
 
   var PARTS = [{"label":"おの輪郭","shape":"allocated-slots","regions":[{"x0":0.2,"y0":0.15,"x1":0.8,"y1":0.85}],"strokes":[]}];
-  var SOURCES = ["../../address-slabs-preview/index.html"];
+  var SOURCES = ["../../asset-previews/address-slabs.html"];
   var GLYPH = "お";
 
   var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
@@ -95,6 +95,16 @@
   }
   paintGlyph();
 
+  // The two offscreen canvases are allocated ONCE. Creating them inside draw()
+  // allocated a fresh 520x520 pair every frame, and the renderer was killed
+  // for the unbounded allocation once a live iframe was on the page.
+  var maskCv = document.createElement("canvas");
+  maskCv.width = 520; maskCv.height = 520;
+  var maskCtx = maskCv.getContext("2d");
+  var regionCv = document.createElement("canvas");
+  regionCv.width = 520; regionCv.height = 520;
+  var regionCtx = regionCv.getContext("2d");
+
   var inkBox = { x: 0, y: 0, w: 1, h: 1 };
   function measureGlyph() {
     gx.setTransform(1, 0, 0, 1, 0, 0);
@@ -119,7 +129,7 @@
   // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
   // the glyph's ink box into the reconstruction cell, so the reconstruction
   // sits where the character would.
-  var REC_SCALE = 150 / 520;
+  var REC_SCALE = 215 / 520;
   var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
   var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
 
@@ -134,6 +144,7 @@
         h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
         count: st.count,
         along: st.along,
+        curve: st.curve,
         note: st.note
       });
     }
@@ -206,13 +217,15 @@
     ctx.textBaseline = "middle";
     ctx.strokeText(GLYPH, 260, 260);
 
-    var mask = document.createElement("canvas");
-    mask.width = 520; mask.height = 520;
-    var m2 = mask.getContext("2d");
+    var mask = maskCv;
+    var m2 = maskCtx;
+    m2.setTransform(1, 0, 0, 1, 0, 0);
+    m2.clearRect(0, 0, 520, 520);
+    m2.globalCompositeOperation = "source-over";
     m2.drawImage(glyphCv, 0, 0);
-    var regionCv = document.createElement("canvas");
-    regionCv.width = 520; regionCv.height = 520;
-    var rc = regionCv.getContext("2d");
+    var rc = regionCtx;
+    rc.setTransform(1, 0, 0, 1, 0, 0);
+    rc.clearRect(0, 0, 520, 520);
     rc.fillStyle = "#000";
     for (var q = 0; q < PARTS.length; q++) {
       for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
@@ -546,6 +559,23 @@
         ctx.setLineDash([]);
       }
       ctx.globalAlpha = 1;
+      break;
+    }
+    case "ribbon-traversal": {
+      const pts = [];
+      for (let q = 0;q <= 40; q++) {
+        const t = q / 40;
+        pts.push([-150 + t * 300, -104 + Math.sin(t * 2.1) * 118 + t * 44]);
+      }
+      for (let q = 1;q < pts.length; q++) {
+        const u = (q - 1) / (pts.length - 1), r = Math.round(96 + 159 * u), g = Math.round(226 - 134 * u), b = Math.round(255 - 69 * u);
+        ctx.strokeStyle = `rgba(${r},${g},${b},0.9)`;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(pts[q - 1][0], pts[q - 1][1]);
+        ctx.lineTo(pts[q][0], pts[q][1]);
+        ctx.stroke();
+      }
       break;
     }
     case "grid-lines": {

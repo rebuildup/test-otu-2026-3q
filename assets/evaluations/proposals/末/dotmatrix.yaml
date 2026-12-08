@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/末/dotmatrix.png, sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
   materials:
-    - {id: dot-matrix-glyph, sha256: "f69a0ba4b5300fe0e24283460186c1cec886e0410069591b32c24001f63e08ef"}
+    - {id: dot-matrix-glyph, sha256: "1dd0b2fe33723419ac693b96bf9e83dd9b86eb6e12241a269304d67fa1b738e4"}
   compared_with:
     - {proposal: proposal-末-conjugate, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
     - {proposal: proposal-末-counterstages, sha256: "929485fa2139040502f87c1df4676922e6d31a35577b62661d190ab92232007d"}

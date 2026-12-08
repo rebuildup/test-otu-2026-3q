@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/様/swellunit.png, sha256: "5784fce809acd853547cbe6a8ef4c7ce3427c3f4ab9aaae058fab011da5485f3"}
   materials:
-    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {id: experimental-type-field, sha256: "c5f10a753cbc0f776ba6435b7dc7d24ab1fcc4691ec5722ba0cea4e3cdb8ee88"}
   compared_with:
     - {proposal: proposal-様-nestinglevels, sha256: "d4945284012fc471e09d2386c86fcff68755342d7c3721f9751761710f018ece"}
     - {proposal: proposal-様-shaftwhole, sha256: "60c1d86021678a7386864610ba765dc287aa5181e7cba0fbcd3da86e6ff31067"}

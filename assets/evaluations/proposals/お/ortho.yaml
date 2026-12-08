@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/お/ortho.png, sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
   materials:
-    - {id: orthographic-grid, sha256: "4bb64cd97b79e1dfd19a12ec7e535f7caa574f5e885fac7628da789d2611f0a5"}
+    - {id: orthographic-grid, sha256: "4260876900152d60582088f09d3674a273c88891efa0160d0f8a06d62e39e2db"}
   compared_with:
     - {proposal: proposal-お-rooted, sha256: "6ca1fff032c4fd12f61e106ff9cd426e5dbd4c15c44ae0c422fdd6dac811e666"}
     - {proposal: proposal-お-shaftloop, sha256: "3d3083973e5127b6ca5eaf1ddc94aa80297b4f846d89ba785f125fd943ef9e82"}

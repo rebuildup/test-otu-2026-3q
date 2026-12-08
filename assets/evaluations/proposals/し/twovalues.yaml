@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/し/twovalues.png, sha256: "227781dc5d081e413c93986123ebc8207c94b507c340a97e0ceceb4aef341807"}
   materials:
-    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+    - {id: two-value-transition, sha256: "7a2b8c696cf6f414514fbafa7283371deac710d409a15a767b6cdb3047e5a321"}
   compared_with:
     - {proposal: proposal-し-rootfork, sha256: "bd3c5544a5665d2363b7e5bba49f2600e006e3843e0ad3eac542ca05b677b70a"}
     - {proposal: proposal-し-stagetwin, sha256: "ecb313dde26c008f1a26f4f378926416957b8dbee0203e6687e6d23f9083123c"}

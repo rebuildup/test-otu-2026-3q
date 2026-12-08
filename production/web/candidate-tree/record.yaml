@@ -62,7 +62,7 @@ preview:
   video: assets/previews/materials/candidate-tree/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/candidate-tree
+    path: assets/previews/materials/candidate-tree
     obtain:
       kind: regenerate
       location: "bun run production/web/candidate-tree/render.ts"

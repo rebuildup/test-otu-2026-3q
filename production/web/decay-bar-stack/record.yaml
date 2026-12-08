@@ -51,7 +51,7 @@ preview:
   video: assets/previews/materials/decay-bar-stack/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/decay-bar-stack
+    path: assets/previews/materials/decay-bar-stack
     obtain:
       kind: regenerate
       location: "bun run production/web/decay-bar-stack/render.ts"

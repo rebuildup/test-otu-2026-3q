@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/れ/conformal.png, sha256: "2f9ac134245e0fc1ceca664bf51dc54972a49c1997ea82f66606ebc086e5873d"}
   materials:
-    - {id: complex-map, sha256: "a4ca8ddc3c37902b4eee639c9f2d3b01d9209b2683008ff11bd5e50f872f2ea9"}
+    - {id: complex-map, sha256: "b030c8148d8316e05a673dbf7f212ae60570de4fb4f03f706860dc1a1cd0fe9a"}
   compared_with:
     - {proposal: proposal-れ-refine, sha256: "f676f3d7a32782043a24c13852bc1214e1f4fe93c27e777f7c964141df1942c0"}
     - {proposal: proposal-れ-rootedbranch, sha256: "6283479fe749f801ad6382d381aaacca39353f0a1be22f5a2a4f69ef4d3a585d"}

@@ -51,7 +51,7 @@ preview:
   video: assets/previews/materials/inheritance-fork/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/inheritance-fork
+    path: assets/previews/materials/inheritance-fork
     obtain:
       kind: regenerate
       location: "bun run production/web/inheritance-fork/render.ts"

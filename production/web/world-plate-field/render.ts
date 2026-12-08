@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/world-plate-field/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/world-plate-field/:
+// Produces, under assets/previews/worlds/world-plate-field/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -24,13 +24,13 @@ const SIZE = "1280x720";
 const VIDEO_SIZE = "960x540";
 
 const here = resolve(import.meta.dir);
-const repoRoot = resolve(here, "../../../..");
+const repoRoot = resolve(here, "../../..");
 const tool = join(repoRoot, "production/web/tools/capture.ts");
 const page = join(repoRoot, "production/web/world-plate-field/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/world-plate-field"),
+    : join(repoRoot, "assets/previews/worlds/world-plate-field"),
 );
 const work = join(repoRoot, "tmp/capture-world-plate-field");
 

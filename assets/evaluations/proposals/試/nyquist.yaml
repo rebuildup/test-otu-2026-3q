@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/試/nyquist.png, sha256: "207a822064134a53a356d7582075d64fe75b6c4b3eaa5a40f0704698664b5764"}
   materials:
-    - {id: nyquist-locus, sha256: "3e15e74aa3638592038f4573d9f1f6b3db6951f78dca774869b1d2ca1b0091be"}
+    - {id: nyquist-locus, sha256: "4f9a30dd05aace9364873dadb1aa3bbc055d5975d2b453ae2be4034e79bd5860"}
   compared_with:
     - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
     - {proposal: proposal-試-decaybars, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}

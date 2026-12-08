@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/疲/refineload.png, sha256: "db937f66e573351c962637213667739f63507f360f026171139348e7299590b7"}
   materials:
-    - {id: two-value-transition, sha256: "471bc7d4610322314b0f4fb5b28496e8f5c3f1fcc0f58cfeb01e18915114e651"}
+    - {id: two-value-transition, sha256: "7a2b8c696cf6f414514fbafa7283371deac710d409a15a767b6cdb3047e5a321"}
   compared_with:
     - {proposal: proposal-疲-decayload, sha256: "cd1308486465903cf742ee91281ff3d7201db95e8dcdf564b927d8b9dfc5e1e1"}
     - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}

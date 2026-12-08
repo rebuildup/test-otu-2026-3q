@@ -44,7 +44,7 @@ const LIMIT = 2 * 1024 * 1024;
 export function repoRoot(): string {
   let dir = resolve(process.cwd());
   for (let i = 0; i < 10; i += 1) {
-    if (existsFile(join(dir, "assets", "records"))) return dir;
+    if (existsFile(join(dir, "production", "web", "tools", "capture.ts"))) return dir;
     const parent = join(dir, "..");
     if (parent === dir) break;
     dir = resolve(parent);
@@ -107,7 +107,7 @@ export function renderPreview(options: PreviewOptions): PreviewResult {
   if (captured.length === 0) throw new Error(`no frames captured for ${options.id}`);
   const stillIndex = Math.min(Math.max(stillFrame, 0), captured.length - 1);
 
-  const previewDir = join(root, "assets", "previews", options.id);
+  const previewDir = join(root, "assets", "previews", "materials", options.id);
   mkdirSync(previewDir, { recursive: true });
 
   const still = join(previewDir, "still.png");
@@ -159,8 +159,8 @@ export function renderPreview(options: PreviewOptions): PreviewResult {
   rmSync(cache, { recursive: true, force: true });
 
   return {
-    still: `assets/previews/${options.id}/still.png`,
-    video: `assets/previews/${options.id}/motion.mp4`,
+    still: `assets/previews/materials/${options.id}/still.png`,
+    video: `assets/previews/materials/${options.id}/motion.mp4`,
     stillBytes,
     videoBytes,
     frames: captured.length,

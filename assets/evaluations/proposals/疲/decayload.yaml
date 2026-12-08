@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/疲/decayload.png, sha256: "3d950c8c1dea1686bee1dc06b6a8246dbcb5ccb9cbda4f0b36ddae45f3f1468a"}
   materials:
-    - {id: decay-bar-stack, sha256: "f9684508ff804d21880061804335aacb7f65e6f50fdd1e0e536e3cb51e1f991d"}
+    - {id: decay-bar-stack, sha256: "f6c8462df840be5e0781a3896afc290c73e944ecdc31a750401d0166776cd49a"}
   compared_with:
     - {proposal: proposal-疲-fliptower, sha256: "4ef49c448b7f85f2a6b26a254466712f9ba294c583ba0d13c84484cc3da3c251"}
     - {proposal: proposal-疲-heapfrag, sha256: "a3dcbd9e322316c460399a9ff40f71124812cc645597ebf9e579e16749688012"}

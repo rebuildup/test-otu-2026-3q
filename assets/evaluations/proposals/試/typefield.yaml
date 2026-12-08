@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/試/typefield.png, sha256: "9afdb9dc619d1e822185cb10ddab6683b304f0d0d5eb3f75ed344b54415611c1"}
   materials:
-    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {id: experimental-type-field, sha256: "c5f10a753cbc0f776ba6435b7dc7d24ab1fcc4691ec5722ba0cea4e3cdb8ee88"}
   compared_with:
     - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
     - {proposal: proposal-試-decaybars, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}

@@ -65,7 +65,7 @@ preview:
   video: assets/previews/materials/plate-field/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/plate-field
+    path: assets/previews/materials/plate-field
     obtain:
       kind: regenerate
       location: "bun run production/web/plate-field/render.ts"

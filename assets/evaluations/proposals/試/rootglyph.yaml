@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/試/rootglyph.png, sha256: "653ec83b909603a35e6f04ea029b5a6832ce5a12b7448dc2c187581082534254"}
   materials:
-    - {id: rooted-hierarchy, sha256: "f8661d41038b9ba1bccc57a34e0dea214912309cbd4da5ade03b5cf2541bee05"}
+    - {id: rooted-hierarchy, sha256: "52721a3e33fac7fea9b4dbe8296734d1bccd92612f254466be88ed2ce96aa437"}
   compared_with:
     - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
     - {proposal: proposal-試-decaybars, sha256: "31980ef332348778a5b1739d13ae18116f75534a69fb26c9d03816da3e83ee84"}

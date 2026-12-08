@@ -60,7 +60,7 @@ preview:
   video: assets/previews/materials/question-refine/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/question-refine
+    path: assets/previews/materials/question-refine
     obtain:
       kind: regenerate
       location: "bun run production/web/question-refine/render.ts"

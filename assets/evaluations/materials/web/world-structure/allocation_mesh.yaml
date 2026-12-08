@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/allocation-mesh/index.html, sha256: "abd1f92e56758b8ee1f493ac40c44e35fb5885939ae29e00e0f13d447e5f6d0f"}
     - {path: production/web/allocation-mesh/main.js, sha256: "3e876775cd6c3b2620c2a1924ba49d75177f148b36a3ab1a98b46d9b936cb7a6"}
-    - {path: production/web/allocation-mesh/render.ts, sha256: "4b1142cba46f75c0ee2d78d8e1e22d073a36fe0b676197916cdd06d30b1a4809"}
+    - {path: production/web/allocation-mesh/render.ts, sha256: "b42a614dc3506eaca1ee3cd10f6a8aff784bf66ac51840be03fc4eb386135ec7"}
   spec:
-    - {path: production/web/allocation-mesh/record.yaml, sha256: "83fb5734e772c50e2fab3985cbd68bc216f740bda0524e2d9bb7ede7d98fefa0"}
+    - {path: production/web/allocation-mesh/record.yaml, sha256: "0ef327ca7e64daab92e9af354e01b34859ea0ee9f2d20022f86e1952692a152c"}
   previews:
     - {path: assets/previews/materials/allocation-mesh/still.png, sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}
     - {path: assets/previews/materials/allocation-mesh/motion.mp4, sha256: "8a1f072dcb57517536dc6a0d5e1c3f97e851cf6fa6b8daee8ff212c3c2bede00"}

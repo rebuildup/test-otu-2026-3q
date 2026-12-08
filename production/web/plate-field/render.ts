@@ -20,10 +20,10 @@ const FPS = 24;
 const STEP = 41; // virtual ms per frame -> one 2000 ms loop over the 48 frames
 
 const assetDir = import.meta.dir;
-const repoRoot = resolve(assetDir, "../../../..");
+const repoRoot = resolve(assetDir, "../../..");
 const pagePath = join(assetDir, "index.html");
 const workDir = join(repoRoot, ".cache", "capture", ASSET_ID);
-const previewDir = join(repoRoot, "assets", "previews", ASSET_ID);
+const previewDir = join(repoRoot, "assets", "previews", "materials", ASSET_ID);
 
 function run(command: string, args: string[]): void {
   const result = spawnSync(command, args, { encoding: "utf8", cwd: repoRoot });

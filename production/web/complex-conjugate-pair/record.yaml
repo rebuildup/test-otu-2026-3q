@@ -51,7 +51,7 @@ preview:
   video: assets/previews/materials/complex-conjugate-pair/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/complex-conjugate-pair
+    path: assets/previews/materials/complex-conjugate-pair
     obtain:
       kind: regenerate
       location: "bun run production/web/complex-conjugate-pair/render.ts"

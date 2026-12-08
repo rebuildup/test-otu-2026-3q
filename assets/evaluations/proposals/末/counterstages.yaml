@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/末/counterstages.png, sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
   materials:
-    - {id: counter-stages, sha256: "740f0cf74bca7f46740c523016c97474eda84bf95f591818428fbf8c8827976a"}
+    - {id: counter-stages, sha256: "c7a993f6d344a681d3e69892ce65b892dfd51cdc08272d4bdd6174daf6f7d8aa"}
   compared_with:
     - {proposal: proposal-末-conjugate, sha256: "9abd5c36bc76254349aab1eb5b8a4cfd42547f2e0b4746be7fbb5a473fa112a9"}
     - {proposal: proposal-末-dotmatrix, sha256: "8a3e86d6bd3732bffd9f12fbce5593f613bb1e379d9201358f5ddfa308bd60c5"}

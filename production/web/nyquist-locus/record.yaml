@@ -50,7 +50,7 @@ preview:
   video: assets/previews/materials/nyquist-locus/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/nyquist-locus
+    path: assets/previews/materials/nyquist-locus
     obtain:
       kind: regenerate
       location: "bun run production/web/nyquist-locus/render.ts"

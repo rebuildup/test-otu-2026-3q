@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/た/typeunits.png, sha256: "69ce50ee9625595460f1adcf82c6be38ed244de6473165c8517590e2b40dbae9"}
   materials:
-    - {id: experimental-type-field, sha256: "a9229e4e5296ebb0f7be1d0683b505aeb43916233a8ff2eabe88e045e2286ac0"}
+    - {id: experimental-type-field, sha256: "c5f10a753cbc0f776ba6435b7dc7d24ab1fcc4691ec5722ba0cea4e3cdb8ee88"}
   compared_with:
     - {proposal: proposal-た-levelstack, sha256: "bd25ef7c2d31a8a20131bbc756d1c3203c5520a57f8b68a41fb260eb81de440d"}
     - {proposal: proposal-た-twovalues, sha256: "14a4f71897c07100268ff25188cc46a3de77744d42c80c2aa59da5ce959a63e8"}

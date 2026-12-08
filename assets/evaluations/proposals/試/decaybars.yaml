@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/試/decaybars.png, sha256: "bfa7da3b6cc852421fffba6971be072fd27bccba4ba7b6c539f754295dc84a53"}
   materials:
-    - {id: decay-bar-stack, sha256: "f9684508ff804d21880061804335aacb7f65e6f50fdd1e0e536e3cb51e1f991d"}
+    - {id: decay-bar-stack, sha256: "f6c8462df840be5e0781a3896afc290c73e944ecdc31a750401d0166776cd49a"}
   compared_with:
     - {proposal: proposal-試-bookspread, sha256: "3d0a533d3d9929535f364215f63605919784814eb7fa42d1b4549ded68d2949c"}
     - {proposal: proposal-試-nyquist, sha256: "94ef23e67c2de20db2b487f02aed7713f58db93ba32833250d0331d2febe4b02"}

@@ -52,7 +52,7 @@ preview:
   video: assets/previews/materials/taxonomy-levels/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/taxonomy-levels
+    path: assets/previews/materials/taxonomy-levels
     obtain:
       kind: regenerate
       location: "bun run production/web/taxonomy-levels/capture.ts"

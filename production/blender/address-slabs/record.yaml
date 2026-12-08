@@ -53,7 +53,7 @@ preview:
   video: assets/previews/materials/address-slabs/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/address-slabs
+    path: assets/previews/materials/address-slabs
     obtain:
       kind: regenerate
       location: "blender -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out deliverables/address-slabs"
@@ -63,11 +63,11 @@ deliverables:
     path: deliverables/address-slabs/frames
     obtain:
       kind: regenerate
-      location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/address-slabs --out deliverables/address-slabs"
+      location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/materials/address-slabs --out deliverables/address-slabs"
       verified: false
       evidence: null
 regenerate:
-  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/address-slabs"
+  command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/materials/address-slabs"
   verified: true
 ae_execution: not-applicable
 ae_evidence: []

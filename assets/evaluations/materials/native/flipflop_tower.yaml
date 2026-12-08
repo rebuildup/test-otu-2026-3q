@@ -9,7 +9,7 @@ subject:
     - {path: production/blender/flipflop-tower/render.py, sha256: "6c38548655be0c39fef46aeee12282b149638878f19d4fb5ee9a7e0ebca4927c"}
     - {path: production/blender/flipflop-tower/scene.blend, sha256: "4e2960cf1361c8a4d6b6abeac602477c19756fe1dfebba06319063ef03aa63e9"}
   spec:
-    - {path: production/blender/flipflop-tower/record.yaml, sha256: "d4f5f681ab46d57ddafbe2971eb9f6cb6f84d5410e763e4df298b92dec9e75f2"}
+    - {path: production/blender/flipflop-tower/record.yaml, sha256: "52ca18249d3e8fde9d3e480a9ef93404b01e4337510ec463ea13b3d13b2a8237"}
   previews:
     - {path: assets/previews/materials/flipflop-tower/still.png, sha256: "aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac"}
     - {path: assets/previews/materials/flipflop-tower/motion.mp4, sha256: "86b1e90f0c8e04c23f92aea1a6519d58b9964e8153c006fa4975c4d7a54a831d"}

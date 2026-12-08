@@ -38,7 +38,7 @@ mkdir -p "$LOCAL_TMP"
 scp -q "${HOST}:${REMOTE_FRAMES}/*.png" "$LOCAL_TMP/"
 
 FRAMES_DIR="${REPO}/deliverables/aefield-soft-focus/frames"
-PREVIEW_DIR="${REPO}/assets/previews/aefield-soft-focus"
+PREVIEW_DIR="${REPO}/assets/previews/materials/aefield-soft-focus"
 mkdir -p "$FRAMES_DIR" "$PREVIEW_DIR"
 rm -f "$FRAMES_DIR"/*.png
 cp "$LOCAL_TMP"/*.png "$FRAMES_DIR/"

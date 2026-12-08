@@ -4,7 +4,7 @@
 // Usage:
 //   bun run production/web/complex-map/render.ts [--out <dir>]
 //
-// Produces, under assets/previews/complex-map/:
+// Produces, under assets/previews/materials/complex-map/:
 //   still.png   1280x720, a frame of the loop
 //   motion.mp4  960x540, 24 fps
 //
@@ -24,13 +24,13 @@ const SIZE = "1280x720";
 const VIDEO_SIZE = "960x540";
 
 const here = resolve(import.meta.dir);
-const repoRoot = resolve(here, "../../../..");
+const repoRoot = resolve(here, "../../..");
 const tool = join(repoRoot, "production/web/tools/capture.ts");
 const page = join(repoRoot, "production/web/complex-map/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
     ? process.argv[process.argv.indexOf("--out") + 1]
-    : join(repoRoot, "assets/previews/complex-map"),
+    : join(repoRoot, "assets/previews/materials/complex-map"),
 );
 const work = join(repoRoot, "tmp/capture-complex-map");
 

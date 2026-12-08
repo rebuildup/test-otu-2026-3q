@@ -7,9 +7,9 @@ subject:
   sources:
     - {path: production/web/complex-map/index.html, sha256: "4ba7bb1f424b49faa30c33c92a0946f4ecd6089ad27d29c8807f62c924e285f4"}
     - {path: production/web/complex-map/main.js, sha256: "b533c881a54c2b65e176dab2ae3938dce06caaa647dcff022aa094796fdc2e99"}
-    - {path: production/web/complex-map/render.ts, sha256: "d626af8f1a283c855d863fd00c99075e9c8d4ba0e80e1de1e0f3a2718000f64a"}
+    - {path: production/web/complex-map/render.ts, sha256: "1ffb8ae1aac5e05368d9a313bfca39268e0726f7aafc2f2705350a3a5d6239f7"}
   spec:
-    - {path: production/web/complex-map/record.yaml, sha256: "a4ca8ddc3c37902b4eee639c9f2d3b01d9209b2683008ff11bd5e50f872f2ea9"}
+    - {path: production/web/complex-map/record.yaml, sha256: "b030c8148d8316e05a673dbf7f212ae60570de4fb4f03f706860dc1a1cd0fe9a"}
   previews:
     - {path: assets/previews/materials/complex-map/still.png, sha256: "9a87d285d218cbbd46c62256b47f84476c68a1e38af38bdd380fe03e4cfd3396"}
     - {path: assets/previews/materials/complex-map/motion.mp4, sha256: "0c84dc2db4cc797084f472c40891602b1ca428008eb8796c5d69d83eba5e0fb3"}
