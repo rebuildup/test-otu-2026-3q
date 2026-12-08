@@ -9,11 +9,11 @@ produced_by: agent:integrator-main
 created: 2026-12-08
 updated: 2026-12-08
 abstraction: >-
-  「試」の書き順の流れを、根から分岐して伸びる樹形に抽象する。言偏の点の連打が短い枝に、式の横画が主幹に対応する。
+  「試」の書き順の流れを、根から分岐して伸びる樹形に抽象する。言偏の点と横画・口の連なりが短い枝に、式の横画が主幹に対応する。
 parts:
   - asset: rooted-hierarchy
     region: "字形全体"
-    contribution: 「試」の書き順の流れを、根から分岐して伸びる樹形に抽象する。言偏の点の連打が短い枝に、式の横画が主幹に対応する。
+    contribution: 「試」の書き順の流れを、根から分岐して伸びる樹形に抽象する。言偏の点と横画・口の連なりが短い枝に、式の横画が主幹に対応する。
     role: primary
 preview:
   still: assets/previews/proposals/試/rootglyph.png
