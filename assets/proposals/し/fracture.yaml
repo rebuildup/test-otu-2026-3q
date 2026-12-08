@@ -1,0 +1,32 @@
+id: proposal-し-fracture
+kind: glyph-proposal
+name: 破断の亀裂としての「し」
+target_glyph: し
+glyph_scope: whole
+abstraction: >-
+  「し」は、連続する面が破断して開いた亀裂に抽象する。曲線は破断の境界
+  そのものであり、境界の左右では別の領域が成立する。上端から下降し、
+  底で折れ、右へ掃き上がって先で持ち上がるのは、破断が最深部から
+  横へ走って持ち上がる形である。
+parts:
+  - asset: heap-fragment
+    region: "破断した面の境界線"
+    contribution: >-
+      一筆を、割れた面同士の境界に置き換える。破断の左右で別の領域が
+      立ち、素材側の破断の進行が字形の先と呼応する。
+    role: primary
+approach_key: stroke-as-fracture-boundary
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/し/fracture.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 破断の境界として、面の左右の領域の成立が読み取れる
+notes: >-
+  「し」の既存5案はいずれも「縦の区間と底の掃引」という二つの区間の
+  読み方の上に立っていた。この案は一筆全体を「破断の境界」として扱うので、
+  それとは別の対応になる。

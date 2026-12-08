@@ -239,28 +239,68 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012): St
     }
   }
 
-  return merged.map((o) => {
+  // A stroke that is much longer than it is tall is split into near-square
+  // pieces along its length.
+  //
+  // A material sizes its elements by the SHORT side of the box it is given.
+  // Handed the bottom sweep of 「し」 — 0.57 wide and 0.06 tall — it produces
+  // elements 0.06 of the character across, and the sweep comes out as a faint
+  // dotted line that does not join the vertical above it. Splitting the sweep
+  // into square-ish pieces gives every piece an element that is as big as the
+  // stroke is thick, and the sweep comes out as a solid run of elements that
+  // meets the vertical.
+  const pieces: Stroke[] = [];
+  for (const o of merged) {
     const w = o.x1 - o.x0;
     const h = o.y1 - o.y0;
-    const along: "x" | "y" = h > w * 1.35 ? "y" : w > h * 1.35 ? "x" : "y";
-    const long = Math.max(w, h);
-    const count = Math.max(2, Math.min(40, Math.round((long * FIT) / ELEMENT_SPACING)));
-    // A stroke that is low and wide, and whose ink sits higher on the right
-    // than on the left, is a bottom sweep that ends in a tip.
-    const rises = h > 0.06 && w > h * 1.6;
-    return {
-      region: {
-        x0: Number(o.x0.toFixed(4)),
-        y0: Number(o.y0.toFixed(4)),
-        x1: Number(o.x1.toFixed(4)),
-        y1: Number(o.y1.toFixed(4)),
-      },
-      along,
-      ...(rises ? { curve: "sweep" as const } : {}),
-      count,
-      note: "",
+    const horizontal = w >= h;
+    const long = horizontal ? w : h;
+    const short = horizontal ? h : w;
+    const aspect = long / Math.max(short, 1e-6);
+
+    const make = (x0: number, y0: number, x1: number, y1: number): Stroke => {
+      const bw = x1 - x0;
+      const bh = y1 - y0;
+      const along: "x" | "y" = bh > bw * 1.35 ? "y" : bw > bh * 1.35 ? "x" : "y";
+      const len = Math.max(bw, bh);
+      const count = Math.max(2, Math.min(40, Math.round((len * FIT) / ELEMENT_SPACING)));
+      // A stroke that is low and wide, and whose ink sits higher on the right
+      // than on the left, is a bottom sweep that ends in a tip.
+      const rises = bh > 0.06 && bw > bh * 1.6;
+      return {
+        region: {
+          x0: Number(x0.toFixed(4)),
+          y0: Number(y0.toFixed(4)),
+          x1: Number(x1.toFixed(4)),
+          y1: Number(y1.toFixed(4)),
+        },
+        along,
+        ...(rises ? { curve: "sweep" as const } : {}),
+        count,
+        note: "",
+      };
     };
-  });
+
+    if (aspect > 2.6) {
+      const n = Math.min(24, Math.max(2, Math.ceil(aspect / 2.2)));
+      for (let i = 0; i < n; i += 1) {
+        const a = i / n;
+        const b = (i + 1) / n;
+        // the pieces overlap slightly so consecutive elements touch
+        const pad = (b - a) * 0.12;
+        const a2 = Math.max(0, a - pad);
+        const b2 = Math.min(1, b + pad);
+        if (horizontal) {
+          pieces.push(make(o.x0 + w * a2, o.y0, o.x0 + w * b2, o.y1));
+        } else {
+          pieces.push(make(o.x0, o.y0 + h * a2, o.x1, o.y0 + h * b2));
+        }
+      }
+    } else {
+      pieces.push(make(o.x0, o.y0, o.x1, o.y1));
+    }
+  }
+  return pieces;
 }
 
 /**
