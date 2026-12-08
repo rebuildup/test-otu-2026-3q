@@ -13,26 +13,28 @@ subject:
   compared_with:
     - {proposal: "proposal-末-counterstages", sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
     - {proposal: "proposal-末-dotmatrix", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
+    - {proposal: "proposal-末-guidesend", sha256: "ee341b4d0c7c6747d4eb42d70819cb6da096b55e53873e10884dd3910bf22b78"}
+    - {proposal: "proposal-末-locusend", sha256: "6b4eb99513c02f41e47b5a4f376af68d81201ec6c4d8d6666bda184333b3d275"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。アクセント 1953px が x154-309 y331-411(字形下半分の左右に開く帯)に分布し、宣言領域「左右の払」(インクボックス比 x0.02-0.98, y0.46-0.98)と一致。中央部は輪郭のまま残り、parts・coverage_complete:false の宣言と整合。素材 iframe は共役点対の螺旋描画で非空白。
+      手法: still(ピクセル計測)。parts・coverage_complete=false 宣言どおり、アクセント約527pxが x154-308 y332-410 の帯域に局在し、左右の払の領域に対応する。中央部未対応は notes で明示されており宣言と一致。shape/materialパネル非空白(中パネル約2400・右パネル約4200の非紙色画素)。共役点対 z,z̄→z→z² の対称螺旋運動という対応は宣言範囲内で説明可能。
     evidence:
       - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。末の左右の払は実軸に対してほぼ対称に開く画であり、実軸対称の共役点対 z と z̄ に対応させる読みは字形の左右対称性をそのまま使うため自然。
+      手法: still。左右に開く払の対称性を実軸対称の共役点対と螺旋運動に写す対応は、字形の左右対称という実在の特徴を使っており必然性がある。parts 範囲に限定された正直な宣言で、字形に無い構造の持ち込みも見られない。
     evidence:
       - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他2案(非同期カウンタ段、ドットグラフィック)とは異なり、複素平面の共役点対と z→z² 写像の対数螺旋という独自の数学的生成規則・媒体。
+      手法: still。同字他4案は4段カウンタ・ドットマトリクス・ナイキスト軌跡・波導束で、複素共役点対の螺旋という生成規則・媒体は独立。counterstages とも素材・規則ともに異なる。
     evidence:
       - {path: "assets/previews/proposal-末-conjugate/correspondence.png", sha256: "ee9afa7b1410f174d9c5faf877559ba59f631a93a1286982d53ea58518f53398"}
 handoff:

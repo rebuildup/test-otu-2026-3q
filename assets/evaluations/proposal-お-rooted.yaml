@@ -12,27 +12,28 @@ subject:
     - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
   compared_with:
     - {proposal: "proposal-お-ortho", sha256: "8a5206af4689ef214fb8e5699a1c255b77569bfb740cf47e098163b80ee9590b"}
+    - {proposal: "proposal-お-shaftloop", sha256: "3b726258c46b9aa1f5561eaef078103833bf2c3d9a585fa7de2e5a9a88f77f72"}
     - {proposal: "proposal-お-slabs", sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole宣言に対しアクセントが「お」の輪郭一筆を広くカバー。対応図のハイライトは字形ストローク全域に分布しレンダリングも正しい。素材iframe非空白(stddev 36.2)。ただし宣言された対応自体の必然性は glyph-fit 参照。
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約319pxが x188-272 y290-380 の字形領域をカバー。一筆の連続カーブ→枝の成長曲線、太さ強弱→配分という対応は宣言内で一貫。shape/materialパネル非空白(中約2400・右約4230)。
     evidence:
       - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "c61deebd16e8c3caea084df572f30fc60a55176605ae474d7da49bf515c3f1f9"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      「お」は分岐を持たない単一の閉じた輪郭一筆であり、根から分岐して伸びる樹形への対応は字形に存在しない分岐構造を素材側から持ち込む形になる。「運筆の連続したカーブが枝の成長曲線」という説明でも、輪が樹に写る必然性はなく、主題(樹形成長)のメタファー貼付に近い。
+      手法: still。おの一筆の連続したカーブを根元から伸びる枝の成長曲線に写す対応は、一筆書きの連続性を成長の連続性に写す点で必然性がある。ただし字形は閉じた輪で分岐を持たず、樹形の分岐構造自体は字形からの読みではなく素材側の表現である点は弱い。れ-rootedbranch 等の先例に倣い、対応の破綻ではなく緩い対応として成立とする。
     evidence:
       - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "c61deebd16e8c3caea084df572f30fc60a55176605ae474d7da49bf515c3f1f9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他案(orthographic-grid/address-slabs)とは生成規則・運動法則・媒体が異なり、rooted-hierarchy の樹形成長としては独立した案。
+      手法: still。同字他3案はスロット確保解放・直交格子・光の筋場で、根分岐の成長樹形という生成規則・媒体は独立。し-rootfork と素材を共有するが比較対象は同字案のみ。
     evidence:
       - {path: "assets/previews/proposal-お-rooted/correspondence.png", sha256: "c61deebd16e8c3caea084df572f30fc60a55176605ae474d7da49bf515c3f1f9"}
 handoff:

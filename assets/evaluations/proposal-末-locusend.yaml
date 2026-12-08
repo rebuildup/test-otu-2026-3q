@@ -1,0 +1,45 @@
+unit: "proposal-末-locusend"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-01
+produced_by: "agent:integrator-main"
+evaluated_at: 2026-12-08
+subject:
+  spec:
+    - {path: "assets/proposals/proposal-末-locusend.yaml", sha256: "6b4eb99513c02f41e47b5a4f376af68d81201ec6c4d8d6666bda184333b3d275"}
+  previews:
+    - {path: "assets/previews/proposal-末-locusend/correspondence.png", sha256: "438c7e0341058ab781858effda97ebbbaa00222fa4caf5d26be378abe2a1ff59"}
+  materials:
+    - {id: "nyquist-locus", sha256: "0ef06aa521d0ada4ea8864a61ac6d031de3b8760eb9d9bb673b64b4e417f8d02"}
+  compared_with:
+    - {proposal: "proposal-末-conjugate", sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
+    - {proposal: "proposal-末-counterstages", sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
+    - {proposal: "proposal-末-dotmatrix", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
+    - {proposal: "proposal-末-guidesend", sha256: "ee341b4d0c7c6747d4eb42d70819cb6da096b55e53873e10884dd3910bf22b78"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約785pxが x154-308 y262-410 の字形全域をカバー。shape/materialパネル非空白(中約2400・右約4250)。上部の横画群→密な交差、下部の木の形→実軸を横切る軌跡という記述は字形の上下二部構造をそのまま使う対応として読める。
+    evidence:
+      - {path: "assets/previews/proposal-末-locusend/correspondence.png", sha256: "438c7e0341058ab781858effda97ebbbaa00222fa4caf5d26be378abe2a1ff59"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。画の流れを連続軌跡に写す読みは筆順的な連続性を持つ字形と整合し、上部横画群=交差密集・下部=大きな横断という配置対応も字形の疎密差を利用している。期-locusfield と同種の自然な対応。
+    evidence:
+      - {path: "assets/previews/proposal-末-locusend/correspondence.png", sha256: "438c7e0341058ab781858effda97ebbbaa00222fa4caf5d26be378abe2a1ff59"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      手法: still。同字他4案は共役螺旋・段カウンタ・ドットマトリクス・波導束で、ナイキスト線図の複素軌跡と実軸交差という独自の計測的生成規則・媒体。guidesend とはともに whole-glyph 案だが素材と運動法則が異なる。
+    evidence:
+      - {path: "assets/previews/proposal-末-locusend/correspondence.png", sha256: "438c7e0341058ab781858effda97ebbbaa00222fa4caf5d26be378abe2a1ff59"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

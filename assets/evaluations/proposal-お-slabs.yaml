@@ -13,26 +13,27 @@ subject:
   compared_with:
     - {proposal: "proposal-お-ortho", sha256: "8a5206af4689ef214fb8e5699a1c255b77569bfb740cf47e098163b80ee9590b"}
     - {proposal: "proposal-お-rooted", sha256: "be7ed434a77d00865d2ac6850db37d5a811cba1297136948892e977b30eaaa5a"}
+    - {proposal: "proposal-お-shaftloop", sha256: "3b726258c46b9aa1f5561eaef078103833bf2c3d9a585fa7de2e5a9a88f77f72"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。whole宣言に対し、アクセントが「お」の輪郭ストロークを広くカバー(acc約1300px、輪の内外構造に沿って分布)。内外二状態=確保・解放の宣言と、輪の中空構造が対応図上一枚で読める。素材iframe非空白(stddev 97.7)。
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約319pxが x188-272 y290-380 の字形領域をカバー(「お」の一画の輪郭に対応)。shape/materialパネル非空白(中約2570・右約4240)。輪の内外→確保・解放の二状態、独立リズム→輪の呼吸という対応は宣言内で一貫。
     evidence:
       - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      「お」の輪郭という単純な閉曲線をスロットへの収まり・排出の運動に対応させる案。輪の内外=確保/解放という二状態読みは閉じた輪の構造特徴に根ざしており、完全な必然ではないが恣意的貼付ではない。
+      手法: still。閉じた輪郭が作る内外二領域をスロットへの収まり・抜けの二状態に写す対応は、字形が実際に持つ閉曲線の内外構造を使っており必然性がある。輪の呼吸=独立リズムも形の連続性と整合。
     evidence:
       - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他2案は orthographic-grid(直交線族の干渉)と rooted-hierarchy(樹形成長)で、スラブの確保・解放リズムとは生成規則・運動法則・媒体が明確に異なる。
+      手法: still。同字他3案は直交格子のシアー・根付き樹形・光の筋場で、スロット収容と確保解放という生成規則・媒体は独立。
     evidence:
       - {path: "assets/previews/proposal-お-slabs/correspondence.png", sha256: "bd38365e3a841c8e47d9c2acd757421df3bd3571a93cea55c55f296ee30bb496"}
 handoff:

@@ -11,6 +11,7 @@ subject:
   materials:
     - {id: "rooted-hierarchy", sha256: "cd0c38ff95877c95b65ec810143dd7cccdeeb45c145811bf20f75a39e35249f7"}
   compared_with:
+    - {proposal: "proposal-し-stagetwin", sha256: "203db7f0dc67363d8c0eb0d6fe7513d2e3912c791c412db7d39f1b401a3d759b"}
     - {proposal: "proposal-し-twovalues", sha256: "7e975d188b05e694764c093fc431e1564fb37a05e9657c38f02b31d445e111fe"}
     - {proposal: "proposal-し-typeunits", sha256: "c5dab5e68d6523a0d83b7c475942c514d138d95b2425e01baf067b904099ac98"}
 axes:
@@ -18,21 +19,21 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      whole-glyph宣言。アクセントは「し」全体(主画+払い)をカバー(acc約1199px)。抽象は主画と払いを根からの二股に対応させ、字形の二要素を素材側で保持している。shape/materialパネル非空白。
+      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、二画領域をカバー。shape/materialパネル非空白(中約2400・右約4190)。主画→根・払い→二股という写像は対応図上では読めるが、宣言された「二股の形」「分岐点の節」は字形に実在しない接続を前提としている点に注意。
     evidence:
       - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   "glyph-fit":
     verdict: 不成立
     method: still
     observation: >-
-      「し」の二画は字形上で離れており、主画から払いへ『分かれる』接合・分岐点を持たない(し-typeunits案自身が『離れて置かれた二つの画』と記述)。分岐点の節が残る樹形への対応は字形に存在しない構造を持ち込み、対応が恣意的。
+      手法: still。しの二画は同字他案(し-twovalues / し-typeunits)が明記する通り「離れて置かれた」非接続の画であり、主画から払いへ「分かれる」分岐点・接続は字形に存在しない。分岐点の節が残る樹形への写像は、字形が持たない接続構造を輸入する恣意的な対応であり、glyph-fit の必然性を満たさない。
     evidence:
       - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他2案は二値遷移と組版単位で、分岐樹形という生成規則は異なる。手法差は明確。
+      手法: still。同字他3案は二値遷移・組版単位・二段カウンタで、根分岐樹形という生成規則・媒体は独立(お-rooted と素材共有だが比較対象は同字案のみ)。
     evidence:
       - {path: "assets/previews/proposal-し-rootfork/correspondence.png", sha256: "b641c0ee3f26dcd8422cb7f1eefcf43ebeefa05555fea30bff5834ce42c927c3"}
 handoff:

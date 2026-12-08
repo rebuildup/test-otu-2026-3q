@@ -12,27 +12,28 @@ subject:
     - {id: "experimental-type-field", sha256: "f5714036740e7a840c2525ff239845c087b025d82587cdf20561a2d324dfa524"}
   compared_with:
     - {proposal: "proposal-し-rootfork", sha256: "1034b2144b13ae67320fc065b5c250d618adc075d7e53018bbaf4dbe9e8ae9a5"}
+    - {proposal: "proposal-し-stagetwin", sha256: "203db7f0dc67363d8c0eb0d6fe7513d2e3912c791c412db7d39f1b401a3d759b"}
     - {proposal: "proposal-し-twovalues", sha256: "7e975d188b05e694764c093fc431e1564fb37a05e9657c38f02b31d445e111fe"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      whole-glyph宣言。アクセントが「し」の二画をカバー(acc約1199px)。「し」の離れた二画をピッチを保つ二単位に抽象する説明は、字形が離れて置かれた二画である特徴をそのまま保持。shape/materialパネル非空白。
+      手法: still(ピクセル計測)。parts・coverage_complete=true 宣言どおりアクセント約288pxが x196-266 y270-400 に分布し、離れた二画をカバー。shape/materialパネル非空白(中約2400・右約2290とやや小さいが空白ではない)。二画→ベースライン上の二つの字形単位、ピッチ保持という対応は宣言内で一貫。
     evidence:
       - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      離れた二画→二つの字形単位は字形構造と一対一で自然。
+      手法: still。しの離れて置かれた二画を、読める文字ではなく輪郭と接続関係だけを残す二つの字形単位に写す対応は、字形の分離した二単位構造をそのまま使い必然性が高い。
     evidence:
       - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他2案は二値遷移と分岐樹形で、等間隔単位のスキャン膨張は別手法。
+      手法: still。同字他3案は二値遷移・根分岐樹形・二段カウンタで、実験的組版フィールド上の単位配置という生成規則・媒体は独立。た-typeunits と同系だが対象字形と比較集合は別。
     evidence:
       - {path: "assets/previews/proposal-し-typeunits/correspondence.png", sha256: "96e02d6860a003051b7dff86fe98610d71530088d776444287d853f8eb86d436"}
 handoff:

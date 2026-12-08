@@ -13,26 +13,28 @@ subject:
   compared_with:
     - {proposal: "proposal-末-conjugate", sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
     - {proposal: "proposal-末-dotmatrix", sha256: "4bba76994b0de9e6b763a619e7d5047785c278f9e727ff4dc1d2a20416d74c15"}
+    - {proposal: "proposal-末-guidesend", sha256: "ee341b4d0c7c6747d4eb42d70819cb6da096b55e53873e10884dd3910bf22b78"}
+    - {proposal: "proposal-末-locusend", sha256: "6b4eb99513c02f41e47b5a4f376af68d81201ec6c4d8d6666bda184333b3d275"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。宣言領域は2矩形(上部帯 x0.04-0.96/y0.04-0.42 と中央縦帯 x0.40-0.62/y0.30-0.96)で、アクセント 1692px が x161-303 y265-408 に十字状(上帯+中央縦)に分布し、幹と横棒の構造を正確になぞる。下部二点はアクセント外で輪郭のまま残り、parts・coverage_complete:false の宣言と整合。素材 iframe はカウンタ段描画で非空白。
+      手法: still(ピクセル計測)。parts・coverage_complete=false 宣言どおり、アクセント約450pxが x162-302 y266-408 に分布し、縦の幹と横棒の領域を強調。下部二点の未対応は notes で明示。shape/materialパネル非空白(中約2460・右約4270)。4段の非同期カウンタとしての対応は宣言内で一貫。
     evidence:
       - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。末の縦の幹を4段の積層、横棒の反復を段ごとの状態・波形トレースに対応させる読みは、字形の「縦に連なる構造+水平な反復」という二つの特徴をそのまま使い、部位レベルで自然。
+      手法: still。縦の幹→段の積層、横棒の反復→段ごとの波形トレースという写像は字形の上下構造を利用するが、4段という段数自体は字形からはやや恣意的。ただし宣言された対応(幹=積層、横棒=反復波形)は一貫しており、parts 範囲で破綻はない。期-stagecounter と同種の緩い対応として成立とする。
     evidence:
       - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他2案(complex-conjugate-pair の螺旋対、dot-matrix-glyph の点滅格子)とは異なり、周期 1,2,4,8 の非同期反転カウンタという独自の生成規則・媒体。
+      手法: still。同字他4案は共役螺旋・ドットマトリクス・ナイキスト軌跡・波導束で、非同期カウンタ段という生成規則は独立。counter-stages 素材はし-stagetwin と共有するが比較対象は同字案のみで本案は独立。
     evidence:
       - {path: "assets/previews/proposal-末-counterstages/correspondence.png", sha256: "25ef505d994a8ebda56742e847af923c4f1c7e85f10536343be2750a8bebafe4"}
 handoff:

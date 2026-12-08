@@ -13,26 +13,28 @@ subject:
   compared_with:
     - {proposal: "proposal-末-conjugate", sha256: "f2c2613cc98501d8abcdc3bf5d5df3858b90f67010d21760afed528812d125a9"}
     - {proposal: "proposal-末-counterstages", sha256: "e25b82debb22e87b4110fee060a97987aba11703b217b1ec491db7ae9cef4f5a"}
+    - {proposal: "proposal-末-guidesend", sha256: "ee341b4d0c7c6747d4eb42d70819cb6da096b55e53873e10884dd3910bf22b78"}
+    - {proposal: "proposal-末-locusend", sha256: "6b4eb99513c02f41e47b5a4f376af68d81201ec6c4d8d6666bda184333b3d275"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。アクセント 2922px が x154-309 y262-411 に分布し、whole 宣言どおり字形全域がドット格子の点灯パターンとして強調される。素材 iframe 内にも素材自身のアクセント色ドット(442px)が見えるが、これは素材レンダリング由来で欠陥ではない。iframe はドットフィールド描画で非空白。
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約785pxが x154-308 y262-410 の字形全域をカバーし、帯状の偏りはない。shape/materialパネル非空白(中約2600・右約4170)。ドット格子の点灯パターンとして字形全体を再現する対応は宣言どおりで、位相のずれた点滅が時間的表情を担う説明も一貫。
     evidence:
       - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      手法: still。字形の形をドットの点灯パターンとして現す対応は、画の分布を離散サンプルに置き換えるだけで字形の形状情報を直接保持するため、whole 案の中で最も自然な対応の一つ。
+      手法: still。文字をドットグラフィックの点灯パターンとして表示する手法はドットマトリクス表示という実在の表現形式であり、字形をそのまま格子に写す必然性が高い。位相ずれの点滅が画ごとの独立状態に対応する解釈も字形の多画構成と整合。
     evidence:
       - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      手法: still。同字他2案(非同期カウンタ段、共役点対螺旋)とは異なり、位相のずれた独立ドットの点滅フィールドという独自の表示媒体・生成規則。
+      手法: still。同字他4案は複素螺旋・段カウンタ・ナイキスト軌跡・波導束で、ドット格子の点滅表示という媒体と生成規則は明確に異なる。
     evidence:
       - {path: "assets/previews/proposal-末-dotmatrix/correspondence.png", sha256: "4e733f07f0f54d8afaebc32921b2b089f30eacb1bf77ce38591dd9f481405f2d"}
 handoff:

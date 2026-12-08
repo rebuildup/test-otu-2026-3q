@@ -12,27 +12,28 @@ subject:
     - {id: "orthographic-grid", sha256: "8def8ba284835cd30878930d490c7552f3a55ea68b810cce5b8101e45044b414"}
   compared_with:
     - {proposal: "proposal-お-rooted", sha256: "be7ed434a77d00865d2ac6850db37d5a811cba1297136948892e977b30eaaa5a"}
+    - {proposal: "proposal-お-shaftloop", sha256: "3b726258c46b9aa1f5561eaef078103833bf2c3d9a585fa7de2e5a9a88f77f72"}
     - {proposal: "proposal-お-slabs", sha256: "afb817eb0c09d4ba28671c6427e8572e25992b67ea952b90e791a78e37960db6"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      手法: still(ピクセル計測)。再レンダリング後の対応図でアクセントが「お」の一筆ストロークを広くカバーし、旧版で問題だった対応領域の欠落は解消。輪のストローク全域にハイライトが行き渡り、whole宣言と整合。素材iframeは格子上の線運動レンダリングで非空白(stddev 105.7)。
+      手法: still(ピクセル計測)。whole 宣言どおりアクセント約319pxが x188-272 y290-380 の字形領域をカバー。一筆の流れ→格子を横切る旅人線のシアー運動という対応は宣言内で一貫。shape/materialパネル非空白(中約2420・右約4230)。
     evidence:
       - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      連続した一筆の流れを直交二線族を横切る旅人線(シアー)に対応させる読みは、滑らかに運動する線という字形特徴がそのまま素材の線運動に写り、部位レベルで自然。
+      手法: still。おの単純な一筆の連続した流れを直交二線族上のシアー運動に写す対応は、連続一筆という字形の特徴と整合。滑らかな運動→格子横断の再解釈はやや解釈的だが、字形に無い構造の持ち込みはなく成立範囲。
     evidence:
       - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同字他案(rooted-hierarchyの樹形、address-slabsのスロット運動)と直交格子の干渉・消費という生成規則・媒体が異なり独立。
+      手法: still。同字他3案はスロット確保解放・根付き樹形・光の筋場で、直交格子の干渉と旅人線シアーという生成規則・媒体は独立。
     evidence:
       - {path: "assets/previews/proposal-お-ortho/correspondence.png", sha256: "e276dc13108c96da2b92564135cbe15219a24f200f8970ae96f7ba73f49b9678"}
 handoff:
