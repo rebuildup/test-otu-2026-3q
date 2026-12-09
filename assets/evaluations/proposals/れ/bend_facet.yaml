@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/bend_facet.yaml, sha256: "b363e831312c58b291adf506a12100ea93209a0292538aeba2c99d4a272b11d0"}
   previews:
-    - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "6501c0fd4856d848bb9618ff9e9e46d2df7cb0efe74087b7d73be8a6b4dc4b1e"}
+    - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   materials:
     - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、三角の色面が「れ」の折れ曲がる部分にある。折れ目を境に二つの面が向かい合い、元の丸い屈曲が面の切り替わりに置き換わっている。3面の紙の質感が保たれている。
     evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "6501c0fd4856d848bb9618ff9e9e46d2df7cb0efe74087b7d73be8a6b4dc4b1e"}
+      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       面が実測した「れ」の屈曲の位置に重なっている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "6501c0fd4856d848bb9618ff9e9e46d2df7cb0efe74087b7d73be8a6b4dc4b1e"}
+      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の right-book（開いた本）・vertical-weave（交差する紐）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "6501c0fd4856d848bb9618ff9e9e46d2df7cb0efe74087b7d73be8a6b4dc4b1e"}
+      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

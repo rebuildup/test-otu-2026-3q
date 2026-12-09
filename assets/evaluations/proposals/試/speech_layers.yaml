@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/speech_layers.yaml, sha256: "df933e17f0c39da856b9bf5133ad53c9f34c5742e50351574095c50f874b7e3f"}
   previews:
-    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "428fa1528703fbeec7e3f0d6e7cd9fcee45ca882fba6660a1626335c8a0eab12"}
+    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "29b13c11fac05251b746f1eb7fe1a952f3e5ef2ad6a2f90b6a2b554f2c09a0a2"}
   materials:
     - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、水平の板が「試」の言偏の横棒の位置に一列に積まれている。板の枚数が言偏の横棒の本数に対応し、層と層の間に光が落ちている。板の厚みが見え、3面の建築の断面と同じ構造が保たれている。
     evidence:
-      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "428fa1528703fbeec7e3f0d6e7cd9fcee45ca882fba6660a1626335c8a0eab12"}
+      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "29b13c11fac05251b746f1eb7fe1a952f3e5ef2ad6a2f90b6a2b554f2c09a0a2"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       板が実測した言偏の横棒群の位置に重なっている。言偏の縦の画の領域には板が入っていない。
     evidence:
-      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "428fa1528703fbeec7e3f0d6e7cd9fcee45ca882fba6660a1626335c8a0eab12"}
+      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "29b13c11fac05251b746f1eb7fe1a952f3e5ef2ad6a2f90b6a2b554f2c09a0a2"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の mouth-book（開いた本）・rite-ribbon（位相の帯）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "428fa1528703fbeec7e3f0d6e7cd9fcee45ca882fba6660a1626335c8a0eab12"}
+      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "29b13c11fac05251b746f1eb7fe1a952f3e5ef2ad6a2f90b6a2b554f2c09a0a2"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

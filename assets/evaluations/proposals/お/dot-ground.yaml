@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/dot_ground.yaml, sha256: "b6bc88ce6181080681d6e78978c0905d5e732fa2591b9f6b5cc2544a81e60096"}
   previews:
-    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "d07ad332f7fda9e4e59df667ed27b9ea57cc6d2ed52eab2985553fedf38dabe4"}
+    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
   materials:
     - {id: dot-field, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
   compared_with:
@@ -21,7 +21,7 @@ axes:
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
       再構成面には、点の面が「お」の輪郭をなぞっている。輪郭の内側の点が灯り、外側の点は暗い。3面の点場と同じ点形と減衰が保たれていて、字の輪郭だけが点で作られている。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
   "glyph-fit":
     verdict: 未評価
     method: still
@@ -29,7 +29,7 @@ axes:
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
       点が実測した「お」のインクの上に重なっている。輪郭の外に灯った点はない。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
   distinctness:
     verdict: 未評価
     method: still
@@ -37,7 +37,7 @@ axes:
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
       同じ字の curve-ellipse（数理的造形）・corner-facet（色面）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

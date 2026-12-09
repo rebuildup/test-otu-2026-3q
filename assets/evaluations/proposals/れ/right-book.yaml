@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/right_book.yaml, sha256: "3edda8f5a9713708e9bbfb321fe483694e4ad4fe414b54c12d2498ccf71f4af3"}
   previews:
-    - {path: assets/previews/proposals/れ/right_book.png, sha256: "0fcd9d4e5605ffa755476312e82c6fb1070bdaadbf6442b3f7d7ccbe3e799eb1"}
+    - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
   materials:
     - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

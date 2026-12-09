@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/dot_ground.yaml, sha256: "9da54dde61ccd5a08f47c27cd2c26ff854f72882d5107474165f863fb6dfd113"}
   previews:
-    - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
+    - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}
   materials:
     - {id: dot-field, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、点が「疲」の輪郭をなぞっている。疒の点と横画、上下の构文が点列として現れ、外周の点は暗い赤に沈んでいる。字形だけが点で作られている。
     evidence:
-      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
+      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       点が実測した「疲」のインクの上に重なっている。輪郭の外に灯った点はない。
     evidence:
-      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
+      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の illness-void（抜けた場）・skin-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
+      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

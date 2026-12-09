@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/radical_ligature.yaml, sha256: "a7fa219f7f8df6572867acd4ac0cb75f0d587488c55b790f5843af7f861261ef"}
   previews:
-    - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "76af681f84e7c620cc9af44e55c89be112e85cefa137d105fca36b69fde19cfc"}
+    - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
   materials:
     - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、活字の二形が「期」の「其」と「月」に一つずつ、左右に並んでいる。左の一組が其の枠に、右の一組が月の枠に置かれ、ベースラインがその下を横切る。字形は3面と同じ大きさで、活字そのものが並んでいる。
     evidence:
-      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "76af681f84e7c620cc9af44e55c89be112e85cefa137d105fca36b69fde19cfc"}
+      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       二つの活字が実測した其と月の領域をそれぞれ占めている。活字のベースラインが各々の下を横切り、枠の底と対応する。
     evidence:
-      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "76af681f84e7c620cc9af44e55c89be112e85cefa137d105fca36b69fde19cfc"}
+      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の layer-stacks（層構造）・month-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "76af681f84e7c620cc9af44e55c89be112e85cefa137d105fca36b69fde19cfc"}
+      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/one_ribbon.yaml, sha256: "96e7445bc8ce128632d9000a5f25175ae72d6052f4c3074b2fa3b890de0fd602"}
   previews:
-    - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "1b82a20edb653f41dd1e7a724a5ed2f0a8422d85f0dda2a4c8bde3f141d33ff4"}
+    - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "0b9301162319508c6b17027a0ae664f4b66e856dce44123cd1742a1fbff52574"}
   materials:
     - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、一本の発光する帯が「し」の上端の縦から入り、底を回って右へ掃き上がり、先まで一続きに通っている。帯の縁は断裂していない。1面の曲線の上に帯が乗っており、帯の形は字の経路そのものである。帯の太さも発光の階調も3面（素材単体）と同じで、縮小しても質感が失われていない。
     evidence:
-      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "1b82a20edb653f41dd1e7a724a5ed2f0a8422d85f0dda2a4c8bde3f141d33ff4"}
+      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "0b9301162319508c6b17027a0ae664f4b66e856dce44123cd1742a1fbff52574"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       帯は実測した「し」の経路をなぞっている。シアンとマゼンタの境目が見え、その境が帯の長さ方向に沿って動いている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "1b82a20edb653f41dd1e7a724a5ed2f0a8422d85f0dda2a4c8bde3f141d33ff4"}
+      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "0b9301162319508c6b17027a0ae664f4b66e856dce44123cd1742a1fbff52574"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の turn-facet（折り畳まれた色面）・column-plate（積層した板）とは、抽象化の単位も素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "1b82a20edb653f41dd1e7a724a5ed2f0a8422d85f0dda2a4c8bde3f141d33ff4"}
+      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "0b9301162319508c6b17027a0ae664f4b66e856dce44123cd1742a1fbff52574"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

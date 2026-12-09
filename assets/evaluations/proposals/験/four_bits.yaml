@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/four_bits.yaml, sha256: "c6f9272791673ed96934187eafdf87f67e66bbc0c5fd6b5e2ffc02b7db950efc"}
   previews:
-    - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
+    - {path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}
   materials:
     - {id: bit-counter, sha256: "8a16d802fa1cc44bf4de35591f0e2dc019c5605f4f6ffa2d600fa6dfdeefcfd1"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、4段のカウンタのモジュールが「験」の馬の下部の四点の位置に並んでいる。各モジュールは0/1のプレートと琥珀のランプを持ち、下に段ごとの出力波形が付く。四点が四ビットになり、反転の間隔が段ごとに違う。
     evidence:
-      - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       四つのモジュールが実測した馬下部の四点の位置に並んでいる。四つの等しい印が四段の計器になる。
     evidence:
-      - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の crowd-strands（交差する紐）・right-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

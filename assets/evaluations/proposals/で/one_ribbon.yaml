@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/で/one_ribbon.yaml, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
   previews:
-    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
+    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   materials:
     - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、位相の流れる発光する帯が「で」の上の横から下降する曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。3面と同じ発光の階調が保たれている。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       帯が実測した「で」の上の横と曲線に沿っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の top-layers（層構造）・dakuten-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

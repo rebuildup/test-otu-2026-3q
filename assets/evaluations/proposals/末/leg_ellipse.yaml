@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "f82ebf8cb36dea8497bfc4d6de8bb04561697e99ea296eecf380e51af28952af"}
   previews:
-    - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
+    - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
   materials:
     - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、扁平な三つの環が「末」の左右の払いの位置に一つずつある。環は互いに異なる軸で回り、中心に質量が一つ。3面と同じ形と質量が保たれている。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       環が実測した「末」の左右の払いの領域に重なっている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の cross-ligature・dot-ground とは素材が別。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/skin_book.yaml, sha256: "fe599ccea01c5a0360e40a1871fd578f68bf5134494baa49c0e3506648b28449"}
   previews:
-    - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
+    - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
   materials:
     - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、開いた本が一冊そのまま「疲」の皮の構文の位置に置かれている。頁の束と赤い背、捩れた前縁が見え、下半の構文が本の構造に変わっている。
     evidence:
-      - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
+      - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       本が実測した皮の構文の領域に収まっている。本の背が疒との境目に立ち、左右の葉が皮の画に対応する。
     evidence:
-      - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
+      - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の dot-ground・illness-void とは素材が別。
     evidence:
-      - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
+      - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

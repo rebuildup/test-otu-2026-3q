@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/illness_void.yaml, sha256: "5e865d908536ca0fc228b1edadbde803a0857b1be33f01a3eaf7fc8270b98e6d"}
   previews:
-    - {path: assets/previews/proposals/疲/illness_void.png, sha256: "851f8fd8901b9bcc4dab316161224eddc8283c0311c289874cb760dc4c997e66"}
+    - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
   materials:
     - {id: mesh-void, sha256: "a1c8c2403ccc072eb8275452b825d1da0fa39323d48d8e667b13644a82c71d3b"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、規則的な格子の一部が「疲」の疒の点の位置にあり、その中だけが楕円形に抜けている。地の格子は等間隔のまま、抜けの縁だけが濃い橙で引かれている。
     evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "851f8fd8901b9bcc4dab316161224eddc8283c0311c289874cb760dc4c997e66"}
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       抜けた部分が実測した「疲」の疒の点の位置に重なっている。格子そのものは字の外にも続く。
     evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "851f8fd8901b9bcc4dab316161224eddc8283c0311c289874cb760dc4c997e66"}
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の dot-ground（ドット面）・skin-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "851f8fd8901b9bcc4dab316161224eddc8283c0311c289874cb760dc4c997e66"}
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

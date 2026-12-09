@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/cross_ligature.yaml, sha256: "3b31a7593c37a14724b09b41f344a2299abb95fd9665d131b3df3cbac5ccfa9b"}
   previews:
-    - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "25161c4e29dd4bc282093aceb8fd7a7ee805985b727d10952a5056f5393f6d30"}
+    - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
   materials:
     - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、活字の二形が「末」の上の横と下の横に一つずつ、上下に積まれてある。ベースラインがその下を横切り、字が書かれる時の並びが活字で示されている。
     evidence:
-      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "25161c4e29dd4bc282093aceb8fd7a7ee805985b727d10952a5056f5393f6d30"}
+      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       二つの活字が実測した上下の横画の位置にそれぞれある。活字は資料と同じ大きさで、帯の上に乗っている。
     evidence:
-      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "25161c4e29dd4bc282093aceb8fd7a7ee805985b727d10952a5056f5393f6d30"}
+      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の dot-ground（ドット面）・leg-ellipse（数理的造形）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "25161c4e29dd4bc282093aceb8fd7a7ee805985b727d10952a5056f5393f6d30"}
+      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

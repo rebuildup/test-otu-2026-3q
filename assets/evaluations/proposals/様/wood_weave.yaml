@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/wood_weave.yaml, sha256: "30d717bd8873d58ee13cf108c29305479f0d81a410415d288470052eefe90141"}
   previews:
-    - {path: assets/previews/proposals/様/wood_weave.png, sha256: "ea4b2ba72275521a3791d5b7f024ad91c4a00a1e5540b794ff8dba665acb2976"}
+    - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   materials:
     - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、琥珀の縦の紐が「様」の木偏の縦と払いに沿い、灰緑の横の紐が木偏の横と水の上の横を横切っている。交差が字の交差そのものになっている。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "ea4b2ba72275521a3791d5b7f024ad91c4a00a1e5540b794ff8dba665acb2976"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       紐が実測した木偏の縦と払いの上にあり、交差の位置が字の交差と一致する。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "ea4b2ba72275521a3791d5b7f024ad91c4a00a1e5540b794ff8dba665acb2976"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の sheep-bands（層構造）・water-counter（カウンタ）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "ea4b2ba72275521a3791d5b7f024ad91c4a00a1e5540b794ff8dba665acb2976"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

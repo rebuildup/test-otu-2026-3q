@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/た/sweep_ellipse.yaml, sha256: "2f017b2152be11bb471ff17c24169f4de2765a96d7ce05c22d658b83a5bf5ffa"}
   previews:
-    - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "945d214cb7084f22aa65a26d38530b733a83c162660496a1730a3030f328728e"}
+    - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
   materials:
     - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、扁平な三つの環が「た」の払いの部分にある。環はそれぞれの軸で回り、中心に質量が一つ。3面と同じ形と運動が出ている。
     evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "106efaf587e267a32c02cfa330d515e873d200c0d74fbd4a57189745b9873ac0"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       環が実測した「た」の払いの領域に重なっている。
     evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "106efaf587e267a32c02cfa330d515e873d200c0d74fbd4a57189745b9873ac0"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の band-architecture（層構造）・ligature-type（活字）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "106efaf587e267a32c02cfa330d515e873d200c0d74fbd4a57189745b9873ac0"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

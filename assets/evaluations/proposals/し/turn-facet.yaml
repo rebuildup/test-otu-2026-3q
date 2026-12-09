@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/turn_facet.yaml, sha256: "55b3199ba74de26dbf806af75a5af475ff0cc72871cfae0b4305346345776643"}
   previews:
-    - {path: assets/previews/proposals/し/turn_facet.png, sha256: "c6f39024dfb8b53f9c79cbbd180f98460290c2f18eddd92e28a49fc7b977d7db"}
+    - {path: assets/previews/proposals/し/turn_facet.png, sha256: "f5217799772a9da27767a10798d8e37af44d82875c1f09ebb77ed3c4c1c25f5b"}
   materials:
     - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、三角の面が「し」の底で折れ曲がる位置にある。折れ目を境に二つの色面が向かい合い、元の丸い掃引が面の切り換えに置き換わっている。3面の紙と面の質感が保たれていて、縮小しても面どうしの切り替わりが読める。
     evidence:
-      - {path: assets/previews/proposals/し/turn_facet.png, sha256: "b8be40439b6bfbc79a3c9f8a0031b76c084cb8ba901059afc4143d39f2a083d5"}
+      - {path: assets/previews/proposals/し/turn_facet.png, sha256: "f5217799772a9da27767a10798d8e37af44d82875c1f09ebb77ed3c4c1c25f5b"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       面が実測した底の掃引の位置にある。面どうしの角度が元の折れ曲がりに対応している。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/し/turn_facet.png, sha256: "b8be40439b6bfbc79a3c9f8a0031b76c084cb8ba901059afc4143d39f2a083d5"}
+      - {path: assets/previews/proposals/し/turn_facet.png, sha256: "f5217799772a9da27767a10798d8e37af44d82875c1f09ebb77ed3c4c1c25f5b"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の one-ribbon（位相の帯）・column-plate（積層した板）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/し/turn_facet.png, sha256: "b8be40439b6bfbc79a3c9f8a0031b76c084cb8ba901059afc4143d39f2a083d5"}
+      - {path: assets/previews/proposals/し/turn_facet.png, sha256: "f5217799772a9da27767a10798d8e37af44d82875c1f09ebb77ed3c4c1c25f5b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

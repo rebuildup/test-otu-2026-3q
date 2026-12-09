@@ -30,6 +30,11 @@
   var SOURCES = ["../../dot-field/index.html"];
   var GLYPH = "疲";
 
+  // ?only=reconstruction draws the reconstruction and nothing else: no panel
+  // furniture, no reference character, no mask, no guide. It is the image the
+  // proposal is judged on.
+  var ONLY = new URLSearchParams(location.search).get("only");
+
   var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
 
   // ---- 2x2 layout ----------------------------------------------------
@@ -45,6 +50,12 @@
   var SHAPE_CX = COL2 + 290, SHAPE_CY = CELL.y + CELL.h / 2 - 6;
   var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 244 };
   var REC = { x: COL2, y: ROW2, w: 580, h: 244 };
+  // in the standalone mode the reconstruction is the whole frame
+  if (ONLY === "reconstruction") {
+    REC = { x: 0, y: 0, w: W, h: H };
+    CELL = { x: 0, y: 0, w: W, h: H };
+    MAT = { x: 0, y: 0, w: 0, h: 0 };
+  }
   var MAT_W = 1280, MAT_H = 720;
 
   var mount = document.getElementById("mount");
@@ -66,7 +77,10 @@
     return f;
   }
 
-  var matFrame = embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
+  var matFrame = null;
+  if (ONLY !== "reconstruction") {
+    matFrame = embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
+  }
 
   // One hidden frame per part, used only to call the material's own
   // reconstruct() into the reconstruction panel. The material draws with its
@@ -110,11 +124,35 @@
 
   var inkBox = { x: 0, y: 0, w: 1, h: 1 };
   function measureGlyph() {
+    // The ink's own extent, read off the painted pixels. The font's metrics
+    // can miss a glyph's overhang, and a miss shows as a leftover stroke
+    // beside the substitution.
     gx.setTransform(1, 0, 0, 1, 0, 0);
     var m = gx.measureText(GLYPH);
     var l = m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight;
     var a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
-    inkBox = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
+    var guess = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
+    try {
+      var data = gx.getImageData(0, 0, 520, 520).data;
+      var x0 = 520, y0 = 520, x1 = -1, y1 = -1;
+      for (var yy = 0; yy < 520; yy++) {
+        for (var xx = 0; xx < 520; xx++) {
+          if (data[(yy * 520 + xx) * 4 + 3] > 24) {
+            if (xx < x0) x0 = xx;
+            if (xx > x1) x1 = xx;
+            if (yy < y0) y0 = yy;
+            if (yy > y1) y1 = yy;
+          }
+        }
+      }
+      if (x1 >= x0 && y1 >= y0) {
+        inkBox = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+        return;
+      }
+    } catch (e) {
+      // a canvas that will not be read falls back to the metrics
+    }
+    inkBox = guess;
   }
   measureGlyph();
 
@@ -137,7 +175,9 @@
   // see is not evidence, so the character's ink is fitted to a fixed size and
   // panels 1 and 4 use the SAME mapping: the reconstruction can be compared
   // against the character stroke by stroke.
-  var FIT = 212;
+  // the standalone reconstruction fills the frame; in the four-panel sheet the
+  // character is sized to sit beside the other three panels
+  var FIT = ONLY === "reconstruction" ? 540 : 212;
   var INK_SCALE = FIT / Math.max(inkBox.w, inkBox.h);
   var INK_CX = inkBox.x + inkBox.w / 2;
   var INK_CY = inkBox.y + inkBox.h / 2;
@@ -242,6 +282,44 @@
     };
   }
 
+
+  /**
+   * The character as live type, with the substituted region cut out of it.
+   *
+   * The whole-character proposals are not a material filling the character's
+   * strokes. They are the character SET IN TYPE, with one declared part
+   * replaced by the material's own form. So the reconstruction is drawn the way
+   * a reader would see it -- type, with a hole where the material stands --
+   * and NO faint reference is laid under it. The reference is not what makes
+   * the drawing read; the type is.
+   */
+  function drawLiveType(ctx, holes) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
+    for (var i = 0; i < holes.length; i++) {
+      ctx.rect(holes[i].x - 2, holes[i].y - 2, holes[i].w + 4, holes[i].h + 4);
+    }
+    ctx.clip("evenodd");
+    ctx.globalAlpha = 1;
+    ctx.drawImage(
+      glyphCv,
+      REC_GLYPH_X,
+      REC_GLYPH_Y,
+      520 * REC_SCALE,
+      520 * REC_SCALE,
+    );
+    ctx.restore();
+  }
+
+  // the reference-bearing version, kept as an auxiliary inset
+  function drawReference(ctx) {
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+    ctx.restore();
+  }
+
   function drawReconstruction(phase) {
     // panel ground
     ctx.save();
@@ -268,15 +346,17 @@
       ctx.clip();
       try {
         if (sub && typeof mat.substitute === "function") {
-          // the collage: the material answers the abstracted unit with its own
-          // form, at its own scale. The character is drawn faintly underneath so
-          // the substitution can be read against it.
-          drawCharacterReference();
+          // the collage: the character as live type, with the material's own
+          // form standing in the declared part. No reference under it: the
+          // drawing has to read on its own.
+          var spec = substitutionSpec(sub, PARTS[p]);
+          drawLiveType(ctx, [{ x: spec.x, y: spec.y, w: spec.w, h: spec.h }]);
           if (sub.mode === "per-part") {
             // a unit made of several parts: the material stands at each of them.
             // The parts are the MERGED strokes — 「た」's vertical is one part,
             // not the nine pieces it is tiled with.
             var parts = partBoxes(PARTS[p]);
+            drawLiveType(ctx, parts);
             for (var q = 0; q < parts.length; q++) {
               var one = substitutionSpec(sub, PARTS[p]);
               one.x = parts[q].x;
@@ -326,6 +406,13 @@
   }
 
   function draw(t) {
+    if (ONLY === "reconstruction") {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#f7f4ee";
+      ctx.fillRect(0, 0, W, H);
+      drawReconstruction(((t % 2000) + 2000) % 2000 / 2000);
+      return;
+    }
     ctx.fillStyle = "#f7f4ee";
     ctx.fillRect(0, 0, W, H);
 
@@ -382,7 +469,7 @@
     ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 12);
     ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 12);
     ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 12);
-    ctx.fillText("4 再構成（実素材を字形へ局所配置）", REC.x + REC.w / 2, REC.y - 12);
+    ctx.fillText("4 再構成（下絵なし・実素材を字形へ置換）", REC.x + REC.w / 2, REC.y - 12);
 
     // ---- the part label under the material
     ctx.fillStyle = "rgba(" + INK + ",0.86)";

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/で/one_ribbon.yaml, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
   previews:
-    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
+    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   materials:
     - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

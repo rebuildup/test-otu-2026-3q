@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/crowd_strands.yaml, sha256: "ade1b0b71c4140bd8f82165d81155f99e62c029684458720f2185ef7971b054c"}
   previews:
-    - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "e05f2dd830d54262654eac5617e4da355ba03a49e0dd4f282149fc7d17dcf4c9"}
+    - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
   materials:
     - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "21cdbe9b3169780ff7e71f6718200dbb410e33a8a357e64f4b6d368796392b10"}
+      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "21cdbe9b3169780ff7e71f6718200dbb410e33a8a357e64f4b6d368796392b10"}
+      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "21cdbe9b3169780ff7e71f6718200dbb410e33a8a357e64f4b6d368796392b10"}
+      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

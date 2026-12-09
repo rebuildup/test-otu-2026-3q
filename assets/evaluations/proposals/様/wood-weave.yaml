@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/wood_weave.yaml, sha256: "30d717bd8873d58ee13cf108c29305479f0d81a410415d288470052eefe90141"}
   previews:
-    - {path: assets/previews/proposals/様/wood_weave.png, sha256: "ea4b2ba72275521a3791d5b7f024ad91c4a00a1e5540b794ff8dba665acb2976"}
+    - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   materials:
     - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "d8117a92ec10287f9faf77ff8141e8958539aa671514c10094ed0269b9850d54"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "d8117a92ec10287f9faf77ff8141e8958539aa671514c10094ed0269b9850d54"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "d8117a92ec10287f9faf77ff8141e8958539aa671514c10094ed0269b9850d54"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/right_book.yaml, sha256: "3edda8f5a9713708e9bbfb321fe483694e4ad4fe414b54c12d2498ccf71f4af3"}
   previews:
-    - {path: assets/previews/proposals/れ/right_book.png, sha256: "0fcd9d4e5605ffa755476312e82c6fb1070bdaadbf6442b3f7d7ccbe3e799eb1"}
+    - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
   materials:
     - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、開いた本が一冊そのまま「れ」の右側の囲みの位置に置かれている。頁の束と赤い背、捩れた前縁が見え、囲みという部位が本の構造に変わっている。3面の紙の質感が保たれていて、矩形の代用ではない。
     evidence:
-      - {path: assets/previews/proposals/れ/right_book.png, sha256: "0fcd9d4e5605ffa755476312e82c6fb1070bdaadbf6442b3f7d7ccbe3e799eb1"}
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       本が実測した右側の囲みの領域に収まっている。本の背が囲みの左縁に立ち、左右の葉が囲みの上下に納まる。
     evidence:
-      - {path: assets/previews/proposals/れ/right_book.png, sha256: "0fcd9d4e5605ffa755476312e82c6fb1070bdaadbf6442b3f7d7ccbe3e799eb1"}
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の bend-facet（色面）・vertical-weave（交差する紐）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/れ/right_book.png, sha256: "0fcd9d4e5605ffa755476312e82c6fb1070bdaadbf6442b3f7d7ccbe3e799eb1"}
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "4caf18ee9087f848f5b651db752e4eedcd23a6f72bee899c75e1d01df528b9e8"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

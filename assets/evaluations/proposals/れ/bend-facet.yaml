@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/bend_facet.yaml, sha256: "b363e831312c58b291adf506a12100ea93209a0292538aeba2c99d4a272b11d0"}
   previews:
-    - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "6501c0fd4856d848bb9618ff9e9e46d2df7cb0efe74087b7d73be8a6b4dc4b1e"}
+    - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   materials:
     - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "9297fafbae90c06719bb5899f300712b951308e2567e6893b2b259e692a3e278"}
+      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "9297fafbae90c06719bb5899f300712b951308e2567e6893b2b259e692a3e278"}
+      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "9297fafbae90c06719bb5899f300712b951308e2567e6893b2b259e692a3e278"}
+      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

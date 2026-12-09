@@ -67,8 +67,32 @@ for (const glyph of glyphs) {
       { cwd: root, encoding: "utf8", timeout: 180_000 },
     );
     const still = join(tmp, "preview.png");
+    // the reconstruction on its own: no reference character, no mask, no
+    // guide. This is the image the proposal is judged on.
+    const solo = spawnSync(
+      "bun",
+      [
+        "run",
+        "production/web/tools/cdp-capture.ts",
+        "--url",
+        join("production", "web", "proposals", glyph, page) + "?only=reconstruction",
+        "--out",
+        join(tmp, "solo"),
+        "--frames",
+        "1",
+        "--fps",
+        fps,
+        "--size",
+        size,
+      ],
+      { cwd: root, encoding: "utf8", timeout: 180_000 },
+    );
+    const soloStill = join(tmp, "solo", "preview.png");
     if (res.status === 0 && existsSync(still)) {
       copyFileSync(still, join(target, `${slug}.png`));
+      if (solo.status === 0 && existsSync(soloStill)) {
+        copyFileSync(soloStill, join(target, `${slug}.reconstruction.png`));
+      }
       ok += 1;
       console.log(`ok  ${glyph}/${slug}`);
     } else {

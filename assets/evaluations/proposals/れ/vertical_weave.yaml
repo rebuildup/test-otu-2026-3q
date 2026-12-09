@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/vertical_weave.yaml, sha256: "0fe61a3c7284004b88a7ba450772622802ec7a9aa4aef824aba2f1d78a3de954"}
   previews:
-    - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
+    - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
   materials:
     - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、琥珀の縦の紐が「れ」の縦と曲線に沿って通り、灰緑の横の紐が「れ」の横を横切っている。交差が字の交差そのものになっている。横の紐が上、縦の紐が下で、影が重なりの手前に出る。
     evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
+      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       紐が実測した「れ」の縦と横の画の上にある。交差の位置が字の交差と一致する。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
+      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の bend-facet（色面）・right-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
+      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

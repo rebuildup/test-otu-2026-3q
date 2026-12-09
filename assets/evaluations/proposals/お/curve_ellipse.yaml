@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/curve_ellipse.yaml, sha256: "b65b37a5395f6d6ee7d15abba4014747ae366065d3cda64fc09283ae9f81779d"}
   previews:
-    - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "b0ecc3ca3e8efc12c2582e3bc9b50a2cb1ef82becde9e95e71db7d72a8bd567b"}
+    - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "d48cd48243bcd4e2f7c4e3ce0efa154078e28f6b38ba189076a947f2c32111e9"}
   materials:
     - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、扁平な三つの環が「お」の下部の弧の位置にある。環はそれぞれ別の軸に据えられていて、互いを軸にゆっくり回り、中心に質量が一つ。元の弧が持ち得ない運動に置き換わっている。3面と同じ環と質量が保たれている。
     evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "b0ecc3ca3e8efc12c2582e3bc9b50a2cb1ef82becde9e95e71db7d72a8bd567b"}
+      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "d48cd48243bcd4e2f7c4e3ce0efa154078e28f6b38ba189076a947f2c32111e9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       環が実測した「お」の下の弧の領域に重なっている。中心の質量が弧の最深部にある。
     evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "b0ecc3ca3e8efc12c2582e3bc9b50a2cb1ef82becde9e95e71db7d72a8bd567b"}
+      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "d48cd48243bcd4e2f7c4e3ce0efa154078e28f6b38ba189076a947f2c32111e9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の corner-facet（色面）・dot-ground（ドット面）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "b0ecc3ca3e8efc12c2582e3bc9b50a2cb1ef82becde9e95e71db7d72a8bd567b"}
+      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "d48cd48243bcd4e2f7c4e3ce0efa154078e28f6b38ba189076a947f2c32111e9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

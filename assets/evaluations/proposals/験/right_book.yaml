@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/right_book.yaml, sha256: "b31c718dd7fa4ccb95c88a4d52b491154fe1b16915b4dde2fe534f07e193f21e"}
   previews:
-    - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
+    - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
   materials:
     - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、開いた本が一冊そのまま「験」の右側の矩形領域に置かれている。頁の束と赤い背、捩れた前縁が見え、右側の矩形が本の構造に変わっている。矩形の代用ではない。
     evidence:
-      - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       本が実測した右側の矩形領域に収まっている。左右の葉が右側の構文の上下に対応している。
     evidence:
-      - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の four-bits・crowd-strands とは素材が別。
     evidence:
-      - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
 handoff:
   readiness: incomplete
   reproducibility: unverified
