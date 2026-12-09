@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/right_book.yaml, sha256: "b31c718dd7fa4ccb95c88a4d52b491154fe1b16915b4dde2fe534f07e193f21e"}
   previews:
-    - {path: assets/previews/proposals/験/right_book.png, sha256: "b80fbd8ce20e62d015fcaa625561f937a9a568b47057a290254167842ca84574"}
+    - {path: assets/previews/proposals/験/right_book.png, sha256: "5a0e52a5adc337289979c7a631c399fb82f66458c6ee5ec8e184494654322d31"}
   materials:
     - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   compared_with:

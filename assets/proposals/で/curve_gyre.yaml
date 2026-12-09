@@ -1,0 +1,29 @@
+id: proposal-で-curve-gyre
+kind: glyph-proposal
+name: 一筆の曲線を数理的造形にした「で」
+target_glyph: で
+glyph_scope: whole
+abstraction: >-
+  「で」の「て」の一筆の曲線を、扁平な三つの環を持つ一つの数理的造形に置き換える。
+  掃引の曲率が、閉じた運動が持ちうる形になる。
+parts:
+  - asset: gyre-ellipse
+    region: "一筆の曲線"
+    contribution: >-
+      「て」の一筆の曲線を一つの数理的造形に置き換える。閉じた運動が
+      持ちうる形になり、元の掃引のなめらかさが，失われる。
+    role: primary
+approach_key: で-curve-gyre
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/で/curve_gyre.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「一筆の曲線」。gyre-ellipse がその単位に自然に応えて
+  置換される。ellipse として抽象し、一筆の曲線 を gyre-ellipse で置き換える。

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/dot_ground.yaml, sha256: "9da54dde61ccd5a08f47c27cd2c26ff854f72882d5107474165f863fb6dfd113"}
   previews:
-    - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "6667a43db505d838e05e35288da43f045cbcd0d81e65c3807d94441e6b357e34"}
+    - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "86a3b323d47a6462912183b1204f9679e10fcc9ee368500adc4f6c51d7601497"}
   materials:
     - {id: dot-field, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "6667a43db505d838e05e35288da43f045cbcd0d81e65c3807d94441e6b357e34"}
+      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "86a3b323d47a6462912183b1204f9679e10fcc9ee368500adc4f6c51d7601497"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "6667a43db505d838e05e35288da43f045cbcd0d81e65c3807d94441e6b357e34"}
+      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "86a3b323d47a6462912183b1204f9679e10fcc9ee368500adc4f6c51d7601497"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "6667a43db505d838e05e35288da43f045cbcd0d81e65c3807d94441e6b357e34"}
+      - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "86a3b323d47a6462912183b1204f9679e10fcc9ee368500adc4f6c51d7601497"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

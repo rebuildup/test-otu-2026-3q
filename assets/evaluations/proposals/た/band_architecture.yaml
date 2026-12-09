@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/た/band_architecture.yaml, sha256: "03e72eea4c745a3b02061ef2fab215b2d75345945c25500ebf53ade4c3f6d60f"}
   previews:
-    - {path: assets/previews/proposals/た/band_architecture.png, sha256: "72bf7937492fc39c1a7623ef14d606f571b96416e6d285f9de18ca68f58b024f"}
+    - {path: assets/previews/proposals/た/band_architecture.png, sha256: "faa9ac2f0a33f0702f6757f541fe40d64f287573f88c1a55fe8f0ce4e6f57123"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、水平の板が「た」の横画の連なりの位置に積層している。板の層が横画の連なりに対応し、層どうしの間に光が落ちる。3面の建築の断面と同じ階層が保たれている。
     evidence:
-      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "72bf7937492fc39c1a7623ef14d606f571b96416e6d285f9de18ca68f58b024f"}
+      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "faa9ac2f0a33f0702f6757f541fe40d64f287573f88c1a55fe8f0ce4e6f57123"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       板が実測した「た」の横画の位置に重なっている。縦の主画の領域には板が入っていない。
     evidence:
-      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "72bf7937492fc39c1a7623ef14d606f571b96416e6d285f9de18ca68f58b024f"}
+      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "faa9ac2f0a33f0702f6757f541fe40d64f287573f88c1a55fe8f0ce4e6f57123"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の sweep-ellipse（数理的造形）・ligature-type（活字）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "72bf7937492fc39c1a7623ef14d606f571b96416e6d285f9de18ca68f58b024f"}
+      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "faa9ac2f0a33f0702f6757f541fe40d64f287573f88c1a55fe8f0ce4e6f57123"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

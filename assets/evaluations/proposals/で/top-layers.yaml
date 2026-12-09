@@ -7,11 +7,11 @@ subject:
   spec:
     - {path: assets/proposals/で/top_layers.yaml, sha256: "f0b8b2c03dfe10aa8cd5b4fb870b0158f63ae7ae53f61fa43746f0280c80f97e"}
   previews:
-    - {path: assets/previews/proposals/で/top_layers.png, sha256: "ca9c9666baae09b102a00a381a03a449b6c0ca01337bc6f457141118f35ea043"}
+    - {path: assets/previews/proposals/で/top_layers.png, sha256: "2513d55a3615356f3e0195b72d346124af3831c678e2181cc22557e449e90f82"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
-    - {proposal: proposal-で-dakuten-book, sha256: "2523cb61a4ca0a640429ed2e8309243fbd9d28561a96113ceb2e6d4fb2436b81"}
+    - {proposal: proposal-で-curve-gyre, sha256: "c3d4206e5b75e9885c3e1c89c6408efc988727405926d3005ab92b9a67c8300e"}
     - {proposal: proposal-で-one-ribbon, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
 axes:
   correspondence:

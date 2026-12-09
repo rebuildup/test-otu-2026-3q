@@ -29,7 +29,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { strokesIn, orderAsWritten, type Stroke } from "./glyph-strokes";
+import { strokesIn, mergedStrokesIn, orderAsWritten, type Stroke } from "./glyph-strokes";
 
 /** A region of the character, in fractions of the glyph's ink box. */
 type Region = { x0: number; y0: number; x1: number; y1: number };
@@ -269,21 +269,21 @@ const PROPOSALS: Proposal[] = [
   {
     id: "proposal-た-ligature-type",
     glyph: "た",
-    title: "二画を活字の連字にした「た」",
+    title: "横の帯を活字にした「た」",
     abstraction:
-      "「た」の二つの主な画を、活字の字形を一つに組み込んだ連字として置く。字が書かれる時の並みを、生きた stroke ではなく活字で示す。",
+      "「た」の横の帯を、活字の連字が乗るベースラインとして扱う。字が書かれる時の並びを、生きた線ではなく活字で示す。帯は活字そのものが乗る場所であり、資料は自分の縮尺を保ったままそこへ置かれる。",
     parts: [
       {
-        label: "縦と払いの二つの部分",
+        label: "横の帯",
         shape: "type-units",
         asset: "type-ligature",
         assetPage: "production/web/type-ligature/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        regions: [{ x0: 0.0, y0: 0.0, x1: 0.672, y1: 0.444 }],
         substitution: {
-          unit: "縦と払いの二つの部分",
-          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "group",
-          count: 2,
+          unit: "横の帯",
+          region: { x0: 0.0, y0: 0.0, x1: 0.672, y1: 0.444 },
+          mode: "whole",
+          count: 1,
           shape: "type-units",
         },
       },
@@ -336,24 +336,24 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
-    id: "proposal-で-dakuten-book",
+    id: "proposal-で-curve-gyre",
     glyph: "で",
-    title: "濁点を本の二葉にした「で」",
+    title: "一筆の曲線を数理的造形にした「で」",
     abstraction:
-      "「で」の濁点の二つを、開き合った本の左右の葉に置き換える。並んだ二つの小さな形が、紙の二つの面になる。",
+      "「で」の「て」の一筆の曲線を、扁平な三つの環を持つ一つの数理的造形に置き換える。掃引の曲率が、閉じた運動が持ちうる形になる。",
     parts: [
       {
-        label: "濁点の二つ",
-        shape: "book-spread",
-        asset: "open-book",
-        assetPage: "production/web/open-book/index.html",
-        regions: [{ x0: 0.4880, y0: 0.0000, x1: 0.9520, y1: 0.3163 }],
+        label: "一筆の曲線",
+        shape: "ellipse",
+        asset: "gyre-ellipse",
+        assetPage: "production/web/gyre-ellipse/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 }],
         substitution: {
-          unit: "濁点の二つ",
-          region: { x0: 0.4880, y0: 0.0000, x1: 0.9520, y1: 0.3163 },
-          mode: "group",
-          count: 2,
-          shape: "book-spread",
+          unit: "一筆の曲線",
+          region: { x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "ellipse",
         },
       },
     ],
@@ -512,7 +512,7 @@ const PROPOSALS: Proposal[] = [
         substitution: {
           unit: "上下の横画",
           region: { x0: 0.0387, y0: 0.1324, x1: 0.9613, y1: 0.5898 },
-          mode: "group",
+          mode: "per-part",
           count: 2,
           shape: "type-units",
         },
@@ -535,7 +535,7 @@ const PROPOSALS: Proposal[] = [
         substitution: {
           unit: "左右の払い",
           region: { x0: 0.0, y0: 0.5, x1: 1.0, y1: 0.96 },
-          mode: "whole",
+          mode: "per-part",
           count: 1,
           shape: "ellipse",
         },
@@ -604,7 +604,7 @@ const PROPOSALS: Proposal[] = [
         substitution: {
           unit: "木偏の縦と払い",
           region: { x0: 0.0, y0: 0.0, x1: 0.36, y1: 1.0 },
-          mode: "whole",
+          mode: "per-part",
           count: 1,
           shape: "grid-lines",
         },
@@ -650,7 +650,7 @@ const PROPOSALS: Proposal[] = [
         substitution: {
           unit: "疒の点",
           region: { x0: 0.4280, y0: 0.0000, x1: 0.7120, y1: 0.1744 },
-          mode: "whole",
+          mode: "per-part",
           count: 1,
           shape: "ellipse",
         },
@@ -788,7 +788,7 @@ const PROPOSALS: Proposal[] = [
         substitution: {
           unit: "馬下部の四点",
           region: { x0: 0.0080, y0: 0.6954, x1: 0.3320, y1: 1.0000 },
-          mode: "group",
+          mode: "per-part",
           count: 4,
           shape: "counter-stages",
         },
@@ -834,7 +834,7 @@ const PROPOSALS: Proposal[] = [
         substitution: {
           unit: "僉の横画群",
           region: { x0: 0.4880, y0: 0.0000, x1: 1.0000, y1: 0.7157 },
-          mode: "whole",
+          mode: "per-part",
           count: 1,
           shape: "grid-lines",
         },
@@ -1445,7 +1445,8 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = ${JSON.stringify(p.parts.map((part) => ({ label: part.label, shape: part.shape, regions: part.regions, strokes: part.strokes ?? [], substitution: part.substitution ?? null })))};
+  var PARTS = ${JSON.stringify(p.parts.map((part) => ({ label: part.label, shape: part.shape, regions: part.regions, strokes: part.strokes ?? [], substitution: part.substitution ?? null, parts: mergedStrokesIn(p.glyph, part.regions).map((st) => st.region) })))};
+  var GLYPH = ${JSON.stringify(p.glyph)};
   var SOURCES = ${JSON.stringify(p.parts.map((part) => "../../" + part.assetPage.replace("production/web/", "")))};
   var GLYPH = ${JSON.stringify(p.glyph)};
 
@@ -1564,6 +1565,21 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   var REC_GLYPH_X = REC.x + REC.w / 2 - INK_CX * REC_SCALE;
   var REC_GLYPH_Y = REC.y + REC.h / 2 - INK_CY * REC_SCALE;
 
+  function partBoxes(part) {
+    var out = [];
+    var merged = part.parts || [];
+    for (var i = 0; i < merged.length; i++) {
+      var r = merged[i];
+      out.push({
+        x: REC_GLYPH_X + (inkBox.x + r.x0 * inkBox.w) * REC_SCALE,
+        y: REC_GLYPH_Y + (inkBox.y + r.y0 * inkBox.h) * REC_SCALE,
+        w: (r.x1 - r.x0) * inkBox.w * REC_SCALE,
+        h: (r.y1 - r.y0) * inkBox.h * REC_SCALE,
+      });
+    }
+    return out;
+  }
+
   function strokeBoxes(part) {
     var out = [];
     for (var s = 0; s < part.strokes.length; s++) {
@@ -1677,7 +1693,22 @@ const PAGE = (p: Proposal): string => `<!doctype html>
           // form, at its own scale. The character is drawn faintly underneath so
           // the substitution can be read against it.
           drawCharacterReference();
-          mat.substitute(ctx, substitutionSpec(sub, PARTS[p]), phase);
+          if (sub.mode === "per-part") {
+            // a unit made of several parts: the material stands at each of them.
+            // The parts are the MERGED strokes — 「た」's vertical is one part,
+            // not the nine pieces it is tiled with.
+            var parts = partBoxes(PARTS[p]);
+            for (var q = 0; q < parts.length; q++) {
+              var one = substitutionSpec(sub, PARTS[p]);
+              one.x = parts[q].x;
+              one.y = parts[q].y;
+              one.w = parts[q].w;
+              one.h = parts[q].h;
+              mat.substitute(ctx, one, phase);
+            }
+          } else {
+            mat.substitute(ctx, substitutionSpec(sub, PARTS[p]), phase);
+          }
           drew = true;
         } else if (legacy) {
           var boxes = strokeBoxes(PARTS[p]);

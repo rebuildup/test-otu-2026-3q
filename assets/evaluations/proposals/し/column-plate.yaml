@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/column_plate.yaml, sha256: "5eb21e95ee7c0710f47dee2a5c181f80fbd09b6245605d316c576c64bc715ec6"}
   previews:
-    - {path: assets/previews/proposals/し/column_plate.png, sha256: "b84351a136bb52bef911c1268da73b4f88079fdeea45cfd81ffbe92b485695c1"}
+    - {path: assets/previews/proposals/し/column_plate.png, sha256: "608281ae5ff16813bf470cbb76c38c12d9b7da677575f698039a43390089e583"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:

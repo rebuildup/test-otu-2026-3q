@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/crowd_strands.yaml, sha256: "ade1b0b71c4140bd8f82165d81155f99e62c029684458720f2185ef7971b054c"}
   previews:
-    - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "21cdbe9b3169780ff7e71f6718200dbb410e33a8a357e64f4b6d368796392b10"}
+    - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "8a046cb40d51194603afa95a280fb01c521ee240944cde47d1d17453b8b0e46f"}
   materials:
     - {id: strand-weave, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
   compared_with:

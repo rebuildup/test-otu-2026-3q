@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/speech_layers.yaml, sha256: "df933e17f0c39da856b9bf5133ad53c9f34c5742e50351574095c50f874b7e3f"}
   previews:
-    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "db5f1f785efc317df1f095947049e907347ad1d5696cd585ea230df435c675cd"}
+    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "428fa1528703fbeec7e3f0d6e7cd9fcee45ca882fba6660a1626335c8a0eab12"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:

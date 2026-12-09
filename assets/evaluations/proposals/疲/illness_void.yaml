@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/illness_void.yaml, sha256: "5e865d908536ca0fc228b1edadbde803a0857b1be33f01a3eaf7fc8270b98e6d"}
   previews:
-    - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+    - {path: assets/previews/proposals/疲/illness_void.png, sha256: "f767dbda8fe23af2f7c217d677f10f7bfc689a8d351123ec499cc8f0b20a9d4d"}
   materials:
     - {id: mesh-void, sha256: "46b57b2437a2847a9443b0b2bdb96a69598b4d81b000a489ff554e0ed8cf714b"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "f767dbda8fe23af2f7c217d677f10f7bfc689a8d351123ec499cc8f0b20a9d4d"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "f767dbda8fe23af2f7c217d677f10f7bfc689a8d351123ec499cc8f0b20a9d4d"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "f767dbda8fe23af2f7c217d677f10f7bfc689a8d351123ec499cc8f0b20a9d4d"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

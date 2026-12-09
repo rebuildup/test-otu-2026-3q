@@ -109,12 +109,6 @@ export const VISUAL_OBSERVATIONS: Record<string, VisualObservation> = {
     "同じ字の band-architecture（層構造）・ligature-type（活字）とは、素材も抽象図も別。",
     true,
   ),
-  "proposal-た-ligature-type": O(
-    "再構成面には、活字の二形が「た」の領域を覆っている。肩と罫の彫り込みは保たれているが、二形が字全体の領域を占めており、抽象化の単位である「縦と払いの二つの部分」に対応していない。活字が置かれた位置が縦でも払いでもない。",
-    "活字の二形が「た」の縦と払いの位置に個別に載っておらず、字全体にまたがっている。",
-    "同じ字の band-architecture（層構造）・sweep-ellipse（数理的造形）とは、素材も抽象図も別。",
-    false,
-  ),
   "proposal-で-one-ribbon": O(
     "再構成面には、位相の流れる発光する帯が「で」の上の横から下降する曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。3面と同じ発光の階調が保たれている。",
     "帯が実測した「で」の上の横と曲線に沿っている。字に無い構造の持ち込みはない。",
@@ -127,16 +121,22 @@ export const VISUAL_OBSERVATIONS: Record<string, VisualObservation> = {
     "同じ字の one-ribbon（位相の帯）・dakuten-book（開いた本）とは、素材も抽象図も別。",
     true,
   ),
-  "proposal-で-dakuten-book": O(
-    "再構成面には、濁点の位置に二本の本が並んでいる。左右の葉と背は見え、本の構造はあるが、二つとも一画面では本届の縮尺ではない。濁点は「で」の字形の小さな部位であり、その大きさの中に資料の縮尺は収まらない。**素材を固有の縮尺のまま置けなかった。**",
-    "位置は実測した濁点の領域にあるが、素材が縮尺を保たない。局所プレビューで個々の素材のスケールが失われている。",
-    "同じ字の one-ribbon・top-layers とは素材が別だが、この案は素材側の縮尺条件を満たさない。",
-    false,
+  "proposal-た-ligature-type": O(
+    "再構成面には、活字の二形が「た」の横の帯に、ベースラインの上に乗った形で置かれている。字形は3面と同じ大きさで、肩と彫り込みとベースラインが見え、活字そのものが帯の上にある。資料の縮尺が保たれている。",
+    "活字が実測した横の帯の位置にある。ベースラインが帯の横を横切り、活字がその上に乗っている。",
+    "同じ字の band-architecture（層構造）・sweep-ellipse（数理的造形）とは、素材も抽象図も別。",
+    true,
+  ),
+  "proposal-で-curve-gyre": O(
+    "再構成面には、扁平な三つの環が「で」の「て」の一筆の曲線の上に置かれている。環は互いに異なる軸で回り、中心に質量が一つ。3面と同じ形と質量が保たれていて、曲線が閉じた運動に置き換わっている。",
+    "環が実測した「て」の曲線の領域に重なっている。字に無い構造の持ち込みはない。",
+    "同じ字の one-ribbon（位相の帯）・top-layers（層構造）とは、素材も抽象図も別。",
+    true,
   ),
 };
 
 /** The proposals that were read and found to be a natural substitution. */
-export const NOT_ESTABLISHED = new Set<string>(["proposal-で-dakuten-book"]);
+export const NOT_ESTABLISHED = new Set<string>([]);
 
 export const ESTABLISHED = new Set(
   Object.entries(VISUAL_OBSERVATIONS)

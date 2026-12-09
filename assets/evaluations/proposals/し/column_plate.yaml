@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/column_plate.yaml, sha256: "5eb21e95ee7c0710f47dee2a5c181f80fbd09b6245605d316c576c64bc715ec6"}
   previews:
-    - {path: assets/previews/proposals/し/column_plate.png, sha256: "b84351a136bb52bef911c1268da73b4f88079fdeea45cfd81ffbe92b485695c1"}
+    - {path: assets/previews/proposals/し/column_plate.png, sha256: "608281ae5ff16813bf470cbb76c38c12d9b7da677575f698039a43390089e583"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、水平の板が「し」の上端の縦の位置に積み重なっている。縦の画が段の積層に置き換わり、層と層の間に光が落ちている。板の厚みが見え、3面の建築の断面と同じ階層が保たれている。
     evidence:
-      - {path: assets/previews/proposals/し/column_plate.png, sha256: "b84351a136bb52bef911c1268da73b4f88079fdeea45cfd81ffbe92b485695c1"}
+      - {path: assets/previews/proposals/し/column_plate.png, sha256: "608281ae5ff16813bf470cbb76c38c12d9b7da677575f698039a43390089e583"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       板が実測した縦の画の上端に重なっている。層の高さが縦の画の長さに比例する。
     evidence:
-      - {path: assets/previews/proposals/し/column_plate.png, sha256: "b84351a136bb52bef911c1268da73b4f88079fdeea45cfd81ffbe92b485695c1"}
+      - {path: assets/previews/proposals/し/column_plate.png, sha256: "608281ae5ff16813bf470cbb76c38c12d9b7da677575f698039a43390089e583"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の one-ribbon（帯）・turn-facet（色面）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/し/column_plate.png, sha256: "b84351a136bb52bef911c1268da73b4f88079fdeea45cfd81ffbe92b485695c1"}
+      - {path: assets/previews/proposals/し/column_plate.png, sha256: "608281ae5ff16813bf470cbb76c38c12d9b7da677575f698039a43390089e583"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/one_ribbon.yaml, sha256: "96e7445bc8ce128632d9000a5f25175ae72d6052f4c3074b2fa3b890de0fd602"}
   previews:
-    - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "392c97458567ed9f738518d109aefb7ca2614829d45d101ce1682644ddbed22c"}
+    - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "1b82a20edb653f41dd1e7a724a5ed2f0a8422d85f0dda2a4c8bde3f141d33ff4"}
   materials:
     - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:

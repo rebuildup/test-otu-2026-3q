@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/vertical_weave.yaml, sha256: "0fe61a3c7284004b88a7ba450772622802ec7a9aa4aef824aba2f1d78a3de954"}
   previews:
-    - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "938b50dc40fcb55d094daf5652dd76d834ce670ee32965e9ffc796658bee9e0f"}
+    - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "012bb1e413ddbfc5e8c7504a593f07483b4a2d8732b766cdbe1f6953f1115275"}
   materials:
     - {id: strand-weave, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
   compared_with:

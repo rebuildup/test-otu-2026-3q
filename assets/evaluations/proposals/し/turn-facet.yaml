@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/し/turn_facet.yaml, sha256: "55b3199ba74de26dbf806af75a5af475ff0cc72871cfae0b4305346345776643"}
   previews:
-    - {path: assets/previews/proposals/し/turn_facet.png, sha256: "b8be40439b6bfbc79a3c9f8a0031b76c084cb8ba901059afc4143d39f2a083d5"}
+    - {path: assets/previews/proposals/し/turn_facet.png, sha256: "c6f39024dfb8b53f9c79cbbd180f98460290c2f18eddd92e28a49fc7b977d7db"}
   materials:
     - {id: fold-plane, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
   compared_with:

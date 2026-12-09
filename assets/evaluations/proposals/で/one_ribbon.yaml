@@ -7,11 +7,11 @@ subject:
   spec:
     - {path: assets/proposals/で/one_ribbon.yaml, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
   previews:
-    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
   materials:
     - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
-    - {proposal: proposal-で-dakuten-book, sha256: "2523cb61a4ca0a640429ed2e8309243fbd9d28561a96113ceb2e6d4fb2436b81"}
+    - {proposal: proposal-で-curve-gyre, sha256: "c3d4206e5b75e9885c3e1c89c6408efc988727405926d3005ab92b9a67c8300e"}
     - {proposal: proposal-で-top-layers, sha256: "f0b8b2c03dfe10aa8cd5b4fb870b0158f63ae7ae53f61fa43746f0280c80f97e"}
 axes:
   correspondence:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、位相の流れる発光する帯が「で」の上の横から下降する曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。3面と同じ発光の階調が保たれている。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       帯が実測した「で」の上の横と曲線に沿っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の top-layers（層構造）・dakuten-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "322bcb122a369075045996ad644b7903b8ed2573733ab73e35b9796a1bbc52b3"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/cross_ligature.yaml, sha256: "3b31a7593c37a14724b09b41f344a2299abb95fd9665d131b3df3cbac5ccfa9b"}
   previews:
-    - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "3d88b8aada3303b0d08900aab6eeb5ed09fd1abd2f564db219674bb1507b8ee8"}
+    - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "f3dbb53e1891855bb357474784563dc5489ad65b8db743da869215242d5f939b"}
   materials:
     - {id: type-ligature, sha256: "cf5216d6a230460b0b052d0bfde8bf21e26bde64739ac2ed5763a141449cc574"}
   compared_with:

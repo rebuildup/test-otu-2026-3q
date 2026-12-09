@@ -1,0 +1,43 @@
+unit: "proposal-で-curve-gyre"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/で/curve_gyre.yaml, sha256: "c3d4206e5b75e9885c3e1c89c6408efc988727405926d3005ab92b9a67c8300e"}
+  previews:
+    - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "93e21c3b1e796c4618cff9ee3155823cd5710b75992cfb675f38b66e75349d80"}
+  materials:
+    - {id: gyre-ellipse, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
+  compared_with:
+    - {proposal: proposal-で-one-ribbon, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
+    - {proposal: proposal-で-top-layers, sha256: "f0b8b2c03dfe10aa8cd5b4fb870b0158f63ae7ae53f61fa43746f0280c80f97e"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、扁平な三つの環が「で」の「て」の一筆の曲線の上に置かれている。環は互いに異なる軸で回り、中心に質量が一つ。3面と同じ形と質量が保たれていて、曲線が閉じた運動に置き換わっている。
+    evidence:
+      - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "93e21c3b1e796c4618cff9ee3155823cd5710b75992cfb675f38b66e75349d80"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      環が実測した「て」の曲線の領域に重なっている。字に無い構造の持ち込みはない。
+    evidence:
+      - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "93e21c3b1e796c4618cff9ee3155823cd5710b75992cfb675f38b66e75349d80"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の one-ribbon（位相の帯）・top-layers（層構造）とは、素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "93e21c3b1e796c4618cff9ee3155823cd5710b75992cfb675f38b66e75349d80"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

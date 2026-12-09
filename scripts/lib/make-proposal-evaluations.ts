@@ -16,7 +16,7 @@ import { loadRepo, sha256 } from "./model";
 const root = resolve(process.cwd());
 const repo = loadRepo(root);
 
-const READ_AND_FAILED = new Set<string>(["proposal-た-ligature-type"]);
+const READ_AND_FAILED = new Set<string>([]);
 
 const UNREAD_AXIS =
   "この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、" +

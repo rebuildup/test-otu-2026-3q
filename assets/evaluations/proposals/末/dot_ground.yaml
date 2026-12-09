@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/dot_ground.yaml, sha256: "467c5790f0c57a907a6dad6be2f068f7fb7a8039911a12add614b0c33e2faf7a"}
   previews:
-    - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+    - {path: assets/previews/proposals/末/dot_ground.png, sha256: "5854f05cdc3c6028e37b9477fcc72eccc18df157e8be0d95a413d70ae90fe9e2"}
   materials:
     - {id: dot-field, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "5854f05cdc3c6028e37b9477fcc72eccc18df157e8be0d95a413d70ae90fe9e2"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "5854f05cdc3c6028e37b9477fcc72eccc18df157e8be0d95a413d70ae90fe9e2"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "5854f05cdc3c6028e37b9477fcc72eccc18df157e8be0d95a413d70ae90fe9e2"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -31,7 +31,7 @@ const repo = loadRepo(root);
  * character, so the substitution does not answer the unit it declares (the
  * vertical and the sweep) — it answers the whole character instead.
  */
-const READ_AND_FAILED = new Set<string>(["proposal-た-ligature-type"]);
+const READ_AND_FAILED = new Set<string>([]);
 
 const LEGACY_REASON =
   "これは以前的办法で、字の画に素材の破片を反復配置した対応である。配置は置換ではない。" +

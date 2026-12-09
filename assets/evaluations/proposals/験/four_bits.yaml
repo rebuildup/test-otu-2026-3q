@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/験/four_bits.yaml, sha256: "c6f9272791673ed96934187eafdf87f67e66bbc0c5fd6b5e2ffc02b7db950efc"}
   previews:
-    - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+    - {path: assets/previews/proposals/験/four_bits.png, sha256: "9fd0acba51bac24d2c301ca133c039c03614fe28aa5836ddbb5345279e8d6046"}
   materials:
     - {id: bit-counter, sha256: "aaf34599ef45ba0f66f908239e90c3ab2e3351cf190de34143bacd4002da0346"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "9fd0acba51bac24d2c301ca133c039c03614fe28aa5836ddbb5345279e8d6046"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "9fd0acba51bac24d2c301ca133c039c03614fe28aa5836ddbb5345279e8d6046"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "9fd0acba51bac24d2c301ca133c039c03614fe28aa5836ddbb5345279e8d6046"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

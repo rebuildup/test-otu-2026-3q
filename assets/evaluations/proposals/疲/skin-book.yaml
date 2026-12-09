@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/疲/skin_book.yaml, sha256: "fe599ccea01c5a0360e40a1871fd578f68bf5134494baa49c0e3506648b28449"}
   previews:
-    - {path: assets/previews/proposals/疲/skin_book.png, sha256: "577259855e6b19645d2067d24ffae3adf9266618760835e0e2958953e99d1033"}
+    - {path: assets/previews/proposals/疲/skin_book.png, sha256: "a0e738d200eed05a98fdff63a013262fae2ea3fd8574441dd6d996cd4cd94cbe"}
   materials:
     - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   compared_with:

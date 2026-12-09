@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/corner_facet.yaml, sha256: "b862fc4b254bbbcfda1f9735c146d47bff3c6ca639b1dfb55133afc717316280"}
   previews:
-    - {path: assets/previews/proposals/お/corner_facet.png, sha256: "809ff2757fc4f657bb4d7bd858acefadad42e73e33a1488b1faeca0177042fce"}
+    - {path: assets/previews/proposals/お/corner_facet.png, sha256: "0b114d58cdefee1612f635eabe21c48994d2fc5e60f1a259583f55655de137a9"}
   materials:
     - {id: fold-plane, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、三つの三角の色面が「お」の折れ曲がった部分にある。面どうしの切り替わりが元の丸みを置き換えており、3面の紙と面の質感が保たれている。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "809ff2757fc4f657bb4d7bd858acefadad42e73e33a1488b1faeca0177042fce"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "0b114d58cdefee1612f635eabe21c48994d2fc5e60f1a259583f55655de137a9"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       面が実測した「お」の折れ曲がりの位置に重なっている。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "809ff2757fc4f657bb4d7bd858acefadad42e73e33a1488b1faeca0177042fce"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "0b114d58cdefee1612f635eabe21c48994d2fc5e60f1a259583f55655de137a9"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の curve-ellipse（数理的造形）・dot-ground（ドット面）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "809ff2757fc4f657bb4d7bd858acefadad42e73e33a1488b1faeca0177042fce"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "0b114d58cdefee1612f635eabe21c48994d2fc5e60f1a259583f55655de137a9"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/試/mouth_book.yaml, sha256: "56d6b858aac03cfe4c6a9ef567731b20adcee90c9975a8bc2b53981c3626d49e"}
   previews:
-    - {path: assets/previews/proposals/試/mouth_book.png, sha256: "62ea256377111027982bf5b09aa00f5f3e2343d63dbd1af47d24c78252b9119d"}
+    - {path: assets/previews/proposals/試/mouth_book.png, sha256: "7d1190d4c13651985c2b08649ded11c06e59f808b88f3d852440b104c47cb51f"}
   materials:
     - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、開いた本が一冊そのまま「試」の言偏下の口の位置に置かれている。頁の束と赤い背、捩れて持ち上がった前縁が見え、口という四角い部位が本という構造に変わっている。3面の紙の艶と捩れが失われていない。矩形の代用ではない。
     evidence:
-      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "62ea256377111027982bf5b09aa00f5f3e2343d63dbd1af47d24c78252b9119d"}
+      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "7d1190d4c13651985c2b08649ded11c06e59f808b88f3d852440b104c47cb51f"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       本が実測した口の領域に収まっている。本の背が言偏の縦の延長線上にあり、左右の葉が口の左右に納まる。
     evidence:
-      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "62ea256377111027982bf5b09aa00f5f3e2343d63dbd1af47d24c78252b9119d"}
+      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "7d1190d4c13651985c2b08649ded11c06e59f808b88f3d852440b104c47cb51f"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の rite-ribbon（位相の帯）・speech-layers（層構造）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "62ea256377111027982bf5b09aa00f5f3e2343d63dbd1af47d24c78252b9119d"}
+      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "7d1190d4c13651985c2b08649ded11c06e59f808b88f3d852440b104c47cb51f"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

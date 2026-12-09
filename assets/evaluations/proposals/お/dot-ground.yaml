@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/dot_ground.yaml, sha256: "b6bc88ce6181080681d6e78978c0905d5e732fa2591b9f6b5cc2544a81e60096"}
   previews:
-    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "6aab410e8651610db95e51178e7194489f365fb86c2fd5e7e932b6a505c7f20a"}
   materials:
     - {id: dot-field, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
   compared_with:

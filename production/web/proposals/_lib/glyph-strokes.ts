@@ -136,7 +136,7 @@ function turn(from: [number, number], to: [number, number]): number {
  * of magnitude, so they stay separate strokes. A vertical interrupted by the
  * bar it crosses is stitched back afterwards, under the same rule.
  */
-export function strokesIn(char: string, regions: Region[], minWidth = 0.012): Stroke[] {
+export function strokesIn(char: string, regions: Region[], minWidth = 0.012, mergedOnly = false): Stroke[] {
   const m = loadMeasurement(char);
   type Open = {
     x0: number;
@@ -281,7 +281,7 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012): St
       };
     };
 
-    if (aspect > 2.6) {
+    if (!mergedOnly && aspect > 2.6) {
       const n = Math.min(24, Math.max(2, Math.ceil(aspect / 2.2)));
       for (let i = 0; i < n; i += 1) {
         const a = i / n;
@@ -301,6 +301,17 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012): St
     }
   }
   return pieces;
+}
+
+/**
+ * The strokes BEFORE the long flat ones are split into pieces.
+ *
+ * The split exists so a material's elements tile a stroke without gaps. A unit
+ * that is a SET of parts wants the opposite: one instance per part, not per
+ * piece. 「た」's vertical is one stroke, not nine.
+ */
+export function mergedStrokesIn(char: string, regions: Region[], minWidth = 0.012): Stroke[] {
+  return strokesIn(char, regions, minWidth, true);
 }
 
 /**
