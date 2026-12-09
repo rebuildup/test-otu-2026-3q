@@ -1,0 +1,23 @@
+{
+  "asset_id": "woodcut-inheritance-tree",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\mokuhanga_two_roots_v2_1796820784448.jpg",
+  "repo_raw_image": "production/web/woodcut-inheritance-tree/generated.jpg",
+  "repo_cutout_png": "production/web/woodcut-inheritance-tree/cutout.png",
+  "derived_subsprites": [],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": true,
+    "alpha_type": "straight",
+    "extraction_mode": "paper-flood",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "transparent_ratio": 0.8691,
+    "semi_transparent_ratio": 0.0308,
+    "opaque_ratio": 0.1001
+  },
+  "editability_and_reusability": "RGBA cutout of symmetric woodblock branching tree (paper removed) for independent Axis B motif and world print compositing."
+}

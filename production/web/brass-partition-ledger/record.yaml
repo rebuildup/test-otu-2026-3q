@@ -1,0 +1,67 @@
+id: brass-partition-ledger
+kind: material
+name: "真鍮天秤と分割配分プレート"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "法学Bの相続分・分割・均衡配分を、中央ルビー軸受から左右へ吊り下がる目盛り付き分割プレートの平衡機構として造形化する。"
+subjects:
+  - subject: law-b
+    terms: ["相続分", "分割", "配分", "平等"]
+    provenance: user-brief
+role: ["glyph-component", "mechanical-balance"]
+media: ["2d", "diagrammatic"]
+form_properties: ["symmetrical", "brass", "calibrated"]
+motion_properties: ["damped", "pivoting"]
+form: "中央の真鍮軸受から左右対称に伸びる腕木と、微細な目盛りを持つスレートグレーの分割ウェイト板が吊り下がる平面機構。"
+motion: "左右の配分腕が微少な荷重差に応じて逆位相で緩やかに揺動し、均衡位置へ減衰収束する。"
+local_composition: "真上からのフラットレイ構図。左右のプレートと中央ピボットが水平対称を保ち、白地から切り抜かれた独立個体。"
+standalone_criteria:
+  - "左右分割と均衡の機械的意図が一目で読める"
+  - "目盛りと吊り具の精度が説明なしで成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/brass-partition-ledger/index.html}
+  - {env: web, path: production/web/brass-partition-ledger/main.js}
+  - {env: web, path: production/web/brass-partition-ledger/provenance.json}
+  - {env: web, path: production/web/brass-partition-ledger/generated.jpg}
+  - {env: web, path: production/web/brass-partition-ledger/cutout.png}
+preview:
+  still: assets/previews/materials/brass-partition-ledger/still.png
+  video: assets/previews/materials/brass-partition-ledger/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/brass-partition-ledger
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only brass-partition-ledger"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/brass-partition-ledger/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only brass-partition-ledger"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only brass-partition-ledger"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/brass-partition-ledger/cutout.png
+  ae_notes: "白背景生成JPGからwhite-flood(thresh=18)で抜いたRGBA透過cutout.png。左右の腕木を分割してAEパペット/回転可。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/brass-partition-ledger/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

@@ -1,0 +1,33 @@
+id: proposal-様-tree-inheritance-graft
+kind: glyph-proposal
+name: "「木」偏を琥珀ガラス接ぎ木樹に置換した「様」"
+target_glyph: 様
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「様」左側の「木」偏全体を、琥珀色の流動光が分流する硼珪酸ガラス接ぎ木樹（glass-botanical-graft）に置き換える。"
+parts:
+  - asset: glass-botanical-graft
+    region: "左側の「木」偏"
+    contribution: "「様」左側の「木」偏全体を、琥珀色の流動光が分流する硼珪酸ガラス接ぎ木樹（glass-botanical-graft）に置き換える。"
+    role: primary
+approach_key: 様-tree-inheritance-graft
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/様/tree_inheritance_graft.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / 法学B / 「木」の造形そのものを相続分岐のガラス管流路に置換しており、右側活字との融合度が高い。"
+substitution:
+  unit: "左側の「木」偏"
+  strokes: [0, 6, 8, 10, 12, 13, 17, 19, 23, 24, 27, 30]
+  mode: whole
+  material: glass-botanical-graft
+  live_type: [1, 2, 3, 4, 5, 7, 9, 11, 14, 15, 16, 18, 20, 21, 22, 25, 26, 28, 29, 31, 32, 33, 34]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/様/reconstructions/tree_inheritance_graft.png

@@ -1,0 +1,47 @@
+id: world-riso-desk-archive
+kind: world-layer
+name: "リソグラフ見当版面と記録カードの印刷机空間"
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+intent: "image-generator生成の二色リソグラフ版面・和紙繊維地と反復修正インデックスカードを重ね、2D印刷物としての平面奥行き・見当リズムを作る世界レイヤー。"
+media: ["2d", "print"]
+space: "正対する平面構成。下層に和紙粒子、中層に藍・朱のリソグラフ見当格子（乗算合成）、前景に扇状の記録カード束を斜め配置し、視線誘導と余白の粗密を保つ。"
+materials: [riso-washi-backdrop, riso-register-grid, prompt-echo-cards]
+standalone_criteria:
+  - "字形素材を置かずに印刷スタジオの机上情景として成立する"
+  - "紙面粒子・版ずれ格子・カード落ち影の3階層が明瞭に分離している"
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/world-riso-desk-archive/index.html}
+  - {env: web, path: production/web/world-riso-desk-archive/main.js}
+  - {env: web, path: production/web/world-riso-desk-archive/provenance.json}
+preview:
+  still: assets/previews/worlds/world-riso-desk-archive/still.png
+  video: assets/previews/worlds/world-riso-desk-archive/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/worlds/world-riso-desk-archive
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only world-riso-desk-archive"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only world-riso-desk-archive"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: world
+  alpha: opaque
+  matte: null
+  editable_source: production/web/world-riso-desk-archive/index.html
+  ae_notes: "構成素材(riso-washi-backdrop, riso-register-grid, prompt-echo-cards)を独立レイヤーとしてAEへ再組立て可能。"
+constraints:
+  - "字形素材を配置しない単独成立の世界レイヤー"

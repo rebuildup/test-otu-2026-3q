@@ -1,0 +1,33 @@
+id: proposal-末-ceramic-spine
+kind: glyph-proposal
+name: "中央縦軸を磁器クロック脊椎に置換した「末」"
+target_glyph: 末
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「末」のすべての横画と払いを串刺しにする中央の垂直線を、白磁と黒鉛スリップリングの同期軸（ceramic-spine-joint）に置き換える。"
+parts:
+  - asset: ceramic-spine-joint
+    region: "中央を貫く垂直軸"
+    contribution: "「末」のすべての横画と払いを串刺しにする中央の垂直線を、白磁と黒鉛スリップリングの同期軸（ceramic-spine-joint）に置き換える。"
+    role: primary
+approach_key: 末-ceramic-spine
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/末/ceramic_spine.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / 論理回路A / 白磁と黒鉛の彫刻的縦軸が「末」の垂直主幹として屹立し、活字の横画・払いとの異質共存が際立つ。"
+substitution:
+  unit: "中央を貫く垂直軸"
+  strokes: [0, 3, 4, 8, 10, 14, 18]
+  mode: whole
+  material: ceramic-spine-joint
+  live_type: [1, 2, 5, 6, 7, 9, 11, 12, 13, 15, 16, 17]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/末/reconstructions/ceramic_spine.png

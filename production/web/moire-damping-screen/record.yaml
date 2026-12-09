@@ -1,0 +1,64 @@
+id: moire-damping-screen
+kind: material
+name: "減衰振動モアレ干渉スクリーン"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bの周波数応答・減衰振動を、2枚の微細格子が角度差を持って重なり合う干渉モアレ場として数理描画する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["周波数応答", "振動", "減衰"]
+    provenance: user-brief
+role: ["glyph-component", "mathematical-interference"]
+media: ["math", "abstract-space"]
+form_properties: ["moire", "translucent-grid", "wave-interference"]
+motion_properties: ["beat-frequency", "damped-phase"]
+form: "斜交する二群の微細正弦波格子が干渉縞（モアレ）を立ち上げる半透明な数理光学フィールド。"
+motion: "二枚の格子の位相差と角速度が減衰振動しながら擦れ違い、干渉波紋が流れる。"
+local_composition: "画面全体に広がる干渉場。部分マスクしても格子周期の連続性が保たれる。"
+standalone_criteria:
+  - "モアレの視覚的律動だけで数理アートとして成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/moire-damping-screen/index.html}
+  - {env: web, path: production/web/moire-damping-screen/main.js}
+  - {env: web, path: production/web/moire-damping-screen/provenance.json}
+preview:
+  still: assets/previews/materials/moire-damping-screen/still.png
+  video: assets/previews/materials/moire-damping-screen/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/moire-damping-screen
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only moire-damping-screen"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/moire-damping-screen/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only moire-damping-screen"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only moire-damping-screen"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/moire-damping-screen/index.html
+  ae_notes: "Web Canvas生成。fieldモードで文字内部の空間干渉層として機能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/moire-damping-screen/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

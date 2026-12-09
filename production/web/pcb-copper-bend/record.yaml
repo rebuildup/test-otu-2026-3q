@@ -1,0 +1,64 @@
+id: pcb-copper-bend
+kind: material
+name: "金メッキプリント基板のインピーダンス配線路"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "論理回路Aの伝搬遅延と信号経路を、FR-4深緑基板上の金メッキ(ENIG)45°面取り銅箔トレースと走る光パルスとして実装する。"
+subjects:
+  - subject: logic-circuit-a
+    terms: ["伝搬遅延", "クロック", "論理演算"]
+    provenance: user-brief
+role: ["glyph-component", "circuit-trace"]
+media: ["web", "abstract-space"]
+form_properties: ["pcb-gold", "chamfered-45", "via-pads"]
+motion_properties: ["signal-packet", "pulse-travel"]
+form: "深いエメラルドFR-4基板の上に、丸いスルーホールビアと45°面取りベンドを持つ精密な金銅配線の並走束。"
+motion: "ビア端点からディファレンシャル信号光パルスが高速に流出し、ベンドを駆け抜ける。"
+local_composition: "J字流路に沿った電子基板クローズアップ。"
+standalone_criteria:
+  - "プリント基板マクログラフィック単体として緻密に成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/pcb-copper-bend/index.html}
+  - {env: web, path: production/web/pcb-copper-bend/main.js}
+  - {env: web, path: production/web/pcb-copper-bend/provenance.json}
+preview:
+  still: assets/previews/materials/pcb-copper-bend/still.png
+  video: assets/previews/materials/pcb-copper-bend/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/pcb-copper-bend
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only pcb-copper-bend"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/pcb-copper-bend/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only pcb-copper-bend"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only pcb-copper-bend"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/pcb-copper-bend/index.html
+  ae_notes: "Web Canvas生成。基板なし透過配線のみ書き出しにも対応。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/pcb-copper-bend/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

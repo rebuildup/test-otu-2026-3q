@@ -1,0 +1,33 @@
+id: proposal-疲-cantilever-canopy
+kind: glyph-proposal
+name: "「疒」の外郭を片持ち庇模型に置換した「疲」"
+target_glyph: 疲
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「疲」の外側を覆うやまいだれ「疒」全体を、黒鉄の片持ち梁と木柱による建築的庇（cantilever-beam-eave）に置き換える。"
+parts:
+  - asset: cantilever-beam-eave
+    region: "「疒」の外郭庇"
+    contribution: "「疲」の外側を覆うやまいだれ「疒」全体を、黒鉄の片持ち梁と木柱による建築的庇（cantilever-beam-eave）に置き換える。"
+    role: primary
+approach_key: 疲-cantilever-canopy
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/疲/cantilever_canopy.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / 法学B / 部首の構造（上庇＋左柱）を建築の片持ち構造として直接読み替えた明快な置換。"
+substitution:
+  unit: "「疒」の外郭庇"
+  strokes: [0, 1, 2, 5, 8, 12, 18, 19, 20, 23, 26]
+  mode: whole
+  material: cantilever-beam-eave
+  live_type: [3, 4, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 21, 22, 24, 25, 27]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/疲/reconstructions/cantilever_canopy.png

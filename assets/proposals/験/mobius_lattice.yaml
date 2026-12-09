@@ -1,0 +1,33 @@
+id: proposal-験-mobius-lattice
+kind: glyph-proposal
+name: "「僉」中段を双対メビウス写像網に置換した「験」"
+target_glyph: 験
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「僉」の中段で左右対称に並ぶ二つの口・人構造を、双曲渦を持つ等角メビウス座標網（mobius-grid-slice）に置き換える。"
+parts:
+  - asset: mobius-grid-slice
+    region: "「僉」中段の対称群"
+    contribution: "「僉」の中段で左右対称に並ぶ二つの口・人構造を、双曲渦を持つ等角メビウス座標網（mobius-grid-slice）に置き換える。"
+    role: primary
+approach_key: 験-mobius-lattice
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/験/mobius_lattice.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "math/abstract-space / 制御工学B / 画像生成による左右双対の複素渦が「僉」の双子要素と見事に共鳴している。"
+substitution:
+  unit: "「僉」中段の対称群"
+  strokes: [14, 19, 20, 21, 22, 23, 31, 32, 33, 34, 37, 38]
+  mode: whole
+  material: mobius-grid-slice
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 24, 25, 26, 27, 28, 29, 30, 35, 36, 39, 40]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/験/reconstructions/mobius_lattice.png

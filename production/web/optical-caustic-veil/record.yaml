@@ -1,0 +1,64 @@
+id: optical-caustic-veil
+kind: material
+name: "暗室ガラス集光コースティクスと微粒子ヴェール"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "生成したメビウス光学渦と数理干渉波を積層し、暗い光学空間に奥行きと大気感を与える集光コースティクス層を構成する。"
+subjects:
+  - subject: world-craft
+    terms: ["光", "屈折", "暗室"]
+    provenance: user-brief
+role: ["world-structure", "atmosphere"]
+media: ["2d", "abstract-space"]
+form_properties: ["caustics", "translucent-veil", "darkroom"]
+motion_properties: ["slow-drift", "refraction-shimmer"]
+form: "image-generator生成のmobius-grid-sliceから抽出した透過光線を軟焦点化し、光斑と暗室粒子を重ねた半透明光層。"
+motion: "二層の軟焦点コースティクス光斑が極低速で逆方向へ流れ、空間に光脈を作る。"
+local_composition: "中央暗部を取り巻く周辺集光配置。"
+standalone_criteria:
+  - "光と粒子だけの暗室雰囲気レイヤーとして成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/optical-caustic-veil/index.html}
+  - {env: web, path: production/web/optical-caustic-veil/main.js}
+  - {env: web, path: production/web/optical-caustic-veil/provenance.json}
+preview:
+  still: assets/previews/materials/optical-caustic-veil/still.png
+  video: assets/previews/materials/optical-caustic-veil/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/optical-caustic-veil
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only optical-caustic-veil"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/optical-caustic-veil/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only optical-caustic-veil"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only optical-caustic-veil"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/optical-caustic-veil/index.html
+  ae_notes: "mobius-grid-sliceのcutout.pngを利用した軟焦点・加算/スクリーン合成用世界構造素材。"
+constraints:
+  - "origin=hybrid-image-gen; 詳細は production/web/optical-caustic-veil/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

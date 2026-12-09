@@ -1,0 +1,64 @@
+id: mosaic-heap-splinter
+kind: material
+name: "メモリ解放断片のアクリル散乱モザイク"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "SA IIのメモリ割り当て・解放・断片化を、色付きの半透明アクリル小片が中心から四方へ飛散・再整列する動的モザイクとして作る。"
+subjects:
+  - subject: software-architecture-ii
+    terms: ["メモリ管理", "断片化", "割り当て、解放"]
+    provenance: user-brief
+role: ["glyph-component", "fragment-mosaic"]
+media: ["2d", "diagrammatic"]
+form_properties: ["acrylic-shards", "radial-scatter", "translucent"]
+motion_properties: ["allocate-free", "burst-settle"]
+form: "珊瑚・青・薄荷色の四角や菱形の半透明アクリル片が、空間の四方向へ断片的に弾け飛ぶグラフィック群。"
+motion: "周期的に断片片が散開（解放）し、再び局所セルへ引き寄せられる（再割り当て）。"
+local_composition: "中心点から放射状に散らばる4方向群落。"
+standalone_criteria:
+  - "半透明色彩片の重なりと散乱リズムだけで抽象2Dグラフィックとして成立"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/mosaic-heap-splinter/index.html}
+  - {env: web, path: production/web/mosaic-heap-splinter/main.js}
+  - {env: web, path: production/web/mosaic-heap-splinter/provenance.json}
+preview:
+  still: assets/previews/materials/mosaic-heap-splinter/still.png
+  video: assets/previews/materials/mosaic-heap-splinter/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/mosaic-heap-splinter
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only mosaic-heap-splinter"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/mosaic-heap-splinter/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only mosaic-heap-splinter"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only mosaic-heap-splinter"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/mosaic-heap-splinter/index.html
+  ae_notes: "Web Canvas生成。groupモードで「水」の4画それぞれに断片群を配置。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/mosaic-heap-splinter/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

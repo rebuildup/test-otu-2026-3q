@@ -1,0 +1,64 @@
+id: architectural-plinth-grid
+kind: material
+name: "打放しコンクリート台座と真鍮基準溝の3D空間"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "3D計器・立体オブジェクトを設置するための、低視点遠近法と間接スリット光を持つ建築的ベンチ空間部品を構築する。"
+subjects:
+  - subject: world-craft
+    terms: ["台座", "遠近", "建築空間"]
+    provenance: user-brief
+role: ["world-structure", "spatial-stage"]
+media: ["3d", "abstract-space"]
+form_properties: ["concrete", "brass-channel", "perspective-floor"]
+motion_properties: ["light-sweep", "camera-parallax"]
+form: "一点透視の暗いコンクリート床面と段差台座、床面に埋め込まれた発光する真鍮基準溝と奥の建築壁面。"
+motion: "極わずかなカメラ視差揺れと、床の真鍮溝に沿って奥から手前へ滑る間接光。"
+local_composition: "低いホライゾンラインと明確な消失点を持つ3Dステージ構造。"
+standalone_criteria:
+  - "上に計器を置く前から建築空間として奥行きが成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/architectural-plinth-grid/index.html}
+  - {env: web, path: production/web/architectural-plinth-grid/main.js}
+  - {env: web, path: production/web/architectural-plinth-grid/provenance.json}
+preview:
+  still: assets/previews/materials/architectural-plinth-grid/still.png
+  video: assets/previews/materials/architectural-plinth-grid/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/architectural-plinth-grid
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only architectural-plinth-grid"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/architectural-plinth-grid/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only architectural-plinth-grid"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only architectural-plinth-grid"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/architectural-plinth-grid/index.html
+  ae_notes: "Web Canvas 3D透視生成。手前・中景・奥景の台座分離が可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/architectural-plinth-grid/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

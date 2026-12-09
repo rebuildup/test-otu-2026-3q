@@ -1,0 +1,67 @@
+id: glazed-hook-pendulum
+kind: material
+name: "青磁・瑠璃釉陶製フックの減衰振子"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bの振動・減衰・収束を、銅線減衰コイルと真鍮ストッパーピンを備えたJ字型釉薬陶器の振子として造形する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["振動", "減衰", "収束"]
+    provenance: user-brief
+role: ["glyph-component", "sculptural-pendulum"]
+media: ["3d", "abstract-space"]
+form_properties: ["ceramic-glaze", "copper-coil", "curved-j"]
+motion_properties: ["damped-oscillation", "pendulum"]
+form: "上端に真鍮ローレット支点、下端の鉤先に銅コイル巻きと真鍮ピンを持つ青磁〜瑠璃グラデーション釉薬のJ字曲面体。"
+motion: "上端支点を中心に減衰正弦波を描いて揺れ、次第に静止位置へ収束する。"
+local_composition: "黒背景にJ字振子が垂直から右下へ大きく弧を描いて懸架されるスタジオ構図。"
+standalone_criteria:
+  - "陶磁器と銅・真鍮の異素材結合だけで工芸的彫刻作品として成立する"
+  - "ピボット位置が明確で運動が自然"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/glazed-hook-pendulum/index.html}
+  - {env: web, path: production/web/glazed-hook-pendulum/main.js}
+  - {env: web, path: production/web/glazed-hook-pendulum/provenance.json}
+  - {env: web, path: production/web/glazed-hook-pendulum/generated.jpg}
+  - {env: web, path: production/web/glazed-hook-pendulum/cutout.png}
+preview:
+  still: assets/previews/materials/glazed-hook-pendulum/still.png
+  video: assets/previews/materials/glazed-hook-pendulum/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/glazed-hook-pendulum
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only glazed-hook-pendulum"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/glazed-hook-pendulum/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only glazed-hook-pendulum"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only glazed-hook-pendulum"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/glazed-hook-pendulum/cutout.png
+  ae_notes: "black-flood(thresh=8)透過cutout.png。上端真鍮ピボットをアンカーポイントに設定すればそのまま回転振動可能。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/glazed-hook-pendulum/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

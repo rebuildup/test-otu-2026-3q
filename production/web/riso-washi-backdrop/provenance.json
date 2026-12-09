@@ -1,0 +1,11 @@
+{
+  "asset_id": "riso-washi-backdrop",
+  "origin": "hybrid-image-gen",
+  "model_reported": "hybrid-from-image-generator-cutout (see parent generated asset provenance)",
+  "transparency": {
+    "raw_alpha": false,
+    "alpha_type": "opaque",
+    "transparent_export_flag": "?transparent=1 supported"
+  },
+  "editability_and_reusability": "riso-register-gridの生成JPGから切り出したplate_base.pngを基盤に使用。"
+}

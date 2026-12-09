@@ -1,0 +1,64 @@
+id: cross-valve-pin
+kind: material
+name: "直交アルミ管路と境界アクセス弁"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "SA IIのアクセス権限とモジュール間インターフェースを、直交する金属管路と赤琥珀の発光ロックピンによる精密弁機構で表現する。"
+subjects:
+  - subject: software-architecture-ii
+    terms: ["アクセス権限", "インターフェース", "モジュール"]
+    provenance: user-brief
+role: ["glyph-component", "mechanical-valve"]
+media: ["3d", "abstract-space"]
+form_properties: ["orthogonal", "anodized-metal", "pin-lock"]
+motion_properties: ["gate-toggle", "linear-slide"]
+form: "垂直・水平に直交する切削アルミ管路の交点に、真鍮カラーと発光インジケータ付きロックピンが噛み合う3D的十字弁。"
+motion: "アクセス許可サイクルに合わせてロックピンが水平・垂直にスライドし、交点の透過光が切り替わる。"
+local_composition: "十字交差を主軸にした3D投影図。エッジの面取りハイライトが交差の立体感を出す。"
+standalone_criteria:
+  - "精密バルブの機械構造だけで独立して読める"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/cross-valve-pin/index.html}
+  - {env: web, path: production/web/cross-valve-pin/main.js}
+  - {env: web, path: production/web/cross-valve-pin/provenance.json}
+preview:
+  still: assets/previews/materials/cross-valve-pin/still.png
+  video: assets/previews/materials/cross-valve-pin/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/cross-valve-pin
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cross-valve-pin"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/cross-valve-pin/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cross-valve-pin"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only cross-valve-pin"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/cross-valve-pin/index.html
+  ae_notes: "Web Canvas生成の疑似3Dシェーディング素材。透過連番PNG書き出し対応。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/cross-valve-pin/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

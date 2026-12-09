@@ -1,0 +1,23 @@
+{
+  "asset_id": "phase-prism-loop",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\phase_prism_loop_gauge_1796820651190.jpg",
+  "repo_raw_image": "production/web/phase-prism-loop/generated.jpg",
+  "repo_cutout_png": "production/web/phase-prism-loop/cutout.png",
+  "derived_subsprites": [],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": true,
+    "alpha_type": "straight",
+    "extraction_mode": "black-flood",
+    "dimensions": [
+      864,
+      1152
+    ],
+    "transparent_ratio": 0.6866,
+    "semi_transparent_ratio": 0.0087,
+    "opaque_ratio": 0.3047
+  },
+  "editability_and_reusability": "RGBA cutout of 3D prism-loop module; suitable for AE/Blender card projection, Web canvas compositing, and 3-stage vertical stroke substitution."
+}

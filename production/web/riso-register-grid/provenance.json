@@ -1,0 +1,23 @@
+{
+  "asset_id": "riso-register-grid",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\risograph_registration_grid_1796820745469.jpg",
+  "repo_raw_image": "production/web/riso-register-grid/generated.jpg",
+  "repo_cutout_png": "production/web/riso-register-grid/cutout.png",
+  "derived_subsprites": [],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": false,
+    "alpha_type": "opaque",
+    "extraction_mode": "opaque",
+    "dimensions": [
+      1152,
+      864
+    ],
+    "transparent_ratio": 0.0,
+    "semi_transparent_ratio": 0.0,
+    "opaque_ratio": 1.0
+  },
+  "editability_and_reusability": "Full-bleed 2-color risograph print plate; can be cropped into grid cells, multiply-blended over world paper, or sliced for lattice glyphs."
+}

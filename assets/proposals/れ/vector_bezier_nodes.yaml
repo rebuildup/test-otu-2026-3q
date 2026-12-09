@@ -1,0 +1,33 @@
+id: proposal-れ-vector-bezier-nodes
+kind: glyph-proposal
+name: "右下跳ね弧をベジェ張力リグに置換した「れ」"
+target_glyph: れ
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「れ」の右下へ大きく跳ね上がる終筆曲線を、候補軌跡と接線ハンドルが張力で釣り合うベジェリグ（bezier-tension-arcs）に置き換える。"
+parts:
+  - asset: bezier-tension-arcs
+    region: "右下の跳ね上げ曲線"
+    contribution: "「れ」の右下へ大きく跳ね上がる終筆曲線を、候補軌跡と接線ハンドルが張力で釣り合うベジェリグ（bezier-tension-arcs）に置き換える。"
+    role: primary
+approach_key: れ-vector-bezier-nodes
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/れ/vector_bezier_nodes.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "web/diagrammatic / AI活用 / 終筆の躍動を接線ハンドルの張力変化として動的視覚化しており、修正プロセスの表現として有効。"
+substitution:
+  unit: "右下の跳ね上げ曲線"
+  strokes: [1, 2, 3, 13, 15, 18, 19]
+  mode: whole
+  material: bezier-tension-arcs
+  live_type: [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 20]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/れ/reconstructions/vector_bezier_nodes.png

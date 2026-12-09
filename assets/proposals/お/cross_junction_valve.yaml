@@ -1,0 +1,33 @@
+id: proposal-お-cross-junction-valve
+kind: glyph-proposal
+name: "左上の十字交差をアクセス弁管路に置換した「お」"
+target_glyph: お
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「お」左上の縦横交差を、切削アルミ管路と発光ロックピンが交わるアクセス制御弁（cross-valve-pin）に置き換える。"
+parts:
+  - asset: cross-valve-pin
+    region: "上部の縦横交差"
+    contribution: "「お」左上の縦横交差を、切削アルミ管路と発光ロックピンが交わるアクセス制御弁（cross-valve-pin）に置き換える。"
+    role: primary
+approach_key: お-cross-junction-valve
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/お/cross_junction_valve.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / SA II / 交点ロック機構により縦横交差の「関所」としての構造的意味が生まれた。"
+substitution:
+  unit: "上部の縦横交差"
+  strokes: [0, 3, 5, 7]
+  mode: whole
+  material: cross-valve-pin
+  live_type: [1, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/お/reconstructions/cross_junction_valve.png

@@ -1,0 +1,23 @@
+{
+  "asset_id": "brass-partition-ledger",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\inheritance_ledger_scale_asset_clean_1796820766659.jpg",
+  "repo_raw_image": "production/web/brass-partition-ledger/generated.jpg",
+  "repo_cutout_png": "production/web/brass-partition-ledger/cutout.png",
+  "derived_subsprites": [],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": true,
+    "alpha_type": "straight",
+    "extraction_mode": "white-flood",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "transparent_ratio": 0.9087,
+    "semi_transparent_ratio": 0.0104,
+    "opaque_ratio": 0.0809
+  },
+  "editability_and_reusability": "RGBA cutout on pure white origin; two symmetrical ledger arms can be split left/right for independent pivot rotation in AE or Web."
+}

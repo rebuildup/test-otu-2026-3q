@@ -1,0 +1,14 @@
+{
+  "asset_id": "world-riso-desk-archive",
+  "origin": "hybrid-image-gen-world-layer",
+  "constituent_materials": [
+    "riso-washi-backdrop",
+    "riso-register-grid",
+    "prompt-echo-cards"
+  ],
+  "model_reported": "uses pre-generated image-generator cutouts/plates (model unexposed in success schema) + Web Canvas composition",
+  "transparency": {
+    "output": "opaque 1280x720 world scene; constituent layers remain separable"
+  },
+  "editability_and_reusability": "Each constituent material is loaded independently in main.js/renderers.js and can be repositioned or swapped for AE/Web compositing."
+}

@@ -1,0 +1,64 @@
+id: steel-cross-caliper
+kind: material
+name: "ステンレス精密製図キャリパーの直交治具"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "法学Bの規範定規・境界画定を、レーザー照準線と真鍮止めネジを備えた直交ステンレス製図キャリパー治具として造形化する。"
+subjects:
+  - subject: law-b
+    terms: ["境界", "権利", "平等"]
+    provenance: user-brief
+role: ["glyph-component", "precision-caliper"]
+media: ["3d", "abstract-space"]
+form_properties: ["brushed-steel", "orthogonal-arms", "optical-crosshair"]
+motion_properties: ["vernier-clamp", "calibrated-slide"]
+form: "細かなヘアライン磨きを施したステンレス鋼の縦横直交アームと、交点を固定する真鍮ローレットクランプ。"
+motion: "横アームが定規目盛りに沿って微細にクランプ位置を調整し、直交点が赤い光学照準でロックされる。"
+local_composition: "直交する二つの軸が明確な重心を作る精密治具構図。"
+standalone_criteria:
+  - "工業計器・製図治具の彫刻として単体で魅力がある"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/steel-cross-caliper/index.html}
+  - {env: web, path: production/web/steel-cross-caliper/main.js}
+  - {env: web, path: production/web/steel-cross-caliper/provenance.json}
+preview:
+  still: assets/previews/materials/steel-cross-caliper/still.png
+  video: assets/previews/materials/steel-cross-caliper/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/steel-cross-caliper
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only steel-cross-caliper"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/steel-cross-caliper/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only steel-cross-caliper"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only steel-cross-caliper"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/steel-cross-caliper/index.html
+  ae_notes: "Web Canvas生成。直交アームごとのレイヤー分離が容易。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/steel-cross-caliper/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

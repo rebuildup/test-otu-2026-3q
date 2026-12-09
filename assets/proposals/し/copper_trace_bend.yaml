@@ -1,0 +1,33 @@
+id: proposal-し-copper-trace-bend
+kind: glyph-proposal
+name: "縦から底の流路を金メッキPCB配線に置換した「し」"
+target_glyph: し
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「し」の下降と45°方向の跳ね上げを、FR-4基板上を信号パルスが走る金メッキ銅箔トレース（pcb-copper-bend）に置き換える。"
+parts:
+  - asset: pcb-copper-bend
+    region: "下降から底の配線路"
+    contribution: "「し」の下降と45°方向の跳ね上げを、FR-4基板上を信号パルスが走る金メッキ銅箔トレース（pcb-copper-bend）に置き換える。"
+    role: primary
+approach_key: し-copper-trace-bend
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/し/copper_trace_bend.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "web/abstract-space / 論理回路A / 電子基板の配線設計則（45°面取り・ビア端点）で一筆を置き換えており硬質な質感がある。"
+substitution:
+  unit: "下降から底の配線路"
+  strokes: [0, 1, 3, 4, 5]
+  mode: whole
+  material: pcb-copper-bend
+  live_type: [2]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/し/reconstructions/copper_trace_bend.png

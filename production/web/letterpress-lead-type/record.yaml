@@ -1,0 +1,64 @@
+id: letterpress-lead-type
+kind: material
+name: "活版印刷の鉛インテルと真鍮罫線橋梁"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "SA IIのAdaptiveな構成とモジュール間ブリッジを、活版印刷所の鉛スペーサー（インテル）と真鍮罫線が組まれた組版ブロックとして表現する。"
+subjects:
+  - subject: software-architecture-ii
+    terms: ["Adaptiveな構成", "インターフェース", "モジュール"]
+    provenance: user-brief
+role: ["glyph-component", "letterpress-block"]
+media: ["print", "diagrammatic"]
+form_properties: ["lead-metal", "brass-rule", "ink-sheen"]
+motion_properties: ["lockup-slide", "ink-sheen"]
+form: "鈍く光る鉛合金の矩形スペーサー群と、間に挟まれた細い真鍮罫線、表面に付着した黒インクの艶を持つ組版橋梁。"
+motion: "インテル片が組版ロックアップ圧に合わせてわずかに噛み合い、斜光の金属艶が横切る。"
+local_composition: "水平橋梁をなす重厚な活版金属部品の俯瞰構成。"
+standalone_criteria:
+  - "活版印刷道具の物理的構造だけで魅力的なインダストリアル・プリント表現になる"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/letterpress-lead-type/index.html}
+  - {env: web, path: production/web/letterpress-lead-type/main.js}
+  - {env: web, path: production/web/letterpress-lead-type/provenance.json}
+preview:
+  still: assets/previews/materials/letterpress-lead-type/still.png
+  video: assets/previews/materials/letterpress-lead-type/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/letterpress-lead-type
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only letterpress-lead-type"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/letterpress-lead-type/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only letterpress-lead-type"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only letterpress-lead-type"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/letterpress-lead-type/index.html
+  ae_notes: "Web Canvas生成。透明抜き連番または紙面合成として利用可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/letterpress-lead-type/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

@@ -1,0 +1,65 @@
+id: pleated-chevron-fold
+kind: material
+name: "折板コンクリートとアルミ肋材の階層庇"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "SA IIの階層構造と上位インターフェース境界を、鋭角に折り畳まれたコンクリートとアルミ肋材の建築的切妻庇モデルとして作る。"
+subjects:
+  - subject: software-architecture-ii
+    terms: ["階層構造", "インターフェース", "モジュール"]
+    provenance: user-brief
+role: ["glyph-component", "architectural-fold"]
+media: ["2d", "diagrammatic"]
+form_properties: ["pleated", "concrete", "brushed-metal"]
+motion_properties: ["hinge-flex", "lighting-sweep"]
+form: "左右へ開く切妻三角屋根を8枚の折板コンクリート面と金属エッジで構築した構造模型。"
+motion: "折板の角度と斜光ハイライトが緩やかに呼吸し、各折面の陰影階調が滑らかに移り変わる。"
+local_composition: "正面対称の三角形切妻構図。黒地に明るいコンクリート面と鋭い金属稜線が浮き立つ。"
+standalone_criteria:
+  - "建築構造模型の断面美だけで成立する"
+  - "三角形の頂角と折板リズムが明快"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/pleated-chevron-fold/index.html}
+  - {env: web, path: production/web/pleated-chevron-fold/main.js}
+  - {env: web, path: production/web/pleated-chevron-fold/provenance.json}
+preview:
+  still: assets/previews/materials/pleated-chevron-fold/still.png
+  video: assets/previews/materials/pleated-chevron-fold/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/pleated-chevron-fold
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only pleated-chevron-fold"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/pleated-chevron-fold/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only pleated-chevron-fold"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only pleated-chevron-fold"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/pleated-chevron-fold/index.html
+  ae_notes: "Web Canvas生成。transparent=1パラメータで背景透過PNG連番としてAEへ直接取り込み可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/pleated-chevron-fold/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

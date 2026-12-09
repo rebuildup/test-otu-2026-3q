@@ -1,0 +1,33 @@
+id: proposal-試-ceramic-hook-pendulum
+kind: glyph-proposal
+name: "「弋」の反り跳ねを陶製減衰振子に置換した「試」"
+target_glyph: 試
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「試」右側の大きく斜めに落ちて跳ね上がる弋画を、銅線減衰コイル付きの青磁陶製J字振子（glazed-hook-pendulum）に置き換える。"
+parts:
+  - asset: glazed-hook-pendulum
+    region: "「式」の弋反り跳ね画"
+    contribution: "「試」右側の大きく斜めに落ちて跳ね上がる弋画を、銅線減衰コイル付きの青磁陶製J字振子（glazed-hook-pendulum）に置き換える。"
+    role: primary
+approach_key: 試-ceramic-hook-pendulum
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/試/ceramic_hook_pendulum.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / 制御工学B / J字型陶製振子のシルエットと「弋」の跳ねが1:1で一致し、彫刻的迫力がある。"
+substitution:
+  unit: "「式」の弋反り跳ね画"
+  strokes: [0, 9, 24, 26]
+  mode: whole
+  material: glazed-hook-pendulum
+  live_type: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 27, 28, 29, 30, 31, 32]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/試/reconstructions/ceramic_hook_pendulum.png

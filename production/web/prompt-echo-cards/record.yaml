@@ -1,0 +1,67 @@
+id: prompt-echo-cards
+kind: material
+name: "反復修正インデックスカードの層束"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "AI活用の質問・再質問・異なる表現形式への変換を、色帯とパンチ穴と鉛筆修正線を持つ4枚の記録カード束として具象化する。"
+subjects:
+  - subject: ai-utilization
+    terms: ["質問と再質問", "異なる表現形式への変換", "反復的な試行錯誤"]
+    provenance: user-brief
+role: ["glyph-component", "editorial-artifact"]
+media: ["2d", "diagrammatic"]
+form_properties: ["paper", "layered", "perforated"]
+motion_properties: ["sequential-fan", "stepped"]
+form: "左端に丸穴パンチ、面上に黄土・藍・朱・深緑の色帯と細い鉛筆修正線が引かれた4枚の厚紙インデックスカード。"
+motion: "4枚のカードが順次前後にスライドし、色帯と修正基準線の対応関係が反復更新される。"
+local_composition: "黒背景上にやや斜めに扇状展開された俯瞰配置。カード間の落ち影が層の重なりを明確にする。"
+standalone_criteria:
+  - "文字なしで反復編集プロセスの手触りが伝わる"
+  - "4枚のカード群が独立したグラフィックとして成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/prompt-echo-cards/index.html}
+  - {env: web, path: production/web/prompt-echo-cards/main.js}
+  - {env: web, path: production/web/prompt-echo-cards/provenance.json}
+  - {env: web, path: production/web/prompt-echo-cards/generated.jpg}
+  - {env: web, path: production/web/prompt-echo-cards/cutout.png}
+preview:
+  still: assets/previews/materials/prompt-echo-cards/still.png
+  video: assets/previews/materials/prompt-echo-cards/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/prompt-echo-cards
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only prompt-echo-cards"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/prompt-echo-cards/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only prompt-echo-cards"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only prompt-echo-cards"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/prompt-echo-cards/cutout.png
+  ae_notes: "black-flood透過cutout.png。カード1枚ごとのスリップ・積層アニメーション展開が容易。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/prompt-echo-cards/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

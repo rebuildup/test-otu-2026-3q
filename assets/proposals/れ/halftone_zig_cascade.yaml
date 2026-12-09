@@ -1,0 +1,33 @@
+id: proposal-れ-halftone-zig-cascade
+kind: glyph-proposal
+name: "折り返し連筆を青写真ステップ波形に置換した「れ」"
+target_glyph: れ
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「れ」の縦軸を横切り左へ折り返す鋭角筆画を、サイアノタイプ青写真の白抜きステップ波形（cyanotype-zig-ribbon）に置き換える。"
+parts:
+  - asset: cyanotype-zig-ribbon
+    region: "横切り折り返し連筆"
+    contribution: "「れ」の縦軸を横切り左へ折り返す鋭角筆画を、サイアノタイプ青写真の白抜きステップ波形（cyanotype-zig-ribbon）に置き換える。"
+    role: primary
+approach_key: れ-halftone-zig-cascade
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/れ/halftone_zig_cascade.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "print/diagrammatic / 論理回路A / 折り返し点にハザード棘線が入ることで論理遷移図像としての読みが自然に立ち上がる。"
+substitution:
+  unit: "横切り折り返し連筆"
+  strokes: [4, 5, 6, 7, 9, 10, 12, 16, 17]
+  mode: whole
+  material: cyanotype-zig-ribbon
+  live_type: [0, 1, 2, 3, 8, 11, 13, 14, 15, 18, 19, 20]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/れ/reconstructions/halftone_zig_cascade.png

@@ -1,0 +1,64 @@
+id: nyquist-glow-curve
+kind: material
+name: "安定限界点(-1,0)を回避するナイキスト軌跡"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bのナイキスト線図と安定判別を、複素平面の臨界点(-1, 0)を左に迂回しながら底を回って立ち上がる発光軌跡として作る。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["ナイキスト線図", "安定判別", "周波数応答"]
+    provenance: user-brief
+role: ["glyph-component", "world-structure", "nyquist-plot"]
+media: ["math", "abstract-space"]
+form_properties: ["complex-trajectory", "critical-point", "polar-grid"]
+motion_properties: ["frequency-sweep", "phase-beacon"]
+form: "極座標グリッドと危険臨界点の十字マーカー(-1, 0)の脇を、青白〜翡翠色に発光する周波数応答軌道が一筆で迂回して伸びる。"
+motion: "ω=0からω→∞へ向かって位相点と接線ベクトルが軌跡上を連続走査し、余裕距離の計測線を描き出す。"
+local_composition: "黒背景に極座標補助円と発光軌道が一体の数理図像として組まれる。"
+standalone_criteria:
+  - "ナイキスト線図の数理構造そのままに、幾何学的軌跡作品として成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/nyquist-glow-curve/index.html}
+  - {env: web, path: production/web/nyquist-glow-curve/main.js}
+  - {env: web, path: production/web/nyquist-glow-curve/provenance.json}
+preview:
+  still: assets/previews/materials/nyquist-glow-curve/still.png
+  video: assets/previews/materials/nyquist-glow-curve/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/nyquist-glow-curve
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only nyquist-glow-curve"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/nyquist-glow-curve/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only nyquist-glow-curve"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only nyquist-glow-curve"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/nyquist-glow-curve/index.html
+  ae_notes: "Web Canvas生成。世界レイヤー world-complex-phase-atelier でも数理層として再利用。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/nyquist-glow-curve/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

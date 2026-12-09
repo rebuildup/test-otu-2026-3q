@@ -1,0 +1,64 @@
+id: cutpaper-spiral-coil
+kind: material
+name: "色紙積層による反復修正スパイラル"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "AI活用の反復的な試行錯誤と修正を、深緋・生成・藍の厚紙を段差を付けて切り抜いた螺旋状の紙彫刻として構成する。"
+subjects:
+  - subject: ai-utilization
+    terms: ["反復的な試行錯誤", "修正", "生成"]
+    provenance: user-brief
+role: ["glyph-component", "paper-sculpture"]
+media: ["2d", "diagrammatic"]
+form_properties: ["cut-paper", "spiral", "layered-shadow"]
+motion_properties: ["uncoiling", "phase-ripple"]
+form: "紙の厚みとドロップシャドウを持つ5層の切り抜き帯が、中心から外周へ螺旋を描いて展開する2D紙彫刻。"
+motion: "各色紙層がわずかな位相差で伸縮呼吸し、重なり影が立体的に揺れる。"
+local_composition: "余白を活かした浮遊紙彫刻。中心から右下へ抜ける大きな弧のリズムを持つ。"
+standalone_criteria:
+  - "ペーパークラフト的な色と影の層構成だけで独立作品として成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/cutpaper-spiral-coil/index.html}
+  - {env: web, path: production/web/cutpaper-spiral-coil/main.js}
+  - {env: web, path: production/web/cutpaper-spiral-coil/provenance.json}
+preview:
+  still: assets/previews/materials/cutpaper-spiral-coil/still.png
+  video: assets/previews/materials/cutpaper-spiral-coil/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/cutpaper-spiral-coil
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cutpaper-spiral-coil"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/cutpaper-spiral-coil/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cutpaper-spiral-coil"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only cutpaper-spiral-coil"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/cutpaper-spiral-coil/index.html
+  ae_notes: "Web Canvas生成。transparent=1対応で背景透過のままAEの2.5Dレイヤーに重ねられる。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/cutpaper-spiral-coil/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"
