@@ -227,6 +227,19 @@ export function duplicateTopLevelKeys(text: string): string[] {
 export function validateRepo(repo: Repo): Issue[] {
   const issues: Issue[] = [];
 
+  for (const [id, paths] of Object.entries(repo.recordDuplicates ?? {})) {
+    issues.push({ code: "C3", severity: "error", file: paths[1], message: `duplicate material record for '${id}': ${paths.join(", ")}` });
+  }
+  for (const [id, paths] of Object.entries(repo.proposalDuplicates ?? {})) {
+    issues.push({ code: "C3", severity: "error", file: paths[1], message: `duplicate proposal record for '${id}': ${paths.join(", ")}` });
+  }
+  for (const [id, paths] of Object.entries(repo.worldDuplicates ?? {})) {
+    issues.push({ code: "C3", severity: "error", file: paths[1], message: `duplicate world record for '${id}': ${paths.join(", ")}` });
+  }
+  for (const [unit, paths] of Object.entries(repo.evalDuplicates ?? {})) {
+    issues.push({ code: "C3", severity: "error", file: paths[1], message: `duplicate evaluation files for unit '${unit}': ${paths.join(", ")}` });
+  }
+
   const allUnits = [
     ...Object.entries(repo.records).map(([id, rec]) => ({ id, rec, path: repo.recordPaths[id], kind: "material" })),
     ...Object.entries(repo.proposals).map(([id, rec]) => ({ id, rec, path: repo.proposalPaths[id], kind: "glyph-proposal" })),
@@ -559,6 +572,7 @@ export function isStale(repo: Repo, unit: string): boolean {
 }
 
 function evalUsable(repo: Repo, unit: string): boolean {
+  if (repo.evalDuplicates?.[unit]?.length) return false;
   const ev = repo.evaluations[unit];
   if (!ev) return false;
   const target = recById(repo, unit);

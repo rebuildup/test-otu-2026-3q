@@ -149,6 +149,10 @@ export interface Repo {
   worldPaths: Record<string, string>;
   evaluations: Record<string, AnyRecord>;
   evalPaths: Record<string, string>;
+  evalDuplicates?: Record<string, string[]>;
+  recordDuplicates?: Record<string, string[]>;
+  proposalDuplicates?: Record<string, string[]>;
+  worldDuplicates?: Record<string, string[]>;
   readBytes(rel: string): Uint8Array | null;
   exists(rel: string): boolean;
   gitattributes: string;
@@ -163,13 +167,18 @@ export function parseYaml(text: string): AnyRecord {
   return parsed ?? {};
 }
 
-function loadYamlTree(root: string, dir: string): { byId: Record<string, AnyRecord>; paths: Record<string, string> } {
+function loadYamlTree(root: string, dir: string): {
+  byId: Record<string, AnyRecord>;
+  paths: Record<string, string>;
+  duplicates: Record<string, string[]>;
+} {
   const byId: Record<string, AnyRecord> = {};
   const paths: Record<string, string> = {};
+  const seen: Record<string, string[]> = {};
   const abs = join(root, dir);
-  if (!existsSync(abs)) return { byId, paths };
+  if (!existsSync(abs)) return { byId, paths, duplicates: {} };
   const walk = (sub: string) => {
-    for (const name of readdirSync(join(root, sub))) {
+    for (const name of readdirSync(join(root, sub)).sort()) {
       const rel = posix.join(sub, name);
       const st = statSync(join(root, rel));
       if (st.isDirectory()) {
@@ -182,12 +191,19 @@ function loadYamlTree(root: string, dir: string): { byId: Record<string, AnyReco
       const fallback =
         basename(name) === "record.yaml" ? basename(dirname(rel)) : basename(name, extname(name));
       const id = String(rec.id ?? rec.unit ?? fallback);
-      byId[id] = rec;
-      paths[id] = rel;
+      (seen[id] ??= []).push(rel);
+      if (!(id in byId)) {
+        byId[id] = rec;
+        paths[id] = rel;
+      }
     }
   };
   walk(dir);
-  return { byId, paths };
+  const duplicates: Record<string, string[]> = {};
+  for (const [id, list] of Object.entries(seen)) {
+    if (list.length > 1) duplicates[id] = list;
+  }
+  return { byId, paths, duplicates };
 }
 
 // ---- canonical unit path conventions (asset-spec.md) ----
@@ -238,6 +254,43 @@ function materialMediaFamily(rec: AnyRecord): string {
   return f === "abstract-space" || f === "diagrammatic" ? f : "";
 }
 
+const ANALYTIC_ROLES = new Set([
+  "mathematical-space",
+  "geometric-figure",
+  "measured-series",
+  "grid",
+  "light-atmosphere",
+  "mathematical-reticle",
+  "mathematical-field",
+  "mathematical-interference",
+  "conformal-strip",
+  "nyquist-plot",
+  "matrix-strata",
+  "optical-instrument",
+  "optical-aperture",
+  "fluid-metal",
+]);
+
+const MECHANICAL_ROLES = new Set([
+  "machine",
+  "mechanical-system",
+  "display-field",
+  "mechanical-axis",
+  "mechanical-valve",
+  "electromechanical",
+  "vacuum-indicator",
+  "measurement-column",
+  "precision-caliper",
+  "circuit-trace",
+]);
+
+function abstractSpaceDomain(rec: AnyRecord): string {
+  const roles = Array.isArray(rec?.role) ? rec.role.map(String) : [];
+  if (roles.some((r) => ANALYTIC_ROLES.has(r))) return "analytic";
+  if (roles.some((r) => MECHANICAL_ROLES.has(r))) return "mechanical";
+  return "tectonic";
+}
+
 // rec is the evaluated unit's record (needed for material env/role/media).
 export function evalRelPath(unitKind: string, unitId: string, rec?: AnyRecord): string {
   if (unitKind === "glyph-proposal") {
@@ -253,6 +306,9 @@ export function evalRelPath(unitKind: string, unitId: string, rec?: AnyRecord): 
   const bucket = materialRoleBucket(r);
   if (bucket !== "component") return `assets/evaluations/materials/web/${bucket}/${file}`;
   const mf = materialMediaFamily(r);
+  if (mf === "abstract-space") {
+    return `assets/evaluations/materials/web/component/abstract-space/${abstractSpaceDomain(r)}/${file}`;
+  }
   return mf
     ? `assets/evaluations/materials/web/component/${mf}/${file}`
     : `assets/evaluations/materials/web/component/${file}`;
@@ -264,13 +320,17 @@ export function loadRepo(root: string): Repo {
   const recordPaths: Record<string, string> = {};
   const worlds: Record<string, AnyRecord> = {};
   const worldPaths: Record<string, string> = {};
+  const recordDuplicates: Record<string, string[]> = {};
+  const worldDuplicates: Record<string, string[]> = {};
   for (const [id, rec] of Object.entries(prod.byId)) {
     if (kindOf(rec) === "world-layer") {
       worlds[id] = rec;
       worldPaths[id] = prod.paths[id];
+      if (prod.duplicates[id]) worldDuplicates[id] = prod.duplicates[id];
     } else {
       records[id] = rec;
       recordPaths[id] = prod.paths[id];
+      if (prod.duplicates[id]) recordDuplicates[id] = prod.duplicates[id];
     }
   }
   const proposals = loadYamlTree(root, "assets/proposals");
@@ -287,6 +347,10 @@ export function loadRepo(root: string): Repo {
     worldPaths,
     evaluations: evaluations.byId,
     evalPaths: evaluations.paths,
+    evalDuplicates: evaluations.duplicates,
+    recordDuplicates,
+    proposalDuplicates: proposals.duplicates,
+    worldDuplicates,
     readBytes(rel: string) {
       const abs = join(root, rel);
       if (!existsSync(abs) || !statSync(abs).isFile()) return null;

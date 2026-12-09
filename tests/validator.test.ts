@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { duplicateTopLevelKeys, validateRepo } from "../scripts/lib/check";
+import { dirname, join } from "node:path";
+import { computeCoverage, duplicateTopLevelKeys, validateRepo } from "../scripts/lib/check";
+import { evalRelPath, loadRepo } from "../scripts/lib/model";
 import {
   attachEvaluation,
   buildEvaluation,
@@ -357,5 +358,89 @@ describe("duplicate keys", () => {
     expect(found.length).toBe(1);
     expect(found[0].message).toContain("form");
     rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+describe("canonical evaluation paths and duplicate detection", () => {
+  test("evalRelPath normalizes proposal hyphens and routes abstract-space components by role", () => {
+    expect(evalRelPath("glyph-proposal", "proposal-期-bit-counter", {})).toBe(
+      "assets/evaluations/proposals/期/bit_counter.yaml",
+    );
+    expect(
+      evalRelPath("material", "nyquist-locus", {
+        sources: [{ env: "web" }],
+        media: ["2d", "abstract-space"],
+        role: ["nyquist-plot"],
+      }),
+    ).toBe("assets/evaluations/materials/web/component/abstract-space/analytic/nyquist_locus.yaml");
+    expect(
+      evalRelPath("material", "bit-counter", {
+        sources: [{ env: "web" }],
+        media: ["2d", "abstract-space"],
+        role: ["mechanical-system"],
+      }),
+    ).toBe("assets/evaluations/materials/web/component/abstract-space/mechanical/bit_counter.yaml");
+    expect(
+      evalRelPath("material", "book-spread", {
+        sources: [{ env: "web" }],
+        media: ["2d", "abstract-space"],
+        role: ["book"],
+      }),
+    ).toBe("assets/evaluations/materials/web/component/abstract-space/tectonic/book_spread.yaml");
+  });
+
+  test("loadRepo and validateRepo reject hyphenated alias duplicate evaluations with C3 and exclude them from coverage", () => {
+    const dir = mkdtempSync(join(tmpdir(), "dupil-"));
+    try {
+      const evalBody = [
+        "unit: proposal-期-bit-counter",
+        "unit_kind: glyph-proposal",
+        "evaluator: agent:eval-01",
+        "produced_by: agent:main",
+        "evaluated_at: 2026-12-09",
+        "subject:",
+        "  spec:",
+        "    - {path: assets/proposals/期/bit_counter.yaml, sha256: dummy}",
+        "axes:",
+        "  correspondence:",
+        "    verdict: 成立",
+        "    method: still",
+        "    evidence: []",
+        "  glyph-fit:",
+        "    verdict: 成立",
+        "    method: still",
+        "    evidence: []",
+        "  distinctness:",
+        "    verdict: 成立",
+        "    method: still",
+        "    evidence: []",
+        "handoff:",
+        "  readiness: incomplete",
+        "  reproducibility: unverified",
+        "  checked_by: null",
+        "  checked_at: null",
+        "  evidence: []",
+      ].join("\n");
+      const files = [
+        "assets/evaluations/proposals/期/bit-counter.yaml",
+        "assets/evaluations/proposals/期/bit_counter.yaml",
+      ];
+      for (const rel of files) {
+        const abs = join(dir, rel);
+        mkdirSync(dirname(abs), { recursive: true });
+        writeFileSync(abs, evalBody, "utf8");
+      }
+      const loaded = loadRepo(dir);
+      expect(loaded.evalDuplicates?.["proposal-期-bit-counter"]).toEqual(files);
+
+      const repo = validProposalRepo();
+      repo.evalDuplicates = { "proposal-期-a": ["assets/evaluations/proposals/期/a.yaml", "assets/evaluations/proposals/期/a-dup.yaml"] };
+      const issues = validateRepo(repo);
+      expect(issues.some((i) => i.code === "C3" && i.severity === "error" && i.message.includes("duplicate"))).toBe(true);
+      const cov = computeCoverage(repo);
+      expect(cov.glyphs["期"].count).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

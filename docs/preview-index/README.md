@@ -13,7 +13,7 @@
 ## 更新
 
 ```
-bun run production/web/tools/contact-sheet.ts --out deliverables/contact-sheet
+bun run production/web/tools/inspect/contact-sheet.ts --out deliverables/contact-sheet
 cp deliverables/contact-sheet/contact-sheet.png docs/preview-index/contact-sheet.png
 cp deliverables/contact-sheet/contact-sheet.json docs/preview-index/contact-sheet.json
 ```

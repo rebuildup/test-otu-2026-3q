@@ -14,7 +14,7 @@
 // evaluation actor looks at the sheets and writes the evaluation records.
 //
 // Usage:
-//   bun run production/web/tools/material-sheet.ts --out <dir> [--group 6]
+//   bun run production/web/tools/inspect/material-sheet.ts --out <dir> [--group 6]
 //     [--size 620x349]
 //
 // Writes <dir>/material-<n>.html, one per group.
@@ -28,7 +28,7 @@ function flag(name: string, fallback: string): string {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }
 
-const root = resolve(import.meta.dir, "../../..");
+const root = resolve(import.meta.dir, "../../../..");
 const out = resolve(flag("out", join(root, ".cache", "material-sheets")));
 const group = Number(flag("group", "6"));
 const [cw, ch] = flag("size", "620x349").split("x").map(Number);

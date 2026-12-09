@@ -126,7 +126,6 @@
   const SKY = [232, 229, 219];
   const FAR = [206, 208, 196];
   const LOW = [122, 134, 118];
-  const MID = [188, 176, 132];
   const HIGH = [226, 202, 146];
   const WARM = [238, 214, 170];
 
@@ -138,7 +137,7 @@
    * Far rows wash out toward the sky, so distance is fog first and
    * perspective second.
    */
-  function draw(ctx, phase) {
+  function draw(ctx) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = "rgb(232,229,219)";
     ctx.fillRect(0, 0, W, H);
@@ -219,7 +218,7 @@
     palette: { sky: SKY, far: FAR, low: LOW, high: HIGH, warm: WARM },
     draw(ctx, phase) {
       advance(120, phase);
-      draw(ctx, phase);
+      draw(ctx);
     },
   };
 })();

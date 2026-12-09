@@ -10,7 +10,7 @@
 // by merit. Selection is the user's call (docs/policies/agent-boundary.md).
 //
 // Usage:
-//   bun run production/web/tools/contact-sheet.ts --out <dir> [--root <repo root>]
+//   bun run production/web/tools/inspect/contact-sheet.ts --out <dir> [--root <repo root>]
 //     [--cols 4] [--size 640x360]
 //
 // Outputs:
@@ -22,7 +22,7 @@ import { mkdirSync, existsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
-import { loadRepo } from "../../../scripts/lib/model";
+import { loadRepo } from "../../../../scripts/lib/model";
 
 interface Unit {
   id: string;

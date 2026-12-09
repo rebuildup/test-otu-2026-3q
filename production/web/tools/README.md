@@ -45,7 +45,7 @@ bun run production/web/tools/check-frames.ts --reproduce <dirA> <dirB>
 ## .contact-sheet.ts — 素材一覧のコンタクトシート
 
 ```
-bun run production/web/tools/contact-sheet.ts --out <出力ディレクトリ> [--root <repository root>]
+bun run production/web/tools/inspect/contact-sheet.ts --out <出力ディレクトリ> [--root <repository root>]
 ```
 
 `assets/previews/*/still.png` を1枚のラベル付きグリッドにまとめる。**索引であって順位付けではない**（id 順。採否の判断を含まない）。出力: `contact-sheet.png` / `contact-sheet.html` / `contact-sheet.json`。

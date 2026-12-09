@@ -54,21 +54,21 @@
     substitute(ctx, spec, phase) {
       // the character's own ink decides which dots are lit: the material is the
       // dot field, the character supplies the shape it is standing in for
-      var mask = spec.mask, mr = spec.maskRect;
+      const mask = spec.mask, mr = spec.maskRect;
       render(ctx, spec.x, spec.y, spec.w, spec.h, phase, function (u, v, p) {
         if (!mask || !mr || !(mr.w > 0)) {
-          var d = Math.hypot(u - 0.5, v - 0.5);
+          const d = Math.hypot(u - 0.5, v - 0.5);
           return d < 0.3 + 0.05 * Math.sin(p * Math.PI * 2);
         }
         // where this dot sits on the panel, mapped back into the mask canvas
-        var panelX = spec.x + u * spec.w;
-        var panelY = spec.y + v * spec.h;
-        var go = spec.glyphOrigin, gs = spec.glyphScale;
-        var cx = Math.round((panelX - go.x) / gs);
-        var cy = Math.round((panelY - go.y) / gs);
+        const panelX = spec.x + u * spec.w;
+        const panelY = spec.y + v * spec.h;
+        const go = spec.glyphOrigin, gs = spec.glyphScale;
+        const cx = Math.round((panelX - go.x) / gs);
+        const cy = Math.round((panelY - go.y) / gs);
         if (cx < 0 || cy < 0 || cx > 519 || cy > 519) return false;
-        var mc = mask.getContext("2d");
-        var d2 = mc.getImageData(cx, cy, 1, 1).data;
+        const mc = mask.getContext("2d");
+        const d2 = mc.getImageData(cx, cy, 1, 1).data;
         return d2[3] > 90;
       });
     },

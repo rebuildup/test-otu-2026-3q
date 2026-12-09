@@ -11,20 +11,20 @@
 // reconstruction threw, is reported.
 //
 // Usage:
-//   bun run production/web/tools/check-reconstruction.ts [--only <glyph>]
+//   bun run production/web/tools/inspect/check-reconstruction.ts [--only <glyph>]
 //
 // Exit code 0 when every proposal's reconstruction drew; 1 otherwise.
 
 import { existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { evaluate, normalizeUrl, openPage } from "./_cdp";
+import { evaluate, normalizeUrl, openPage } from "../_cdp";
 
 const args = process.argv.slice(2);
 const onlyIdx = args.indexOf("--only");
 const only = onlyIdx >= 0 ? args[onlyIdx + 1] : "";
 
-const root = resolve(import.meta.dir, "../../..");
+const root = resolve(import.meta.dir, "../../../..");
 const proposalRoot = join(root, "production", "web", "proposals");
 
 if (!existsSync(proposalRoot)) {

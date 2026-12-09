@@ -11,7 +11,7 @@
 // actor looks at the sheets and writes the evaluation records.
 //
 // Usage:
-//   bun run production/web/tools/proposal-sheet.ts --out <dir> [--glyph <char>]
+//   bun run production/web/tools/inspect/proposal-sheet.ts --out <dir> [--glyph <char>]
 //     [--cols 3] [--size 640x360] [--cell 1280x720]
 
 import { mkdirSync, existsSync, readdirSync, writeFileSync } from "node:fs";
@@ -49,7 +49,7 @@ function parseArgs(argv: string[]): Options {
   };
 }
 
-const root = resolve(import.meta.dir, "../../..");
+const root = resolve(import.meta.dir, "../../../..");
 const previewsRoot = join(root, "assets", "previews", "proposals");
 
 const GLYPHS = ["お", "し", "た", "で", "れ", "期", "末", "様", "疲", "試", "験"];
