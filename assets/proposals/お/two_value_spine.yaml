@@ -1,0 +1,33 @@
+id: proposal-お-two-value-spine
+kind: glyph-proposal
+name: "中心縦幹を二値遷移掃引列で置換した「お」"
+target_glyph: お
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「お」の上横画・左下折れ角・右大弧・右上打点を黒活字のまま保持し、上端から底まで文字を貫通する中心縦幹（0・7・14画）をリングとディスクが反転伝播する二値遷移セル列（two-value-transition）へ置換する。"
+parts:
+  - asset: two-value-transition
+    region: "お中央を貫通する縦幹軸"
+    contribution: "「お」の上横画・左下折れ角・右大弧・右上打点を黒活字のまま保持し、上端から底まで文字を貫通する中心縦幹（0・7・14画）をリングとディスクが反転伝播する二値遷移セル列（two-value-transition）へ置換する。"
+    role: primary
+approach_key: お-two-value-spine
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/お/two_value_spine.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "2d/diagrammatic / 論理回路A / 十字横棒や下ループと干渉せず中心縦幹のみを二値状態列へ置換。"
+substitution:
+  unit: "お中央を貫通する縦幹軸"
+  strokes: [0, 7, 14]
+  mode: whole
+  material: two-value-transition
+  live_type: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/お/reconstructions/two_value_spine.png

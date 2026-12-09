@@ -1,0 +1,33 @@
+id: proposal-様-chevron-water-spray
+kind: glyph-proposal
+name: "「氺」下部左右の四払いを山形プリーツ折板で置換した「様」"
+target_glyph: 様
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「木」偏・上部「羊」・中央縦軸を黒活字のまま残し、下部「氺」で縦軸を挟んで左右八の字に広がる払い群を左右一対の山形プリーツ折板（pleated-chevron-fold）に置換する。"
+parts:
+  - asset: pleated-chevron-fold
+    region: "氺の下部左右四払い"
+    contribution: "「木」偏・上部「羊」・中央縦軸を黒活字のまま残し、下部「氺」で縦軸を挟んで左右八の字に広がる払い群を左右一対の山形プリーツ折板（pleated-chevron-fold）に置換する。"
+    role: primary
+approach_key: 様-chevron-water-spray
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/様/chevron_water_spray.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "2d/diagrammatic / SA II / 縦芯を残したまま氺の左右ハネ払い群を金属銀・金の八の字折板で置換。"
+substitution:
+  unit: "氺の下部左右四払い"
+  strokes: [20, 21, 22, 25, 26, 29, 31, 32, 33]
+  mode: whole
+  material: pleated-chevron-fold
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 23, 24, 27, 28, 30, 34]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/様/reconstructions/chevron_water_spray.png

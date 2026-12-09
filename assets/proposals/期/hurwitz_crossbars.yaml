@@ -1,14 +1,14 @@
 id: proposal-期-hurwitz-crossbars
 kind: glyph-proposal
-name: "「其」の天板・地板横桁を多段ブロック群で置換した「期」"
+name: "「其」の三段水平横桁を多段ブロック群で置換した「期」"
 target_glyph: 期
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「其」を貫く二本の縦柱と内桟を活字のまま残し、上下を締める天板横棒と地板横棒の二組を、右端指標付きの段差ブロック板（hurwitz-matrix-blocks）に置換する。"
+abstraction: "「其」を貫く二本の縦柱と底横桁・八脚・右側の「月」を活字のまま残し、格子内部を構成する三本の水平横桁を多段指標ブロック（hurwitz-matrix-blocks）の三段に置換する。"
 parts:
   - asset: hurwitz-matrix-blocks
-    region: "其の天板横棒と地板横棒の二段"
-    contribution: "「其」を貫く二本の縦柱と内桟を活字のまま残し、上下を締める天板横棒と地板横棒の二組を、右端指標付きの段差ブロック板（hurwitz-matrix-blocks）に置換する。"
+    region: "其の三段水平横桁"
+    contribution: "「其」を貫く二本の縦柱と底横桁・八脚・右側の「月」を活字のまま残し、格子内部を構成する三本の水平横桁を多段指標ブロック（hurwitz-matrix-blocks）の三段に置換する。"
     role: primary
 approach_key: 期-hurwitz-crossbars
 status: prototyped
@@ -21,14 +21,13 @@ standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "math/abstract-space / 制御工学B / 縦貫柱を一切削らず上下二横桁だけを精密計器板へ置換。"
+notes: "math/abstract-space / 制御工学B / 縦柱・底桁・月を無傷のまま三段横桁だけを大きく明瞭な計器板群へ置換。"
 substitution:
-  unit: "其の天板横棒と地板横棒の二段"
-  strokes: [6, 7, 8, 29, 30]
-  groups: [[6, 7, 8], [29, 30]]
-  mode: group
+  unit: "其の三段水平横桁"
+  strokes: [6, 7, 8, 15, 18, 21, 22]
+  mode: whole
   material: hurwitz-matrix-blocks
-  live_type: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 32, 33, 34, 35, 36, 37]
+  live_type: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 16, 17, 19, 20, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
   type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
   evidence:
     - assets/previews/proposals/期/reconstructions/hurwitz_crossbars.png

@@ -428,13 +428,6 @@
       "still": "assets/previews/proposals/お/curve_ellipse.png"
     },
     {
-      "id": "proposal-お-cyanotype-lower-bend",
-      "name": "左下折り返し角部を青写真Z字帯で置換した「お」",
-      "kind": "proposal",
-      "glyph": "お",
-      "still": "assets/previews/proposals/お/cyanotype_lower_bend.png"
-    },
-    {
       "id": "proposal-お-dot-ground",
       "name": "背景付きドットグラフィックとして「お」",
       "kind": "proposal",
@@ -442,11 +435,11 @@
       "still": "assets/previews/proposals/お/dot_ground.png"
     },
     {
-      "id": "proposal-お-hurwitz-top-bar",
-      "name": "上部横画を多段指標横桁で置換した「お」",
+      "id": "proposal-お-letterpress-top-bar",
+      "name": "上部横画を活版金属インテル桁で置換した「お」",
       "kind": "proposal",
       "glyph": "お",
-      "still": "assets/previews/proposals/お/hurwitz_top_bar.png"
+      "still": "assets/previews/proposals/お/letterpress_top_bar.png"
     },
     {
       "id": "proposal-お-paper-spiral-scroll",
@@ -461,6 +454,13 @@
       "kind": "proposal",
       "glyph": "お",
       "still": "assets/previews/proposals/お/stamp_droplet.png"
+    },
+    {
+      "id": "proposal-お-two-value-spine",
+      "name": "中心縦幹を二値遷移掃引列で置換した「お」",
+      "kind": "proposal",
+      "glyph": "お",
+      "still": "assets/previews/proposals/お/two_value_spine.png"
     },
     {
       "id": "proposal-し-column-plate",
@@ -478,14 +478,14 @@
     },
     {
       "id": "proposal-し-glazed-j-hook",
-      "name": "一筆の垂下と右跳ね弧を磁器J字鉤振子全体で置換した「し」",
+      "name": "一筆の垂下と右跳ね弧を反転配置の磁器鉤振子で置換した「し」",
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/glazed_j_hook.png"
     },
     {
       "id": "proposal-し-mercury-bowl-sweep",
-      "name": "下底の湾曲掃引を流体金属弧で置換した「し」",
+      "name": "下底の湾曲掃引を流体金属弧で連続置換した「し」",
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/mercury_bowl_sweep.png"
@@ -617,13 +617,6 @@
       "still": "assets/previews/proposals/れ/bend_facet.png"
     },
     {
-      "id": "proposal-れ-chevron-left-wing",
-      "name": "左側のZ字折り返し翼を山形折板で置換した「れ」",
-      "kind": "proposal",
-      "glyph": "れ",
-      "still": "assets/previews/proposals/れ/chevron_left_wing.png"
-    },
-    {
       "id": "proposal-れ-glazed-right-hook",
       "name": "右側上昇ループと跳ねを磁器J字鉤振子で置換した「れ」",
       "kind": "proposal",
@@ -643,6 +636,13 @@
       "kind": "proposal",
       "glyph": "れ",
       "still": "assets/previews/proposals/れ/impulse_bar_stem.png"
+    },
+    {
+      "id": "proposal-れ-ribbon-left-wing",
+      "name": "左側のZ字折り返し翼を連続発光リボンで置換した「れ」",
+      "kind": "proposal",
+      "glyph": "れ",
+      "still": "assets/previews/proposals/れ/ribbon_left_wing.png"
     },
     {
       "id": "proposal-れ-right-book",
@@ -674,7 +674,7 @@
     },
     {
       "id": "proposal-期-hurwitz-crossbars",
-      "name": "「其」の天板・地板横桁を多段ブロック群で置換した「期」",
+      "name": "「其」の三段水平横桁を多段ブロック群で置換した「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/hurwitz_crossbars.png"
@@ -715,11 +715,11 @@
       "still": "assets/previews/proposals/期/risograph_register.png"
     },
     {
-      "id": "proposal-期-twin-foot-beacons",
-      "name": "「其」の下部二脚を相補表示管ペアで置換した「期」",
+      "id": "proposal-期-two-value-pillars",
+      "name": "「其」を貫く二本縦柱を二値遷移掃引列で置換した「期」",
       "kind": "proposal",
       "glyph": "期",
-      "still": "assets/previews/proposals/期/twin_foot_beacons.png"
+      "still": "assets/previews/proposals/期/two_value_pillars.png"
     },
     {
       "id": "proposal-末-ceramic-spine",
@@ -771,6 +771,20 @@
       "still": "assets/previews/proposals/末/woodcut_canopy.png"
     },
     {
+      "id": "proposal-様-brass-center-spine",
+      "name": "右半「羕」の中央縦軸を真鍮バーニア柱で置換した「様」",
+      "kind": "proposal",
+      "glyph": "様",
+      "still": "assets/previews/proposals/様/brass_center_spine.png"
+    },
+    {
+      "id": "proposal-様-chevron-water-spray",
+      "name": "「氺」下部左右の四払いを山形プリーツ折板で置換した「様」",
+      "kind": "proposal",
+      "glyph": "様",
+      "still": "assets/previews/proposals/様/chevron_water_spray.png"
+    },
+    {
       "id": "proposal-様-hurwitz-strata-bars",
       "name": "「羊」三横画をフルビッツ石板群に置換した「様」",
       "kind": "proposal",
@@ -792,25 +806,11 @@
       "still": "assets/previews/proposals/様/sheep_bands.png"
     },
     {
-      "id": "proposal-様-solenoid-water-splash",
-      "name": "「氺」下部四点の跳ねを4連ソレノイドで置換した「様」",
-      "kind": "proposal",
-      "glyph": "様",
-      "still": "assets/previews/proposals/様/solenoid_water_splash.png"
-    },
-    {
       "id": "proposal-様-tree-inheritance-graft",
       "name": "「木」偏を琥珀ガラス接ぎ木樹に置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/tree_inheritance_graft.png"
-    },
-    {
-      "id": "proposal-様-twin-top-horns",
-      "name": "「羊」頂上の二角点を双対表示管ペアで置換した「様」",
-      "kind": "proposal",
-      "glyph": "様",
-      "still": "assets/previews/proposals/様/twin_top_horns.png"
     },
     {
       "id": "proposal-様-water-counter",
@@ -897,11 +897,11 @@
       "still": "assets/previews/proposals/試/ceramic_hook_pendulum.png"
     },
     {
-      "id": "proposal-試-cross-valve-work",
-      "name": "「式」内側の「工」構造を機械式クロス弁で置換した「試」",
+      "id": "proposal-試-halftone-work",
+      "name": "「式」内側の「工」上下横帯を網点位相差プレートで置換した「試」",
       "kind": "proposal",
       "glyph": "試",
-      "still": "assets/previews/proposals/試/cross_valve_work.png"
+      "still": "assets/previews/proposals/試/halftone_work.png"
     },
     {
       "id": "proposal-試-mouth-book",
