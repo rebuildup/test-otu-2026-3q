@@ -28,7 +28,7 @@ notes: >-
 
 substitution:
   unit: "言偏の横棒群"
-  region: {x0: 0.0080, y0: 0.0475, x1: 0.3520, y1: 0.7146}
+  region: {x0: -0.0050, y0: 0.0475, x1: 0.3650, y1: 0.7146}
   material: layer-architecture
   mode: group
   type_region: >-

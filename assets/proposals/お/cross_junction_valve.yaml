@@ -14,14 +14,14 @@ approach_key: お-cross-junction-valve
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/お/cross_junction_valve.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "3d/abstract-space / SA II / 交点ロック機構により縦横交差の「関所」としての構造的意味が生まれた。"
+notes: "3d/abstract-space / SA II / 縦管下の切断空白と細縦線残骸を除き下弧交点へ自然に連続接続させた十字弁。"
 substitution:
   unit: "上部の縦横交差"
   strokes: [0, 3, 5, 7]

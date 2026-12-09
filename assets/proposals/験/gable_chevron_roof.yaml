@@ -14,14 +14,14 @@ approach_key: 験-gable-chevron-roof
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/験/gable_chevron_roof.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "2d/diagrammatic / SA II / 傘状の二斜線を建築的折板構造として自立させ、下部の細密活字と好対照をなす。"
+notes: "2d/diagrammatic / SA II / 屋根裾に僅かに残っていた水平線・細点残骸を完全除去した切妻折板置換。"
 substitution:
   unit: "「僉」上部の人字屋根"
   strokes: [0, 3, 6, 8, 12, 13]
