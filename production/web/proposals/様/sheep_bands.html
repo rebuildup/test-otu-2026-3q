@@ -226,12 +226,11 @@
     return {
       boxes: part ? strokeBoxes(part) : [],
       mask: characterMask(),
-      maskRect: {
-        x: REC_GLYPH_X + inkBox.x * REC_SCALE,
-        y: REC_GLYPH_Y + inkBox.y * REC_SCALE,
-        w: inkBox.w * REC_SCALE,
-        h: inkBox.h * REC_SCALE,
-      },
+      // the character's ink box in the mask canvas' OWN coordinates, and the
+      // panel origin, so a material can map its own region back into them
+      maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
+      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
+      glyphScale: REC_SCALE,
       unit: sub.unit,
       mode: sub.mode,
       count: sub.count || 1,

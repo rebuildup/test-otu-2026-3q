@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/radical_ligature.yaml, sha256: "a7fa219f7f8df6572867acd4ac0cb75f0d587488c55b790f5843af7f861261ef"}
   previews:
-    - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "94b0134ad0abe5a5b55331729e3bbf3c330f57642c9a49419e7fafa6e6632202"}
+    - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "76af681f84e7c620cc9af44e55c89be112e85cefa137d105fca36b69fde19cfc"}
   materials:
     - {id: type-ligature, sha256: "cf5216d6a230460b0b052d0bfde8bf21e26bde64739ac2ed5763a141449cc574"}
   compared_with:

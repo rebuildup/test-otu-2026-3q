@@ -6,7 +6,7 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/dot-field/index.html, sha256: "a3579a6ea1ea6e73e45f179feb9fb233b5d7e3bc27635a54a6869141c951d1c4"}
-    - {path: production/web/dot-field/main.js, sha256: "b5d63c7915894c7b901b3a059692318b9dd3f0211123a996c744521e1f5ed8a8"}
+    - {path: production/web/dot-field/main.js, sha256: "d65790fae46709e55b727df6f259f82570cb5b9c22e948239238cb03b8bda3da"}
     - {path: production/web/dot-field/capture.ts, sha256: "1db67be358527d01542f6b59a53ae7ccee6aaba1ceb461d4285a289ea29bad03"}
   spec:
     - {path: production/web/dot-field/record.yaml, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}

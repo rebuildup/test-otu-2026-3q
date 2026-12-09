@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/curve_ellipse.yaml, sha256: "b65b37a5395f6d6ee7d15abba4014747ae366065d3cda64fc09283ae9f81779d"}
   previews:
-    - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "98347a8d6585a4fa816aba0d2290884547a5ae97e43cb3c613c8e58ba1d98150"}
+    - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "b0ecc3ca3e8efc12c2582e3bc9b50a2cb1ef82becde9e95e71db7d72a8bd567b"}
   materials:
     - {id: gyre-ellipse, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
   compared_with:

@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/layer_stacks.yaml, sha256: "d69c166e3c983969ce2beffdfd3d96041012980fac1c41166fb2dcaaab0a8dce"}
   previews:
-    - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "5e85c63f790a30941fc327a67d5e877354a3fc7d570d4b6e5204ecf58177d7a4"}
+    - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "36577cdfe30fc556c8eb6a4aa08009555e8f7a82a6274974233a9a8ca0596ad6"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、水平の板が「期」の其の上部の横棒群の位置に積層している。板の層が横棒の本数に対応し、層どうしの間に光が落ちる。3面の建築の断面と同じ階層が保たれていて、縮小しても層が読める。
     evidence:
-      - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "5e85c63f790a30941fc327a67d5e877354a3fc7d570d4b6e5204ecf58177d7a4"}
+      - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "36577cdfe30fc556c8eb6a4aa08009555e8f7a82a6274974233a9a8ca0596ad6"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       板が実測した其の上部の横棒の位置に重なっている。八字と月の領域には板が入っていない。
     evidence:
-      - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "5e85c63f790a30941fc327a67d5e877354a3fc7d570d4b6e5204ecf58177d7a4"}
+      - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "36577cdfe30fc556c8eb6a4aa08009555e8f7a82a6274974233a9a8ca0596ad6"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の month-book（開いた本）・radical-ligature（活字の連字）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "5e85c63f790a30941fc327a67d5e877354a3fc7d570d4b6e5204ecf58177d7a4"}
+      - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "36577cdfe30fc556c8eb6a4aa08009555e8f7a82a6274974233a9a8ca0596ad6"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

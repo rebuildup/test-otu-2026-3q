@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/期/month_book.yaml, sha256: "fb3fdbe3ed09c0a25481d6cb238ee0ffbe9bf8cf9b9f7e184aab704ae5ce8cf3"}
   previews:
-    - {path: assets/previews/proposals/期/month_book.png, sha256: "0b8b0d6d77560825d05c592a5c944289e826f0281b1d96aa048853c8cd4376a7"}
+    - {path: assets/previews/proposals/期/month_book.png, sha256: "87467667f62d802aeedcac3e61f63a488f72096525656785d318d1f4a00184e7"}
   materials:
     - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   compared_with:

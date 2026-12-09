@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/お/dot_ground.yaml, sha256: "b6bc88ce6181080681d6e78978c0905d5e732fa2591b9f6b5cc2544a81e60096"}
   previews:
-    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "6aab410e8651610db95e51178e7194489f365fb86c2fd5e7e932b6a505c7f20a"}
+    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "d07ad332f7fda9e4e59df667ed27b9ea57cc6d2ed52eab2985553fedf38dabe4"}
   materials:
     - {id: dot-field, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
   compared_with:
@@ -15,29 +15,26 @@ subject:
     - {proposal: proposal-お-curve-ellipse, sha256: "b65b37a5395f6d6ee7d15abba4014747ae366065d3cda64fc09283ae9f81779d"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
-      再構成面には、点の面が「お」の輪郭をなぞっている。輪郭の内側の点が灯り、外側の点は暗い。3面の点場と同じ点形と減衰が保たれていて、字の輪郭だけが点で作られている。
+      再構成面には、点が「お」の輪郭をなぞっている。縦の画と上の横と右の輪が点列として現れ、外周の点は暗い赤に沈んでいる。3面と同じ点場と同じ減衰が保たれていて、字形だけが点で作られている。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "6aab410e8651610db95e51178e7194489f365fb86c2fd5e7e932b6a505c7f20a"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "d07ad332f7fda9e4e59df667ed27b9ea57cc6d2ed52eab2985553fedf38dabe4"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
       点が実測した「お」のインクの上に重なっている。輪郭の外に灯った点はない。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "6aab410e8651610db95e51178e7194489f365fb86c2fd5e7e932b6a505c7f20a"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "d07ad332f7fda9e4e59df667ed27b9ea57cc6d2ed52eab2985553fedf38dabe4"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
       同じ字の curve-ellipse（数理的造形）・corner-facet（色面）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "6aab410e8651610db95e51178e7194489f365fb86c2fd5e7e932b6a505c7f20a"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "d07ad332f7fda9e4e59df667ed27b9ea57cc6d2ed52eab2985553fedf38dabe4"}
 handoff:
   readiness: incomplete
   reproducibility: unverified
