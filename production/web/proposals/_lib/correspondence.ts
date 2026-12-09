@@ -1610,10 +1610,32 @@ const PAGE = (p: Proposal): string => `<!doctype html>
 
   // The substitution spec in panel pixels. The material receives the region it
   // has to answer and draws its own form there.
+  var silhouetteCv = null;
+  function characterMask(x, y, w, h) {
+    // the character's own ink, drawn into the region it is substituting for
+    if (!silhouetteCv) {
+      silhouetteCv = document.createElement("canvas");
+      silhouetteCv.width = 520;
+      silhouetteCv.height = 520;
+    }
+    var m = silhouetteCv.getContext("2d");
+    m.setTransform(1, 0, 0, 1, 0, 0);
+    m.clearRect(0, 0, 520, 520);
+    m.drawImage(glyphCv, 0, 0);
+    return silhouetteCv;
+  }
+
   function substitutionSpec(sub, part) {
     var r = sub.region;
     return {
       boxes: part ? strokeBoxes(part) : [],
+      mask: characterMask(),
+      maskRect: {
+        x: REC_GLYPH_X + inkBox.x * REC_SCALE,
+        y: REC_GLYPH_Y + inkBox.y * REC_SCALE,
+        w: inkBox.w * REC_SCALE,
+        h: inkBox.h * REC_SCALE,
+      },
       unit: sub.unit,
       mode: sub.mode,
       count: sub.count || 1,

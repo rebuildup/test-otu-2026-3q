@@ -52,9 +52,19 @@
       });
     },
     substitute(ctx, spec, phase) {
-      render(ctx, spec.x, spec.y, spec.w, spec.h, phase, (u, v, p) => {
-        const d = Math.hypot(u - 0.5, v - 0.5);
-        return d < 0.3 + 0.05 * Math.sin(p * Math.PI * 2);
+      // the character's own ink decides which dots are lit: the material is the
+      // dot field, the character supplies the shape it is standing in for
+      var mask = spec.mask, mr = spec.maskRect;
+      render(ctx, spec.x, spec.y, spec.w, spec.h, phase, function (u, v, p) {
+        if (!mask || !mr || !(mr.w > 0)) {
+          var d = Math.hypot(u - 0.5, v - 0.5);
+          return d < 0.3 + 0.05 * Math.sin(p * Math.PI * 2);
+        }
+        var px = Math.round((mr.x + u * mr.w) / 520 * 520);
+        var py = Math.round((mr.y + v * mr.h) / 520 * 520);
+        var mc = mask.getContext("2d");
+        var d2 = mc.getImageData(Math.max(0, Math.min(519, px)), Math.max(0, Math.min(519, py)), 1, 1).data;
+        return d2[3] > 90;
       });
     },
   };
