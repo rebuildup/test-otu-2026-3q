@@ -1,0 +1,64 @@
+id: hurwitz-matrix-blocks
+kind: material
+name: "フルビッツ安定判別の段差スレート板群"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bのフルビッツ行列と安定条件を、主小行列式の符号と大きさに呼応して浮沈する3段の石板・真鍮エッジ構造で表す。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["フルビッツ行列", "安定判別", "次数変換"]
+    provenance: user-brief
+role: ["glyph-component", "matrix-strata"]
+media: ["math", "abstract-space"]
+form_properties: ["slate", "stepped-bars", "brass-inlay"]
+motion_properties: ["eigen-shift", "harmonic-strata"]
+form: "上から下へ段階的に幅と厚みの異なる3本の濃灰スレート水平板に、金色の真鍮象嵌と安定域マーカーが埋め込まれた構造。"
+motion: "3本のスレート板がフルビッツ行列式条件を満たす範囲で互いに位相をずらして水平伸縮・昇降する。"
+local_composition: "3段の等間隔水平配列。1段ごとの独立配置にも適応。"
+standalone_criteria:
+  - "石材と真鍮象嵌の物質感と3段構成の律動が美しい"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/hurwitz-matrix-blocks/index.html}
+  - {env: web, path: production/web/hurwitz-matrix-blocks/main.js}
+  - {env: web, path: production/web/hurwitz-matrix-blocks/provenance.json}
+preview:
+  still: assets/previews/materials/hurwitz-matrix-blocks/still.png
+  video: assets/previews/materials/hurwitz-matrix-blocks/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/hurwitz-matrix-blocks
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only hurwitz-matrix-blocks"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/hurwitz-matrix-blocks/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only hurwitz-matrix-blocks"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only hurwitz-matrix-blocks"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/hurwitz-matrix-blocks/index.html
+  ae_notes: "Web Canvas生成。groupモードで羊の3本横画それぞれに1段ずつ対応。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/hurwitz-matrix-blocks/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

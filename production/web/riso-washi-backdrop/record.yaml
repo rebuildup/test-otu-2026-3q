@@ -1,0 +1,65 @@
+id: riso-washi-backdrop
+kind: material
+name: "和紙繊維とリソグラフ見当グリッドの印刷地"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "生成したリソグラフ版面から紙面と格子テクスチャを切り出し、印刷系世界レイヤーの土台となる呼吸する版面地を構成する。"
+subjects:
+  - subject: world-craft
+    terms: ["印刷物", "紙面", "見当"]
+    provenance: user-brief
+role: ["world-structure", "paper-ground"]
+media: ["print", "diagrammatic"]
+form_properties: ["washi-grain", "registration-marks", "warm-paper"]
+motion_properties: ["subtle-print-drift", "grain-shimmer"]
+form: "image-generator生成リソグラフ原版からトリミング展開した和紙粒子・格子線・余白トンボを持つ16:9印刷基盤面。"
+motion: "微細な紙目グレインと薄い朱・藍のオーバープリント層がゆっくり呼吸する。"
+local_composition: "中央に余白の呼吸域を残し、四辺にグリッド密度を寄せた世界地設計。"
+standalone_criteria:
+  - "他の素材を上に置かなくても印刷空間の『地』として成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/riso-washi-backdrop/index.html}
+  - {env: web, path: production/web/riso-washi-backdrop/main.js}
+  - {env: web, path: production/web/riso-washi-backdrop/provenance.json}
+  - {env: web, path: production/web/riso-washi-backdrop/plate_base.png}
+preview:
+  still: assets/previews/materials/riso-washi-backdrop/still.png
+  video: assets/previews/materials/riso-washi-backdrop/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/riso-washi-backdrop
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only riso-washi-backdrop"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/riso-washi-backdrop/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only riso-washi-backdrop"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only riso-washi-backdrop"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/riso-washi-backdrop/index.html
+  ae_notes: "riso-register-gridの生成JPGから切り出したplate_base.pngを基盤に使用。"
+constraints:
+  - "origin=hybrid-image-gen; 詳細は production/web/riso-washi-backdrop/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

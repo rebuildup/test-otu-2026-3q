@@ -1,0 +1,64 @@
+id: conformal-arc-map
+kind: material
+name: "w=z²等角写像の湾曲座標帯"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bの複素写像と次数変換(w=z²)を、直交格子が滑らかなC字型曲面に写像された発光座標リボンとして描画する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["複素写像", "次数変換", "複素数"]
+    provenance: user-brief
+role: ["glyph-component", "conformal-strip"]
+media: ["math", "abstract-space"]
+form_properties: ["conformal-grid", "curved-strip", "luminous-lines"]
+motion_properties: ["uv-flow", "complex-warp"]
+form: "複素数平面の正方グリッドが等角性を保ったまま大きく湾曲し、格子目ごとに異なる位相色が走る数理リボン。"
+motion: "写像パラメータが滑らかに変化し、格子線に沿って複素ポテンシャル流が走る。"
+local_composition: "黒空間に浮かぶ湾曲座標帯。"
+standalone_criteria:
+  - "等角写像の幾何学的な美しさだけで成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/conformal-arc-map/index.html}
+  - {env: web, path: production/web/conformal-arc-map/main.js}
+  - {env: web, path: production/web/conformal-arc-map/provenance.json}
+preview:
+  still: assets/previews/materials/conformal-arc-map/still.png
+  video: assets/previews/materials/conformal-arc-map/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/conformal-arc-map
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only conformal-arc-map"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/conformal-arc-map/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only conformal-arc-map"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only conformal-arc-map"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/conformal-arc-map/index.html
+  ae_notes: "Web Canvas生成。strokeInkのパスに沿った等角グリッド展開が可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/conformal-arc-map/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

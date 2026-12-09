@@ -1,0 +1,33 @@
+id: proposal-し-silk-thread-tension
+kind: glyph-proposal
+name: "底の折れ上がりを絹糸張力包絡に置換した「し」"
+target_glyph: し
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「し」が底で急旋回して右へ立ち上がるカーブを、真鍮ピン列を紅藍の絹糸で結ぶストリング包絡線（silk-tension-hook）に置き換える。"
+parts:
+  - asset: silk-tension-hook
+    region: "底の折り返しと掃引"
+    contribution: "「し」が底で急旋回して右へ立ち上がるカーブを、真鍮ピン列を紅藍の絹糸で結ぶストリング包絡線（silk-tension-hook）に置き換える。"
+    role: primary
+approach_key: し-silk-thread-tension
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/し/silk_thread_tension.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "2d/diagrammatic / 法学B / 直線の絹糸群の包絡が「し」の柔らかな底カーブを生み出す逆説的な造形が美しい。"
+substitution:
+  unit: "底の折り返しと掃引"
+  strokes: [1, 2]
+  mode: whole
+  material: silk-tension-hook
+  live_type: [0, 3, 4, 5]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/し/reconstructions/silk_thread_tension.png

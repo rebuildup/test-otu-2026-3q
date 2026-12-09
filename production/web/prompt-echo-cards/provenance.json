@@ -1,0 +1,23 @@
+{
+  "asset_id": "prompt-echo-cards",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\archival_index_cards_editorial_1796820747593.jpg",
+  "repo_raw_image": "production/web/prompt-echo-cards/generated.jpg",
+  "repo_cutout_png": "production/web/prompt-echo-cards/cutout.png",
+  "derived_subsprites": [],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": true,
+    "alpha_type": "straight",
+    "extraction_mode": "black-flood",
+    "dimensions": [
+      1152,
+      864
+    ],
+    "transparent_ratio": 0.636,
+    "semi_transparent_ratio": 0.0069,
+    "opaque_ratio": 0.3571
+  },
+  "editability_and_reusability": "RGBA cutout of 4 fanned archival cards; individual card crops can be staggered or flipped for 4-step iterative UI/print motion."
+}

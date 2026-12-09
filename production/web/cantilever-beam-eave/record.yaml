@@ -1,0 +1,64 @@
+id: cantilever-beam-eave
+kind: material
+name: "片持ち梁とoak支柱の庇シェルター"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "法学Bの権利保護領域と構造境界を、水平の黒鉄片持ち梁と楢材垂直柱が外郭を支える建築的庇モデルとして構成する。"
+subjects:
+  - subject: law-b
+    terms: ["権利", "境界", "構造物による抽象化"]
+    provenance: user-brief
+role: ["glyph-component", "architectural-shelter"]
+media: ["3d", "abstract-space"]
+form_properties: ["cantilever", "timber-and-steel", "overhang"]
+motion_properties: ["structural-sway", "shadow-shift"]
+form: "頂点ピンから張り出す水平鉄骨梁と、左端を貫く温かな木質支柱、背面の薄い遮蔽スクリーンからなる片持ち庇構造。"
+motion: "天窓からの光角が緩やかに移動し、庇の下に落ちる境界影が伸縮する。"
+local_composition: "3/4等角投影の片持ち建築フレーム。内部の空き空間が庇の緊張を作る。"
+standalone_criteria:
+  - "ミニマル建築パビリオンの模型として単体成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/cantilever-beam-eave/index.html}
+  - {env: web, path: production/web/cantilever-beam-eave/main.js}
+  - {env: web, path: production/web/cantilever-beam-eave/provenance.json}
+preview:
+  still: assets/previews/materials/cantilever-beam-eave/still.png
+  video: assets/previews/materials/cantilever-beam-eave/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/cantilever-beam-eave
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cantilever-beam-eave"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/cantilever-beam-eave/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cantilever-beam-eave"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only cantilever-beam-eave"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/cantilever-beam-eave/index.html
+  ae_notes: "Web Canvas生成。3D等角投影ラインと木鉄質感グラデーションで構成。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/cantilever-beam-eave/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

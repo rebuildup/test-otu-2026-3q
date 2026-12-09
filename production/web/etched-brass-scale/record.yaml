@@ -1,0 +1,64 @@
+id: etched-brass-scale
+kind: material
+name: "バーニア目盛り彫り込み真鍮計測柱"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bの基準ゲイン・フィードバック基準軸を、精密副尺目盛りが刻まれた垂直真鍮ゲージと滑走光学カーソルで造形する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["フィードバック", "安定判別", "回転"]
+    provenance: user-brief
+role: ["glyph-component", "measurement-column"]
+media: ["3d", "abstract-space"]
+form_properties: ["brass", "vernier-ticks", "vertical-pillar"]
+motion_properties: ["sliding-cursor", "damped-seek"]
+form: "長手方向に細かい副尺目盛りとスリットが彫られた重厚な真鍮角柱と、その溝を上下する発光光学カーソル。"
+motion: "カーソルが目標基準値に向かってオーバーシュートを伴いながら減衰位置決めする。"
+local_composition: "垂直基準柱と左右に張るスリット光のクリアな縦構図。"
+standalone_criteria:
+  - "精密計測機器の縦柱単体として完成度が高い"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/etched-brass-scale/index.html}
+  - {env: web, path: production/web/etched-brass-scale/main.js}
+  - {env: web, path: production/web/etched-brass-scale/provenance.json}
+preview:
+  still: assets/previews/materials/etched-brass-scale/still.png
+  video: assets/previews/materials/etched-brass-scale/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/etched-brass-scale
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only etched-brass-scale"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/etched-brass-scale/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only etched-brass-scale"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only etched-brass-scale"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/etched-brass-scale/index.html
+  ae_notes: "Web Canvas生成。縦画単体の置換にそのまま適合する高アスペクト比素材。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/etched-brass-scale/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

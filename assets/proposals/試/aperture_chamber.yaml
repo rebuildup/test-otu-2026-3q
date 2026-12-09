@@ -1,0 +1,33 @@
+id: proposal-試-aperture-chamber
+kind: glyph-proposal
+name: "「口」の閉囲みを光学絞り窓に置換した「試」"
+target_glyph: 試
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「試」左下の矩形「口」を、琥珀と氷青ガラス羽根が噛み合う顕微鏡光学絞り框（micro-aperture-box）に置き換える。"
+parts:
+  - asset: micro-aperture-box
+    region: "「言」偏下部の口"
+    contribution: "「試」左下の矩形「口」を、琥珀と氷青ガラス羽根が噛み合う顕微鏡光学絞り框（micro-aperture-box）に置き換える。"
+    role: primary
+approach_key: 試-aperture-chamber
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/試/aperture_chamber.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "web/abstract-space / SA II / 単なる四角い穴の塗りでなく精密光学絞りの内部機構で「口」を置き換えており独自性が高い。"
+substitution:
+  unit: "「言」偏下部の口"
+  strokes: [17, 19, 20, 21, 29, 30, 31, 32]
+  mode: whole
+  material: micro-aperture-box
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 22, 23, 24, 25, 26, 27, 28]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/試/reconstructions/aperture_chamber.png

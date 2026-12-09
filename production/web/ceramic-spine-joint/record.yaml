@@ -1,0 +1,67 @@
+id: ceramic-spine-joint
+kind: material
+name: "磁器椎骨と黒鉛スリップリングの同期軸"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "論理回路Aの共通クロック分配と同期エッジ更新を、白磁の節と黒鉛接点リングが連なる垂直脊椎シャフトとして物質化する。"
+subjects:
+  - subject: logic-circuit-a
+    terms: ["クロック", "同期式カウンタ", "エッジ"]
+    provenance: user-brief
+role: ["glyph-component", "mechanical-axis"]
+media: ["3d", "abstract-space"]
+form_properties: ["porcelain", "graphite", "articulated"]
+motion_properties: ["synchronous", "pulsed"]
+form: "マットな白磁の節片と黒い黒鉛スリップリング、放射状の金接点ピンが交互に積層した垂直軸構造。"
+motion: "全段の黒鉛リングと金接点ピンが共通クロックエッジに同期して一斉に微小回転・金閃光パルスを放つ。"
+local_composition: "垂直軸に沿った3/4スタジオ正面図。黒背景の中で白磁の陰影と金ピンのハイライトが際立つ。"
+standalone_criteria:
+  - "白磁×黒鉛×金の質感対比だけで彫刻的オブジェクトとして成立する"
+  - "節ごとの同期パルスが読める"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/ceramic-spine-joint/index.html}
+  - {env: web, path: production/web/ceramic-spine-joint/main.js}
+  - {env: web, path: production/web/ceramic-spine-joint/provenance.json}
+  - {env: web, path: production/web/ceramic-spine-joint/generated.jpg}
+  - {env: web, path: production/web/ceramic-spine-joint/cutout.png}
+preview:
+  still: assets/previews/materials/ceramic-spine-joint/still.png
+  video: assets/previews/materials/ceramic-spine-joint/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/ceramic-spine-joint
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only ceramic-spine-joint"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/ceramic-spine-joint/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only ceramic-spine-joint"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only ceramic-spine-joint"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/ceramic-spine-joint/cutout.png
+  ae_notes: "black-flood(thresh=8)によるRGBA透過cutout.png。縦軸の伸縮や節単位マスクによるクロック波及表現が可能。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/ceramic-spine-joint/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

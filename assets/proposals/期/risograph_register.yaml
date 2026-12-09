@@ -1,0 +1,33 @@
+id: proposal-期-risograph-register
+kind: glyph-proposal
+name: "「其」の格子を二色リソグラフ版面に置換した「期」"
+target_glyph: 期
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「期」の「其」上部にある縦横格子区画を、見当ずれした藍と朱のリソグラフ網点セル版面（riso-register-grid）で置き換える。"
+parts:
+  - asset: riso-register-grid
+    region: "「其」の上部格子群"
+    contribution: "「期」の「其」上部にある縦横格子区画を、見当ずれした藍と朱のリソグラフ網点セル版面（riso-register-grid）で置き換える。"
+    role: primary
+approach_key: 期-risograph-register
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/期/risograph_register.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "print/diagrammatic / SA II / 印刷版の物理的な格子セルとトンボ構造が「其」の格子骨格と紙面上で心地よく噛み合う。"
+substitution:
+  unit: "「其」の上部格子群"
+  strokes: [0, 1, 6, 7, 8, 9, 11, 15, 18, 19, 20, 21, 22, 24, 28]
+  mode: whole
+  material: riso-register-grid
+  live_type: [2, 3, 4, 5, 10, 12, 13, 14, 16, 17, 23, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/期/reconstructions/risograph_register.png

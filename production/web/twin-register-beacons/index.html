@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>twin-register-beacons</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script src="../../image-gen/tools/renderers.js"></script>
+<script src="./main.js"></script>
+<script>
+(function () {
+  const PERIOD = 2000;
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const params = new URLSearchParams(location.search);
+  const forced = params.get("phase");
+  const transparent = params.get("transparent") === "1";
+
+  function render(phase) {
+    ctx.clearRect(0, 0, 1280, 720);
+    window.MATERIAL.draw(ctx, phase, { transparent });
+  }
+  window.renderPhase = render;
+
+  window.__materialReady.then(() => {
+    window.__ready = true;
+    if (forced !== null) {
+      render(Number(forced));
+    } else {
+      const tick = () => {
+        const now = performance.now();
+        render((((now % PERIOD) + PERIOD) % PERIOD) / PERIOD);
+        requestAnimationFrame(tick);
+      };
+      render(0);
+      requestAnimationFrame(tick);
+    }
+  });
+})();
+</script>
+</body>
+</html>

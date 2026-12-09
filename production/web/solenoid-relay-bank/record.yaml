@@ -1,0 +1,71 @@
+id: solenoid-relay-bank
+kind: material
+name: "透明樹脂封入4連ソレノイド遅延リレー"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "論理回路Aの伝搬遅延と状態遷移を、透明アクリル塊に封入された銅コイルと4段階に跳ねる鋼鉄プランジャの連成機構で表現する。"
+subjects:
+  - subject: logic-circuit-a
+    terms: ["伝搬遅延", "状態遷移", "エッジ"]
+    provenance: user-brief
+role: ["glyph-component", "electromechanical"]
+media: ["3d", "abstract-space"]
+form_properties: ["acrylic", "copper-coil", "four-channel"]
+motion_properties: ["staggered-propagation", "mechanical"]
+form: "暗いスレートレール上に並んだ4基の透明アクリル封入ソレノイド。各ユニットの銅コイルと鋼鉄ロッドが段階的に異なる高さで停止・作動する。"
+motion: "左端から右端へ伝搬遅延を伴ってプランジャが順次突き上がり、段階的な位相波を作る。"
+local_composition: "横一列に並んだマクロ撮影構図。4基が等間隔に並び、単体切り出しにも対応。"
+standalone_criteria:
+  - "4連の物理機構だけで遅延の秩序が読める"
+  - "1基ごとの個別切り出しも独立部品として成立"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/solenoid-relay-bank/index.html}
+  - {env: web, path: production/web/solenoid-relay-bank/main.js}
+  - {env: web, path: production/web/solenoid-relay-bank/provenance.json}
+  - {env: web, path: production/web/solenoid-relay-bank/generated.jpg}
+  - {env: web, path: production/web/solenoid-relay-bank/cutout.png}
+  - {env: web, path: production/web/solenoid-relay-bank/unit_1.png}
+  - {env: web, path: production/web/solenoid-relay-bank/unit_2.png}
+  - {env: web, path: production/web/solenoid-relay-bank/unit_3.png}
+  - {env: web, path: production/web/solenoid-relay-bank/unit_4.png}
+preview:
+  still: assets/previews/materials/solenoid-relay-bank/still.png
+  video: assets/previews/materials/solenoid-relay-bank/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/solenoid-relay-bank
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only solenoid-relay-bank"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/solenoid-relay-bank/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only solenoid-relay-bank"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only solenoid-relay-bank"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/solenoid-relay-bank/cutout.png
+  ae_notes: "4連一括cutout.pngに加え、各リレー個別スプライト(unit_1.png〜unit_4.png)を切り出し済み。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/solenoid-relay-bank/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

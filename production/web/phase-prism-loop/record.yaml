@@ -1,0 +1,67 @@
+id: phase-prism-loop
+kind: material
+name: "真鍮と燻製ガラスの位相差プリズム循環器"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bのむだ時間・位相遅延・フィードバックループを、3段プリズムと銅パイプの垂直光学循環モジュールとして立体化する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["フィードバック", "むだ時間", "位相差"]
+    provenance: user-brief
+role: ["glyph-component", "optical-instrument"]
+media: ["3d", "abstract-space"]
+form_properties: ["physical", "brass", "optical-glass"]
+motion_properties: ["cyclic", "refractive"]
+form: "黒色陽極酸化アルミ筐体に真鍮支柱、3段の透明光学プリズム板、左右を巡る銅製フィードバック管路を備えた垂直光学計測器。"
+motion: "3枚のプリズム内をシアンと琥珀の位相差光束が上から下へむだ時間付きで順次透過し、銅管路を通って上段へ帰還する。"
+local_composition: "やや俯瞰の3/4立体アングル。中央に垂直モジュールを据え、黒背景から明瞭なシルエットで分離。"
+standalone_criteria:
+  - "字形文脈なしで精密光学計器として独立成立する"
+  - "3段の位相遅延と銅管帰還路の関係が視覚的に読める"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/phase-prism-loop/index.html}
+  - {env: web, path: production/web/phase-prism-loop/main.js}
+  - {env: web, path: production/web/phase-prism-loop/provenance.json}
+  - {env: web, path: production/web/phase-prism-loop/generated.jpg}
+  - {env: web, path: production/web/phase-prism-loop/cutout.png}
+preview:
+  still: assets/previews/materials/phase-prism-loop/still.png
+  video: assets/previews/materials/phase-prism-loop/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/phase-prism-loop
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only phase-prism-loop"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/phase-prism-loop/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only phase-prism-loop"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only phase-prism-loop"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/phase-prism-loop/cutout.png
+  ae_notes: "image-generator生成JPGからblack-flood(thresh=8)で抜いたRGBA透過cutout.pngとWebアニメーション連番を同梱。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/phase-prism-loop/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

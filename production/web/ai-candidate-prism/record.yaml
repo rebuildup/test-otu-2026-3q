@@ -1,0 +1,64 @@
+id: ai-candidate-prism
+kind: material
+name: "多候補生成と文脈剪定の分光プリズム"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "AI活用の複数候補生成・比較・文脈参照を、一本の入力光線が多角プリズムを通って複数の幾何仮説へと分岐・再収束する光学系で表現する。"
+subjects:
+  - subject: ai-utilization
+    terms: ["複数候補", "生成、比較、修正", "文脈参照"]
+    provenance: user-brief
+role: ["glyph-independent", "optical-system"]
+media: ["2d", "abstract-space"]
+form_properties: ["prism", "branching-rays", "geometric-hypotheses"]
+motion_properties: ["refraction-sweep", "candidate-selection"]
+form: "中央の多面ガラスプリズムを通過した光束が5本の異なる幾何候補軌道へ分岐し、一部が比較参照されて太い収束光となる図式。"
+motion: "プリズム角度が回転するたびに候補光線の太さと明度が競合・選別され、文脈帰還ループが回る。"
+local_composition: "左から右へ展開するシネマティックな16:9光学図式。"
+standalone_criteria:
+  - "説明文字なしで『分岐生成と比較選別』の運動原理が読み取れる"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/ai-candidate-prism/index.html}
+  - {env: web, path: production/web/ai-candidate-prism/main.js}
+  - {env: web, path: production/web/ai-candidate-prism/provenance.json}
+preview:
+  still: assets/previews/materials/ai-candidate-prism/still.png
+  video: assets/previews/materials/ai-candidate-prism/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/ai-candidate-prism
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only ai-candidate-prism"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/ai-candidate-prism/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only ai-candidate-prism"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only ai-candidate-prism"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/ai-candidate-prism/index.html
+  ae_notes: "Web Canvas生成。加算合成用ブラックバック連番PNGおよび透過版も出力可。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/ai-candidate-prism/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

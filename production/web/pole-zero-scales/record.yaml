@@ -1,0 +1,69 @@
+id: pole-zero-scales
+kind: material
+name: "不等長石英ビームの極・零点レティクル天秤"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bの極・零点配置と根軌跡を、長短一対のすりガラス製石英ビーム上に発光するシアン/マゼンタ標的で視覚化する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["極・零点", "根軌跡", "安定判別"]
+    provenance: user-brief
+role: ["glyph-component", "mathematical-reticle"]
+media: ["math", "abstract-space"]
+form_properties: ["translucent-quartz", "luminous", "unequal-ratio"]
+motion_properties: ["harmonic", "radial-pulse"]
+form: "上下で明確に長さの異なる2本のすりガラス石英バーに、同心円標的と弧状軌跡が発光する暗空間の数理計器。"
+motion: "極（シアン）と零点（マゼンタ）の同心レティクルが位相差を保って脈動し、根軌跡アークが明滅する。"
+local_composition: "黒背景に上下平行配置。長尺の上バーと短尺の下バーの比率対比が画面の張力を作る。"
+standalone_criteria:
+  - "不等長ビームと発光標的で制御数理図像として成立する"
+  - "上・下バーの個別クロップも独立機能する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/pole-zero-scales/index.html}
+  - {env: web, path: production/web/pole-zero-scales/main.js}
+  - {env: web, path: production/web/pole-zero-scales/provenance.json}
+  - {env: web, path: production/web/pole-zero-scales/generated.jpg}
+  - {env: web, path: production/web/pole-zero-scales/cutout.png}
+  - {env: web, path: production/web/pole-zero-scales/beam_upper.png}
+  - {env: web, path: production/web/pole-zero-scales/beam_lower.png}
+preview:
+  still: assets/previews/materials/pole-zero-scales/still.png
+  video: assets/previews/materials/pole-zero-scales/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/pole-zero-scales
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only pole-zero-scales"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/pole-zero-scales/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only pole-zero-scales"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only pole-zero-scales"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/pole-zero-scales/cutout.png
+  ae_notes: "black-flood透過cutout.pngに加え、上バー(beam_upper.png)・下バー(beam_lower.png)の分離素材を同梱。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/pole-zero-scales/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

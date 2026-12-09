@@ -1,0 +1,64 @@
+id: cyanotype-zig-ribbon
+kind: material
+name: "青写真焼付けステップ応答波形リボン"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "論理回路Aの状態遷移とハザード折り返しを、深いプルシアンブルーの青写真（サイアノタイプ）紙面に焼き付けた幾何波形として表現する。"
+subjects:
+  - subject: logic-circuit-a
+    terms: ["状態遷移", "ハザード", "反転"]
+    provenance: user-brief
+role: ["glyph-component", "cyanotype-blueprint"]
+media: ["print", "diagrammatic"]
+form_properties: ["cyanotype", "step-waveform", "white-blueprint"]
+motion_properties: ["pulse-sweep", "stepped-edge"]
+form: "深い青写真藍地に白抜きでシャープに焼き付けられた折り返しパルス帯と、コーナーのハザード検出棘線。"
+motion: "白抜き波形の中を論理遷移の立ち上がり波面が駆け抜ける。"
+local_composition: "感光紙の辺縁ムラを持つ青写真の平置き図版。"
+standalone_criteria:
+  - "サイアノタイプの白×藍のコントラストと波形図像で独立成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/cyanotype-zig-ribbon/index.html}
+  - {env: web, path: production/web/cyanotype-zig-ribbon/main.js}
+  - {env: web, path: production/web/cyanotype-zig-ribbon/provenance.json}
+preview:
+  still: assets/previews/materials/cyanotype-zig-ribbon/still.png
+  video: assets/previews/materials/cyanotype-zig-ribbon/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/cyanotype-zig-ribbon
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cyanotype-zig-ribbon"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/cyanotype-zig-ribbon/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only cyanotype-zig-ribbon"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only cyanotype-zig-ribbon"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/cyanotype-zig-ribbon/index.html
+  ae_notes: "Web Canvas生成。紙面版および白線透過ライン版を切り替え可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/cyanotype-zig-ribbon/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

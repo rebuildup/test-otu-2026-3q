@@ -1,0 +1,23 @@
+{
+  "asset_id": "glazed-hook-pendulum",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\j_curved_pendulum_artifact_1796820819446.jpg",
+  "repo_raw_image": "production/web/glazed-hook-pendulum/generated.jpg",
+  "repo_cutout_png": "production/web/glazed-hook-pendulum/cutout.png",
+  "derived_subsprites": [],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": true,
+    "alpha_type": "straight",
+    "extraction_mode": "black-flood",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "transparent_ratio": 0.8876,
+    "semi_transparent_ratio": 0.0071,
+    "opaque_ratio": 0.1053
+  },
+  "editability_and_reusability": "RGBA cutout with clear top brass pivot point for true damped pendulum rotation in AE/Web."
+}

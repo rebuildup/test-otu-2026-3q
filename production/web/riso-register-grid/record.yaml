@@ -1,0 +1,67 @@
+id: riso-register-grid
+kind: material
+name: "二色見当ずれリソグラフ格子版面"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "SA IIのアドレス空間・ページング・アクセス権限領域を、コバルト藍と蛍光珊瑚朱の二色リソグラフ印刷見当ずれ格子として表現する。"
+subjects:
+  - subject: software-architecture-ii
+    terms: ["アドレス空間", "ページング", "アクセス権限"]
+    provenance: user-brief
+role: ["glyph-component", "world-structure", "print-plate"]
+media: ["print", "diagrammatic"]
+form_properties: ["grid", "halftone", "misregistered"]
+motion_properties: ["stepped", "registration-shift"]
+form: "和紙繊維を含む生成オフホワイト紙面に、藍と珊瑚朱の網点グラデーション・矩形セル・円形トンボがわずかに版ずれして刷られた版面。"
+motion: "藍版と朱版がステップ周期で0.5〜2px単位の見当ずれ呼吸を行い、特定セルのアクセス権限が網点濃淡で切り替わる。"
+local_composition: "正対する印刷標本のフルブリード構図。外周トンボと中央ターゲットが版の秩序を保つ。"
+standalone_criteria:
+  - "リソグラフ印刷物単体として版面構成と紙質が成立する"
+  - "見当ずれと網点構造がセル階層を示す"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/riso-register-grid/index.html}
+  - {env: web, path: production/web/riso-register-grid/main.js}
+  - {env: web, path: production/web/riso-register-grid/provenance.json}
+  - {env: web, path: production/web/riso-register-grid/generated.jpg}
+  - {env: web, path: production/web/riso-register-grid/cutout.png}
+preview:
+  still: assets/previews/materials/riso-register-grid/still.png
+  video: assets/previews/materials/riso-register-grid/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/riso-register-grid
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only riso-register-grid"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/riso-register-grid/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only riso-register-grid"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only riso-register-grid"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/riso-register-grid/cutout.png
+  ae_notes: "印刷物プレビューおよび乗算(Multiply)合成用フルブリード版面。世界レイヤー world-riso-desk-archive でも再利用。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/riso-register-grid/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

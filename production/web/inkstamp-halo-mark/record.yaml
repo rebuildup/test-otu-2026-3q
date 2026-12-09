@@ -1,0 +1,64 @@
+id: inkstamp-halo-mark
+kind: material
+name: "活版インク滲みとパルス同心印影"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "論理回路Aの単発クロックエッジ・割り込みインパルスを、紙面に押し当てられた朱黒インクの滲みと波紋印影として版画化する。"
+subjects:
+  - subject: logic-circuit-a
+    terms: ["クロック", "エッジ", "反転"]
+    provenance: user-brief
+role: ["glyph-component", "print-impulse"]
+media: ["print", "diagrammatic"]
+form_properties: ["letterpress", "ink-bleed", "concentric"]
+motion_properties: ["impulse-ring", "discrete-flash"]
+form: "和紙上に鋭い輪郭で押印された朱インク核と、その周囲へ広がる微細顆粒の同心インパルス波紋。"
+motion: "離散的なクロック立ち上がりで印影が鋭く打刻され、インク波紋が外周へ減衰拡散する。"
+local_composition: "余白の広い生成り紙面上の偏心ポイント構図。"
+standalone_criteria:
+  - "一撃の印影と微細な版画顆粒の対比で独立グラフィックとして成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/inkstamp-halo-mark/index.html}
+  - {env: web, path: production/web/inkstamp-halo-mark/main.js}
+  - {env: web, path: production/web/inkstamp-halo-mark/provenance.json}
+preview:
+  still: assets/previews/materials/inkstamp-halo-mark/still.png
+  video: assets/previews/materials/inkstamp-halo-mark/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/inkstamp-halo-mark
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only inkstamp-halo-mark"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/inkstamp-halo-mark/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only inkstamp-halo-mark"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only inkstamp-halo-mark"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/inkstamp-halo-mark/index.html
+  ae_notes: "Web Canvas生成。紙面版と透過インクのみ版の切替が可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/inkstamp-halo-mark/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

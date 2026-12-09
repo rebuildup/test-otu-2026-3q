@@ -1,0 +1,28 @@
+{
+  "asset_id": "solenoid-relay-bank",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\solenoid_unit_modules_1796820848260.jpg",
+  "repo_raw_image": "production/web/solenoid-relay-bank/generated.jpg",
+  "repo_cutout_png": "production/web/solenoid-relay-bank/cutout.png",
+  "derived_subsprites": [
+    "production/web/solenoid-relay-bank/unit_1.png",
+    "production/web/solenoid-relay-bank/unit_2.png",
+    "production/web/solenoid-relay-bank/unit_3.png",
+    "production/web/solenoid-relay-bank/unit_4.png"
+  ],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": true,
+    "alpha_type": "straight",
+    "extraction_mode": "black-flood",
+    "dimensions": [
+      1344,
+      756
+    ],
+    "transparent_ratio": 0.7386,
+    "semi_transparent_ratio": 0.0102,
+    "opaque_ratio": 0.2512
+  },
+  "editability_and_reusability": "RGBA cutout of 4-relay bank plus 4 individual relay sprite cutouts (unit_1..4.png) for independent per-dot actuation."
+}

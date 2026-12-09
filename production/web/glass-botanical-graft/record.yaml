@@ -1,0 +1,64 @@
+id: glass-botanical-graft
+kind: material
+name: "琥珀硼珪酸ガラスの親等継承接ぎ木樹"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "法学Bの相続・継承・関係性の樹形構造を、琥珀色と透明の硼珪酸ガラス管を接ぎ木のように溶着した立体分岐樹として造形化する。"
+subjects:
+  - subject: law-b
+    terms: ["相続", "継承", "樹形構造"]
+    provenance: user-brief
+role: ["glyph-component", "glass-tree"]
+media: ["3d", "abstract-space"]
+form_properties: ["borosilicate-glass", "branched", "amber-fluid"]
+motion_properties: ["capillary-flow", "pulse-branching"]
+form: "主幹から左右へ分岐する透明ガラス管の内部を、琥珀色の液体光が接ぎ木節点を通って枝先へ分流する立体ガラス彫刻。"
+motion: "下から上・中心から左右の枝先へと琥珀色の継承フローが節点ごとに分岐分配される。"
+local_composition: "垂直主軸と左右対称/非対称枝を持つガラス樹形立体図。"
+standalone_criteria:
+  - "ガラス管彫刻としての透明感と内部流動光だけで自立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/glass-botanical-graft/index.html}
+  - {env: web, path: production/web/glass-botanical-graft/main.js}
+  - {env: web, path: production/web/glass-botanical-graft/provenance.json}
+preview:
+  still: assets/previews/materials/glass-botanical-graft/still.png
+  video: assets/previews/materials/glass-botanical-graft/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/glass-botanical-graft
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only glass-botanical-graft"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/glass-botanical-graft/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only glass-botanical-graft"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only glass-botanical-graft"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/glass-botanical-graft/index.html
+  ae_notes: "Web Canvas生成。ガラスのハイライトと透過液体を別レイヤー扱い可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/glass-botanical-graft/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

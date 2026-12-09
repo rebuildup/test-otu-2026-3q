@@ -1,0 +1,64 @@
+id: liquid-mercury-arc
+kind: material
+name: "黒曜石面を滑る液体金属の減衰メニスカス"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bの減衰と収束を、鏡面黒曜石の盤面上を表面張力で滑りながら弧を描いて静止する液体金属（水銀）の軌道として表現する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["減衰", "収束", "振動"]
+    provenance: user-brief
+role: ["glyph-component", "fluid-metal"]
+media: ["web", "abstract-space"]
+form_properties: ["liquid-metal", "specular-meniscus", "obsidian"]
+motion_properties: ["surface-tension-glide", "damped-settle"]
+form: "暗い黒曜石面に高い表面張力で盛り上がり、周囲の冷光と暖光を鏡面反射する銀色の液体金属メニスカス弧。"
+motion: "弧に沿って銀色の流体波が先端へ滑走し、端点で表面張力の微小振動を残して静かに収束する。"
+local_composition: "黒空間に鮮烈なスペキュラハイライトを残す滑らかな弧。"
+standalone_criteria:
+  - "液体金属の光学反射と流体運動だけで独立した映像素材になる"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/liquid-mercury-arc/index.html}
+  - {env: web, path: production/web/liquid-mercury-arc/main.js}
+  - {env: web, path: production/web/liquid-mercury-arc/provenance.json}
+preview:
+  still: assets/previews/materials/liquid-mercury-arc/still.png
+  video: assets/previews/materials/liquid-mercury-arc/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/liquid-mercury-arc
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only liquid-mercury-arc"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/liquid-mercury-arc/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only liquid-mercury-arc"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only liquid-mercury-arc"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/liquid-mercury-arc/index.html
+  ae_notes: "Web Canvas生成。スペキュラ金属ハイライト付き透過PNG連番としてAE合成可能。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/liquid-mercury-arc/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

@@ -1,0 +1,64 @@
+id: bezier-tension-arcs
+kind: material
+name: "ベジェ制御点と張力接線ハンドルの軌道"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "AI活用の生成・比較・局所修正を、3次ベジェ曲線のアンカー節点と接線ハンドルが張力で釣り合いながら曲線を描く動的システムとして作る。"
+subjects:
+  - subject: ai-utilization
+    terms: ["生成、比較、修正", "複数候補", "反復的な試行錯誤"]
+    provenance: user-brief
+role: ["glyph-component", "vector-rig"]
+media: ["web", "diagrammatic"]
+form_properties: ["bezier", "tangent-handles", "tension-nodes"]
+motion_properties: ["spline-morph", "candidate-ghosting"]
+form: "複数本の候補曲線ゴーストと、主曲線を引っ張る真紅・白金の接線制御ハンドルが幾何学的に張られた動的ベクターリグ。"
+motion: "制御点ハンドルが周期的に微調整され、複数の候補スプラインを比較しながら1本の最適曲線へ収束する。"
+local_composition: "暗色キャンバス上に候補軌跡と張力線が明瞭に浮かぶ。"
+standalone_criteria:
+  - "曲線生成メカニズムの視覚的運動そのものが面白い"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/bezier-tension-arcs/index.html}
+  - {env: web, path: production/web/bezier-tension-arcs/main.js}
+  - {env: web, path: production/web/bezier-tension-arcs/provenance.json}
+preview:
+  still: assets/previews/materials/bezier-tension-arcs/still.png
+  video: assets/previews/materials/bezier-tension-arcs/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/bezier-tension-arcs
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only bezier-tension-arcs"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/bezier-tension-arcs/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only bezier-tension-arcs"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only bezier-tension-arcs"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/bezier-tension-arcs/index.html
+  ae_notes: "Web Canvas生成。線要素とノード点が分離した高解像度透過パス生成。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/bezier-tension-arcs/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

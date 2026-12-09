@@ -1,0 +1,67 @@
+id: micro-aperture-box
+kind: material
+name: "光学絞り式ページング隔壁セル"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "SA IIのメモリページング・アクセス権限・モジュール境界を、琥珀と氷青ガラスの絞り羽根が噛み合う精密光学筐体として設計する。"
+subjects:
+  - subject: software-architecture-ii
+    terms: ["ページング", "アクセス権限", "モジュール"]
+    provenance: user-brief
+role: ["glyph-component", "optical-aperture"]
+media: ["web", "abstract-space"]
+form_properties: ["anodized-frame", "translucent-blades", "square-aperture"]
+motion_properties: ["iris-rotation", "mechanical-step"]
+form: "四隅に六角ボルトを持つ艶消し黒筐体の中に、琥珀色と氷青色の半透明ガラス羽根が螺旋状に重なる光学絞り窓。"
+motion: "内側の透明ガラス羽根リングが呼吸するように開閉回転し、中心開口面積を動的に変化させる。"
+local_composition: "完全正対の正方形モジュール。中央の開口から背後のレイヤーを覗かせられる構造。"
+standalone_criteria:
+  - "精密カメラ絞りの機械美だけで成立する"
+  - "中心開口が透過抜きの穴になっており合成耐性が高い"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/micro-aperture-box/index.html}
+  - {env: web, path: production/web/micro-aperture-box/main.js}
+  - {env: web, path: production/web/micro-aperture-box/provenance.json}
+  - {env: web, path: production/web/micro-aperture-box/generated.jpg}
+  - {env: web, path: production/web/micro-aperture-box/cutout.png}
+preview:
+  still: assets/previews/materials/micro-aperture-box/still.png
+  video: assets/previews/materials/micro-aperture-box/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/micro-aperture-box
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only micro-aperture-box"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/micro-aperture-box/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only micro-aperture-box"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only micro-aperture-box"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/micro-aperture-box/cutout.png
+  ae_notes: "black-flood(thresh=8)透過cutout.png。中心部の透明開口を活かしてAEで別素材を奥に配置可能。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/micro-aperture-box/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

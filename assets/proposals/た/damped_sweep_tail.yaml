@@ -1,0 +1,33 @@
+id: proposal-た-damped-sweep-tail
+kind: glyph-proposal
+name: "右下の払いを液体金属メニスカスに置換した「た」"
+target_glyph: た
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「た」右下で余韻を描く最終画を、黒曜石面上を表面張力で滑って収束する液体金属の弧（liquid-mercury-arc）に置き換える。"
+parts:
+  - asset: liquid-mercury-arc
+    region: "右下の最終払い弧"
+    contribution: "「た」右下で余韻を描く最終画を、黒曜石面上を表面張力で滑って収束する液体金属の弧（liquid-mercury-arc）に置き換える。"
+    role: primary
+approach_key: た-damped-sweep-tail
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/た/damped_sweep_tail.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "web/abstract-space / 制御工学B / 活字の「十」と右下の鏡面水銀流体の対比によって文字の末端に速度と艶が宿る。"
+substitution:
+  unit: "右下の最終払い弧"
+  strokes: [13, 15]
+  mode: whole
+  material: liquid-mercury-arc
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/た/reconstructions/damped_sweep_tail.png

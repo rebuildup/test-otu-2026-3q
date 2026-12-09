@@ -1,0 +1,67 @@
+id: woodcut-root-fan
+kind: material
+name: "木版彫り代襲分岐の扇形根系"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "法学Bの代襲相続と枝分かれ配分を、墨と朱の二色木版画による彫り跡の鋭い扇形分岐根系として表現する。"
+subjects:
+  - subject: law-b
+    terms: ["代襲相続", "樹形構造", "関係性"]
+    provenance: user-brief
+role: ["glyph-component", "print-motif"]
+media: ["print", "diagrammatic"]
+form_properties: ["woodcut", "organic-branching", "two-tone"]
+motion_properties: ["breathing", "ink-pressure"]
+form: "墨黒と朱土色の彫刻刀の彫り跡が左右対称に末広がりへ分岐する木版画モチーフレリーフ。"
+motion: "根の先端に向かって版画インクの摺り圧が脈動し、左右分岐が微細に開閉する。"
+local_composition: "楮紙を抜いた完全透過の対称分岐図像。上端の接合幹から下端の細根まで均整の取れた扇形。"
+standalone_criteria:
+  - "木版画の彫り跡と墨・朱の対比だけで独立した版画作品として成立する"
+  - "左右の枝を分離せずとも均衡が保たれる"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/woodcut-root-fan/index.html}
+  - {env: web, path: production/web/woodcut-root-fan/main.js}
+  - {env: web, path: production/web/woodcut-root-fan/provenance.json}
+  - {env: web, path: production/web/woodcut-root-fan/generated.jpg}
+  - {env: web, path: production/web/woodcut-root-fan/cutout.png}
+preview:
+  still: assets/previews/materials/woodcut-root-fan/still.png
+  video: assets/previews/materials/woodcut-root-fan/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/woodcut-root-fan
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-root-fan"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/woodcut-root-fan/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-root-fan"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only woodcut-root-fan"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/woodcut-root-fan/cutout.png
+  ae_notes: "paper-flood(thresh=28)により楮紙背景を除去したRGBA透過cutout.png。乗算でも通常アルファでも合成可能。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/woodcut-root-fan/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

@@ -1,0 +1,64 @@
+id: twin-register-beacons
+kind: material
+name: "二連JK-FFガラス管状態反転ビーコン"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "論理回路AのJK-FF・状態保持・相補出力反転(Q/Q̄)を、並行する二本の真空ガラス管インジケータとして立体化する。"
+subjects:
+  - subject: logic-circuit-a
+    terms: ["JK-FF", "状態保持、反転", "論理演算"]
+    provenance: user-brief
+role: ["glyph-component", "vacuum-indicator"]
+media: ["3d", "abstract-space"]
+form_properties: ["vacuum-tube", "twin-complementary", "amber-cyan"]
+motion_properties: ["complementary-flip", "discrete-toggle"]
+form: "真鍮ソケットに立てられた2本の細長いガラス放電管。片方が琥珀色に点灯するとき他方がシアンに静まり、相補状態を示す。"
+motion: "クロックエッジのたびに2本の管の点灯・輝度が鮮やかに反転交代する。"
+local_composition: "わずかに傾いて並ぶ二連縦長管モジュール。"
+standalone_criteria:
+  - "真空放電管の二連対比だけでハードウェア美として独立成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/twin-register-beacons/index.html}
+  - {env: web, path: production/web/twin-register-beacons/main.js}
+  - {env: web, path: production/web/twin-register-beacons/provenance.json}
+preview:
+  still: assets/previews/materials/twin-register-beacons/still.png
+  video: assets/previews/materials/twin-register-beacons/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/twin-register-beacons
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only twin-register-beacons"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/twin-register-beacons/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only twin-register-beacons"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only twin-register-beacons"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/twin-register-beacons/index.html
+  ae_notes: "Web Canvas生成。groupモードで濁点2画それぞれにQ/Q̄管を配置。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/twin-register-beacons/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

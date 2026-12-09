@@ -1,0 +1,66 @@
+id: woodcut-inheritance-tree
+kind: material
+name: "水平双対木版による代襲相続分岐樹"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "法学Bの相続・代襲相続と親族関係樹を、字形とは無関係な水平対称の木版画造形として独立表現する。"
+subjects:
+  - subject: law-b
+    terms: ["相続", "代襲相続", "樹形構造", "関係性"]
+    provenance: user-brief
+role: ["glyph-independent", "print-motif"]
+media: ["print", "diagrammatic"]
+form_properties: ["woodcut", "symmetric-tree", "kozo-ink"]
+motion_properties: ["branch-pulse", "ink-breath"]
+form: "中央の交叉根元から左右水平に広がる墨黒と朱の版画枝群。楮紙から抜かれた完全な版画彫刻ライン。"
+motion: "中央の交叉から左右の末端枝へと版画の朱色がゆっくりと脈動伝搬する。"
+local_composition: "字形のいかなる制限も受けない純粋な左右展開樹形構図。"
+standalone_criteria:
+  - "木版画の造形的完成度だけで単独の美術素材として成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/woodcut-inheritance-tree/index.html}
+  - {env: web, path: production/web/woodcut-inheritance-tree/main.js}
+  - {env: web, path: production/web/woodcut-inheritance-tree/provenance.json}
+  - {env: web, path: production/web/woodcut-inheritance-tree/generated.jpg}
+  - {env: web, path: production/web/woodcut-inheritance-tree/cutout.png}
+preview:
+  still: assets/previews/materials/woodcut-inheritance-tree/still.png
+  video: assets/previews/materials/woodcut-inheritance-tree/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/woodcut-inheritance-tree
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-inheritance-tree"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/woodcut-inheritance-tree/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-inheritance-tree"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only woodcut-inheritance-tree"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/woodcut-inheritance-tree/cutout.png
+  ae_notes: "image-generator生成の2つ目の木版造形(mokuhanga_two_roots_v2)からpaper-flood抽出。字形非依存の独立素材。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/woodcut-inheritance-tree/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

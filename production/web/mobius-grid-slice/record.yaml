@@ -1,0 +1,67 @@
+id: mobius-grid-slice
+kind: material
+name: "双対メビウス複素写像の渦流格子"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "制御工学Bの複素写像・回転・次数変換を、シアンと琥珀の双曲渦が直交する等角メビウス座標網として可視化する。"
+subjects:
+  - subject: control-engineering-b
+    terms: ["複素写像", "複素平面", "回転"]
+    provenance: user-brief
+role: ["glyph-component", "mathematical-field"]
+media: ["math", "abstract-space"]
+form_properties: ["conformal", "symmetric-dual", "hairline-glow"]
+motion_properties: ["complex-rotation", "harmonic-flow"]
+form: "左右対称の2つの特異点を中心に等角直交曲線群が双曲的に巻き付く、シアンと金色の複素写像メッシュ。"
+motion: "左右2つの複素渦が逆向きに緩やかな位相回転と輝度脈動を行う。"
+local_composition: "左右対称の双対配置。中央で両座標網が滑らかに連結される。"
+standalone_criteria:
+  - "複素関数の等角写像図像単体として美しい数理グラフィックになる"
+  - "luma抜きで加算・スクリーン合成に即応"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/mobius-grid-slice/index.html}
+  - {env: web, path: production/web/mobius-grid-slice/main.js}
+  - {env: web, path: production/web/mobius-grid-slice/provenance.json}
+  - {env: web, path: production/web/mobius-grid-slice/generated.jpg}
+  - {env: web, path: production/web/mobius-grid-slice/cutout.png}
+preview:
+  still: assets/previews/materials/mobius-grid-slice/still.png
+  video: assets/previews/materials/mobius-grid-slice/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/mobius-grid-slice
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only mobius-grid-slice"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/mobius-grid-slice/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only mobius-grid-slice"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only mobius-grid-slice"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/mobius-grid-slice/cutout.png
+  ae_notes: "luma抽出によるstraight alpha cutout.pngを同梱。スクリーン/加算合成で空間の光学座標網として再利用可。"
+constraints:
+  - "origin=image-generator; 詳細は production/web/mobius-grid-slice/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

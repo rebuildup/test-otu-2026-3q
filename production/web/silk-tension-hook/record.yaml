@@ -1,0 +1,64 @@
+id: silk-tension-hook
+kind: material
+name: "ピン留め絹糸による均衡張力ストリング弧"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "法学Bの権利境界と対立利害の均衡張力を、真鍮ピン群に掛けられた紅と藍の絹糸包絡線（ストリングアート）として構成する。"
+subjects:
+  - subject: law-b
+    terms: ["権利", "境界", "平等"]
+    provenance: user-brief
+role: ["glyph-component", "string-art"]
+media: ["2d", "diagrammatic"]
+form_properties: ["silk-threads", "brass-pins", "envelope-curve"]
+motion_properties: ["string-vibration", "tension-shift"]
+form: "生成りリネン地の上に打ち込まれた真鍮ピン列の間を、深紅と藍の細い絹糸が直線群で結び、滑らかな折り返し包絡線を作る。"
+motion: "張力ピンの移動とともに糸の交差密度が波打ち、包絡線の曲率が呼吸する。"
+local_composition: "直線糸の集合が生む曲線的包絡の対比。"
+standalone_criteria:
+  - "糸とピンだけの触覚的ストリングアートとして独立成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/silk-tension-hook/index.html}
+  - {env: web, path: production/web/silk-tension-hook/main.js}
+  - {env: web, path: production/web/silk-tension-hook/provenance.json}
+preview:
+  still: assets/previews/materials/silk-tension-hook/still.png
+  video: assets/previews/materials/silk-tension-hook/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/silk-tension-hook
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only silk-tension-hook"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/silk-tension-hook/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only silk-tension-hook"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only silk-tension-hook"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/silk-tension-hook/index.html
+  ae_notes: "Web Canvas生成。transparent=1対応で透過糸束素材としてAEに持ち込み可。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/silk-tension-hook/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

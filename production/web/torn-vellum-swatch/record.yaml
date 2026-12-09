@@ -1,0 +1,64 @@
+id: torn-vellum-swatch
+kind: material
+name: "ちぎりトレーシング和紙と墨払いの重なり"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "AI活用の文脈参照と断片統合を、半透明トレーシングペーパーとちぎり縁を持つ和紙片の重なりコラージュとして作る。"
+subjects:
+  - subject: ai-utilization
+    terms: ["文脈参照", "理解のための情報分解", "修正"]
+    provenance: user-brief
+role: ["glyph-component", "tactile-collage"]
+media: ["2d", "diagrammatic"]
+form_properties: ["deckle-edge", "translucent-vellum", "charcoal-wash"]
+motion_properties: ["gentle-drift", "overlap-fade"]
+form: "繊維質のちぎり縁を持つ2枚の半透明ベラム和紙片が角度を変えて交差し、上に薄い墨流しと朱の仮止めステッチが乗る。"
+motion: "2枚の半透明紙片が呼吸するように交差角を微調整し、重なり領域の透け濃度が変化する。"
+local_composition: "斜め交差の2片コラージュ。重なり部の透明乗算が主役。"
+standalone_criteria:
+  - "素材の紙肌と透けの重なりだけで美しい2Dコラージュ作品になる"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/torn-vellum-swatch/index.html}
+  - {env: web, path: production/web/torn-vellum-swatch/main.js}
+  - {env: web, path: production/web/torn-vellum-swatch/provenance.json}
+preview:
+  still: assets/previews/materials/torn-vellum-swatch/still.png
+  video: assets/previews/materials/torn-vellum-swatch/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/torn-vellum-swatch
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only torn-vellum-swatch"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/torn-vellum-swatch/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only torn-vellum-swatch"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only torn-vellum-swatch"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/torn-vellum-swatch/index.html
+  ae_notes: "Web Canvas生成。半透明アルファ領域を含む直交/斜交コラージュ片。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/torn-vellum-swatch/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

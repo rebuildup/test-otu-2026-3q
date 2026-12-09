@@ -1,0 +1,26 @@
+{
+  "asset_id": "pole-zero-scales",
+  "origin": "image-generator",
+  "artifact_source": "C:\\Users\\rebui\\.gemini\\antigravity-cli\\brain\\20c2d4d0-5931-4421-8968-0e23d0f984f7\\quartz_balance_beams_pole_zero_1796820777751.jpg",
+  "repo_raw_image": "production/web/pole-zero-scales/generated.jpg",
+  "repo_cutout_png": "production/web/pole-zero-scales/cutout.png",
+  "derived_subsprites": [
+    "production/web/pole-zero-scales/beam_upper.png",
+    "production/web/pole-zero-scales/beam_lower.png"
+  ],
+  "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
+  "transparency": {
+    "raw_jpg_alpha": false,
+    "cutout_png_alpha": true,
+    "alpha_type": "straight",
+    "extraction_mode": "black-flood",
+    "dimensions": [
+      1344,
+      756
+    ],
+    "transparent_ratio": 0.8399,
+    "semi_transparent_ratio": 0.0138,
+    "opaque_ratio": 0.1463
+  },
+  "editability_and_reusability": "RGBA cutout + separable upper/lower beam crops for unequal-beam balance animation in AE/Web."
+}

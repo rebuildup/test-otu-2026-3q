@@ -1,0 +1,64 @@
+id: halftone-echo-plates
+kind: material
+name: "対向スリット網点の二連スクリーン印刷版"
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:image-gen-01
+intent: "AI活用の質問と再質問の往復対話を、上下に対向する二枚の網点ハーフトーン・スリット印刷版として作る。"
+subjects:
+  - subject: ai-utilization
+    terms: ["質問と再質問", "生成、比較、修正", "文脈参照"]
+    provenance: user-brief
+role: ["glyph-component", "screenprint-pair"]
+media: ["print", "diagrammatic"]
+form_properties: ["screenprint", "halftone-dots", "bipartite"]
+motion_properties: ["call-and-response", "dot-density-wave"]
+form: "粗密の網点パターンと水平スリット開口を持つ上下二枚の対向スクリーン印刷板。上の問いが下の応答版へ転写される。"
+motion: "上版の網点密度波がギャップを越えて下版へ位相遅延しながら写像・変換される。"
+local_composition: "上下の対向間隔そのものが意味を持つ版画レイアウト。"
+standalone_criteria:
+  - "網点の光学的グラデーションと二連対話構成で独立成立する"
+parameters:
+  - {name: phase, type: float, default: 0.0, range: "0..1"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: straight
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/halftone-echo-plates/index.html}
+  - {env: web, path: production/web/halftone-echo-plates/main.js}
+  - {env: web, path: production/web/halftone-echo-plates/provenance.json}
+preview:
+  still: assets/previews/materials/halftone-echo-plates/still.png
+  video: assets/previews/materials/halftone-echo-plates/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/halftone-echo-plates
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only halftone-echo-plates"
+      verified: false
+      evidence: null
+  - kind: editable-source
+    path: production/web/halftone-echo-plates/index.html
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only halftone-echo-plates"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only halftone-echo-plates"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: straight
+  matte: null
+  editable_source: production/web/halftone-echo-plates/index.html
+  ae_notes: "Web Canvas生成。groupモードで「こ」の上下2画へ1枚ずつ配置。"
+constraints:
+  - "origin=procedural-web-canvas; 詳細は production/web/halftone-echo-plates/provenance.json を参照"
+  - "ラベル・文字テキストを素材内に描かない"

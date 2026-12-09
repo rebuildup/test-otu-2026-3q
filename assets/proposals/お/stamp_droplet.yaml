@@ -1,0 +1,33 @@
+id: proposal-お-stamp-droplet
+kind: glyph-proposal
+name: "右上の点を活版インパルス印影に置換した「お」"
+target_glyph: お
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「お」の右上角に孤立して浮かぶ点を、朱インク滲みとパルス波紋を持つ活版印影（inkstamp-halo-mark）に置き換える。"
+parts:
+  - asset: inkstamp-halo-mark
+    region: "右上の独立打点"
+    contribution: "「お」の右上角に孤立して浮かぶ点を、朱インク滲みとパルス波紋を持つ活版印影（inkstamp-halo-mark）に置き換える。"
+    role: primary
+approach_key: お-stamp-droplet
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/お/stamp_droplet.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "print/diagrammatic / 論理回路A / 小さな一点を時間的インパルス波紋として拡張することで字全体の緊張が変わる。"
+substitution:
+  unit: "右上の独立打点"
+  strokes: [1, 2, 4]
+  mode: whole
+  material: inkstamp-halo-mark
+  live_type: [0, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/お/reconstructions/stamp_droplet.png

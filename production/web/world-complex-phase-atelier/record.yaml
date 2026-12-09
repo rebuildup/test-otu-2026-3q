@@ -1,0 +1,47 @@
+id: world-complex-phase-atelier
+kind: world-layer
+name: "双対メビウス渦と極・零点・ナイキスト軌跡の数理空間"
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+intent: "image-generator生成の双対メビウス座標網を空間基盤とし、極・零点石英ビームとナイキスト軌跡、暗室コースティクスが数理法則に従って運動する世界レイヤー。"
+media: ["math", "web"]
+space: "中心に双対メビウス特異点を据えた複素座標空間。前景左上に不等長石英ビーム、中央を横切るナイキスト軌跡、背後に微粒子コースティクスが対称と非対称の緊張を作る。"
+materials: [optical-caustic-veil, mobius-grid-slice, pole-zero-scales, nyquist-glow-curve]
+standalone_criteria:
+  - "座標系・軌跡・極零点の密度対比と余白だけで数理グラフィック映像として成立する"
+  - "要素ごとの速度差・位相関係が単一周期に潰れない"
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/world-complex-phase-atelier/index.html}
+  - {env: web, path: production/web/world-complex-phase-atelier/main.js}
+  - {env: web, path: production/web/world-complex-phase-atelier/provenance.json}
+preview:
+  still: assets/previews/worlds/world-complex-phase-atelier/still.png
+  video: assets/previews/worlds/world-complex-phase-atelier/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/worlds/world-complex-phase-atelier
+    obtain:
+      kind: regenerate
+      location: "bun run production/image-gen/tools/capture_all.ts --only world-complex-phase-atelier"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/image-gen/tools/capture_all.ts --only world-complex-phase-atelier"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: world
+  alpha: opaque
+  matte: null
+  editable_source: production/web/world-complex-phase-atelier/index.html
+  ae_notes: "構成素材(optical-caustic-veil, mobius-grid-slice, pole-zero-scales, nyquist-glow-curve)を独立レイヤーとしてAEへ再組立て可能。"
+constraints:
+  - "字形素材を配置しない単独成立の世界レイヤー"

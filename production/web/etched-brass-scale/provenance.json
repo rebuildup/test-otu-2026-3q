@@ -1,0 +1,11 @@
+{
+  "asset_id": "etched-brass-scale",
+  "origin": "procedural-web-canvas",
+  "model_reported": "not applicable (procedural Web Canvas2D after image-generator 5h quota limit)",
+  "transparency": {
+    "raw_alpha": true,
+    "alpha_type": "straight",
+    "transparent_export_flag": "?transparent=1 supported"
+  },
+  "editability_and_reusability": "Web Canvas生成。縦画単体の置換にそのまま適合する高アスペクト比素材。"
+}

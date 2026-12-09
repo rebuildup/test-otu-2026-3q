@@ -1,0 +1,11 @@
+{
+  "asset_id": "architectural-plinth-grid",
+  "origin": "procedural-web-canvas",
+  "model_reported": "not applicable (procedural Web Canvas2D after image-generator 5h quota limit)",
+  "transparency": {
+    "raw_alpha": false,
+    "alpha_type": "opaque",
+    "transparent_export_flag": "?transparent=1 supported"
+  },
+  "editability_and_reusability": "Web Canvas 3D透視生成。手前・中景・奥景の台座分離が可能。"
+}

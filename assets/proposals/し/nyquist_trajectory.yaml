@@ -1,0 +1,33 @@
+id: proposal-し-nyquist-trajectory
+kind: glyph-proposal
+name: "一筆全体をナイキスト線図軌跡に置換した「し」"
+target_glyph: し
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「し」の一筆全体を、安定限界点(-1, 0)を左に見ながら底を回って立ち上がるナイキスト周波数応答曲線（nyquist-glow-curve）に置き換える。"
+parts:
+  - asset: nyquist-glow-curve
+    region: "「し」の一筆全軌道"
+    contribution: "「し」の一筆全体を、安定限界点(-1, 0)を左に見ながら底を回って立ち上がるナイキスト周波数応答曲線（nyquist-glow-curve）に置き換える。"
+    role: primary
+approach_key: し-nyquist-trajectory
+status: prototyped
+produced_by: agent:image-gen-01
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/し/nyquist_trajectory.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "math/abstract-space / 制御工学B / 「し」のJ字軌道がナイキスト線図の安定判別幾何そのものになっており説得力が極めて高い。"
+substitution:
+  unit: "「し」の一筆全軌道"
+  strokes: [0, 1, 2, 3, 4, 5]
+  mode: whole
+  material: nyquist-glow-curve
+  live_type: []
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/し/reconstructions/nyquist_trajectory.png
