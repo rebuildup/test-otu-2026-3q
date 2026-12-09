@@ -1,0 +1,12 @@
+# handoff verification — liquid-mercury-arc
+date: 2026-12-09T14:39:36.043Z
+command: bun run production/image-gen/tools/capture_all.ts --only liquid-mercury-arc
+exit: 0
+elapsed_s: 6.8
+--- produced preview pair ---
+assets/previews/materials/liquid-mercury-arc/still.png sha256=82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2 size=303045
+assets/previews/materials/liquid-mercury-arc/motion.mp4 sha256=01de37dd1fc09334706aca6a8436eb795a34ed233dfdb6dbab26410c1e6e3b3b size=36219
+--- source and sprite deliverables ---
+production/web/liquid-mercury-arc/index.html sha256=0905f4789e55ad7886d92099641af003a7d2df3648b30b8e89c0c794bf4a70b3 size=1287
+production/web/liquid-mercury-arc/main.js sha256=fdbafc082a6613b0201b72eabb868a4b35c83207d29ff6cfd8b324212636b43e size=554
+production/web/liquid-mercury-arc/provenance.json sha256=8b088bcfbc94e18d426ce99801c29dd0aed65dab90ecd163c43530c55b723e37 size=451

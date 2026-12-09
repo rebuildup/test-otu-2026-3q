@@ -1,0 +1,12 @@
+# handoff verification — twin-register-beacons
+date: 2026-12-09T14:42:05.836Z
+command: bun run production/image-gen/tools/capture_all.ts --only twin-register-beacons
+exit: 0
+elapsed_s: 7.0
+--- produced preview pair ---
+assets/previews/materials/twin-register-beacons/still.png sha256=34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68 size=321592
+assets/previews/materials/twin-register-beacons/motion.mp4 sha256=046deb375be03780cdb55597fceeaa43a7234a03bbe588709bd52b10ce35ed93 size=17309
+--- source and sprite deliverables ---
+production/web/twin-register-beacons/index.html sha256=26fb5e65db84608d0ab3c506ae646c1ae7bd3127cf3e6fabda2892d27957d807 size=1290
+production/web/twin-register-beacons/main.js sha256=52213aace6252e03b2659affa7ec3742499ced5a65e9df7a3226f00f234c8a15 size=554
+production/web/twin-register-beacons/provenance.json sha256=cb8ef7d8027f51e5ccd68b958029a825b83d8af10db7f1b9af104380c1f68397 size=433

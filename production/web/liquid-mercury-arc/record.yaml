@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only liquid-mercury-arc"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/liquid-mercury-arc/handoff.log (sha256=47c98f944fc5d3a2e48cf91435c9f36b19dd88c5a1e8d374750a8b92880e6993), still sha256=82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2 size=303045, motion.mp4 sha256=01de37dd1fc09334706aca6a8436eb795a34ed233dfdb6dbab26410c1e6e3b3b size=36219"
   - kind: editable-source
     path: production/web/liquid-mercury-arc/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only liquid-mercury-arc"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/liquid-mercury-arc/handoff.log (sha256=47c98f944fc5d3a2e48cf91435c9f36b19dd88c5a1e8d374750a8b92880e6993), still sha256=82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2 size=303045, motion.mp4 sha256=01de37dd1fc09334706aca6a8436eb795a34ed233dfdb6dbab26410c1e6e3b3b size=36219"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only liquid-mercury-arc"
   verified: false

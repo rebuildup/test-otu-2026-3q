@@ -1,0 +1,14 @@
+# handoff verification — ceramic-spine-joint
+date: 2026-12-09T14:38:19.809Z
+command: bun run production/image-gen/tools/capture_all.ts --only ceramic-spine-joint
+exit: 0
+elapsed_s: 6.8
+--- produced preview pair ---
+assets/previews/materials/ceramic-spine-joint/still.png sha256=ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406 size=403534
+assets/previews/materials/ceramic-spine-joint/motion.mp4 sha256=a0d8d90d19a32e5608090f0417f88b712427354bd454f5de19208acbf8968cee size=37243
+--- source and sprite deliverables ---
+production/web/ceramic-spine-joint/index.html sha256=5b9684c78bc77f7d0bc55c2183a2894965ec1a861a2ccd8e122d36e0a9b06bdb size=1288
+production/web/ceramic-spine-joint/main.js sha256=8127b69bf00e100755f061674c6ac4cb3f79ed3c85d01c308dc579b90bce1c1c size=555
+production/web/ceramic-spine-joint/provenance.json sha256=32f6dc0713b5baf36f7b43537e14423f5eaa950128879fadf20606364cf60dd0 size=1004
+production/web/ceramic-spine-joint/generated.jpg sha256=604f95d1417fa57e568390e341964627c62d8272e3d8198552787084a004a46f size=258512
+production/web/ceramic-spine-joint/cutout.png sha256=c6deb245704e517658e51f7e3e1ea30d3ef39136d92a75f7e35d488e208d085a size=490892

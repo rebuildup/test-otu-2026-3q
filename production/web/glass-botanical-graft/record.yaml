@@ -11,7 +11,7 @@ subjects:
     terms: ["相続", "継承", "樹形構造"]
     provenance: user-brief
 role: ["glyph-component", "glass-tree"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["borosilicate-glass", "branched", "amber-fluid"]
 motion_properties: ["capillary-flow", "pulse-branching"]
 form: "主幹から左右へ分岐する透明ガラス管の内部を、琥珀色の液体光が接ぎ木節点を通って枝先へ分流する立体ガラス彫刻。"
@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only glass-botanical-graft"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/glass-botanical-graft/handoff.log (sha256=10a09499e32c463f27f121baa5faf2f4b15284f8034583ba4a15e7a210218d43), still sha256=56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a size=294702, motion.mp4 sha256=13d613a32432c168facc75a5f77fc6e574644c98f7d87ada8f26a7f96a443388 size=32194"
   - kind: editable-source
     path: production/web/glass-botanical-graft/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only glass-botanical-graft"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/glass-botanical-graft/handoff.log (sha256=10a09499e32c463f27f121baa5faf2f4b15284f8034583ba4a15e7a210218d43), still sha256=56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a size=294702, motion.mp4 sha256=13d613a32432c168facc75a5f77fc6e574644c98f7d87ada8f26a7f96a443388 size=32194"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only glass-botanical-graft"
   verified: false
@@ -58,7 +58,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/glass-botanical-graft/index.html
-  ae_notes: "Web Canvas生成。ガラスのハイライトと透過液体を別レイヤー扱い可能。"
+  ae_notes: "Web Canvas生成。ガラスのハイライトと透過液体を別レイヤー扱い可能。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=procedural-web-canvas; 詳細は production/web/glass-botanical-graft/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only mosaic-heap-splinter"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/mosaic-heap-splinter/handoff.log (sha256=5ab3ce2176206efe432db51b4e4e65c62f0980cee7f5bf129b6e719408690616), still sha256=7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26 size=304578, motion.mp4 sha256=240ab2e6b981d1caf348e4cddba016c4bb260f6e7ba973cafe943dc10cdedd9a size=88094"
   - kind: editable-source
     path: production/web/mosaic-heap-splinter/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only mosaic-heap-splinter"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/mosaic-heap-splinter/handoff.log (sha256=5ab3ce2176206efe432db51b4e4e65c62f0980cee7f5bf129b6e719408690616), still sha256=7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26 size=304578, motion.mp4 sha256=240ab2e6b981d1caf348e4cddba016c4bb260f6e7ba973cafe943dc10cdedd9a size=88094"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only mosaic-heap-splinter"
   verified: false

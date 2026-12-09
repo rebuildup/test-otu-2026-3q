@@ -1,0 +1,12 @@
+# handoff verification — optical-caustic-veil
+date: 2026-12-09T14:40:28.052Z
+command: bun run production/image-gen/tools/capture_all.ts --only optical-caustic-veil
+exit: 0
+elapsed_s: 10.7
+--- produced preview pair ---
+assets/previews/materials/optical-caustic-veil/still.png sha256=94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6 size=597298
+assets/previews/materials/optical-caustic-veil/motion.mp4 sha256=c0fcc54c751ea5da7a421d8351be6da9ca47816f434e723418a5efbda0fbe0d3 size=193328
+--- source and sprite deliverables ---
+production/web/optical-caustic-veil/index.html sha256=5b5acfb714c6b45f90bbfe4ea9714daaa7fd23c2be0c3473483556fc9a8257b1 size=1289
+production/web/optical-caustic-veil/main.js sha256=7bc683a9af47c5cd9416c5b87ba3b3a40d84ea97e2fb28fc512aa723a431c75b size=572
+production/web/optical-caustic-veil/provenance.json sha256=73bbe4a60c45d35814cb358e8bf2c4c7cb4c48e39152a5194cff7fdfff1779df size=452

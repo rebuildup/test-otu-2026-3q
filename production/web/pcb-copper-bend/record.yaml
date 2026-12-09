@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only pcb-copper-bend"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/pcb-copper-bend/handoff.log (sha256=4facc62058c6ba170fb2d99096067e14ce6e29d4e39b4aa92f75a377cd7d4066), still sha256=34cda25b548604a97a78e8c9d9a5b69499f6f35a07ff55e882b7309f81cd14bd size=9824, motion.mp4 sha256=e357b4d8c45d75701275d941355975196641aa0cfe85827be90c695797581363 size=11430"
   - kind: editable-source
     path: production/web/pcb-copper-bend/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only pcb-copper-bend"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/pcb-copper-bend/handoff.log (sha256=4facc62058c6ba170fb2d99096067e14ce6e29d4e39b4aa92f75a377cd7d4066), still sha256=34cda25b548604a97a78e8c9d9a5b69499f6f35a07ff55e882b7309f81cd14bd size=9824, motion.mp4 sha256=e357b4d8c45d75701275d941355975196641aa0cfe85827be90c695797581363 size=11430"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only pcb-copper-bend"
   verified: false

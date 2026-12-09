@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only cutpaper-spiral-coil"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/cutpaper-spiral-coil/handoff.log (sha256=6429ede44c6edc6f262437234841a8d465003c96d5fae30bd10f7e239eff7933), still sha256=1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d size=358424, motion.mp4 sha256=47d048003e0617bc195d4e3a8c80b9725d3d6c81d9c95ea00ca76098707b18c3 size=77978"
   - kind: editable-source
     path: production/web/cutpaper-spiral-coil/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only cutpaper-spiral-coil"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/cutpaper-spiral-coil/handoff.log (sha256=6429ede44c6edc6f262437234841a8d465003c96d5fae30bd10f7e239eff7933), still sha256=1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d size=358424, motion.mp4 sha256=47d048003e0617bc195d4e3a8c80b9725d3d6c81d9c95ea00ca76098707b18c3 size=77978"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only cutpaper-spiral-coil"
   verified: false

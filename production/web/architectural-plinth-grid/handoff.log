@@ -1,0 +1,12 @@
+# handoff verification — architectural-plinth-grid
+date: 2026-12-09T14:37:52.599Z
+command: bun run production/image-gen/tools/capture_all.ts --only architectural-plinth-grid
+exit: 0
+elapsed_s: 7.2
+--- produced preview pair ---
+assets/previews/materials/architectural-plinth-grid/still.png sha256=5d1e17f8b29fe1604e1186563f1299f2d880fb7b9765c63a4e01def6c6aed87d size=370647
+assets/previews/materials/architectural-plinth-grid/motion.mp4 sha256=15e25b120436b4283a1a4a89b55a4d7b87a2b91deac66c54ea62b65271ac41d6 size=40218
+--- source and sprite deliverables ---
+production/web/architectural-plinth-grid/index.html sha256=554937b6a683b8a75e822b99cf7ff10bfd6ff12c1b915bc201215d99ef0ae42d size=1294
+production/web/architectural-plinth-grid/main.js sha256=9c567b95437f62827c56d19cc9feed3916eb9a53e0b3e63577cedf911e45aeda size=580
+production/web/architectural-plinth-grid/provenance.json sha256=c9c26fd5c0f3af27e8844349e1b839a82a5ed4ce87f19d336b903f769c2fa85c size=434

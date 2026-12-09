@@ -41,15 +41,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-inheritance-tree"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/woodcut-inheritance-tree/handoff.log (sha256=a385497dedcd20b2fa9c13d76d6a048f7a9ed4a4ceb8c5820b412cd8ad4751e6), still sha256=c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc size=474101, motion.mp4 sha256=e0ea979ac8f9925ebc462b6a5042bfcb8b39bc1468f59c69147e02aafe49fa48 size=99324"
   - kind: editable-source
     path: production/web/woodcut-inheritance-tree/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-inheritance-tree"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/woodcut-inheritance-tree/handoff.log (sha256=a385497dedcd20b2fa9c13d76d6a048f7a9ed4a4ceb8c5820b412cd8ad4751e6), still sha256=c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc size=474101, motion.mp4 sha256=e0ea979ac8f9925ebc462b6a5042bfcb8b39bc1468f59c69147e02aafe49fa48 size=99324"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only woodcut-inheritance-tree"
   verified: false

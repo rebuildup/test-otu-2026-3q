@@ -11,7 +11,7 @@ subjects:
     terms: ["クロック", "同期式カウンタ", "エッジ"]
     provenance: user-brief
 role: ["glyph-component", "mechanical-axis"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["porcelain", "graphite", "articulated"]
 motion_properties: ["synchronous", "pulsed"]
 form: "マットな白磁の節片と黒い黒鉛スリップリング、放射状の金接点ピンが交互に積層した垂直軸構造。"
@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only ceramic-spine-joint"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/ceramic-spine-joint/handoff.log (sha256=540febc3bef7202b4013858cdf32b7e4386eb91a181f1c58649e4311b753361b), still sha256=ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406 size=403534, motion.mp4 sha256=a0d8d90d19a32e5608090f0417f88b712427354bd454f5de19208acbf8968cee size=37243"
   - kind: editable-source
     path: production/web/ceramic-spine-joint/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only ceramic-spine-joint"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/ceramic-spine-joint/handoff.log (sha256=540febc3bef7202b4013858cdf32b7e4386eb91a181f1c58649e4311b753361b), still sha256=ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406 size=403534, motion.mp4 sha256=a0d8d90d19a32e5608090f0417f88b712427354bd454f5de19208acbf8968cee size=37243"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only ceramic-spine-joint"
   verified: false
@@ -61,7 +61,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/ceramic-spine-joint/cutout.png
-  ae_notes: "black-flood(thresh=8)によるRGBA透過cutout.png。縦軸の伸縮や節単位マスクによるクロック波及表現が可能。"
+  ae_notes: "black-flood(thresh=8)によるRGBA透過cutout.png。縦軸の伸縮や節単位マスクによるクロック波及表現が可能。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=image-generator; 詳細は production/web/ceramic-spine-joint/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

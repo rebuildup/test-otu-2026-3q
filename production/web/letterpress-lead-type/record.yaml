@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only letterpress-lead-type"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/letterpress-lead-type/handoff.log (sha256=051d11887f5b990737695c9a19f2d731cd33e5f59b0b7bc1df0b693786e21952), still sha256=003eb848b7a27535602cd887e4b060b5fbab8a9d0feb342fbe205f9c88def997 size=296297, motion.mp4 sha256=f5c7ea04520f64b9a29658837032f9f2d3e40bf35cd15323b14895bcfde66067 size=23302"
   - kind: editable-source
     path: production/web/letterpress-lead-type/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only letterpress-lead-type"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/letterpress-lead-type/handoff.log (sha256=051d11887f5b990737695c9a19f2d731cd33e5f59b0b7bc1df0b693786e21952), still sha256=003eb848b7a27535602cd887e4b060b5fbab8a9d0feb342fbe205f9c88def997 size=296297, motion.mp4 sha256=f5c7ea04520f64b9a29658837032f9f2d3e40bf35cd15323b14895bcfde66067 size=23302"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only letterpress-lead-type"
   verified: false

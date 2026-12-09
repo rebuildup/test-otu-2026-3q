@@ -41,8 +41,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/web/world-slab-city/render.ts"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/world-slab-city/handoff.log (sha256=28d621ac80004bb34a8873d1daa0e2ef122b1bb04eec6242144d8a235d39eec4), still sha256=6f0d92a8f35d20b48e329a4398bd87642922c259b993e7ba3f649745f86ba9b9 size=869243, motion.mp4 sha256=272534b57f45434149856c27b695615a2556e75fb318c76a9ba662dd52e8f131 size=230862"
 regenerate:
   command: "bun run production/web/world-slab-city/render.ts"
   verified: false

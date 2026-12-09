@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only micro-aperture-box"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/micro-aperture-box/handoff.log (sha256=c8cc73cc3dbc9171fa6049f956ce4781f921a08977161e94377f9455afaecbda), still sha256=9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2 size=515308, motion.mp4 sha256=93c1f74e02c860f94167104d8db27ad84b4c62604fc48b770c6d61ba4f653354 size=44284"
   - kind: editable-source
     path: production/web/micro-aperture-box/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only micro-aperture-box"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/micro-aperture-box/handoff.log (sha256=c8cc73cc3dbc9171fa6049f956ce4781f921a08977161e94377f9455afaecbda), still sha256=9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2 size=515308, motion.mp4 sha256=93c1f74e02c860f94167104d8db27ad84b4c62604fc48b770c6d61ba4f653354 size=44284"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only micro-aperture-box"
   verified: false

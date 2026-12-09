@@ -1,0 +1,12 @@
+# handoff verification — world-complex-phase-atelier
+date: 2026-12-09T14:42:28.738Z
+command: bun run production/image-gen/tools/capture_all.ts --only world-complex-phase-atelier
+exit: 0
+elapsed_s: 9.4
+--- produced preview pair ---
+assets/previews/worlds/world-complex-phase-atelier/still.png sha256=5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e size=916037
+assets/previews/worlds/world-complex-phase-atelier/motion.mp4 sha256=c422241a6cf38bffc2c1feeccd983ff6da85fc7b317be36ff4ed1dd230a0403c size=211858
+--- source and sprite deliverables ---
+production/web/world-complex-phase-atelier/index.html sha256=b0097861f5dc2d37d9482885c1d083389a6dac4b4ab46a9043894881eba2eda7 size=1196
+production/web/world-complex-phase-atelier/main.js sha256=ee23d52f7c1b1e5ebbbaf951219a02bb7930aa74e37079218df1fe6be1787e9a size=565
+production/web/world-complex-phase-atelier/provenance.json sha256=1b739575483e86e8f3283d5b46f22d12a15efd14065e8a9b0e20fd6af026df8d size=636

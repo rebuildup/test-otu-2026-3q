@@ -1,0 +1,12 @@
+# handoff verification — cross-valve-pin
+date: 2026-12-09T14:38:34.138Z
+command: bun run production/image-gen/tools/capture_all.ts --only cross-valve-pin
+exit: 0
+elapsed_s: 6.1
+--- produced preview pair ---
+assets/previews/materials/cross-valve-pin/still.png sha256=b2fedb0b7c5309e70b6f769cc22396c9959173c8dc94ea35e2e36490b0d61cfc size=276776
+assets/previews/materials/cross-valve-pin/motion.mp4 sha256=e3de422a00af466ff86e633d784a67ad7e15927697e4c069b07118b1c4a26c80 size=17057
+--- source and sprite deliverables ---
+production/web/cross-valve-pin/index.html sha256=444c97828cf03cfe539c60794ead971c54db7bc6d0543d79b385958d95a28de1 size=1284
+production/web/cross-valve-pin/main.js sha256=07c62d1bef1aea0971f2e5a8baedafa7bdd0901f49baba67d0c7cd553dcb0c78 size=533
+production/web/cross-valve-pin/provenance.json sha256=de61f90077edfe4c23b35b5c77276bb5e6020c8e2c914fbfb7aabac12c8d0d6f size=439

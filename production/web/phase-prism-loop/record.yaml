@@ -11,7 +11,7 @@ subjects:
     terms: ["フィードバック", "むだ時間", "位相差"]
     provenance: user-brief
 role: ["glyph-component", "optical-instrument"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["physical", "brass", "optical-glass"]
 motion_properties: ["cyclic", "refractive"]
 form: "黒色陽極酸化アルミ筐体に真鍮支柱、3段の透明光学プリズム板、左右を巡る銅製フィードバック管路を備えた垂直光学計測器。"
@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only phase-prism-loop"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/phase-prism-loop/handoff.log (sha256=93d666c5cf44bb3db15902e443b99a1d99472787f923ec5f2100bbd9130c517b), still sha256=fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c size=531303, motion.mp4 sha256=ed74c8e1035c78b4d782afe3689a836381d07364bd4c0afa52f134655dcc3df8 size=86232"
   - kind: editable-source
     path: production/web/phase-prism-loop/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only phase-prism-loop"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/phase-prism-loop/handoff.log (sha256=93d666c5cf44bb3db15902e443b99a1d99472787f923ec5f2100bbd9130c517b), still sha256=fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c size=531303, motion.mp4 sha256=ed74c8e1035c78b4d782afe3689a836381d07364bd4c0afa52f134655dcc3df8 size=86232"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only phase-prism-loop"
   verified: false
@@ -61,7 +61,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/phase-prism-loop/cutout.png
-  ae_notes: "image-generator生成JPGからblack-flood(thresh=8)で抜いたRGBA透過cutout.pngとWebアニメーション連番を同梱。"
+  ae_notes: "image-generator生成JPGからblack-flood(thresh=8)で抜いたRGBA透過cutout.pngとWebアニメーション連番を同梱。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=image-generator; 詳細は production/web/phase-prism-loop/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

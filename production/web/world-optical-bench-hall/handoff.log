@@ -1,0 +1,12 @@
+# handoff verification — world-optical-bench-hall
+date: 2026-12-09T14:42:38.205Z
+command: bun run production/image-gen/tools/capture_all.ts --only world-optical-bench-hall
+exit: 0
+elapsed_s: 10.0
+--- produced preview pair ---
+assets/previews/worlds/world-optical-bench-hall/still.png sha256=9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b size=902465
+assets/previews/worlds/world-optical-bench-hall/motion.mp4 sha256=69efeb4fd1a57c5273bf72b4ab0067092fe3e5788aacb07d472fca4110cf3a2f size=230039
+--- source and sprite deliverables ---
+production/web/world-optical-bench-hall/index.html sha256=6f34b390294ec324492b37e31b4c6197975fb6406a3dbf6e189801402f548b2f size=1193
+production/web/world-optical-bench-hall/main.js sha256=d40878da3675fcd394c2ec28fcfa865b9fc42e870bad828564c5640ea9f1dc06 size=544
+production/web/world-optical-bench-hall/provenance.json sha256=5462b9287c2385c638a7fd5dd76e58fd90482e821a91c1e4e9f2b3914ddc90ba size=642

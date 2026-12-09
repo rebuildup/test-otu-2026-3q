@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only hurwitz-matrix-blocks"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/hurwitz-matrix-blocks/handoff.log (sha256=19ad27dcfc104c5b46dcdc68674988cc74a0dda32d66f6d888a1b4e2f48a3fcb), still sha256=cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca size=215469, motion.mp4 sha256=459dfb5700aea54cb39b9fecc4358c566758ad68fc087002b8e9d7a798bca81c size=21315"
   - kind: editable-source
     path: production/web/hurwitz-matrix-blocks/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only hurwitz-matrix-blocks"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/hurwitz-matrix-blocks/handoff.log (sha256=19ad27dcfc104c5b46dcdc68674988cc74a0dda32d66f6d888a1b4e2f48a3fcb), still sha256=cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca size=215469, motion.mp4 sha256=459dfb5700aea54cb39b9fecc4358c566758ad68fc087002b8e9d7a798bca81c size=21315"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only hurwitz-matrix-blocks"
   verified: false

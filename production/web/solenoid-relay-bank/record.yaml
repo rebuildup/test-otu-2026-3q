@@ -11,7 +11,7 @@ subjects:
     terms: ["伝搬遅延", "状態遷移", "エッジ"]
     provenance: user-brief
 role: ["glyph-component", "electromechanical"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["acrylic", "copper-coil", "four-channel"]
 motion_properties: ["staggered-propagation", "mechanical"]
 form: "暗いスレートレール上に並んだ4基の透明アクリル封入ソレノイド。各ユニットの銅コイルと鋼鉄ロッドが段階的に異なる高さで停止・作動する。"
@@ -33,10 +33,10 @@ sources:
   - {env: web, path: production/web/solenoid-relay-bank/provenance.json}
   - {env: web, path: production/web/solenoid-relay-bank/generated.jpg}
   - {env: web, path: production/web/solenoid-relay-bank/cutout.png}
-  - {env: web, path: production/web/solenoid-relay-bank/unit_1.png}
-  - {env: web, path: production/web/solenoid-relay-bank/unit_2.png}
-  - {env: web, path: production/web/solenoid-relay-bank/unit_3.png}
-  - {env: web, path: production/web/solenoid-relay-bank/unit_4.png}
+  - {env: web, path: production/web/solenoid-relay-bank/sprites/unit_1.png}
+  - {env: web, path: production/web/solenoid-relay-bank/sprites/unit_2.png}
+  - {env: web, path: production/web/solenoid-relay-bank/sprites/unit_3.png}
+  - {env: web, path: production/web/solenoid-relay-bank/sprites/unit_4.png}
 preview:
   still: assets/previews/materials/solenoid-relay-bank/still.png
   video: assets/previews/materials/solenoid-relay-bank/motion.mp4
@@ -46,15 +46,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only solenoid-relay-bank"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/solenoid-relay-bank/handoff.log (sha256=5d5bb0da5a4cd63d1fe90ec8683dd47afc8068d63db2b5bcf31961243517670f), still sha256=91a660302dd4384431c0ab6af1865e7a787d6d9e4225d0c3cdd7b41907628f29 size=607709, motion.mp4 sha256=72bf10483f3ae546acea445511e431b39adfe57dd1e752028a5deaf00cccfed0 size=77027"
   - kind: editable-source
     path: production/web/solenoid-relay-bank/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only solenoid-relay-bank"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/solenoid-relay-bank/handoff.log (sha256=5d5bb0da5a4cd63d1fe90ec8683dd47afc8068d63db2b5bcf31961243517670f), still sha256=91a660302dd4384431c0ab6af1865e7a787d6d9e4225d0c3cdd7b41907628f29 size=607709, motion.mp4 sha256=72bf10483f3ae546acea445511e431b39adfe57dd1e752028a5deaf00cccfed0 size=77027"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only solenoid-relay-bank"
   verified: false
@@ -65,7 +65,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/solenoid-relay-bank/cutout.png
-  ae_notes: "4連一括cutout.pngに加え、各リレー個別スプライト(unit_1.png〜unit_4.png)を切り出し済み。"
+  ae_notes: "4連一括cutout.pngに加え、各リレー個別スプライト(sprites/unit_1.png〜unit_4.png)を切り出し済み。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=image-generator; 詳細は production/web/solenoid-relay-bank/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

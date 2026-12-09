@@ -1,0 +1,12 @@
+# handoff verification — torn-vellum-swatch
+date: 2026-12-09T14:41:59.150Z
+command: bun run production/image-gen/tools/capture_all.ts --only torn-vellum-swatch
+exit: 0
+elapsed_s: 6.7
+--- produced preview pair ---
+assets/previews/materials/torn-vellum-swatch/still.png sha256=f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a size=294208
+assets/previews/materials/torn-vellum-swatch/motion.mp4 sha256=2a94c36b4d486b5a5e29aa4747b3bff085b75f3cdb9066e40c3787791ae3a970 size=39713
+--- source and sprite deliverables ---
+production/web/torn-vellum-swatch/index.html sha256=c6931beefd97727ec444c79ff77663a02ddc64add2a8d36a5a85dd2426cabf83 size=1287
+production/web/torn-vellum-swatch/main.js sha256=a178fc2d016e6b3bfeb36ad35eb179fbafe9c2e14d8c72a6e88bf6ee3f3dee9f size=554
+production/web/torn-vellum-swatch/provenance.json sha256=f4df97c999c7fd6d1035646da1da84147726426cae69d19d6322e18a187fa230 size=438

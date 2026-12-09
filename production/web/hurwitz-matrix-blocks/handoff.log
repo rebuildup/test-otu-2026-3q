@@ -1,0 +1,12 @@
+# handoff verification — hurwitz-matrix-blocks
+date: 2026-12-09T14:39:16.825Z
+command: bun run production/image-gen/tools/capture_all.ts --only hurwitz-matrix-blocks
+exit: 0
+elapsed_s: 5.2
+--- produced preview pair ---
+assets/previews/materials/hurwitz-matrix-blocks/still.png sha256=cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca size=215469
+assets/previews/materials/hurwitz-matrix-blocks/motion.mp4 sha256=459dfb5700aea54cb39b9fecc4358c566758ad68fc087002b8e9d7a798bca81c size=21315
+--- source and sprite deliverables ---
+production/web/hurwitz-matrix-blocks/index.html sha256=7e252678e773101555d27cea81f7c7c046ff3773940bcdd112ec3aad2c0f65d7 size=1290
+production/web/hurwitz-matrix-blocks/main.js sha256=1d776b59704b3e7b6aab736ccc86ac245cffed5cb81773b0e10593edfa715fef size=563
+production/web/hurwitz-matrix-blocks/provenance.json sha256=5fb6da5c9fdb60f3b3ad95806f8749ec3381aaa8bd0b7cb6ca2bbc1a3ded958a size=438

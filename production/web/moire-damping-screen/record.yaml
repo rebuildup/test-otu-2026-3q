@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only moire-damping-screen"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/moire-damping-screen/handoff.log (sha256=0824dab4ab2396b153296f84fab3fb3ec9589134f2b343b13d7ac6d8a1da2b91), still sha256=409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52 size=902637, motion.mp4 sha256=e8186c2246c0147eed95cf501b590a3d7ec9b0540203b82f9f8278779dcf3052 size=507515"
   - kind: editable-source
     path: production/web/moire-damping-screen/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only moire-damping-screen"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/moire-damping-screen/handoff.log (sha256=0824dab4ab2396b153296f84fab3fb3ec9589134f2b343b13d7ac6d8a1da2b91), still sha256=409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52 size=902637, motion.mp4 sha256=e8186c2246c0147eed95cf501b590a3d7ec9b0540203b82f9f8278779dcf3052 size=507515"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only moire-damping-screen"
   verified: false

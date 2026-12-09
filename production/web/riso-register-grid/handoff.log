@@ -1,0 +1,14 @@
+# handoff verification — riso-register-grid
+date: 2026-12-09T14:41:11.788Z
+command: bun run production/image-gen/tools/capture_all.ts --only riso-register-grid
+exit: 0
+elapsed_s: 14.6
+--- produced preview pair ---
+assets/previews/materials/riso-register-grid/still.png sha256=c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b size=1508828
+assets/previews/materials/riso-register-grid/motion.mp4 sha256=31f04dc50d870bfa1cb75a1bb4b48dbbbdd219c016f97bab1093d6acf6b64a63 size=368751
+--- source and sprite deliverables ---
+production/web/riso-register-grid/index.html sha256=9220b9e82fc5b6aa4ca148a58ecc1411e7c5aba06955859f5d83a6f9de1194b5 size=1287
+production/web/riso-register-grid/main.js sha256=6dcd3a48f6ab582a89bddf7e441febc94ce2e2b07dd4eb1fdf444c1855fd4f4b size=539
+production/web/riso-register-grid/provenance.json sha256=24f534c4170cf9a5b82e68b91a97a2f4e4ded8218b1462b88eca26f58eff7f65 size=1012
+production/web/riso-register-grid/generated.jpg sha256=0dfc19d7163de8c5af989bbf4a126f3e9784f744b1c7abcab323370164d6c721 size=918632
+production/web/riso-register-grid/cutout.png sha256=2b959de79caf8f980ff928778d94d650e77010bc06fa06e7d2618e284bd7abd3 size=1712874

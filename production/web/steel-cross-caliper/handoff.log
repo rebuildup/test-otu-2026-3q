@@ -1,0 +1,12 @@
+# handoff verification — steel-cross-caliper
+date: 2026-12-09T14:41:52.669Z
+command: bun run production/image-gen/tools/capture_all.ts --only steel-cross-caliper
+exit: 0
+elapsed_s: 6.5
+--- produced preview pair ---
+assets/previews/materials/steel-cross-caliper/still.png sha256=9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e size=279196
+assets/previews/materials/steel-cross-caliper/motion.mp4 sha256=03af05967b55c3d1c55df9cdd3a682d824ce4b5e2ff2b99eaef35989667d4703 size=24738
+--- source and sprite deliverables ---
+production/web/steel-cross-caliper/index.html sha256=d8456045e8e5725f30cc4ddd670c7c27d80fefe39f3cfa55ad81dd1c51b2642b size=1288
+production/web/steel-cross-caliper/main.js sha256=85ccf2cead864036665d8049924199c70e3636b726b760ef9fa345f38dbd2a83 size=559
+production/web/steel-cross-caliper/provenance.json sha256=d4759548d4b791e9f0c41221ba383f9c7c4a8d0fa3a0a4a016c6e17ec9c86739 size=423

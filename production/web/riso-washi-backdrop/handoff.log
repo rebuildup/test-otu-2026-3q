@@ -1,0 +1,13 @@
+# handoff verification — riso-washi-backdrop
+date: 2026-12-09T14:41:26.397Z
+command: bun run production/image-gen/tools/capture_all.ts --only riso-washi-backdrop
+exit: 0
+elapsed_s: 11.9
+--- produced preview pair ---
+assets/previews/materials/riso-washi-backdrop/still.png sha256=fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41 size=928304
+assets/previews/materials/riso-washi-backdrop/motion.mp4 sha256=b5906daec43f1d6f9670a65a5bc905f77fa94be9f886749e1cc8ab3814263387 size=106332
+--- source and sprite deliverables ---
+production/web/riso-washi-backdrop/index.html sha256=1a1cc060c3f7081536d86122ed9f899d5ebdcb17a51d946fffb7e192e209ceb8 size=1288
+production/web/riso-washi-backdrop/main.js sha256=f5db1371b694d6620b667bc5b699faf3a1e77adf692f90dcba50df0ad9b7f08b size=564
+production/web/riso-washi-backdrop/provenance.json sha256=5130a310a90151a15389df15c22fb105f9515e44894f2a5c389ac043748319c0 size=427
+production/web/riso-washi-backdrop/plate_base.png sha256=b034402df4edc6556674e3008e0643888177c0d9bc9a4623b67b9509833eab1a size=1642888

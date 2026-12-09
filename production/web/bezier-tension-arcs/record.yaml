@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only bezier-tension-arcs"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/bezier-tension-arcs/handoff.log (sha256=5e53a6d53e778b640a70bf40f3debb4931b814657c95700b64591fa3084bbd84), still sha256=f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06 size=298767, motion.mp4 sha256=a37184177813e0eb9ace4ea060aa8bbd297bf2bcf17116b92092f2e11f6b8ee1 size=75442"
   - kind: editable-source
     path: production/web/bezier-tension-arcs/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only bezier-tension-arcs"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/bezier-tension-arcs/handoff.log (sha256=5e53a6d53e778b640a70bf40f3debb4931b814657c95700b64591fa3084bbd84), still sha256=f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06 size=298767, motion.mp4 sha256=a37184177813e0eb9ace4ea060aa8bbd297bf2bcf17116b92092f2e11f6b8ee1 size=75442"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only bezier-tension-arcs"
   verified: false

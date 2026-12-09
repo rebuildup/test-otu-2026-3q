@@ -1,0 +1,14 @@
+# handoff verification — woodcut-root-fan
+date: 2026-12-09T14:42:20.694Z
+command: bun run production/image-gen/tools/capture_all.ts --only woodcut-root-fan
+exit: 0
+elapsed_s: 8.0
+--- produced preview pair ---
+assets/previews/materials/woodcut-root-fan/still.png sha256=246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e size=566948
+assets/previews/materials/woodcut-root-fan/motion.mp4 sha256=a522f5b6bd8e2f45eed9dd0742f25272913547fce6eb3bfb05d4988a725d550d size=128852
+--- source and sprite deliverables ---
+production/web/woodcut-root-fan/index.html sha256=64bbc1ac83db38803456a705d438971d717c47831ca07db0d53ef104ca57e810 size=1285
+production/web/woodcut-root-fan/main.js sha256=06e3bd999432e8c16c85bdfbccef807b5f42b612ff010cae6958a5122096b4a1 size=529
+production/web/woodcut-root-fan/provenance.json sha256=8027eae04886f467db229195d5b29680e75de5bb981bb926b24a22995340113d size=1016
+production/web/woodcut-root-fan/generated.jpg sha256=ee3209cd2442f2a2746508727ef4510143a80c6326a7b7f1a4236ec37a437b40 size=812353
+production/web/woodcut-root-fan/cutout.png sha256=54ef26bbe7555fca60be9c098a6ba2b53b6462c4f32f5409a8c76178fe23acac size=1791312

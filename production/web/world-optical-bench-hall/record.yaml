@@ -6,7 +6,7 @@ produced_by: agent:image-gen-01
 created: 2026-12-09
 updated: 2026-12-09
 intent: "打放しコンクリート台座と真鍮基準溝の3Dステージ上に、image-generator生成の位相差プリズム計器と4連ソレノイド、コースティクス光層を配置した空間レイヤー。"
-media: ["3d"]
+media: ["2d", "perspective-stage"]
 space: "低い一点透視の暗室ベンチ。奥へ連なるコンクリート台座と真鍮溝の遠近の上に、左側へ垂直プリズム計器、右側へ4連ソレノイドを大小配置し、背後に軟焦点コースティクスが流れる。"
 materials: [architectural-plinth-grid, phase-prism-loop, solenoid-relay-bank, optical-caustic-veil]
 standalone_criteria:
@@ -30,8 +30,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only world-optical-bench-hall"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/world-optical-bench-hall/handoff.log (sha256=ececa2881e822737771c25947f05d3daa93853b840298e5150289dc9cc52b362), still sha256=9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b size=902465, motion.mp4 sha256=69efeb4fd1a57c5273bf72b4ab0067092fe3e5788aacb07d472fca4110cf3a2f size=230039"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only world-optical-bench-hall"
   verified: false
@@ -42,6 +42,7 @@ usage:
   alpha: opaque
   matte: null
   editable_source: production/web/world-optical-bench-hall/index.html
-  ae_notes: "構成素材(architectural-plinth-grid, phase-prism-loop, solenoid-relay-bank, optical-caustic-veil)を独立レイヤーとしてAEへ再組立て可能。"
+  ae_notes: "構成素材(architectural-plinth-grid, phase-prism-loop, solenoid-relay-bank, optical-caustic-veil)を独立レイヤーとしてAEへ再組立て可能。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "字形素材を配置しない単独成立の世界レイヤー"

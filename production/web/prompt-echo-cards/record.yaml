@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only prompt-echo-cards"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/prompt-echo-cards/handoff.log (sha256=4bdf90b07ea81f3272414a8c959fb4ccc9831887036e479fbac8dee1f4e53de6), still sha256=7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f size=573416, motion.mp4 sha256=bbf53e2f1ea11cd099f01548453889323387722256e1840d242c264ccdfe28f4 size=67563"
   - kind: editable-source
     path: production/web/prompt-echo-cards/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only prompt-echo-cards"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/prompt-echo-cards/handoff.log (sha256=4bdf90b07ea81f3272414a8c959fb4ccc9831887036e479fbac8dee1f4e53de6), still sha256=7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f size=573416, motion.mp4 sha256=bbf53e2f1ea11cd099f01548453889323387722256e1840d242c264ccdfe28f4 size=67563"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only prompt-echo-cards"
   verified: false

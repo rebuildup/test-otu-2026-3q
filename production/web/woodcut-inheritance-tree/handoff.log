@@ -1,0 +1,14 @@
+# handoff verification — woodcut-inheritance-tree
+date: 2026-12-09T14:42:12.866Z
+command: bun run production/image-gen/tools/capture_all.ts --only woodcut-inheritance-tree
+exit: 0
+elapsed_s: 7.8
+--- produced preview pair ---
+assets/previews/materials/woodcut-inheritance-tree/still.png sha256=c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc size=474101
+assets/previews/materials/woodcut-inheritance-tree/motion.mp4 sha256=e0ea979ac8f9925ebc462b6a5042bfcb8b39bc1468f59c69147e02aafe49fa48 size=99324
+--- source and sprite deliverables ---
+production/web/woodcut-inheritance-tree/index.html sha256=87e17973c77f2217390a2f4bf606d52b5076a2bd15b0887169cc18a682709e64 size=1293
+production/web/woodcut-inheritance-tree/main.js sha256=e322ac590671eb0579a2e85ef9383f107e46186c9a266d5d8d93f8d775e31ec2 size=563
+production/web/woodcut-inheritance-tree/provenance.json sha256=0a41e0b2c6c9ee92626fdcc59f98dcd76b4e51beefbfa1152d9ab830719e0b97 size=1026
+production/web/woodcut-inheritance-tree/generated.jpg sha256=350d4dfaedda6edff6ea1d502920a47f423305bfc65de3874b3c5082e3d594fe size=716165
+production/web/woodcut-inheritance-tree/cutout.png sha256=787da94c7c003598c6aa8bc33d62f9ec48e88c7ad5753cc442071e77390febc1 size=1601609

@@ -1,0 +1,12 @@
+# handoff verification — mosaic-heap-splinter
+date: 2026-12-09T14:40:15.283Z
+command: bun run production/image-gen/tools/capture_all.ts --only mosaic-heap-splinter
+exit: 0
+elapsed_s: 6.4
+--- produced preview pair ---
+assets/previews/materials/mosaic-heap-splinter/still.png sha256=7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26 size=304578
+assets/previews/materials/mosaic-heap-splinter/motion.mp4 sha256=240ab2e6b981d1caf348e4cddba016c4bb260f6e7ba973cafe943dc10cdedd9a size=88094
+--- source and sprite deliverables ---
+production/web/mosaic-heap-splinter/index.html sha256=46f85b093a56948119af7461238dde08005cb01b07480e5b9d07b795ffe598a7 size=1289
+production/web/mosaic-heap-splinter/main.js sha256=3be235ead4fa2bc1a73ea4c670b1760c08bda218fd61b70a5975b09f39259cef size=561
+production/web/mosaic-heap-splinter/provenance.json sha256=0c48a3c840178a2cd88051125ca047cabc7a9601166dad4cdb4668a197c3c167 size=439

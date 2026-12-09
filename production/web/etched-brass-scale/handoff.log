@@ -1,0 +1,12 @@
+# handoff verification — etched-brass-scale
+date: 2026-12-09T14:38:50.328Z
+command: bun run production/image-gen/tools/capture_all.ts --only etched-brass-scale
+exit: 0
+elapsed_s: 7.1
+--- produced preview pair ---
+assets/previews/materials/etched-brass-scale/still.png sha256=bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7 size=339262
+assets/previews/materials/etched-brass-scale/motion.mp4 sha256=38bac30b5092bb4896be5c5907d65676072edad9dd530e9afbd75c1b8faffb41 size=20496
+--- source and sprite deliverables ---
+production/web/etched-brass-scale/index.html sha256=30e831b872b64b6818060387190a50b24ecc7475c835e68d72a8a2dba658ceac size=1287
+production/web/etched-brass-scale/main.js sha256=61af18429a1d41f973d6411cd12445adf63a04ab2346f062abb3aef2293b55cd size=545
+production/web/etched-brass-scale/provenance.json sha256=a310cb1cfc7d7f0a3b49c34d00ae62ab000fd48e17284af6821457d9f373cbe1 size=446

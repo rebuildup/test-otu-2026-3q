@@ -13,19 +13,18 @@
 // expects. It is the asset's own script, so `regenerate.command` in the
 // record references nothing but this file.
 
-import { mkdirSync, existsSync, copyFileSync, rmSync } from "node:fs";
+import { mkdirSync, existsSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const FRAMES = 48;
 const FPS = 24;
-const STEP = 41; // virtual ms per frame: 41 * 24 ~= one second
 const SIZE = "1280x720";
 const VIDEO_SIZE = "960x540";
 
 const here = resolve(import.meta.dir);
 const repoRoot = resolve(here, "../../..");
-const tool = join(repoRoot, "production/web/tools/capture.ts");
+const tool = join(repoRoot, "production/web/tools/cdp-capture.ts");
 const page = join(repoRoot, "production/web/world-slab-city/index.html");
 const outDir = resolve(
   process.argv.includes("--out")
@@ -45,11 +44,9 @@ mkdirSync(outDir, { recursive: true });
 
 run(
   ["bun", "run", tool, "--url", page, "--out", work, "--frames", String(FRAMES),
-   "--fps", String(FPS), "--size", SIZE, "--step", String(STEP)],
+   "--fps", String(FPS), "--size", SIZE, "--still-out", join(outDir, "still.png")],
   "capture",
 );
-
-copyFileSync(join(work, "frames/frame_000.png"), join(outDir, "still.png"));
 
 run(
   ["ffmpeg", "-y", "-framerate", String(FPS), "-i", join(work, "frames/frame_%03d.png"),
@@ -57,6 +54,7 @@ run(
    "-movflags", "+faststart", join(outDir, "motion.mp4")],
   "ffmpeg",
 );
+rmSync(work, { recursive: true, force: true });
 
 rmSync(work, { recursive: true, force: true });
 if (!existsSync(join(outDir, "still.png")) || !existsSync(join(outDir, "motion.mp4"))) {

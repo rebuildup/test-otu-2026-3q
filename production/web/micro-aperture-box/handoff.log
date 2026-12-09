@@ -1,0 +1,14 @@
+# handoff verification — micro-aperture-box
+date: 2026-12-09T14:39:48.986Z
+command: bun run production/image-gen/tools/capture_all.ts --only micro-aperture-box
+exit: 0
+elapsed_s: 7.9
+--- produced preview pair ---
+assets/previews/materials/micro-aperture-box/still.png sha256=9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2 size=515308
+assets/previews/materials/micro-aperture-box/motion.mp4 sha256=93c1f74e02c860f94167104d8db27ad84b4c62604fc48b770c6d61ba4f653354 size=44284
+--- source and sprite deliverables ---
+production/web/micro-aperture-box/index.html sha256=7f8ceefcd779c251e2c0661f1dc00f8f697e3de8fe174c16b448758d5ae6b09b size=1287
+production/web/micro-aperture-box/main.js sha256=edccce60c85fd00fac8accb0e1ef4896b03600aad7ac05d4bbdc8f631c14b067 size=539
+production/web/micro-aperture-box/provenance.json sha256=2222ad99e861ed212ad1a956bcb60fb61fcc6d891b5d6e83720a7b7c9e32c50e size=1013
+production/web/micro-aperture-box/generated.jpg sha256=2cccdc0e2e94914c9b9291a82e1c7829923a0a0e54c46c5f93056a798e5e71a4 size=322509
+production/web/micro-aperture-box/cutout.png sha256=1dde8d5ef84b8aefe805995fbddf6038944a238a8399f464ea411c8430e29dd6 size=620748

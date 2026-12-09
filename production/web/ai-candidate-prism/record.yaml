@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only ai-candidate-prism"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/ai-candidate-prism/handoff.log (sha256=2c3d2e7ade8d8f29f6211b332f1b4cd135061142e33128c50fd19ad78c8af7dd), still sha256=c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4 size=304415, motion.mp4 sha256=4b74509444e3f8362b30ac74c268be2db34c480d30481cf081767d38d7121dc9 size=143733"
   - kind: editable-source
     path: production/web/ai-candidate-prism/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only ai-candidate-prism"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/ai-candidate-prism/handoff.log (sha256=2c3d2e7ade8d8f29f6211b332f1b4cd135061142e33128c50fd19ad78c8af7dd), still sha256=c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4 size=304415, motion.mp4 sha256=4b74509444e3f8362b30ac74c268be2db34c480d30481cf081767d38d7121dc9 size=143733"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only ai-candidate-prism"
   verified: false

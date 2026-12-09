@@ -1,0 +1,18 @@
+# handoff verification — solenoid-relay-bank
+date: 2026-12-09T14:48:28.628Z
+command: bun run production/image-gen/tools/capture_all.ts --only solenoid-relay-bank
+exit: 0
+elapsed_s: 8.2
+--- produced preview pair ---
+assets/previews/materials/solenoid-relay-bank/still.png sha256=91a660302dd4384431c0ab6af1865e7a787d6d9e4225d0c3cdd7b41907628f29 size=607709
+assets/previews/materials/solenoid-relay-bank/motion.mp4 sha256=72bf10483f3ae546acea445511e431b39adfe57dd1e752028a5deaf00cccfed0 size=77027
+--- source and sprite deliverables ---
+production/web/solenoid-relay-bank/index.html sha256=29a98bef10272bfe307da9e13b1f842f93ae3709123f70b42f6f5c48b0024028 size=1288
+production/web/solenoid-relay-bank/main.js sha256=64441b080ab2540ed5dfabcf35552e601c5087ef1c0cc0498d257e5af7b794c1 size=553
+production/web/solenoid-relay-bank/provenance.json sha256=4e9aea6427fffb9be44a0ffe91c91470a5c297eff0b63c73ae3659ee0d204226 size=1256
+production/web/solenoid-relay-bank/generated.jpg sha256=9d93adcbc8fad6adf39a334a8a5de5cfb536d99da987c6d243e3a35231f02106 size=351148
+production/web/solenoid-relay-bank/cutout.png sha256=19c49bcc29517be04d918ec484528c9d38edea6a52c6e51421fe654a24b0cddf size=659369
+production/web/solenoid-relay-bank/sprites/unit_1.png sha256=4259ea8077e2bdc7e5d00903baa3bd2f1951ce269b1d1dcfebaa85629a115dec size=131936
+production/web/solenoid-relay-bank/sprites/unit_2.png sha256=1e2e48e879d578ae72bedc00c426c46e3457415cd1f0c642e33145da394a82ed size=126800
+production/web/solenoid-relay-bank/sprites/unit_3.png sha256=8c6c7d6e49d3df0da4f04f12ea937458a54d136fe61840d7f253b1834c76f9b3 size=136179
+production/web/solenoid-relay-bank/sprites/unit_4.png sha256=bbc45ddaf0d20b8f78cc717e2443f2d82f07f2fb3a67c62f56295e4ce7d4758c size=154704

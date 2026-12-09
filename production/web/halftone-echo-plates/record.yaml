@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only halftone-echo-plates"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/halftone-echo-plates/handoff.log (sha256=c4e714fb1fd2aec01b50903d29563d0e725be91335bcfee134d64887bee72367), still sha256=ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe size=224655, motion.mp4 sha256=525fe316c55cfeaa4b34c83689441b9e6d5c8de37d09ab0a6896c464705a62b1 size=62404"
   - kind: editable-source
     path: production/web/halftone-echo-plates/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only halftone-echo-plates"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/halftone-echo-plates/handoff.log (sha256=c4e714fb1fd2aec01b50903d29563d0e725be91335bcfee134d64887bee72367), still sha256=ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe size=224655, motion.mp4 sha256=525fe316c55cfeaa4b34c83689441b9e6d5c8de37d09ab0a6896c464705a62b1 size=62404"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only halftone-echo-plates"
   verified: false

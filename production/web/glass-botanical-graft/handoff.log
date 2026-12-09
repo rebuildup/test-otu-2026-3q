@@ -1,0 +1,12 @@
+# handoff verification — glass-botanical-graft
+date: 2026-12-09T14:38:57.403Z
+command: bun run production/image-gen/tools/capture_all.ts --only glass-botanical-graft
+exit: 0
+elapsed_s: 6.6
+--- produced preview pair ---
+assets/previews/materials/glass-botanical-graft/still.png sha256=56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a size=294702
+assets/previews/materials/glass-botanical-graft/motion.mp4 sha256=13d613a32432c168facc75a5f77fc6e574644c98f7d87ada8f26a7f96a443388 size=32194
+--- source and sprite deliverables ---
+production/web/glass-botanical-graft/index.html sha256=f38d6d06319d1e4675f8b55abfff5de10822ecff4fbaec965f882cb50d19bd65 size=1290
+production/web/glass-botanical-graft/main.js sha256=83e6588ed0febb4801f6755156bae94d64bce3ef0178b6a8f8e27d0169d11a06 size=557
+production/web/glass-botanical-graft/provenance.json sha256=c4ec28b4e986aa595de45d9f481577092d95e293e098ef9d17ade352b776e4a6 size=446

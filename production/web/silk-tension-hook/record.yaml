@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only silk-tension-hook"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/silk-tension-hook/handoff.log (sha256=7067137f3e07d819f10f8436416be4b04e98492dcb96c0b765ba638d1e979002), still sha256=ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60 size=337365, motion.mp4 sha256=49515d6cb67b70ee58070843a377ebe0af22e875ca0dba34c58efd3ec1387a33 size=66669"
   - kind: editable-source
     path: production/web/silk-tension-hook/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only silk-tension-hook"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/silk-tension-hook/handoff.log (sha256=7067137f3e07d819f10f8436416be4b04e98492dcb96c0b765ba638d1e979002), still sha256=ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60 size=337365, motion.mp4 sha256=49515d6cb67b70ee58070843a377ebe0af22e875ca0dba34c58efd3ec1387a33 size=66669"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only silk-tension-hook"
   verified: false

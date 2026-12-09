@@ -1,0 +1,12 @@
+# handoff verification — moire-damping-screen
+date: 2026-12-09T14:40:05.785Z
+command: bun run production/image-gen/tools/capture_all.ts --only moire-damping-screen
+exit: 0
+elapsed_s: 9.5
+--- produced preview pair ---
+assets/previews/materials/moire-damping-screen/still.png sha256=409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52 size=902637
+assets/previews/materials/moire-damping-screen/motion.mp4 sha256=e8186c2246c0147eed95cf501b590a3d7ec9b0540203b82f9f8278779dcf3052 size=507515
+--- source and sprite deliverables ---
+production/web/moire-damping-screen/index.html sha256=4377398dc564238aa60a4db9d76b0a13f847c3f220bdd25191acf3c3104e845b size=1289
+production/web/moire-damping-screen/main.js sha256=67e969d15456f5977957c89237cb9b08115a5c4915b1e5f8f84ccbd20780e387 size=546
+production/web/moire-damping-screen/provenance.json sha256=2b0ba1f9ade325b94f6465cee14fa8ce53ac52b29755471b3ea31d58d1f04d7b size=435

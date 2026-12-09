@@ -288,7 +288,7 @@
       },
     },
     "img-solenoid-bank": {
-      assets: { cut: "./cutout.png", r1: "./unit_1.png", r2: "./unit_2.png", r3: "./unit_3.png", r4: "./unit_4.png" },
+      assets: { cut: "./cutout.png", r1: "./sprites/unit_1.png", r2: "./sprites/unit_2.png", r3: "./sprites/unit_3.png", r4: "./sprites/unit_4.png" },
       draw(ctx, x, y, w, h, phase, imgs, opts) {
         studioBg(ctx, x, y, w, h, "#12161f", "#05070a", opts.transparent);
         const relays = [imgs.r1, imgs.r2, imgs.r3, imgs.r4];

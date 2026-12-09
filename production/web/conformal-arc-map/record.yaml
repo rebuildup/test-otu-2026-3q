@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only conformal-arc-map"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/conformal-arc-map/handoff.log (sha256=71a5c7fa63837e972aebf9cf28d147b863f7a1762b494fd02e1c62270bb652ec), still sha256=ae6b29e14212f8b653c94d03a3e65e01474179eff52256584edfd11b9794ad18 size=375004, motion.mp4 sha256=68a7772f529d174f5be548da197cbf1d3bcb31abcd6b4884972e7b1735e7d2e8 size=93129"
   - kind: editable-source
     path: production/web/conformal-arc-map/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only conformal-arc-map"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/conformal-arc-map/handoff.log (sha256=71a5c7fa63837e972aebf9cf28d147b863f7a1762b494fd02e1c62270bb652ec), still sha256=ae6b29e14212f8b653c94d03a3e65e01474179eff52256584edfd11b9794ad18 size=375004, motion.mp4 sha256=68a7772f529d174f5be548da197cbf1d3bcb31abcd6b4884972e7b1735e7d2e8 size=93129"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only conformal-arc-map"
   verified: false

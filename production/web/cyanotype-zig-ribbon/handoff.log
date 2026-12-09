@@ -1,0 +1,12 @@
+# handoff verification — cyanotype-zig-ribbon
+date: 2026-12-09T14:38:47.495Z
+command: bun run production/image-gen/tools/capture_all.ts --only cyanotype-zig-ribbon
+exit: 0
+elapsed_s: 2.8
+--- produced preview pair ---
+assets/previews/materials/cyanotype-zig-ribbon/still.png sha256=ebbb91c9d412d817bcb3bac0a87c714fae966acfa0a13d6b104e165345291422 size=13421
+assets/previews/materials/cyanotype-zig-ribbon/motion.mp4 sha256=53471fd49055021286c7e97f7bb3fc4abdbb5f73fd14a011e86e029e3036afc3 size=14610
+--- source and sprite deliverables ---
+production/web/cyanotype-zig-ribbon/index.html sha256=2bb763ac599c254774601c89de9ad8a7fc85e96fe8f2151a2385744cf55dd599 size=1289
+production/web/cyanotype-zig-ribbon/main.js sha256=83fe770cbd447d86cae07d9bee39522639b81f732e4f3e6c6fd15ff4cba142c1 size=556
+production/web/cyanotype-zig-ribbon/provenance.json sha256=474c5a5a799deb5f4f526f0d255888d5c2f2f4dd5b87dc7a974dbab69c3a28e9 size=436

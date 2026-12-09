@@ -40,15 +40,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only riso-washi-backdrop"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/riso-washi-backdrop/handoff.log (sha256=c07bf3ea2b725b6c4274aa55a2e41d8f75dfbd520efebf5d2731a229fa68c5a7), still sha256=fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41 size=928304, motion.mp4 sha256=b5906daec43f1d6f9670a65a5bc905f77fa94be9f886749e1cc8ab3814263387 size=106332"
   - kind: editable-source
     path: production/web/riso-washi-backdrop/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only riso-washi-backdrop"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/riso-washi-backdrop/handoff.log (sha256=c07bf3ea2b725b6c4274aa55a2e41d8f75dfbd520efebf5d2731a229fa68c5a7), still sha256=fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41 size=928304, motion.mp4 sha256=b5906daec43f1d6f9670a65a5bc905f77fa94be9f886749e1cc8ab3814263387 size=106332"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only riso-washi-backdrop"
   verified: false

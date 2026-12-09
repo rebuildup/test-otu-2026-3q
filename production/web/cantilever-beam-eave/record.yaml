@@ -11,7 +11,7 @@ subjects:
     terms: ["権利", "境界", "構造物による抽象化"]
     provenance: user-brief
 role: ["glyph-component", "architectural-shelter"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["cantilever", "timber-and-steel", "overhang"]
 motion_properties: ["structural-sway", "shadow-shift"]
 form: "頂点ピンから張り出す水平鉄骨梁と、左端を貫く温かな木質支柱、背面の薄い遮蔽スクリーンからなる片持ち庇構造。"
@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only cantilever-beam-eave"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/cantilever-beam-eave/handoff.log (sha256=d0efc06ba200315bf2518fd0d13875780464630da5377220e3bc6dfd7690e8f2), still sha256=96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade size=264402, motion.mp4 sha256=4a2663e6803575f8466cad249c4a0c183ec833a67fce8bd826bdecf642144dd8 size=17346"
   - kind: editable-source
     path: production/web/cantilever-beam-eave/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only cantilever-beam-eave"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/cantilever-beam-eave/handoff.log (sha256=d0efc06ba200315bf2518fd0d13875780464630da5377220e3bc6dfd7690e8f2), still sha256=96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade size=264402, motion.mp4 sha256=4a2663e6803575f8466cad249c4a0c183ec833a67fce8bd826bdecf642144dd8 size=17346"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only cantilever-beam-eave"
   verified: false
@@ -58,7 +58,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/cantilever-beam-eave/index.html
-  ae_notes: "Web Canvas生成。3D等角投影ラインと木鉄質感グラデーションで構成。"
+  ae_notes: "Web Canvas生成。3D等角投影ラインと木鉄質感グラデーションで構成。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=procedural-web-canvas; 詳細は production/web/cantilever-beam-eave/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

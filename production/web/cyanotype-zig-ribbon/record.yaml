@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only cyanotype-zig-ribbon"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/cyanotype-zig-ribbon/handoff.log (sha256=c8007595509a33d2c606048aeaed195289465552b8cdc90cf534f2af99896b7c), still sha256=ebbb91c9d412d817bcb3bac0a87c714fae966acfa0a13d6b104e165345291422 size=13421, motion.mp4 sha256=53471fd49055021286c7e97f7bb3fc4abdbb5f73fd14a011e86e029e3036afc3 size=14610"
   - kind: editable-source
     path: production/web/cyanotype-zig-ribbon/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only cyanotype-zig-ribbon"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/cyanotype-zig-ribbon/handoff.log (sha256=c8007595509a33d2c606048aeaed195289465552b8cdc90cf534f2af99896b7c), still sha256=ebbb91c9d412d817bcb3bac0a87c714fae966acfa0a13d6b104e165345291422 size=13421, motion.mp4 sha256=53471fd49055021286c7e97f7bb3fc4abdbb5f73fd14a011e86e029e3036afc3 size=14610"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only cyanotype-zig-ribbon"
   verified: false
