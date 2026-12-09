@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-で-top-layers, sha256: "f0b8b2c03dfe10aa8cd5b4fb870b0158f63ae7ae53f61fa43746f0280c80f97e"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、位相の流れる発光する帯が「で」の上の横から下降する曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。3面と同じ発光の階調が保たれている。
     evidence:
       - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      帯が実測した「で」の上の横と曲線に沿っている。字に無い構造の持ち込みはない。
     evidence:
       - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の top-layers（層構造）・dakuten-book（開いた本）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
 handoff:

@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { VISUAL_OBSERVATIONS } from "./visual-observations";
+import { VISUAL_OBSERVATIONS, NOT_ESTABLISHED } from "./visual-observations";
 import { loadRepo, sha256 } from "./model";
 
 const root = resolve(process.cwd());
@@ -29,7 +29,7 @@ function axisBlock(unit: string, obs: any, preview: string, hash: string): strin
     let verdict = "未評価";
     let body = UNREAD_AXIS;
     if (obs) {
-      if (READ_AND_FAILED.has(unit)) {
+      if (READ_AND_FAILED.has(unit) || NOT_ESTABLISHED.has(unit)) {
         verdict = "不成立";
       } else if (obs.read) {
         verdict = "成立";

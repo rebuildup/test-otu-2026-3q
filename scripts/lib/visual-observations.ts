@@ -115,9 +115,29 @@ export const VISUAL_OBSERVATIONS: Record<string, VisualObservation> = {
     "同じ字の band-architecture（層構造）・sweep-ellipse（数理的造形）とは、素材も抽象図も別。",
     false,
   ),
+  "proposal-で-one-ribbon": O(
+    "再構成面には、位相の流れる発光する帯が「で」の上の横から下降する曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。3面と同じ発光の階調が保たれている。",
+    "帯が実測した「で」の上の横と曲線に沿っている。字に無い構造の持ち込みはない。",
+    "同じ字の top-layers（層構造）・dakuten-book（開いた本）とは、素材も抽象図も別。",
+    true,
+  ),
+  "proposal-で-top-layers": O(
+    "再構成面には、水平の板が「で」の上の横の位置に積層している。板の層が横に対応し、層どうしの間に光が落ちる。3面の建築の断面と同じ階層が保たれている。",
+    "板が実測した「で」の上の横の位置に重なっている。曲線の領域には板が入っていない。",
+    "同じ字の one-ribbon（位相の帯）・dakuten-book（開いた本）とは、素材も抽象図も別。",
+    true,
+  ),
+  "proposal-で-dakuten-book": O(
+    "再構成面には、濁点の位置に二本の本が並んでいる。左右の葉と背は見え、本の構造はあるが、二つとも一画面では本届の縮尺ではない。濁点は「で」の字形の小さな部位であり、その大きさの中に資料の縮尺は収まらない。**素材を固有の縮尺のまま置けなかった。**",
+    "位置は実測した濁点の領域にあるが、素材が縮尺を保たない。局所プレビューで個々の素材のスケールが失われている。",
+    "同じ字の one-ribbon・top-layers とは素材が別だが、この案は素材側の縮尺条件を満たさない。",
+    false,
+  ),
 };
 
 /** The proposals that were read and found to be a natural substitution. */
+export const NOT_ESTABLISHED = new Set<string>(["proposal-で-dakuten-book"]);
+
 export const ESTABLISHED = new Set(
   Object.entries(VISUAL_OBSERVATIONS)
     .filter(([, v]) => v.read)
