@@ -1,0 +1,43 @@
+unit: "proposal-疲-illness-void"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/疲/illness_void.yaml, sha256: "e0f22f3268fa7762edfeae674712f9e48efa4882cd47379f50eb0b8a8e1c17c8"}
+  previews:
+    - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+  materials:
+    - {id: mesh-void, sha256: "dbcaaf0d7f097176ecc3a36e2d3b21fca186514632549eb50da24c3023dbfb59"}
+  compared_with:
+    - {proposal: proposal-疲-dot-ground, sha256: "a752a6300102100e11f6441c48c5dd02a407ac4bf45df4f3750f7b6b9c02b78d"}
+    - {proposal: proposal-疲-skin-book, sha256: "c2719c3422855ea1ab859a65d51d635bae4961cbe22cb78d23a2e4614a965de3"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

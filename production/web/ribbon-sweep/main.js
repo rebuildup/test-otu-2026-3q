@@ -252,6 +252,46 @@
     ribbon(ctx, pts, { width: 8, phase, offset: 0, alpha: 1, glow: 1 });
   }
 
+  /**
+   * Substitute the ribbon for a curved region.
+   *
+   * The ribbon's own form IS a band that carries a phase along a path, so the
+   * only unit it can answer honestly is a curve — and it answers it with ONE
+   * continuous band through the curve, not with fragments laid along it.
+   */
+  function substitute(ctx, spec, phase) {
+    var boxes = spec.boxes || [];
+    var pts = [];
+    if (boxes.length) {
+      // the boxes are the character's own strokes, in the order they are
+      // written; the band runs through them as one path
+      for (var i = 0; i < boxes.length; i++) {
+        var b = boxes[i];
+        var x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
+        var seg;
+        if (b.along === "y") {
+          seg = quad([x0 + b.w * 0.7, y0], [x0 + b.w * 0.35, y0 + b.h * 0.55], [x0 + b.w * 0.28, y1], 40);
+        } else if (b.curve === "sweep") {
+          seg = cubic([x0 + b.w * 0.02, y0 + b.h * 0.2], [x0 + b.w * 0.15, y0 + b.h * 1.0],
+                      [x0 + b.w * 0.55, y0 + b.h * 1.0], [x0 + b.w * 0.97, y0], 90);
+        } else {
+          seg = [[x0, y0 + b.h * 0.5], [x1, y0 + b.h * 0.5]];
+        }
+        if (pts.length) seg = seg.slice(1);
+        pts = pts.concat(seg);
+      }
+    }
+    if (pts.length < 2) {
+      // no path: the band stands in for the region as its own arc
+      pts = quad([spec.x, spec.y + spec.h * 0.9], [spec.x + spec.w * 0.35, spec.y + spec.h * 0.1],
+                 [spec.x + spec.w, spec.y + spec.h * 0.6], 60);
+    }
+    for (var e = 2; e >= 1; e--) {
+      ribbon(ctx, pts, { width: 4, phase: phase, offset: e * 0.1, alpha: 0.34, glow: 0.7 });
+    }
+    ribbon(ctx, pts, { width: 8, phase: phase, offset: 0, alpha: 1, glow: 1 });
+  }
+
   window.MATERIAL = {
     id: "ribbon-sweep",
     width: W,
@@ -259,5 +299,6 @@
     palette: { cyan: CYAN, magenta: MAGENTA, field: FIELD },
     draw,
     reconstruct,
+    substitute,
   };
 })();

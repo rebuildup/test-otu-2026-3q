@@ -1,0 +1,27 @@
+id: proposal-で-one-ribbon
+kind: glyph-proposal
+name: 一筆の曲線を帯にした「で」
+target_glyph: で
+glyph_scope: whole
+abstraction: >-
+  「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。
+parts:
+  - asset: ribbon-sweep
+    region: "一筆の曲線"
+    contribution: >-
+      「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。
+    role: primary
+approach_key: で-one-ribbon
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/で/one_ribbon.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「一筆の曲線」。ribbon-sweep がその単位に自然に応えて
+  置換される。ribbon-traversal として抽象し、一筆の曲線 を ribbon-sweep で置き換える。

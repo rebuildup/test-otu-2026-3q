@@ -1,0 +1,43 @@
+unit: "proposal-試-rite-ribbon"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/試/rite_ribbon.yaml, sha256: "ad4600f6f748b88c1f1baa012eb471c285990eb17bd57b79d9c1e5750125500d"}
+  previews:
+    - {path: assets/previews/proposals/試/rite_ribbon.png, sha256: "61261ce9037ab8046a25b83790a105904623362ebabe3ce520fe100f512aa29b"}
+  materials:
+    - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+  compared_with:
+    - {proposal: proposal-試-mouth-book, sha256: "f38f8de0042238ca50b65daa889105922f1ee1dd3fb28ce0f1ee9a11d8047c5b"}
+    - {proposal: proposal-試-speech-layers, sha256: "a4dfb1712232d9af854ff2333956d6184f8127d491083bb3a014a4fccbac1306"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、位相の流れる発光する帯が「試」の弋の横から鉤の曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。
+    evidence:
+      - {path: assets/previews/proposals/試/rite_ribbon.png, sha256: "61261ce9037ab8046a25b83790a105904623362ebabe3ce520fe100f512aa29b"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      帯が実測した弋の横と鉤の曲線に沿っている。字に無い構造の持ち込みはない。
+    evidence:
+      - {path: assets/previews/proposals/試/rite_ribbon.png, sha256: "61261ce9037ab8046a25b83790a105904623362ebabe3ce520fe100f512aa29b"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の mouth-book（開いた本）・speech-layers（層構造）とは、素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/試/rite_ribbon.png, sha256: "61261ce9037ab8046a25b83790a105904623362ebabe3ce520fe100f512aa29b"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

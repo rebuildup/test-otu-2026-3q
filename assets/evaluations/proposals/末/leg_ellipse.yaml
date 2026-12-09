@@ -1,0 +1,43 @@
+unit: "proposal-末-leg-ellipse"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "c905b5e133440bf0f9a7f0a56add8666ae125d9322f1530d3635ce47dffc0d6c"}
+  previews:
+    - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9f4b73573eefe3f936a8dd725b639841c7ab89b2fa1dcea555fbd88cc28e25b1"}
+  materials:
+    - {id: gyre-ellipse, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
+  compared_with:
+    - {proposal: proposal-末-cross-ligature, sha256: "b0a42c915527341ea131b4b8b3893e134bb709d7d2c73ae52b084a1b68912bdd"}
+    - {proposal: proposal-末-dot-ground, sha256: "cd52138c376990d37a42aff34573ee25e89086319027fb8e63796eda3722ecd4"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9f4b73573eefe3f936a8dd725b639841c7ab89b2fa1dcea555fbd88cc28e25b1"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9f4b73573eefe3f936a8dd725b639841c7ab89b2fa1dcea555fbd88cc28e25b1"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9f4b73573eefe3f936a8dd725b639841c7ab89b2fa1dcea555fbd88cc28e25b1"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

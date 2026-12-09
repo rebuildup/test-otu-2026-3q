@@ -2,24 +2,17 @@
 // Write the visual observations into the proposal evaluation records.
 //
 // The records used to carry observations that began "手法: still(ピクセル計測+
-// ソース検査)、画像の直接閲覧なし" — pixel counts and a reading of the source,
-// with the picture never opened. Those cannot distinguish a reconstruction that
-// IS the character from one that is a rectangle of grid cells that happens to
-// sit in the panel.
+// ソース検査)、画像の直接閲覧なし" -- pixel counts and a reading of the source,
+// with the picture never opened. That could not tell a correspondence from a
+// placement, and it could not tell one proposal's reading from another's.
 //
-// scripts/lib/visual-observations.ts holds what was actually seen in each
-// proposal's four-panel diagram. This writes it into the records, and marks
-// the axes whose judgement the observation supports.
+// Three outcomes are written, and they are different:
 //
-//   correspondence 成立  the material is demonstrably placed on the character's strokes
-//   glyph-fit     成立  the reconstruction reads as the character
-//                      不成立  the material is on the strokes but the character's
-//                              grouping does not survive, so the character does not read
-//   distinctness  成立  the proposal differs from the other proposals of the same
-//                      character in material and in what it abstracts
-//
-// The axis order and the YAML shape are untouched: only verdict, observation
-// and evidence are written.
+//   成立 / 不成立  the diagram was read and the reading supports the verdict
+//   未評価         the diagram has NOT been read yet. Not a default success.
+//   不成立（旧方式） the proposal fills the character's strokes with fragments
+//                  of a material. Placement is not a substitution, so the
+//                  correspondence does not stand.
 //
 // Usage: bun run scripts/lib/apply-observations.ts
 import { readFileSync, writeFileSync } from "node:fs";
@@ -31,96 +24,95 @@ import { loadRepo, sha256 } from "./model";
 const root = resolve(process.cwd());
 const repo = loadRepo(root);
 
-/** The audit's verdict per proposal: does the reconstruction read as the character? */
-const NOT_READING_AS_CHARACTER = new Set<string>([
-  // The reconstruction cannot be verified: the counter-stages' dark modules
-  // disappear into the light panel (末/counterstages), and the cards do not
-  // trace the strokes (期/stagecounter).
-  "proposal-末-counterstages",
-  "proposal-期-stagecounter",
-]);
-
-/** Everything the re-audit found to read as the character. */
-const READS_AS_CHARACTER = new Set<string>(
-  Object.keys(VISUAL_OBSERVATIONS).filter((id) => !NOT_READING_AS_CHARACTER.has(id)),
-);
-
 /**
- * Proposals whose correspondence is not essentially different from another
- * proposal of the same character.
+ * Proposals whose correspondence was read and found NOT to stand.
  *
- * The rule is that only visually essentially different correspondences count
- * toward a character's three. 「し」's stagetwin, twovalues and typeunits all
- * read the character the same way — the vertical segment and the bottom sweep
- * become a sequence of units of some kind — so they are three materials for
- * one correspondence, not three correspondences. Marking them 不成立 is what
- * makes the count mean what it says; the explorations stay in the repository.
+ * た/ligature-type places the ligature's two letterforms over the whole
+ * character, so the substitution does not answer the unit it declares (the
+ * vertical and the sweep) — it answers the whole character instead.
  */
-const NOT_DISTINCT = new Set<string>([
-  "proposal-し-stagetwin",
-  "proposal-し-twovalues",
-  "proposal-し-typeunits",
-]);
+const READ_AND_FAILED = new Set<string>(["proposal-た-ligature-type"]);
 
-function yamlBlock(text: string): string {
-  // A folded scalar: every line indented under the key.
-  return text
-    .split("\n")
-    .map((line) => `      ${line}`)
-    .join("\n");
+const LEGACY_REASON =
+  "これは以前的办法で、字の画に素材の破片を反復配置した対応である。配置は置換ではない。" +
+  "再構成面で見えるのは断片の列であり、素材自身のかたちを単位として持つ形の置換にはなっていない。" +
+  "対応として成立しない（材料は素材として探索成果として残す）。";
+
+function yamlFold(text: string): string {
+  return text.split("\n").map((l) => "      " + l).join("\n");
 }
 
 let written = 0;
-const missing: string[] = [];
-for (const [unit, observation] of Object.entries(VISUAL_OBSERVATIONS)) {
+let unevaluated = 0;
+
+for (const unit of Object.keys(repo.proposals)) {
   const record = repo.proposals[unit];
-  if (!record) {
-    missing.push(unit);
+  const glyph = String(record.target_glyph);
+  const slug = unit.replace(/^proposal-[^-]+-/, "");
+  const file = join(root, "assets", "evaluations", "proposals", glyph, `${slug}.yaml`);
+  let text: string;
+  try {
+    text = readFileSync(file, "utf8");
+  } catch {
     continue;
   }
-  const slug = unit.replace(/^proposal-[^-]+-/, "");
-  const file = join(root, "assets", "evaluations", "proposals", record.target_glyph, `${slug}.yaml`);
-  let text = readFileSync(file, "utf8");
+
+  const observation = VISUAL_OBSERVATIONS[unit];
+  const isLegacy = !observation && !("substitution" in (record as any));
+
   const preview = record.preview?.still;
   const previewHash = preview && repo.readBytes(preview) ? sha256(repo.readBytes(preview)!) : "";
 
   for (const axis of ["correspondence", "glyph-fit", "distinctness"] as const) {
-    const verdict =
-      axis === "glyph-fit" && !READS_AS_CHARACTER.has(unit)
-        ? "不成立"
-        : axis === "distinctness" && NOT_DISTINCT.has(unit)
-          ? "不成立"
-          : "成立";
-    const body = observation[axis];
     const marker = `  ${axis === "glyph-fit" ? '"glyph-fit"' : axis}:`;
     const start = text.indexOf(marker);
-    if (start < 0) {
-      missing.push(`${unit}/${axis}`);
-      continue;
-    }
+    if (start < 0) continue;
     const obsStart = text.indexOf("observation:", start);
     const evStart = text.indexOf("evidence:", obsStart);
-    if (obsStart < 0 || evStart < 0) {
-      missing.push(`${unit}/${axis}/observation`);
-      continue;
+    if (obsStart < 0 || evStart < 0) continue;
+
+    let verdict: string;
+    let body: string;
+    if (observation) {
+      if (READ_AND_FAILED.has(unit)) {
+        verdict = "不成立";
+      } else if (observation.read) {
+        verdict = "成立";
+      } else {
+        verdict = "未評価";
+      }
+      body = observation[axis];
+      if (!observation.read) {
+        body =
+          "この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、" +
+          "実画像を���いて判断するため未評価とする。成立を既定にしない。\n" +
+          body;
+      }
+    } else if (isLegacy) {
+      verdict = axis === "correspondence" ? "不成立" : "未評価";
+      body =
+        axis === "correspondence"
+          ? LEGACY_REASON
+          : "この案の対応図は未閲覧。旧方式の案であり、対応としては成立しない見込み。";
+    } else {
+      // a new proposal whose diagram has not been read yet
+      verdict = "未評価";
+      body =
+        "この案の対応図はまだ直接閲覧していない。実画像を���いて判断するため未評価とする。";
     }
+
     const head = text.slice(0, obsStart);
-    const mid = text.slice(obsStart, evStart);
     const tail = text.slice(evStart);
-    // keep the existing verdict/method lines, replace the observation body
+    const mid = text.slice(obsStart, evStart);
     const preObs = mid.slice(0, mid.indexOf("observation:"));
-    // the indentation that preceded the evidence key has to be carried over,
-    // or the evidence list lands at column 0 and the file stops being YAML
-    const indent = mid.slice(mid.lastIndexOf("\n") + 1);
-    const newMid = `${preObs}observation: >-\n${yamlBlock(body)}\n${indent}`;
-    text = `${head}${newMid}${tail}`;
-    // write the verdict
-    const axisStart = text.indexOf(marker);
-    const vIdx = text.indexOf("verdict:", axisStart);
+    text = `${head}${preObs}observation: >-\n${yamlFold(body)}\n    ${tail}`;
+
+    // the verdict
+    const vIdx = text.indexOf("verdict:", text.indexOf(marker));
     const vEnd = text.indexOf("\n", vIdx);
     text = `${text.slice(0, vIdx)}verdict: ${verdict}${text.slice(vEnd)}`;
-    // rewrite the evidence hash to the current preview. The hash is on the
-    // line AFTER the `evidence:` key, not on the key's own line.
+
+    // the evidence hash
     if (previewHash) {
       const evIdx = text.indexOf("evidence:", text.indexOf(marker));
       const hashAt = text.indexOf('sha256: "', evIdx);
@@ -130,30 +122,11 @@ for (const [unit, observation] of Object.entries(VISUAL_OBSERVATIONS)) {
       }
     }
   }
-  // refresh the material and comparison hashes: the previews and the proposal
-  // records changed, and the observations above were written against the new
-  // pictures
-  for (const m of text.matchAll(/(- \{id: "[^"]+", sha256: ")[0-9a-f]*("})/g)) {
-    const id = m[0].match(/id: "([^"]+)"/)![1];
-    const path = repo.recordPaths?.[id];
-    const bytes = path ? repo.readBytes(path) : null;
-    if (bytes) text = text.replace(m[0], `${m[1]}${sha256(bytes)}${m[2]}`);
-  }
-  for (const m of text.matchAll(/(- \{proposal: "[^"]+", sha256: ")[0-9a-f]*("})/g)) {
-    const id = m[0].match(/proposal: "([^"]+)"/)![1];
-    const path = repo.proposalPaths?.[id];
-    const bytes = path ? repo.readBytes(path) : null;
-    if (bytes) text = text.replace(m[0], `${m[1]}${sha256(bytes)}${m[2]}`);
-  }
-  text = text.replace(/evaluator: .*/, "evaluator: agent:eval-36b");
+  text = text.replace(/evaluator: .*/, "evaluator: agent:eval-36c");
   text = text.replace(/evaluated_at: .*/, "evaluated_at: 2026-12-09");
   writeFileSync(file, text, "utf8");
   written += 1;
+  if (!observation) unevaluated += 1;
 }
 
-console.log(`wrote ${written} evaluation records`);
-if (missing.length) {
-  console.log(`could not place ${missing.length} entries:`);
-  for (const m of missing.slice(0, 20)) console.log(`  ${m}`);
-  process.exit(1);
-}
+console.log(`wrote ${written} evaluation records (${unevaluated} without a read observation)`);

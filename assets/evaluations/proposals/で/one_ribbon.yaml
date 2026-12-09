@@ -1,0 +1,43 @@
+unit: "proposal-で-one-ribbon"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/で/one_ribbon.yaml, sha256: "ccaa3f770989a7be94fd17f65a889a7c853585e64ad90af4f4b25b1071d1dc78"}
+  previews:
+    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+  materials:
+    - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+  compared_with:
+    - {proposal: proposal-で-dakuten-book, sha256: "889b49b463d779bf69185ff3d0b0361c2bdcadc345bdb305ad0cfbb7de3c0952"}
+    - {proposal: proposal-で-top-layers, sha256: "19c54d40ed19cdbc9d55e0d2529828b6bfaca2abfbe4cf7e2ddbac6d54e604c2"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "9dc3421e6e3c6ebeb82134897bb81a62c836482aed98fdef80ad9dd4568da93e"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

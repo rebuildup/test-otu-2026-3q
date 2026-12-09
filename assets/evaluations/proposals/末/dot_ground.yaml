@@ -1,0 +1,43 @@
+unit: "proposal-末-dot-ground"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/末/dot_ground.yaml, sha256: "cd52138c376990d37a42aff34573ee25e89086319027fb8e63796eda3722ecd4"}
+  previews:
+    - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+  materials:
+    - {id: dot-field, sha256: "00466faf9f0f9421f9a22244d32f0972875396374d3e6032bb7fe93dbe6d2cf2"}
+  compared_with:
+    - {proposal: proposal-末-cross-ligature, sha256: "b0a42c915527341ea131b4b8b3893e134bb709d7d2c73ae52b084a1b68912bdd"}
+    - {proposal: proposal-末-leg-ellipse, sha256: "c905b5e133440bf0f9a7f0a56add8666ae125d9322f1530d3635ce47dffc0d6c"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/末/dot_ground.png, sha256: "340d667136f6f6d8bee1e6a6246ec80a93945db2dba25dd9430360b2aa3976f9"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,0 +1,43 @@
+unit: "proposal-験-four-bits"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/験/four_bits.yaml, sha256: "951c333466ffe469aa136b098a6f2e629d0ba695549b3909f80b876ec1997ab7"}
+  previews:
+    - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+  materials:
+    - {id: bit-counter, sha256: "aaf34599ef45ba0f66f908239e90c3ab2e3351cf190de34143bacd4002da0346"}
+  compared_with:
+    - {proposal: proposal-験-crowd-strands, sha256: "59b805e736d5cd9c0f9560eb83b0e4e563577bbf09c7e8bff1fe3df3a15203c6"}
+    - {proposal: proposal-験-right-book, sha256: "412213b91c3300f61a8fc5014d8e6f91cd9b4b0decf84e8e9324aef07df8258e"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/験/four_bits.png, sha256: "d39883df9aedf78265b83a8d295cd5bf60dd2fc96d45e6e4d3c4e24d8c2ba335"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

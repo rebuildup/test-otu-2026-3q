@@ -1,0 +1,95 @@
+id: mesh-void
+kind: material
+name: 位相の流れる発光リボン — 一本の帯が掃引する
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:main
+intent: >-
+  密で規則的な格子のなかに形を持って抜けている部分がある。格子は場であり、抜けている部分が絵になる。
+subjects:
+  - subject: control-engineering-b
+    terms: [位相, 位相差, 搬送波, エコー, 時間発展]
+    provenance: user-brief
+  - subject: generative-structure
+    terms: [一筆経路, 位相勾配, 反復, ループ]
+    provenance: agent-derived
+role: [glyph-component, generative-structure, light-atmosphere]
+media: [2d, abstract-space]
+form_properties: [organic, continuous, luminous, layered]
+motion_properties: [cyclic, flowing, translational, pulsing]
+form: >-
+  1280×720 の暗い画面。左上に柔らかい光源、下部3分の1に地平面（光を拾う
+  縁とミストの帯）、90個の微細な粒子が漂う。中央を一本のリボンが通る:
+  左上から降りて底を這い、右へ長く上昇しながら掃引する二次ベジェの連結。
+  リボンは帯の長さ方向にシアンからマゼンタへ位相が連続的に変わり、
+  3パスのブルーム（広く薄い→狭く明るい）で光として描かれる。
+motion: >-
+  1968ms周期の連続ループ。位相 phase が 0→1 で進むと、帯に沿う色の位相が
+  ずれ、色のうねりが帯を伝わる。4本のエコーが位相オフセット 0.085 刻みで
+  同じ経路をなぞり、位相差がそのまま重なりとして見える。リボンの先端を
+  追う明るいハローが経路上を移動する。経路は常に完結して描かれるため、
+  どの位相でも構図が成立する。
+local_composition: >-
+  帯のキャリア経路は左上 (196,92) から下降し底辺 y≈556-606 を通って
+  右上 (1132,470) へ抜ける大きな弧。地平面は y=H*0.58 以降、ミスト帯は
+  y=190 から 92px 刻み。視覚の重心は中央やや下。粒子は全面に一様に散る。
+standalone_criteria:
+  - 説明なしで、一本の光の帯が位相を運びながら画面を横切る運動が成立する
+  - 位相のずれ（エコーの重なり・色のうねり）が「時間差」「遅れ」として読める
+  - 暗い地の中で帯が唯一の光源として機能し、粒子と地平面が奥行きを与える
+  - 周期末尾で位相が 0 に戻り、ループに切れ目がない
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+  - {name: echoes, type: int, default: 4, range: "0..8"}
+  - {name: phaseStep, type: float, default: 0.085, range: "0.02..0.2"}
+form: >-
+  生成り地に縦横の細線が等間隔で走り、そのなかに楕円形の穴が空いている。穴の縁だけが濃い線で引かれている。
+local_composition: >-
+  格子が画面一面を埋め、その中央下に楕円の抜けが一つ。格子は一定の間隔のまま、穴のまわりだけ線が途切れている。
+standalone_criteria:
+  - 場の格子から何かが抜けている
+  - 抜けの輪郭だけが別に引かれている
+  - 格子は場所によらず等間隔
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/mesh-void/index.html}
+  - {env: web, path: production/web/mesh-void/main.js}
+  - {env: web, path: production/web/mesh-void/capture.ts}
+preview:
+  still: assets/previews/materials/mesh-void/still.png
+  video: assets/previews/materials/mesh-void/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/mesh-void
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/mesh-void/capture.ts"
+      verified: true
+      evidence: "production/web/mesh-void/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+  - kind: frame-sequence
+    path: deliverables/mesh-void/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/mesh-void/index.html --out deliverables/mesh-void --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: true
+      evidence: "production/web/mesh-void/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+regenerate:
+  command: "bun run production/web/mesh-void/capture.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/mesh-void/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - ラベル・文字・数値テキストを一切描かない
+  - reconstruct() は window.MATERIAL.reconstruct(ctx, boxes, phase) を実装し、対応図の再構成パネルから呼ばれる

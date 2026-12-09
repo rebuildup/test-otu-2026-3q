@@ -1,0 +1,43 @@
+unit: "proposal-試-speech-layers"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/試/speech_layers.yaml, sha256: "a4dfb1712232d9af854ff2333956d6184f8127d491083bb3a014a4fccbac1306"}
+  previews:
+    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "db5f1f785efc317df1f095947049e907347ad1d5696cd585ea230df435c675cd"}
+  materials:
+    - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
+  compared_with:
+    - {proposal: proposal-試-mouth-book, sha256: "f38f8de0042238ca50b65daa889105922f1ee1dd3fb28ce0f1ee9a11d8047c5b"}
+    - {proposal: proposal-試-rite-ribbon, sha256: "ad4600f6f748b88c1f1baa012eb471c285990eb17bd57b79d9c1e5750125500d"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、水平の板が「試」の言偏の横棒の位置に一列に積まれている。板の枚数が言偏の横棒の本数に対応し、層と層の間に光が落ちている。板の厚みが見え、3面の建築の断面と同じ構造が保たれている。
+    evidence:
+      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "db5f1f785efc317df1f095947049e907347ad1d5696cd585ea230df435c675cd"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      板が実測した言偏の横棒群の位置に重なっている。言偏の縦の画の領域には板が入っていない。
+    evidence:
+      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "db5f1f785efc317df1f095947049e907347ad1d5696cd585ea230df435c675cd"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の mouth-book（開いた本）・rite-ribbon（位相の帯）とは、素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/試/speech_layers.png, sha256: "db5f1f785efc317df1f095947049e907347ad1d5696cd585ea230df435c675cd"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

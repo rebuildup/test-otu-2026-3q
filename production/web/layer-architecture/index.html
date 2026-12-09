@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>layer-architecture</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<script src="./main.js"></script>
+<script>
+// Boot. Every moving value comes from the page clock in JS -- the capture
+// tool advances the virtual clock by 41 ms per frame, and 48 frames is one
+// full period of the generative rule.
+//
+// ?phase=<0..1> renders exactly one frame at that phase and stops (the still).
+(function () {
+  const PERIOD = 1968;
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const forced = new URLSearchParams(location.search).get("phase");
+
+  function render(phase) {
+    window.MATERIAL.draw(ctx, phase);
+  }
+
+  if (forced !== null) {
+    render(Number(forced));
+  } else {
+    const tick = () => {
+      const now = performance.now();
+      render((((now % PERIOD) + PERIOD) % PERIOD) / PERIOD);
+      requestAnimationFrame(tick);
+    };
+    render(0);
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

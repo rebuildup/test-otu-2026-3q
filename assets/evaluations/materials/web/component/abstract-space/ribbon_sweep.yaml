@@ -6,7 +6,7 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/ribbon-sweep/index.html, sha256: "bca43e06bcadd91c7381ac4bb69be13af06b2191f0bca6a8a2957a51b218411f"}
-    - {path: production/web/ribbon-sweep/main.js, sha256: "e92deb2936f976495ebcf72b7771bd8884329b0f0fbde947fa26129cd422bb7c"}
+    - {path: production/web/ribbon-sweep/main.js, sha256: "2ec6d1680923588b154fdbb977badc82c9bb092152fa5c66106922a7e27c3d88"}
     - {path: production/web/ribbon-sweep/capture.ts, sha256: "bb6d513edb86c3bf4422d3fad23fb2cb19a3747c22215f630d99e417f6599409"}
   spec:
     - {path: production/web/ribbon-sweep/record.yaml, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}

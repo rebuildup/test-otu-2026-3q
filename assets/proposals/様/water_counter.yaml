@@ -1,0 +1,27 @@
+id: proposal-様-water-counter
+kind: glyph-proposal
+name: 水の部分をカウンタにした「様」
+target_glyph: 様
+glyph_scope: whole
+abstraction: >-
+  「様」の右の水の部分を、4段のカウンタに置き換える。散る水的下部が、四つの段階を持つ機械になる。
+parts:
+  - asset: bit-counter
+    region: "右の水の部分"
+    contribution: >-
+      「様」の右の水の部分を、4段のカウンタに置き換える。散る水的下部が、四つの段階を持つ機械になる。
+    role: primary
+approach_key: 様-water-counter
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/様/water_counter.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「右の水の部分」。bit-counter がその単位に自然に応えて
+  置換される。counter-stages として抽象し、右の水の部分 を bit-counter で置き換える。

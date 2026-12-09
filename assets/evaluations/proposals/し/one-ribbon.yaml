@@ -1,0 +1,43 @@
+unit: "proposal-し-one-ribbon"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/one_ribbon.yaml, sha256: "6bad72bbfaf2a3873aa563e18d04fbe96cea8317af669f355adbbbfcb0117926"}
+  previews:
+    - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "392c97458567ed9f738518d109aefb7ca2614829d45d101ce1682644ddbed22c"}
+  materials:
+    - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+  compared_with:
+    - {proposal: proposal-し-column-plate, sha256: "6f9d8d152a7d26d68ccd9e7a567b35144391af1f00b5c051ea6de935728b85e7"}
+    - {proposal: proposal-し-turn-facet, sha256: "d479e40c1083365eb27582970ba8f16e46a6e5b8db529dfbcc6d6deae4d23584"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、一本の発光する帯が「し」の上端の縦から入り、底を回って右へ掃き上がり、先まで一続きに通っている。帯の縁は断裂していない。1面の曲線の上に帯が乗っており、帯の形は字の経路そのものである。帯の太さも発光の階調も3面（素材単体）と同じで、縮小しても質感が失われていない。
+    evidence:
+      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "392c97458567ed9f738518d109aefb7ca2614829d45d101ce1682644ddbed22c"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      帯は実測した「し」の経路をなぞっている。シアンとマゼンタの境目が見え、その境が帯の長さ方向に沿って動いている。字に無い構造の持ち込みはない。
+    evidence:
+      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "392c97458567ed9f738518d109aefb7ca2614829d45d101ce1682644ddbed22c"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の turn-facet（折り畳まれた色面）・column-plate（積層した板）とは、抽象化の単位も素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/し/one_ribbon.png, sha256: "392c97458567ed9f738518d109aefb7ca2614829d45d101ce1682644ddbed22c"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
