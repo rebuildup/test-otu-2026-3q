@@ -407,6 +407,13 @@
       "still": "assets/previews/materials/prompt-echo-cards/still.png"
     },
     {
+      "id": "proposal-お-brass-vertical-spine",
+      "name": "中心縦幹を真鍮バーニア柱で置換した「お」",
+      "kind": "proposal",
+      "glyph": "お",
+      "still": "assets/previews/proposals/お/brass_vertical_spine.png"
+    },
+    {
       "id": "proposal-お-corner-facet",
       "name": "角を色面にした「お」",
       "kind": "proposal",
@@ -454,13 +461,6 @@
       "kind": "proposal",
       "glyph": "お",
       "still": "assets/previews/proposals/お/stamp_droplet.png"
-    },
-    {
-      "id": "proposal-お-two-value-spine",
-      "name": "中心縦幹を二値遷移掃引列で置換した「お」",
-      "kind": "proposal",
-      "glyph": "お",
-      "still": "assets/previews/proposals/お/two_value_spine.png"
     },
     {
       "id": "proposal-し-column-plate",
@@ -862,11 +862,11 @@
       "still": "assets/previews/proposals/疲/illness_void.png"
     },
     {
-      "id": "proposal-疲-logic-hazard-eave",
-      "name": "「疒」最上段の横庇を5連ハザード信号桁で置換した「疲」",
+      "id": "proposal-疲-letterpress-eave",
+      "name": "「疒」最上段の横庇を活版金属インテル桁で置換した「疲」",
       "kind": "proposal",
       "glyph": "疲",
-      "still": "assets/previews/proposals/疲/logic_hazard_eave.png"
+      "still": "assets/previews/proposals/疲/letterpress_eave.png"
     },
     {
       "id": "proposal-疲-skin-book",
