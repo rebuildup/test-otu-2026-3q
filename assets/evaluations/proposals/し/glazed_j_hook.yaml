@@ -1,0 +1,45 @@
+unit: "proposal-し-glazed-j-hook"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36e-p3
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/glazed_j_hook.yaml, sha256: "22d2ad6b7f719bf43d9051da01aa8e2ab6ba306a36d4eb7d973c13311789c474"}
+  previews:
+    - {path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "ca6664e7a1cb7ae971d07d8214585b106e85532c8f347055c5e3776f02a43f1b"}
+  materials:
+    - {id: "glazed-hook-pendulum", sha256: "dbbdbfef32b6007364762a01b705c8159f22f9b3d234c187e040c5b387703822"}
+  compared_with:
+    - {proposal: "proposal-し-column-plate", sha256: "fbce03c59fb0b1a5a8922c178ada592c7bf31ea0bf694c669673c02f59c68cc2"}
+    - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-mercury-bowl-sweep", sha256: "8a8d3656292d4447425c87da65f717d27e6724a97d8dc8206456c9ec38cd2c80"}
+    - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "5e48f20e61fc373672e8731b74822aa9787b502103e5ab5a59ec5188fa947e3e"}
+    - {proposal: "proposal-し-silk-thread-tension", sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d8b64b8507b5ac592b8641aded6c2f7a2c0d07a995e180680921b1106ad3e4fa"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: "Panel 1では左側の縦幹から底を回って右上へ抜ける「し」全体が指定されているが、再構成図（Panel 4）に配置された青磁・瑠璃磁器鉤振子（glazed-hook-pendulum）は、上端の真鍮枢軸から下って底の銅コイル部で左方向へ折り返し、先端が左下〜左側に跳ね上がる欧文J字（左右反転した向き）になっており、背景に元の「し」輪郭の点線残滓も残るため「し」の文字全体と対応していない。"
+    evidence:
+      - {path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "ca6664e7a1cb7ae971d07d8214585b106e85532c8f347055c5e3776f02a43f1b"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: "「し」は左縦から底を通って右上方へ開く曲線であるのに対し、配置された磁器鉤振子は底で左方へ曲がる反転J字形であり、さらに縦幹がS字にうねっているため、字形の筆勢・向きと噛み合っていない。"
+    evidence:
+      - {path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "ca6664e7a1cb7ae971d07d8214585b106e85532c8f347055c5e3776f02a43f1b"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "「し」の他7案（積層板、PCB配線、液体金属弧、ナイキスト線図、発光帯、絹糸包絡線、折り畳み三角面）と異なり、一筆全体を真鍮枢軸と銅コイルを備えた3D磁器鉤振子（glazed-hook-pendulum）として立体造形化する点で表現手法・媒体は独自である。"
+    evidence:
+      - {path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "ca6664e7a1cb7ae971d07d8214585b106e85532c8f347055c5e3776f02a43f1b"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

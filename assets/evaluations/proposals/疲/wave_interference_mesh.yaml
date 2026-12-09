@@ -1,6 +1,6 @@
 unit: "proposal-疲-wave-interference-mesh"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,15 +11,17 @@ subject:
   materials:
     - {id: "moire-damping-screen", sha256: "10756cac4aecd8700b091adf35d5f9bba9c317bc868848653d8a3c3e62fc5ef2"}
   compared_with:
+    - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3a5e651e55aa9adc060ce74f96db29d8b2f879f52750261cc59919d5c9e08f93"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
     - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ac103158a3ca3d974325b83b056c2899127497752f24f621fe56a8555ba7cbd6"}
-    - {proposal: "proposal-疲-dot-ground", sha256: "ade084677fee35571f631e1b5b0eafbec9f3f58bb11a5c90c38ff77380421dea"}
-    - {proposal: "proposal-疲-illness-void", sha256: "d310c8d4a7b6e935f5639e2912ba18b5d7dee8f8bf1741df1800ae67f28bca6b"}
-    - {proposal: "proposal-疲-skin-book", sha256: "983fc662f8dc171eb4eb43ae809fa6d0868391f067d856662614a71aeb75dba0"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
+    - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
+    - {proposal: "proposal-疲-logic-hazard-eave", sha256: "b69905683e70a7efe2e0c3e5b39a116133393bef47d9cac8af096fd89b159236"}
+    - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4は「皮」の画を別の造形構造へ置換するのではなく、元書体の筆画輪郭をそのまま残してモアレ模様でテクスチャ塗り潰し（stroke-filling）しただけに留まっている。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "Panel 3の広域モアレ干渉格子を既成フォントの細い筆画形状で切り抜いて貼っただけであり、筆画の造形や空間場を干渉構造として再構成する必然性がない。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他5案（片持ち庇・和紙コラージュ・ドット格子・点欠落・開いた本）に対し、二層格子のモアレ干渉縞を用いる表現要素自体は他案と異なる。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（真鍮左壁・片持ち庇・和紙コラージュ・ドット格子・点欠落・上横梁ハザード波形・開いた本）に対し、「皮」領域に二層格子のモアレ干渉縞を用いる表現要素と対象部位は他案と異なる。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -1,25 +1,27 @@
 unit: "proposal-疲-dot-ground"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/疲/dot_ground.yaml, sha256: "ade084677fee35571f631e1b5b0eafbec9f3f58bb11a5c90c38ff77380421dea"}
+    - {path: assets/proposals/疲/dot_ground.yaml, sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
   previews:
     - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}
   materials:
     - {id: "dot-field", sha256: "b1920f929d575a9bc5e125ae889d71b07e75bd23cffa7f64a6de80b329d906db"}
   compared_with:
+    - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3a5e651e55aa9adc060ce74f96db29d8b2f879f52750261cc59919d5c9e08f93"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
     - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ac103158a3ca3d974325b83b056c2899127497752f24f621fe56a8555ba7cbd6"}
-    - {proposal: "proposal-疲-illness-void", sha256: "d310c8d4a7b6e935f5639e2912ba18b5d7dee8f8bf1741df1800ae67f28bca6b"}
-    - {proposal: "proposal-疲-skin-book", sha256: "983fc662f8dc171eb4eb43ae809fa6d0868391f067d856662614a71aeb75dba0"}
+    - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
+    - {proposal: "proposal-疲-logic-hazard-eave", sha256: "b69905683e70a7efe2e0c3e5b39a116133393bef47d9cac8af096fd89b159236"}
+    - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
     - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4では粗い均等ドット格子への単純サンプリングにより「疲」（特に「皮」の屈曲・交差部と「疒」左点）の画が途切れた孤立点に分解し、字形全体の構造と可読性を十分に保持できていない。", evidence: [{path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "画数の多い「疲」の構造を点密度の場として再設計するのではなく、既成書体の輪郭を均等格子で機械的に点燈しただけであり、字形との必然的な結びつきがない。", evidence: [{path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「疲」の他5案はいずれも部位置換または部分パターンであり、字形全体をドット格子面として扱う手法とは異なる。", evidence: [{path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「疲」の他7案はいずれも部位置換または部分パターンであり、字形全体をドット格子面として扱う手法とは異なる。", evidence: [{path: assets/previews/proposals/疲/dot_ground.png, sha256: "f21e1554405c7c912870ad95fadf4629a1c2ba78e73cffc1cd54b43de5a217df"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

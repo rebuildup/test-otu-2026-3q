@@ -1,11 +1,11 @@
 unit: "proposal-た-band-architecture"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p3
+evaluator: agent:eval-36e-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/た/band_architecture.yaml, sha256: "aefe9dc8ef5112c10e9365b838a0c019f70d0ba3560c5ea6338f273831f87e4b"}
+    - {path: assets/proposals/た/band_architecture.yaml, sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
   previews:
     - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
   materials:
@@ -13,9 +13,10 @@ subject:
   compared_with:
     - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
     - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
-    - {proposal: "proposal-た-ligature-type", sha256: "f44363194c7b5d15b5f44030838a2a92a09e65a13ad8b9f592c6992eeea09499"}
+    - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
+    - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
     - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
-    - {proposal: "proposal-た-sweep-ellipse", sha256: "8a3af9c8fecc7eb4f1a2c1b33529c92805916a38c403e559de9808b4d4b5c931"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
 axes:
   correspondence:
     verdict: 不成立
@@ -32,7 +33,7 @@ axes:
   distinctness:
     verdict: 成立
     method: still
-    observation: "同じ左上領域矩形を用いるligature-type（欧文連字カード貼付）や他の部分置換4案と異なり、水平層板の積層構造（layer-architecture）によって面を構成する手法自体は独自である。"
+    observation: "同じ左上領域を対象とするletterpress-crossbar（縦幹を残す離散鉛ブロック＋真鍮罫線）やligature-type（欧文連字カード貼付）、他の部分置換4案と異なり、水平層板の連続積層構造（layer-architecture）によって面を構成する手法自体は独自である。"
     evidence:
       - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
 handoff:

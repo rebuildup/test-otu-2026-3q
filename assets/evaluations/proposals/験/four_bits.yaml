@@ -1,25 +1,26 @@
 unit: "proposal-験-four-bits"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p1
+evaluator: agent:eval-36e-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/験/four_bits.yaml, sha256: "97b0b672e5eed6ec7bab13415fcdd2ca1fa3b687d7d8ecc6875827d4340f250f"}
+    - {path: assets/proposals/験/four_bits.yaml, sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
   previews:
     - {path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}
   materials:
     - {id: "bit-counter", sha256: "f580e9a39fcf86ebd07dbf825f55a74ebd1fb5a25e4af9d2c4c58f2b33841f7a"}
   compared_with:
-    - {proposal: "proposal-験-crowd-strands", sha256: "1d3b63307513a5076a8040a3c76d2f4efd7da60d2e1e3ccaf8040553ae616d41"}
+    - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
     - {proposal: "proposal-験-four-relay-solenoids", sha256: "5a2d2dc777537d7fc0b8d2b374be7c5b5283c39d7af73bda892cafe1e5ab132b"}
     - {proposal: "proposal-験-gable-chevron-roof", sha256: "e7170616e47455cc4453bbe48d2223a8c730c1c9c361d02217c5f51efa5e41d7"}
+    - {proposal: "proposal-験-halftone-mouth-pair", sha256: "73e822a9dd2a71892426cc23ba9064b30b23841a5ed9204d1957606f55fc3fea"}
     - {proposal: "proposal-験-mobius-lattice", sha256: "e6d5282e6d6c43f5cb18f9f83cac31467b21ccb346dc77299debd4be7819519d"}
-    - {proposal: "proposal-験-right-book", sha256: "1f3168b159f961b7e0e0b069e741799361e6ec00dbf6c58f0ed975feabb8a1a7"}
+    - {proposal: "proposal-験-right-book", sha256: "b2083d3877e14ea1ca4764ea3ad0ba2fbfc6bc2fb7af3e3ce74542719d175f08"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で馬偏下部の4点領域に3枚の縦長カウンタ片と横倒しの1枚が配置される一方、馬偏最下部の底鉤画まで切断・消失しており、馬偏下部の字形構造が崩れている。", evidence: [{path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "4段カウンタを小さな断片アイコンとして4点位置に押し込み、4つ目を横倒しに配置した結果、馬偏の筆画構造と噛み合わず不自然である。", evidence: [{path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同部位の four-relay-solenoids が3D物理ソレノイドであるのに対し本案は2Dデジタルカウンタカードだが、再構成が不成立である。", evidence: [{path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同部位の four-relay-solenoids が3D物理ソレノイドであるのに対し本案は2Dデジタルカウンタカードであり、右側「僉」を扱う他5案とも異なるが、再構成が不成立である。", evidence: [{path: assets/previews/proposals/験/four_bits.png, sha256: "5dc2e729f83596406cad48d641e7b7dde268999d7a683175a904cb12e2c1c322"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

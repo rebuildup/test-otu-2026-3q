@@ -1,25 +1,26 @@
 unit: "proposal-末-dot-ground"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p1
+evaluator: agent:eval-36e-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/末/dot_ground.yaml, sha256: "186617a4e20d5ae6e118004f9204ff88edf2ebb789fc9aeec9862b34ea09b1e6"}
+    - {path: assets/proposals/末/dot_ground.yaml, sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
   previews:
     - {path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}
   materials:
     - {id: "dot-field", sha256: "b1920f929d575a9bc5e125ae889d71b07e75bd23cffa7f64a6de80b329d906db"}
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
-    - {proposal: "proposal-末-cross-ligature", sha256: "5f56ed850b4c1f0b380369b8bd3d87d16a8f27f3a2ef06151dd17323e70db4b0"}
-    - {proposal: "proposal-末-leg-ellipse", sha256: "a95a0d6faf8c4ac946dc559ae5bca3fdcf947441856f50414f14da9dc59f1fb4"}
+    - {proposal: "proposal-末-chevron-root-canopy", sha256: "8fbbcfe297ebb0316fd29b642704128063bb771d70d6a3498a6ef949b66cb954"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
     - {proposal: "proposal-末-pole-zero-balance", sha256: "704cd6d1defb09582ebdab63cda7160ebbc81dd7e24f52cb61007fd7a0d14ebf"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で暗色地上のドット格子における点径変調によって「末」全体が構成されており、上長下短の二横画・中央縦軸・左右の払いのすべてが鮮明に判読できる。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "ドット密度場の生成規則をそのまま字形全体の明暗・点径分布へ展開しており、不自然な切り抜きや破綻のない統一的な対応になっている。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他の5案が特定部位の部分置換であるのに対し、字形全体を単一のドット径変調規則で再構成する独自手法である。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他の6案がいずれも特定部位の部分置換であるのに対し、字形全体を単一のドット径変調規則で再構成する独自手法である。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

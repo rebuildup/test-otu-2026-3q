@@ -1,0 +1,44 @@
+unit: "proposal-た-letterpress-crossbar"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36e-p3
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/た/letterpress_crossbar.yaml, sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
+  previews:
+    - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}
+  materials:
+    - {id: "letterpress-lead-type", sha256: "57101b5525a011da2725b074c199fa4c5be37fe571ee206251117726118ae509"}
+  compared_with:
+    - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: "再構成図（Panel 4）で右側の「こ」二画と左「ナ」を貫く斜め縦画の上端・下脚が活字として明瞭に残され、最上部の横画梁のみが6個の鉛インテルと連続する真鍮罫線からなる活版ブロック列（letterpress-lead-type）に置換されている。縦幹の交差部から下脚への連続性も保たれ、「た」の文字全体が破綻なく読める。"
+    evidence:
+      - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: "「た」の左「ナ」の斜め縦幹を横切って架かる水平横棒という構造に対し、等間隔に並んだ活版金属ブロック列を1本の真鍮罫線が貫通して支える橋梁的造形が幅・高さ・位置とも自然に噛み合っている。"
+    evidence:
+      - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "「た」の他6案（上部の連続水平層板band-architecture、欧文連字カードligature-type、左十字治具orthogonal-divider-cross、右側「こ」網点板bipartite-echo-slabs、右下払い液体金属弧damped-sweep-tail、下部3重楕円sweep-ellipse）と異なり、縦幹の上端と下脚を保ったまま左横棒梁だけを離散鉛ブロック＋真鍮罫線の活版組版構造へ置換しており明確に独自である。"
+    evidence:
+      - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

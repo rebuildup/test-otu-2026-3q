@@ -1,20 +1,20 @@
 unit: "proposal-で-top-layers"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p3
+evaluator: agent:eval-36e-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/で/top_layers.yaml, sha256: "25a9b37c7493eaafa0b80101b16a5cac70f6b79b4ca0dcff5b5b2b9b2a41e5fe"}
+    - {path: assets/proposals/で/top_layers.yaml, sha256: "977cf50c0d0fd5ea6b8efd16d88985feeb6a17dc325ab6827ad8bcf0111d0963"}
   previews:
     - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
   materials:
     - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
     - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
-    - {proposal: "proposal-で-curve-gyre", sha256: "8a6a0223ec4d8e0cc29189bb99012d79038e35521e2951a7a28992cc063dc24b"}
+    - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
     - {proposal: "proposal-で-letterpress-bridge", sha256: "464a1c26d98e3c4c18c9fda684387a818db9f9126683d80c29f6bc3fa827028f"}
-    - {proposal: "proposal-で-one-ribbon", sha256: "023eab14db3ae41a3278b81f54f0c00d87f7f048b77b0456a7032ab6223fc3cd"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "24909e64f4653949fbe1b5797d3c31bbf42cf84024aa50d3fd1091e44760b20b"}
     - {proposal: "proposal-で-twin-register-beacons", sha256: "54c55f650f699568c5969d03aace43dec387ff979bd80f58519033fe63ceb2cf"}
 axes:
   correspondence:

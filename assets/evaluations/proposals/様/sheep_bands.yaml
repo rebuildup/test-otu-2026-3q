@@ -1,11 +1,11 @@
 unit: "proposal-様-sheep-bands"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/様/sheep_bands.yaml, sha256: "5d510c3f42cc7544dd7c20e02a5c84a16b573efffdbb974873aed6b0a1702ae5"}
+    - {path: assets/proposals/様/sheep_bands.yaml, sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
   previews:
     - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
   materials:
@@ -13,9 +13,11 @@ subject:
   compared_with:
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
     - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
+    - {proposal: "proposal-様-solenoid-water-splash", sha256: "ad854e500f1fd2ea1643d1caf8f02cffb044858109f3eb0d85f80e3c32608ae8"}
     - {proposal: "proposal-様-tree-inheritance-graft", sha256: "c210ecb4bb50881dd814614a33f9d79f53106af6fd5d7e89ac9d014a45f51b83"}
-    - {proposal: "proposal-様-water-counter", sha256: "0d29f9560b9745def87f98c98243b4066fa8ecb0f7666b3e6ae34e3a1017d125"}
-    - {proposal: "proposal-様-wood-weave", sha256: "396e6de5a7d89903f505ef221f25d7c87e5b447a7b4315c298b59ed2f8e7a5a4"}
+    - {proposal: "proposal-様-twin-top-horns", sha256: "370e3bff7436f786a7d09439e9808c601a94103393906f8c623f7b1d595a5665"}
+    - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
+    - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で「羊」の右上境界矩形の貼り込みにより、頂部の「ソ」の二点と中央縦画上部が完全に消滅し、3本の帯の左側に寸断された黒い短線片だけが残って「様」の構造が損なわれている。", evidence: [{path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "5段の層状面（Panel 3）を矩形トリミングして右上隅に当てはめたことで「羊」の角と縦軸が欠落し、3段横画の形状や対称軸との自然な整合が得られていない。", evidence: [{path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}]}

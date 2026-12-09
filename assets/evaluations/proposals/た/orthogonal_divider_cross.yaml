@@ -1,6 +1,6 @@
 unit: "proposal-た-orthogonal-divider-cross"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p3
+evaluator: agent:eval-36e-p3
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,11 +11,12 @@ subject:
   materials:
     - {id: "steel-cross-caliper", sha256: "a0871757958a2d14b76052202e0bd5ce5f4d36f31653c2b0be42be69e08fa2bf"}
   compared_with:
-    - {proposal: "proposal-た-band-architecture", sha256: "aefe9dc8ef5112c10e9365b838a0c019f70d0ba3560c5ea6338f273831f87e4b"}
+    - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
     - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
     - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
-    - {proposal: "proposal-た-ligature-type", sha256: "f44363194c7b5d15b5f44030838a2a92a09e65a13ad8b9f592c6992eeea09499"}
-    - {proposal: "proposal-た-sweep-ellipse", sha256: "8a3af9c8fecc7eb4f1a2c1b33529c92805916a38c403e559de9808b4d4b5c931"}
+    - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
+    - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
 axes:
   correspondence:
     verdict: 成立
@@ -32,7 +33,7 @@ axes:
   distinctness:
     verdict: 成立
     method: still
-    observation: "「た」の他5案（上横の層・連字、右側「こ」の網点板、右下払いの液体金属、下部の3重楕円）と異なり、左部の「十」交差全体を精密金属製の直交十字治具として置換しており、対象部位・立体質感ともに独自である。"
+    observation: "「た」の他6案（上横の層・活版横梁・連字、右側「こ」の網点板、右下払いの液体金属、下部の3重楕円）と異なり、左部の「十」交差全体を精密金属製の直交十字治具として置換しており、対象部位・立体質感ともに独自である。"
     evidence:
       - {path: assets/previews/proposals/た/orthogonal_divider_cross.png, sha256: "14d93e5c53c53d29118265926db142fa31d745ced6fd1450d903e1b43e0ec1c3"}
 handoff:

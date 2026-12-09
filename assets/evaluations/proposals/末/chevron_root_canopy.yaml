@@ -1,0 +1,29 @@
+unit: "proposal-末-chevron-root-canopy"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36e-p1
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/末/chevron_root_canopy.yaml, sha256: "8fbbcfe297ebb0316fd29b642704128063bb771d70d6a3498a6ef949b66cb954"}
+  previews:
+    - {path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "bb55d2b6845358df6216ea51e85da8f5c23cc582843c38b538ccefe2f8c47f80"}
+  materials:
+    - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
+  compared_with:
+    - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
+    - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "704cd6d1defb09582ebdab63cda7160ebbc81dd7e24f52cb61007fd7a0d14ebf"}
+    - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル4で「末」の上長下短の二横画と中央縦軸を活字のまま貫通させ、下部で左右八の字に開く二本の払いを山形プリーツ折板で置換しており、旧払いの極めて薄い点線跡はあるものの全体として「末」が明瞭に判読できる。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "bb55d2b6845358df6216ea51e85da8f5c23cc582843c38b538ccefe2f8c47f80"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "中央交点直下から左右対称に八の字へ広がる「末」の二払いの角度・張りと、山形プリーツ折板の幾何学的な開脚構造が自然に一致している。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "bb55d2b6845358df6216ea51e85da8f5c23cc582843c38b538ccefe2f8c47f80"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一部位を扱う woodcut-canopy（有機的な木版分岐根系）や leg-ellipse（筆画上の楕円スタンプ列）、また他部位を扱う ceramic-spine・pole-zero-balance・dot-ground・cross-ligature と異なり、幾何学的折板構造で二払いの開脚を表す独自手法である。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "bb55d2b6845358df6216ea51e85da8f5c23cc582843c38b538ccefe2f8c47f80"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

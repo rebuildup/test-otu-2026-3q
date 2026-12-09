@@ -1,0 +1,30 @@
+unit: "proposal-れ-chevron-left-wing"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36e-p2
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/れ/chevron_left_wing.yaml, sha256: "b220109e9628a9b00e5a958e585471d8bccf2c8fd0053549fcd2d6becf5fc41f"}
+  previews:
+    - {path: assets/previews/proposals/れ/chevron_left_wing.png, sha256: "fef9954f4e193c33fd919f94e5404abc3a057a13b68ef3b7444e7167a203305d"}
+  materials:
+    - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
+  compared_with:
+    - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "f4dfd46f5035731242280085a92dc7821a679c77b65abe3a5ed0e01622039d82"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
+    - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 4で「れ」の縦柱と右側の上昇アーチ・跳ねが鮮明な黒活字として維持され、左側の折り返し翼の位置にプリーツ折板（pleated-chevron-fold）が配置されており、全体として「れ」と判読できる構成を保っている。", evidence: [{path: assets/previews/proposals/れ/chevron_left_wing.png, sha256: "fef9954f4e193c33fd919f94e5404abc3a057a13b68ef3b7444e7167a203305d"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "左へ張り出して左下角から右上へ折り返すZ字翼に対し、上向き頂点を持つ逆V字の蛇腹折板を当てたため右脚が右斜め下（縦柱下端方向）へ落ちて右アーチと逆向きになり、上交差部の横縞状切り抜き残渣（ゼブラ状）と旧斜画の点線残像も残っている。", evidence: [{path: assets/previews/proposals/れ/chevron_left_wing.png, sha256: "fef9954f4e193c33fd919f94e5404abc3a057a13b68ef3b7444e7167a203305d"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（中央三角面・青写真Z帯・右磁器鉤・左真鍮柱・右本・右ベジェ・全体織り）に対し、左折り返し翼をプリーツ山形折板の2D幾何構成で置換する手法として区別できる。", evidence: [{path: assets/previews/proposals/れ/chevron_left_wing.png, sha256: "fef9954f4e193c33fd919f94e5404abc3a057a13b68ef3b7444e7167a203305d"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
