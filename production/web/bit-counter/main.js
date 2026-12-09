@@ -1,11 +1,23 @@
-// bit-counter — 4段のフリップフロップを直列に繋いだ非同期式のカウンタ。
+// bit-counter — 直列に繋いだ非同期式（リップル）の4段カウンタ。
 //
-// Four modules, each a lit lamp and a square wave of its own. The clocks are
-// NOT the same: stage k inverts on every 2^k of the fastest clock, so the
-// four lamps ripple through the row rather than switching together.
+// The chain is the material. Stage 0 is clocked by the fastest clock; stage
+// k is clocked by STAGE k-1's OUTPUT EDGES, not by the clock. So the four
+// stages do not invert together: stage 0 inverts every clock, stage 1 every
+// two, stage 2 every four, stage 3 every eight.
 //
-// substitute() answers a set of four points with four modules: the module is
-// the whole unit, one module per point, at module scale.
+//   inversion interval of stage k : 2^k clocks
+//   period of stage k's OUTPUT    : 2^(k+1) clocks
+//
+// The two are different quantities and the drawing keeps them apart: a stage's
+// waveform is high for 2^k clocks and low for 2^k, so its period is 2^(k+1).
+//
+// The signal is drawn as ONE line running through the row -- clock into stage
+// 0, stage 0's output into stage 1, and so on -- so what moves is the
+// mechanism, not four independent counters that happen to be lined up.
+//
+// Each stage also carries a propagation delay: stage k's input edges are
+// counted at (clock - k*delay), which is what makes the carry visibly travel
+// down the chain instead of appearing everywhere at once.
 
 (function () {
   "use strict";
@@ -20,23 +32,52 @@
   const LAMP_ON = [255, 168, 72];
   const WAVE = [122, 226, 178];
   const AMBER = [232, 106, 92];
+  const CARRY = [255, 214, 128];
 
-  // stage k: the inversion interval is 2^k clocks; the OUTPUT waveform's
-  // period is twice that.
-  function stageState(k, phase) {
-    const clocks = phase * 64;
-    const interval = Math.pow(2, k);
-    const inv = Math.floor(clocks / interval);
-    const bit = inv % 2;
-    const since = clocks % interval;
-    const half = interval / 2;
-    const level = (clocks % (interval * 2)) < half ? 0 : 1;
-    const flash = since < 0.35 ? 1 - since / 0.35 : 0;
-    return { bit, level, flash, angle: Math.PI + Math.PI * inv };
+  const STAGES = 4;
+  const CLOCKS = 64;      // the fastest clock's edges per loop
+  const DELAY = 0.35;     // clocks each stage loses to its predecessor
+
+  /**
+   * The state of the chain at a given clock count.
+   *
+   * Stage k is clocked by the output edges of stage k-1, so it has seen
+   * floor((clock - k*delay) / 2^k) edges, and its output is that count's
+   * parity. The first stage is clocked by the clock itself.
+   */
+  function chainState(clock) {
+    const bits = [];
+    const edges = [];
+    for (let k = 0; k < STAGES; k++) {
+      const t = Math.max(0, clock - k * DELAY);
+      const n = k === 0 ? Math.floor(t) : Math.floor(t / Math.pow(2, k));
+      edges.push(n);
+      bits.push(n % 2);
+    }
+    // the carry: the transition out of all-ones
+    const allOn = bits.every((b) => b === 1);
+    const before = bits.map((b, k) => {
+      const t = Math.max(0, clock - 0.001 - k * DELAY);
+      const n = k === 0 ? Math.floor(t) : Math.floor(t / Math.pow(2, k));
+      return n % 2;
+    });
+    const wasAllOn = before.every((b) => b === 1);
+    return { bits, edges, carry: wasAllOn && !allOn };
   }
 
-  function module(ctx, x, y, w, h, k, phase) {
-    const st = stageState(k, phase);
+  /** The signal level that enters a stage: stage 0 takes the clock. */
+  function inputLevel(stage, clock) {
+    if (stage === 0) return Math.floor(clock) % 2;
+    const t = Math.max(0, clock - (stage - 1) * DELAY);
+    const n = stage === 1 ? Math.floor(t) : Math.floor(t / Math.pow(2, stage - 1));
+    return n % 2;
+  }
+
+  function module(ctx, x, y, w, h, k, clock) {
+    const st = chainState(clock);
+    const bit = st.bits[k];
+    const lampOn = bit === 1;
+
     ctx.save();
     // housing
     ctx.fillStyle = rgba(BODY, 1);
@@ -52,77 +93,133 @@
     ctx.strokeStyle = rgba(EDGE, 0.85);
     ctx.lineWidth = Math.max(0.8, w * 0.012);
     ctx.stroke();
-    // the state plate: a lit rectangle reading 0 or 1
-    const pw = w * 0.34, ph = h * 0.3;
-    const px = x + w * 0.08, py = y + h * 0.16;
+
+    // the state plate: the bit, read as 0 or 1
+    const pw = w * 0.30, ph = h * 0.26;
+    const px = x + w * 0.08, py = y + h * 0.13;
     ctx.fillStyle = rgba([6, 10, 9], 1);
     ctx.fillRect(px, py, pw, ph);
-    ctx.strokeStyle = st.bit ? rgba(LAMP_ON, 0.85) : rgba([124, 226, 178], 0.35);
+    ctx.strokeStyle = bit ? rgba(LAMP_ON, 0.9) : rgba(WAVE, 0.35);
     ctx.lineWidth = Math.max(0.6, w * 0.008);
     ctx.strokeRect(px, py, pw, ph);
-    ctx.fillStyle = st.bit ? rgba(LAMP_ON, 0.95) : rgba([124, 226, 178], 0.5);
-    ctx.font = "600 " + Math.round(ph * 0.7) + "px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillStyle = bit ? rgba(LAMP_ON, 0.95) : rgba(WAVE, 0.55);
+    ctx.font = "600 " + Math.round(ph * 0.72) + "px ui-monospace, Menlo, Consolas, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(st.bit ? "1" : "0", px + pw / 2, py + ph / 2);
-    // the lamp
-    const lr = Math.max(1.5, Math.min(w, h) * 0.06);
+    ctx.fillText(bit ? "1" : "0", px + pw / 2, py + ph / 2);
+
+    // the lamp, which flashes on the stage's own inversion
+    const lr = Math.max(1.6, Math.min(w, h) * 0.06);
+    const lx = x + w * 0.58, ly = y + h * 0.26;
+    const since = clock - st.edges[k] * Math.pow(2, k);
+    const flash = since < 0.5 ? 1 - since / 0.5 : 0;
     ctx.beginPath();
-    ctx.arc(x + w * 0.62, y + h * 0.31, lr, 0, Math.PI * 2);
-    ctx.fillStyle = st.bit ? rgba(LAMP_ON, 0.95) : rgba(LAMP_OFF, 0.95);
+    ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+    ctx.fillStyle = lampOn ? rgba(LAMP_ON, 0.95) : rgba(LAMP_OFF, 0.95);
     ctx.fill();
-    if (st.flash > 0) {
+    if (flash > 0) {
       ctx.beginPath();
-      ctx.arc(x + w * 0.62, y + h * 0.31, lr + st.flash * lr * 1.8, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(LAMP_ON, 0.28 * st.flash);
+      ctx.arc(lx, ly, lr + flash * lr * 2.0, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(LAMP_ON, 0.3 * flash);
       ctx.fill();
     }
-    // the output waveform
-    ctx.strokeStyle = rgba(WAVE, 0.9);
-    ctx.lineWidth = Math.max(0.7, w * 0.009);
+    ctx.restore();
+    return { px, py, pw, ph, lx, ly, lr };
+  }
+
+  /** The stage's own output waveform: high for 2^k clocks, low for 2^k. */
+  function stageWave(ctx, x, y, w, h, k, clock) {
+    const half = Math.pow(2, k);          // the half period
+    const period = half * 2;              // 2^(k+1): the OUTPUT's period
+    ctx.save();
+    ctx.strokeStyle = rgba(WAVE, 0.92);
+    ctx.lineWidth = Math.max(0.8, w * 0.012);
     ctx.beginPath();
-    const wy = y + h * 0.72, wx = x + w * 0.08, ww = w * 0.84, wh = h * 0.16;
-    const period = Math.pow(2, k) * 2;
-    const steps = 64;
+    const steps = 96;
+    const span = CLOCKS;
     for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const c = t * (phase * 64);
-      const lvl = Math.floor(c) % (period * 2) < period ? 0 : 1;
-      const px2 = wx + t * ww;
-      const py2 = wy + (lvl ? 0 : wh);
-      if (i === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+      const t = (i / steps) * span;
+      const lvl = Math.floor(t / half) % 2;
+      const px = x + (i / steps) * w;
+      const py = y + h * (lvl ? 0 : 1);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.stroke();
     ctx.restore();
   }
 
-  function render(ctx, x, y, w, h, phase) {
-    module(ctx, x, y, w, h, 0, phase);
+  function draw(ctx, phase) {
+    const clock = phase * CLOCKS;
+    const st = chainState(clock);
+    ctx.fillStyle = "#070a09";
+    ctx.fillRect(0, 0, W, H);
+
+    const gap = W * 0.016;
+    const cw = (W * 0.78 - gap * (STAGES - 1)) / STAGES;
+    const ox = W * 0.11;
+    const oy = H * 0.26;
+    const ch = H * 0.34;
+
+    // the clock line that drives the chain, drawn along the top
+    const clockY = oy - H * 0.09;
+    ctx.save();
+    ctx.strokeStyle = rgba(AMBER, 0.55);
+    ctx.lineWidth = Math.max(0.8, W * 0.002);
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const px = ox + (i / 64) * (cw * STAGES + gap * (STAGES - 1));
+      const py = clockY - (i % 2 ? H * 0.022 : 0);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // the modules
+    for (let k = 0; k < STAGES; k++) {
+      module(ctx, ox + k * (cw + gap), oy, cw, ch, k, clock);
+    }
+
+    // the chain: one line from the clock through every stage's output into
+    // the next stage's input. This is the ripple, drawn as a connection.
+    ctx.save();
+    ctx.strokeStyle = rgba(WAVE, 0.75);
+    ctx.lineWidth = Math.max(1, W * 0.003);
+    ctx.beginPath();
+    let sy = oy + ch * 0.62;
+    ctx.moveTo(ox, clockY);
+    for (let k = 0; k < STAGES; k++) {
+      const x = ox + k * (cw + gap);
+      const lvl = inputLevel(k + 1 < STAGES ? k + 1 : k, clock);
+      const mid = x + cw * 0.5;
+      ctx.lineTo(mid, sy);
+      ctx.lineTo(mid, sy + (lvl ? -ch * 0.1 : ch * 0.1));
+      ctx.lineTo(x + cw, sy + (lvl ? -ch * 0.1 : ch * 0.1));
+      sy = sy + (lvl ? -ch * 0.1 : ch * 0.1);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // each stage's own output waveform
+    for (let k = 0; k < STAGES; k++) {
+      const x = ox + k * (cw + gap);
+      stageWave(ctx, x + cw * 0.06, oy + ch * 0.76, cw * 0.88, ch * 0.2, k, clock);
+    }
+
+    // the carry: it lights when the chain leaves all-ones
+    if (st.carry) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(W * 0.94, H * 0.20, 9, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(CARRY, 0.95);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
   window.MATERIAL = {
     id: "bit-counter",
     width: W, height: H,
-    palette: { body: BODY, wave: WAVE, lamp: LAMP_ON },
-    draw(ctx, phase) {
-      ctx.fillStyle = "#070a09";
-      ctx.fillRect(0, 0, W, H);
-      const n = 4;
-      const gap = W * 0.018;
-      const cw = (W * 0.72 - gap * (n - 1)) / n;
-      const ox = W * 0.14, oy = H * 0.3;
-      for (let i = 0; i < n; i++) {
-        module(ctx, ox + i * (cw + gap), oy, cw, H * 0.4, i, phase + i * 0.11);
-      }
-    },
-    substitute(ctx, spec, phase) {
-      const n = spec.mode === "group" ? Math.max(1, spec.count || 1) : 1;
-      if (n === 1) { module(ctx, spec.x, spec.y, spec.w, spec.h, 0, phase); return; }
-      const gap = spec.w * 0.07;
-      const cw = (spec.w - gap * (n - 1)) / n;
-      for (let i = 0; i < n; i++) {
-        module(ctx, spec.x + i * (cw + gap), spec.y, cw, spec.h, i, phase + i * 0.11);
-      }
-    },
+    palette: { body: BODY, wave: WAVE, lamp: LAMP_ON, carry: CARRY },
+    draw(ctx, phase) { draw(ctx, phase); },
   };
 })();

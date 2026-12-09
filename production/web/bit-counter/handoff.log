@@ -1,8 +1,8 @@
 # handoff verification — bit-counter
-date: 2026-12-09T02:12:51.116Z
+date: 2026-12-09T03:01:33.096Z
 command: bun run production/web/bit-counter/capture.ts
 exit: 0
-elapsed_s: 48.1
+elapsed_s: 46.1
 --- produced preview pair ---
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\bit-counter\still.png sha256=d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb size=25760
-C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\bit-counter\motion.mp4 sha256=0f6e5bb01a02e9d77cfe96e1c1cc70a3d8d9e0bd1c31e6d31c79eaeb83685f0c size=42654
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\bit-counter\still.png sha256=15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304 size=44020
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\bit-counter\motion.mp4 sha256=5f8580e3a78061efd331fbd049082a81ade62c75890a054643417a7a20fc137e size=41282

@@ -6,13 +6,13 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/bit-counter/index.html, sha256: "da71b1123f2767764ee8a639f5ae5658d822736363a7682f24f5afa1cc6a7e7f"}
-    - {path: production/web/bit-counter/main.js, sha256: "07966c67b53a7c16f42055256e3942bd3c1022c1a3dd72443d9522c57a783b38"}
+    - {path: production/web/bit-counter/main.js, sha256: "56faf1040657601d029a1f86d2884f67704fb25636d96ca93eb1ab747b3220d6"}
     - {path: production/web/bit-counter/capture.ts, sha256: "739e682378395fd46815cb2689ca416cc60c3326ef912fdd75e65ac983998c87"}
   spec:
     - {path: production/web/bit-counter/record.yaml, sha256: "8a16d802fa1cc44bf4de35591f0e2dc019c5605f4f6ffa2d600fa6dfdeefcfd1"}
   previews:
-    - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
-    - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "0f6e5bb01a02e9d77cfe96e1c1cc70a3d8d9e0bd1c31e6d31c79eaeb83685f0c"}
+    - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
+    - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "5f8580e3a78061efd331fbd049082a81ade62c75890a054643417a7a20fc137e"}
 axes:
   "form":
     verdict: 成立
@@ -20,46 +20,46 @@ axes:
     observation: >-
       暗い筐体に四つの段が横一列に並ぶ。各段は 0/1 を示す発光するプレートと琥珀のランプ、下に段ごとの出力波形を持つ。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
   "composition":
     verdict: 成立
     method: still
     observation: >-
       四つの筐体が画面の左から中央へ等間隔で並び、上は空けて暗い地面になる。ランプの光量が画面の右端で最も強く、左へ弱くなる。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
   "motion":
     verdict: 成立
     method: video
     observation: >-
-      5コマ（0/12/24/36/47）を並べると、四つの段の 0/1 がそれぞれ別の時に反転している。f0 で 1,0,1,0、f12 で 0,0,1,0、f24 で 1,0,0,0、f36 で 0,1,0,0、f47 で 1,1,1,0。四段が同時に反転することはない。反転間隔が段ごとに 1,2,4,8 と伸びるため、出力波形の周期も段ごとに違う。
+      5コマ（0/12/24/36/47）を並べると、四つの段の 0/1 がそれぞれ別の時に反転している。f0 で 1,0,0,0、f12 で 0,0,0,1、f24 で 1,0,0,0、f36 で 0,0,0,1、f47 で 1,1,1,1。四段が同時に反転することはない。段ごとの出力波形は周期が 2,4,8,16 クロックと倍々になり、左の段から順に密になる。反転間隔が段ごとに 1,2,4,8 と伸びるため、出力波形の周期は 2^(k+1) と倍々になる。
     evidence:
-      - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "0f6e5bb01a02e9d77cfe96e1c1cc70a3d8d9e0bd1c31e6d31c79eaeb83685f0c"}
+      - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "5f8580e3a78061efd331fbd049082a81ade62c75890a054643417a7a20fc137e"}
   "design":
     verdict: 成立
     method: still
     observation: >-
       地がほぼ黒で、筐体は黒と藍、波形は青緑、ランプとプレートは琥珀。白は使われず、光はランプとプレートだけで構成される。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
   "motif-embedding":
     verdict: 成立
     method: still
     observation: >-
       4ビットカウンタという内容を、反転間隔の階段とランプの追従で表している。0/1 の数字そのものは表示の補助で、整数ではなくカウンタの運動原理が本体。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
   "independence":
     verdict: 成立
     method: still
     observation: >-
       説明なしでも「四つの段が別々に反転する計器」として読める。文字も記号もない。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
 handoff:
   readiness: verified
   reproducibility: unverified
   checked_by: agent:eval-36c
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/bit-counter/handoff.log, sha256: "975fc32911b383ce83b67ba3f2b8ac6bdc94fefe891d1eed53b44d0ae6654518"}
+    - {path: production/web/bit-counter/handoff.log, sha256: "226cce46bc6ecdb8776ff7261418705c09974b8ea0fc47440e388dcce59b3914"}
