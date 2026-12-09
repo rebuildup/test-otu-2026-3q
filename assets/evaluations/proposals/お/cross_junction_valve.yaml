@@ -1,6 +1,6 @@
 unit: "proposal-お-cross-junction-valve"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p2
+evaluator: agent:eval-36f-p2
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,17 +11,17 @@ subject:
   materials:
     - {id: "cross-valve-pin", sha256: "98c73b882c5f9fc584fe187e32be3429bdbe353848f3ab7c75056c93fb826435"}
   compared_with:
+    - {proposal: "proposal-お-brass-vertical-spine", sha256: "9672f1e91e52a6c12e768eae91bb291fbc8588e63395ba08bf419bed81ec1fb4"}
     - {proposal: "proposal-お-corner-facet", sha256: "56ce1e18e0723894155960e0d59acb56cd67cc749e6dc06a4d9d7a083d2b5e75"}
     - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
-    - {proposal: "proposal-お-cyanotype-lower-bend", sha256: "62a727712fb499f0397b60f5803803ee043dcc69ee351c4046558c9af27584ad"}
     - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
-    - {proposal: "proposal-お-hurwitz-top-bar", sha256: "5c6bb61022803a5bebc0e9d8c64a96e2893b87f0679a10bb858e9a041f36b523"}
+    - {proposal: "proposal-お-letterpress-top-bar", sha256: "5c90322fa3c4f0139b0d31b61d5d502e56b54b3b59e2639e7020923efa8c9adb"}
     - {proposal: "proposal-お-paper-spiral-scroll", sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
     - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "Panel 4で「お」左上の十字交差がアルミ管路と発光ピン付き弁（cross-valve-pin）に置き換わり、残存する下部折れ・右弧・右上点と軸線が揃って「お」全体の字形を明瞭に保持している。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "132122c35786002afde229b2f17849fe6b592b280411c796dc3bd900969b008f"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "「お」の一画・二画が成す直交交差構造に対し、十字に交わるパイプと中央ロック弁の形状が直接的かつ自然に結びついている。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "132122c35786002afde229b2f17849fe6b592b280411c796dc3bd900969b008f"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他7案（中央ファセット・下部楕円・左下青写真Z帯・全体ドット・上部3段横桁・渦巻切り絵・右上印影）と異なり、左上の直交交差部全体を3D金属管路と制御弁機構で置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "132122c35786002afde229b2f17849fe6b592b280411c796dc3bd900969b008f"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（中心縦幹真鍮柱・中央ファセット・下部楕円・全体ドット・上部活版横桁・渦巻切り絵・右上印影）と異なり、左上の直交交差部全体を3D金属管路と制御弁機構で置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "132122c35786002afde229b2f17849fe6b592b280411c796dc3bd900969b008f"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

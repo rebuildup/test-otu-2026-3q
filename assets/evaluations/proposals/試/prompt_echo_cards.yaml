@@ -1,6 +1,6 @@
 unit: "proposal-試-prompt-echo-cards"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p1
+evaluator: agent:eval-36f-p1
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -13,14 +13,14 @@ subject:
   compared_with:
     - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
     - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
-    - {proposal: "proposal-試-cross-valve-work", sha256: "86fadb3b4b1a232327ad76777d667083ce900c0e07a189e243b31c5675492c7c"}
+    - {proposal: "proposal-試-halftone-work", sha256: "6bd4b8b83ee3302e793f9f5c3c391e5f4bdaa7ae25329983e08f09a8545294ce"}
     - {proposal: "proposal-試-mouth-book", sha256: "72d51fcec4eccb7c1c815a7989890fc308f0394420662e9c67a708f41b90594e"}
     - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
     - {proposal: "proposal-試-speech-layers", sha256: "c3b397e7a257aa6c6cbdee812a7a840f31166e0cb893dd701630963ca0df61c9"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で言偏上部の4本の横画それぞれの長さ（短・長・中・中）に合わせて4枚の修正カード片が段状に配置され、下部の「口」および右側の「式」も欠損なく残り、「試」全体が明快に成立している。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "反復する水平画群としての言偏上部に、紙片カード束の段重ねスライスが視覚的リズムと長さの差を保ったまま自然に結合している。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同じく言偏横画群を扱う speech-layers が「口」上辺まで含む5層の水平面構造であり、他案が口や式（弋・工）を対象とするのに対し、本案は「口」を残した上部4画のみをカード束スライスで置換しており手法が明確に異なる。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じく言偏横画群を扱う speech-layers が「口」上辺まで含む5層の水平面構造であり、他案が口や式（弋・工の halftone-work 等）を対象とするのに対し、本案は「口」を残した上部4画のみをカード束スライスで置換しており手法が明確に異なる。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

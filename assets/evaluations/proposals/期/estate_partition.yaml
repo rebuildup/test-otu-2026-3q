@@ -1,6 +1,6 @@
 unit: "proposal-期-estate-partition"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p1
+evaluator: agent:eval-36f-p1
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,17 +11,17 @@ subject:
   materials:
     - {id: "brass-partition-ledger", sha256: "f43925035905ffcf467d995e9c84a2729c9a1b0f6e4e2ffd75e2c38c8b7e28af"}
   compared_with:
-    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "4527eaca55c19f809bdfdc6dee4088a86210d9fad736eee0c0d85b91b7f7088f"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "58f323ad803fd68f60106148bdb9bfa77d93f2649ae8b32ca5d51f939353164b"}
     - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
     - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
     - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
     - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-twin-foot-beacons", sha256: "8098401562c35baeaa7488ce984fefd26b08ede5b48dc904e0f2052b4361e2a8"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「其」下部の水平土台と二脚（八）を置換する真鍮天秤が上部の「甘」に対して極端に小さく、水平幅と開脚支持の構造を保持できていないうえ、「其」と「月」の間に未除去の黒い筆画片が1点残留している。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "小型化された天秤が「甘」の下に間隙を空けて浮いたように置かれており、「其」の水平土台と左右の脚を支える構造として必然的に結びついていない。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案（同下部領域の twin-foot-beacons による表示管ペア、上部の層構造・多段ブロック・格子版面、右側の本・プリズム循環器、全体の連字）と異なり、「其」下部の脚部を2D真鍮の機械的分割天秤に置換する手法をとっている。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（横桁の hurwitz-crossbars、二本縦柱の two-value-pillars、上部の層構造・格子版面、右側の本・プリズム循環器、全体の連字）と異なり、「其」下部の土台と二脚を2D真鍮の機械的分割天秤に置換する手法をとっている。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

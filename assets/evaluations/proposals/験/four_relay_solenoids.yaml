@@ -1,6 +1,6 @@
 unit: "proposal-験-four-relay-solenoids"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p1
+evaluator: agent:eval-36f-p1
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -14,13 +14,13 @@ subject:
     - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
     - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
     - {proposal: "proposal-験-gable-chevron-roof", sha256: "e7170616e47455cc4453bbe48d2223a8c730c1c9c361d02217c5f51efa5e41d7"}
-    - {proposal: "proposal-験-halftone-mouth-pair", sha256: "73e822a9dd2a71892426cc23ba9064b30b23841a5ed9204d1957606f55fc3fea"}
+    - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}
     - {proposal: "proposal-験-mobius-lattice", sha256: "e6d5282e6d6c43f5cb18f9f83cac31467b21ccb346dc77299debd4be7819519d"}
     - {proposal: "proposal-験-right-book", sha256: "b2083d3877e14ea1ca4764ea3ad0ba2fbfc6bc2fb7af3e3ce74542719d175f08"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で馬偏の底鉤画を含む活字骨格を損なうことなく、下部四点（灬）の各位置に4基の透明アクリル製ソレノイドが明瞭に配置され、文字全体として「験」が鮮明に成立している。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "9b40ab05a5c8fb8058ec00409e488b65bf7553394a28086bea406971eda655cf"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "4つの独立した点列（灬）の配置位置・階段状リズムと、高さ差を持つ4連ソレノイドリレーの反復構造が自然に一致している。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "9b40ab05a5c8fb8058ec00409e488b65bf7553394a28086bea406971eda655cf"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同部位を扱う four-bits（2Dデジタル表示カード）と異なり銅コイルと鋼鉄ロッドによる3D物理機構であり、馬偏の底鉤を保持した統合手法も、右側「僉」を置換する他5案とも明確に異なる。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "9b40ab05a5c8fb8058ec00409e488b65bf7553394a28086bea406971eda655cf"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同部位を扱う four-bits（2Dデジタル表示カード）と異なり銅コイルと鋼鉄ロッドによる3D物理機構であり、馬偏の底鉤を保持した統合手法も、右側「僉」を置換する他5案（halftone-mouth-pair 等）とも明確に異なる。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "9b40ab05a5c8fb8058ec00409e488b65bf7553394a28086bea406971eda655cf"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified
