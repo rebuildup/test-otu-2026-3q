@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「僉の横画群」。strand-weave がその単位に自然に応えて
   置換される。grid-lines として抽象し、僉の横画群 を strand-weave で置き換える。
+
+substitution:
+  unit: "僉の横画群"
+  region: {x0: 0.4880, y0: 0.0000, x1: 1.0000, y1: 0.7157}
+  material: strand-weave
+  mode: per-part
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/験/crowd_strands.reconstruction.png

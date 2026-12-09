@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「木偏の縦と払い」。strand-weave がその単位に自然に応えて
   置換される。grid-lines として抽象し、木偏の縦と払い を strand-weave で置き換える。
+
+substitution:
+  unit: "木偏の縦と払い"
+  region: {x0: 0.0, y0: 0.0, x1: 0.36, y1: 1.0}
+  material: strand-weave
+  mode: per-part
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/様/wood_weave.reconstruction.png

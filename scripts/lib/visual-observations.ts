@@ -9,12 +9,22 @@
 // A proposal that has NOT been read is recorded as 未評価, not 成立. A judgement
 // is never the default.
 
+export type AxisVerdict = "成立" | "不成立" | "未評価";
+
 export interface VisualObservation {
   correspondence: string;
   "glyph-fit": string;
   distinctness: string;
   /** true where the diagram was actually read */
   read: boolean;
+  /**
+   * The judgement PER AXIS, where it differs from the default.
+   *
+   * Reading a diagram settles nothing on its own: a proposal can be read and
+   * still fail on one axis only. An axis left out here takes the default --
+   * 成立 when the diagram was read, 未評価 when it was not.
+   */
+  verdicts?: Partial<Record<"correspondence" | "glyph-fit" | "distinctness", AxisVerdict>>;
 }
 
 const O = (
@@ -22,7 +32,8 @@ const O = (
   glyphFit: string,
   distinctness: string,
   read = true,
-): VisualObservation => ({ correspondence, "glyph-fit": glyphFit, distinctness, read });
+  verdicts?: VisualObservation["verdicts"],
+): VisualObservation => ({ correspondence, "glyph-fit": glyphFit, distinctness, read, verdicts });
 
 export const VISUAL_OBSERVATIONS: Record<string, VisualObservation> = {
   "proposal-し-one-ribbon": O(

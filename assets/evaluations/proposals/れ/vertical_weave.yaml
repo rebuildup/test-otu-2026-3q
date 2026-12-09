@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/れ/vertical_weave.yaml, sha256: "0fe61a3c7284004b88a7ba450772622802ec7a9aa4aef824aba2f1d78a3de954"}
+    - {path: assets/proposals/れ/vertical_weave.yaml, sha256: "11c76f6a623b315327f3e2a0f922aa6a80e27b903b81b8a9fda325f1b8462146"}
   previews:
     - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
   materials:
     - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
-    - {proposal: proposal-れ-bend-facet, sha256: "b363e831312c58b291adf506a12100ea93209a0292538aeba2c99d4a272b11d0"}
-    - {proposal: proposal-れ-right-book, sha256: "3edda8f5a9713708e9bbfb321fe483694e4ad4fe414b54c12d2498ccf71f4af3"}
+    - {proposal: proposal-れ-bend-facet, sha256: "276e85f26b9f323f791d8a1da0916be43062d129abba5daca64771fffbf10912"}
+    - {proposal: proposal-れ-right-book, sha256: "737443a2c33a39dfbb601ec48a7c37657a8afd39c707c968a5908461c5444e9a"}
 axes:
   correspondence:
     verdict: 成立

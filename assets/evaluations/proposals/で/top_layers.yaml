@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/で/top_layers.yaml, sha256: "f0b8b2c03dfe10aa8cd5b4fb870b0158f63ae7ae53f61fa43746f0280c80f97e"}
+    - {path: assets/proposals/で/top_layers.yaml, sha256: "dd12efa3f29a81b7a56a94a8bf59742c04397bb1cf272a3eb7f59002bcbe1e18"}
   previews:
     - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
   materials:
     - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
-    - {proposal: proposal-で-curve-gyre, sha256: "c3d4206e5b75e9885c3e1c89c6408efc988727405926d3005ab92b9a67c8300e"}
-    - {proposal: proposal-で-one-ribbon, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
+    - {proposal: proposal-で-curve-gyre, sha256: "c294724eb4ee62aa2be4fa54ae3a6a651d04c0bb006c5f35c383672a5eb3c203"}
+    - {proposal: proposal-で-one-ribbon, sha256: "4af435182bec695cd8411ff3be3ff774f359ffde09eb628991122c78686261b7"}
 axes:
   correspondence:
     verdict: 成立

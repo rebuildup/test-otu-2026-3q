@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「月の矩形領域」。open-book がその単位に自然に応えて
   置換される。book-spread として抽象し、月の矩形領域 を open-book で置き換える。
+
+substitution:
+  unit: "月の矩形領域"
+  region: {x0: 0.6, y0: 0.06, x1: 1.0, y1: 0.72}
+  material: open-book
+  mode: whole
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/期/month_book.reconstruction.png

@@ -5,34 +5,34 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/様/sheep_bands.yaml, sha256: "c8ed63ff0be6b4a0f3fb8e46951cc39897939c5d6e1811b2c30f160061804535"}
+    - {path: assets/proposals/様/sheep_bands.yaml, sha256: "9ad759ba88f354972de1b1bf8934ed11d7932c352733ae851d513725c55f70c2"}
   previews:
     - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
   materials:
     - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
-    - {proposal: proposal-様-water-counter, sha256: "50ca13d407db1e71a349595f512ebb8d6b0dae156d31d476ed629e19e953218d"}
-    - {proposal: proposal-様-wood-weave, sha256: "30d717bd8873d58ee13cf108c29305479f0d81a410415d288470052eefe90141"}
+    - {proposal: proposal-様-water-counter, sha256: "b1060088b77d3b1b099a60506cfce7fcb6d2f63e922497a53f232285118d0ecc"}
+    - {proposal: proposal-様-wood-weave, sha256: "cdd67d9814280ff0f012d8bb955658ae4bb442b1a094b9ccd0249b2feea4e93f"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、水平の板が「様」の羊の三段の横画の位置に積層している。板の層が三本の横に対応し、層どうしの間に光が落ちる。
     evidence:
       - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      板が実測した羊の三段の横画の位置に重なっている。木偏と水の部分には板が入っていない。
     evidence:
       - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の wood-weave（交差する紐）・water-counter（カウンタ）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
 handoff:

@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/た/ligature_type.yaml, sha256: "3ca3e7aed9a74f532543719b201233ea4fb9cf8fbd110e95a36529c6eec45952"}
+    - {path: assets/proposals/た/ligature_type.yaml, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
   previews:
     - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
   materials:
     - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
-    - {proposal: proposal-た-band-architecture, sha256: "03e72eea4c745a3b02061ef2fab215b2d75345945c25500ebf53ade4c3f6d60f"}
-    - {proposal: proposal-た-sweep-ellipse, sha256: "2f017b2152be11bb471ff17c24169f4de2765a96d7ce05c22d658b83a5bf5ffa"}
+    - {proposal: proposal-た-band-architecture, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
+    - {proposal: proposal-た-sweep-ellipse, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
 axes:
   correspondence:
     verdict: 成立

@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「左右の払い」。gyre-ellipse がその単位に自然に応えて
   置換される。ellipse として抽象し、左右の払い を gyre-ellipse で置き換える。
+
+substitution:
+  unit: "左右の払い"
+  region: {x0: 0.0, y0: 0.5, x1: 1.0, y1: 0.96}
+  material: gyre-ellipse
+  mode: per-part
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/末/leg_ellipse.reconstruction.png

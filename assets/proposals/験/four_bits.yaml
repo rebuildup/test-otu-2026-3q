@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「馬下部の四点」。bit-counter がその単位に自然に応えて
   置換される。counter-stages として抽象し、馬下部の四点 を bit-counter で置き換える。
+
+substitution:
+  unit: "馬下部の四点"
+  region: {x0: 0.0080, y0: 0.6954, x1: 0.3320, y1: 1.0000}
+  material: bit-counter
+  mode: per-part
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/験/four_bits.reconstruction.png

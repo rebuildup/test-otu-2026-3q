@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「羊の三段の横画」。layer-architecture がその単位に自然に応えて
   置換される。plane-stack として抽象し、羊の三段の横画 を layer-architecture で置き換える。
+
+substitution:
+  unit: "羊の三段の横画"
+  region: {x0: 0.4880, y0: 0.0000, x1: 0.9398, y1: 0.4246}
+  material: layer-architecture
+  mode: group
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/様/sheep_bands.reconstruction.png

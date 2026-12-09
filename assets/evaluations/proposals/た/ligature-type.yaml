@@ -5,36 +5,33 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/た/ligature_type.yaml, sha256: "3ca3e7aed9a74f532543719b201233ea4fb9cf8fbd110e95a36529c6eec45952"}
+    - {path: assets/proposals/た/ligature_type.yaml, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
   previews:
     - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
   materials:
     - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
-    - {proposal: proposal-た-band-architecture, sha256: "03e72eea4c745a3b02061ef2fab215b2d75345945c25500ebf53ade4c3f6d60f"}
-    - {proposal: proposal-た-sweep-ellipse, sha256: "2f017b2152be11bb471ff17c24169f4de2765a96d7ce05c22d658b83a5bf5ffa"}
+    - {proposal: proposal-た-band-architecture, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
+    - {proposal: proposal-た-sweep-ellipse, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
 axes:
   correspondence:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
-      再構成面には、活字の二形が「た」の領域を覆っている。肩と罫の彫り込みは保たれているが、二形が字全体の領域を占めており、抽象化の単位である「縦と払いの二つの部分」に対応していない。活字が置かれた位置が縦でも払いでもない。
+      再構成面には、活字の二形が「た」の横の帯に、ベースラインの上に乗った形で置かれている。字形は3面と同じ大きさで、肩と彫り込みとベースラインが見え、活字そのものが帯の上にある。資料の縮尺が保たれている。
     evidence:
       - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
   "glyph-fit":
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
-      活字の二形が「た」の縦と払いの位置に個別に載っておらず、字全体にまたがっている。
+      活字が実測した横の帯の位置にある。ベースラインが帯の横を横切り、活字がその上に乗っている。
     evidence:
       - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
   distinctness:
-    verdict: 不成立
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
       同じ字の band-architecture（層構造）・sweep-ellipse（数理的造形）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}

@@ -82,6 +82,9 @@ export const MATERIAL_KEYS = new Set([
 
 export const PROPOSAL_KEYS = new Set([
   "id",
+  // which part of the character the material answers for, and the region the
+  // character is set in live type outside it
+  "substitution",
   "kind",
   "name",
   "target_glyph",

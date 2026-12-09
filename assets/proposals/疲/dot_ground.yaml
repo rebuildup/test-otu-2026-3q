@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「字形全体」。dot-field がその単位に自然に応えて
   置換される。dots として抽象し、字形全体 を dot-field で置き換える。
+
+substitution:
+  unit: "字形全体"
+  region: {x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0}
+  material: dot-field
+  mode: silhouette
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/疲/dot_ground.reconstruction.png

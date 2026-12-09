@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「其の上部の横棒群」。layer-architecture がその単位に自然に応えて
   置換される。plane-stack として抽象し、其の上部の横棒群 を layer-architecture で置き換える。
+
+substitution:
+  unit: "其の上部の横棒群"
+  region: {x0: 0.1480, y0: 0.0000, x1: 0.5720, y1: 0.3804}
+  material: layer-architecture
+  mode: group
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/期/layer_stacks.reconstruction.png

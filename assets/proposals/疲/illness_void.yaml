@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「疒の点」。mesh-void がその単位に自然に応えて
   置換される。ellipse として抽象し、疒の点 を mesh-void で置き換える。
+
+substitution:
+  unit: "疒の点"
+  region: {x0: 0.4280, y0: 0.0000, x1: 0.7120, y1: 0.1744}
+  material: mesh-void
+  mode: per-part
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/疲/illness_void.reconstruction.png

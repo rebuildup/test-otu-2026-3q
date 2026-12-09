@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/で/curve_gyre.yaml, sha256: "c3d4206e5b75e9885c3e1c89c6408efc988727405926d3005ab92b9a67c8300e"}
+    - {path: assets/proposals/で/curve_gyre.yaml, sha256: "c294724eb4ee62aa2be4fa54ae3a6a651d04c0bb006c5f35c383672a5eb3c203"}
   previews:
     - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "35d608fff34eb1bc1057d0fbaf0fdfbb4386308bd72944cad3c309f0ae6935b4"}
   materials:
     - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
   compared_with:
-    - {proposal: proposal-で-one-ribbon, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
-    - {proposal: proposal-で-top-layers, sha256: "f0b8b2c03dfe10aa8cd5b4fb870b0158f63ae7ae53f61fa43746f0280c80f97e"}
+    - {proposal: proposal-で-one-ribbon, sha256: "4af435182bec695cd8411ff3be3ff774f359ffde09eb628991122c78686261b7"}
+    - {proposal: proposal-で-top-layers, sha256: "dd12efa3f29a81b7a56a94a8bf59742c04397bb1cf272a3eb7f59002bcbe1e18"}
 axes:
   correspondence:
     verdict: 成立

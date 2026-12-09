@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「払いの部分」。gyre-ellipse がその単位に自然に応えて
   置換される。ellipse として抽象し、払いの部分 を gyre-ellipse で置き換える。
+
+substitution:
+  unit: "払いの部分"
+  region: {x0: 0.0, y0: 0.52, x1: 1.0, y1: 1.0}
+  material: gyre-ellipse
+  mode: whole
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/た/sweep_ellipse.reconstruction.png

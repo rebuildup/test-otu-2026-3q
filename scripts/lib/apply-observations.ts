@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { VISUAL_OBSERVATIONS } from "./visual-observations";
+import { VISUAL_OBSERVATIONS, NOT_ESTABLISHED } from "./visual-observations";
 import { loadRepo, sha256 } from "./model";
 
 const root = resolve(process.cwd());
@@ -74,12 +74,13 @@ for (const unit of Object.keys(repo.proposals)) {
     let verdict: string;
     let body: string;
     if (observation) {
-      if (READ_AND_FAILED.has(unit)) {
+      const explicit = observation.verdicts && observation.verdicts[axis];
+      if (explicit) {
+        verdict = explicit;
+      } else if (READ_AND_FAILED.has(unit) || NOT_ESTABLISHED.has(unit)) {
         verdict = "不成立";
       } else if (observation.read) {
         verdict = "成立";
-      } else {
-        verdict = "未評価";
       }
       body = observation[axis];
       if (!observation.read) {

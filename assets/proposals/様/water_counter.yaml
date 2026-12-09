@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「右の水の部分」。bit-counter がその単位に自然に応えて
   置換される。counter-stages として抽象し、右の水の部分 を bit-counter で置き換える。
+
+substitution:
+  unit: "右の水の部分"
+  region: {x0: 0.4280, y0: 0.4229, x1: 1.0000, y1: 1.0000}
+  material: bit-counter
+  mode: group
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/様/water_counter.reconstruction.png

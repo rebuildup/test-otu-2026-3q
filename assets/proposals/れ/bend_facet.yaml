@@ -25,3 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「折れ曲がった部分」。fold-plane がその単位に自然に応えて
   置換される。triangle として抽象し、折れ曲がった部分 を fold-plane で置き換える。
+
+substitution:
+  unit: "折れ曲がった部分"
+  region: {x0: 0.0, y0: 0.35, x1: 0.72, y1: 0.9}
+  material: fold-plane
+  mode: whole
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/れ/bend_facet.reconstruction.png

@@ -29,7 +29,10 @@ function axisBlock(unit: string, obs: any, preview: string, hash: string): strin
     let verdict = "未評価";
     let body = UNREAD_AXIS;
     if (obs) {
-      if (READ_AND_FAILED.has(unit) || NOT_ESTABLISHED.has(unit)) {
+      const explicit = obs.verdicts && obs.verdicts[axis];
+      if (explicit) {
+        verdict = explicit;
+      } else if (READ_AND_FAILED.has(unit) || NOT_ESTABLISHED.has(unit)) {
         verdict = "不成立";
       } else if (obs.read) {
         verdict = "成立";

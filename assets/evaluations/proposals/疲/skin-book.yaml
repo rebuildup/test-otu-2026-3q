@@ -5,34 +5,34 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/疲/skin_book.yaml, sha256: "fe599ccea01c5a0360e40a1871fd578f68bf5134494baa49c0e3506648b28449"}
+    - {path: assets/proposals/疲/skin_book.yaml, sha256: "3b55f4500de4d79968adea9473bf21101d3c8aa5700f474093baac7a9fb84bfc"}
   previews:
     - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
   materials:
     - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
-    - {proposal: proposal-疲-dot-ground, sha256: "9da54dde61ccd5a08f47c27cd2c26ff854f72882d5107474165f863fb6dfd113"}
-    - {proposal: proposal-疲-illness-void, sha256: "5e865d908536ca0fc228b1edadbde803a0857b1be33f01a3eaf7fc8270b98e6d"}
+    - {proposal: proposal-疲-dot-ground, sha256: "495c85088c2a8b70a499d34cccd3c2690ee1370e43f9b71767ad4123ae89f37e"}
+    - {proposal: proposal-疲-illness-void, sha256: "91ad1949675c0cb13cfa323c7968291e2ed064c01a59c6f6fda4b02343787164"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、開いた本が一冊そのまま「疲」の皮の構文の位置に置かれている。頁の束と赤い背、捩れた前縁が見え、下半の構文が本の構造に変わっている。
     evidence:
       - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      本が実測した皮の構文の領域に収まっている。本の背が疒との境目に立ち、左右の葉が皮の画に対応する。
     evidence:
       - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の dot-ground・illness-void とは素材が別。
     evidence:
       - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
 handoff:

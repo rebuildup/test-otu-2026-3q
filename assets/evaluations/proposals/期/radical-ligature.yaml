@@ -5,36 +5,33 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/期/radical_ligature.yaml, sha256: "a7fa219f7f8df6572867acd4ac0cb75f0d587488c55b790f5843af7f861261ef"}
+    - {path: assets/proposals/期/radical_ligature.yaml, sha256: "c27e2c54d32c5ba58febcd7c105285a1e16935a8c8c48d86af717f0eba33a026"}
   previews:
     - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
   materials:
     - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
-    - {proposal: proposal-期-layer-stacks, sha256: "d69c166e3c983969ce2beffdfd3d96041012980fac1c41166fb2dcaaab0a8dce"}
-    - {proposal: proposal-期-month-book, sha256: "fb3fdbe3ed09c0a25481d6cb238ee0ffbe9bf8cf9b9f7e184aab704ae5ce8cf3"}
+    - {proposal: proposal-期-layer-stacks, sha256: "b9105e8ea6373e4661ada5407d0c034e86491dd3153615c8b2c6167b24964662"}
+    - {proposal: proposal-期-month-book, sha256: "0c2dcd35538b08484d85a0b242e79662739641db530f4e94ef6a4ad29321d70d"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
-      再構成面には、活字の二形が「期」の左右に並んでいる。左が其、右が月という二つの偏が、書字の単位で一つになる。活字の肩と罫の彫り込みが見え、3面の活字と同じ質感が出ている。
+      再構成面には、活字の二形が「期」の「其」と「月」に一つずつ、左右に並んでいる。左の一組が其の枠に、右の一組が月の枠に置かれ、ベースラインがその下を横切る。字形は3面と同じ大きさで、活字そのものが並んでいる。
     evidence:
       - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
-      二つの活字が実測した其と月の領域をそれぞれ占めている。
+      二つの活字が実測した其と月の領域をそれぞれ占めている。活字のベースラインが各々の下を横切り、枠の底と対応する。
     evidence:
       - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
       同じ字の layer-stacks（層構造）・month-book（開いた本）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "f2efbb720b489d75959533c14f18242048a766c39bf8ef113526f569474e0c96"}
