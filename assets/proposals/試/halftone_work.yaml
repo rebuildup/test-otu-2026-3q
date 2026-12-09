@@ -1,0 +1,33 @@
+id: proposal-試-halftone-work
+kind: glyph-proposal
+name: "「式」内側の「工」上下横帯を網点位相差プレートで置換した「試」"
+target_glyph: 試
+glyph_scope: parts
+coverage_complete: true
+abstraction: "左側の「言」・外側の「戈」・中心縦柱を黒活字のまま残し、「工」の上横画と下段横画の上下二水平帯を橙・青の網点位相差プレート（halftone-echo-plates）へ置換する。"
+parts:
+  - asset: halftone-echo-plates
+    region: "工の上下二横画帯"
+    contribution: "左側の「言」・外側の「戈」・中心縦柱を黒活字のまま残し、「工」の上横画と下段横画の上下二水平帯を橙・青の網点位相差プレート（halftone-echo-plates）へ置換する。"
+    role: primary
+approach_key: 試-halftone-work
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/試/halftone_work.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "print/diagrammatic / AI活用 / 言・戈と工の中心縦柱を保ったまま工の上下二横帯を橙青網点プレート化。"
+substitution:
+  unit: "工の上下二横画帯"
+  strokes: [12, 13, 22, 23, 25, 27, 28]
+  mode: whole
+  material: halftone-echo-plates
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 24, 26, 29, 30, 31, 32]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/試/reconstructions/halftone_work.png

@@ -4,11 +4,11 @@ name: "「僉」中段の上下二横帯を網点位相差プレートで置換�
 target_glyph: 験
 glyph_scope: parts
 coverage_complete: true
-abstraction: "左の「馬」と右屋根「人」・下部「人人」を活字のまま保ち、「僉」中央を横断する水平な一横画と口底横画の対を網点位相伝播プレート（halftone-echo-plates）に置換する。"
+abstraction: "左の「馬」と屋根「人」・「口」左右縦柱・下部「人人」を活字のまま保ち、「僉」中段を水平に区切る一横画と口底横画の上下二帯だけを橙・青の網点位相差プレート（halftone-echo-plates）へ一括置換する。"
 parts:
   - asset: halftone-echo-plates
     region: "僉中段の上下二水平帯"
-    contribution: "左の「馬」と右屋根「人」・下部「人人」を活字のまま保ち、「僉」中央を横断する水平な一横画と口底横画の対を網点位相伝播プレート（halftone-echo-plates）に置換する。"
+    contribution: "左の「馬」と屋根「人」・「口」左右縦柱・下部「人人」を活字のまま保ち、「僉」中段を水平に区切る一横画と口底横画の上下二帯だけを橙・青の網点位相差プレート（halftone-echo-plates）へ一括置換する。"
     role: primary
 approach_key: 験-halftone-mouth-pair
 status: prototyped
@@ -21,12 +21,11 @@ standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "print/diagrammatic / AI活用 / 馬・屋根・人人すべて無傷のまま僉中段の平行層のみを網点板化。"
+notes: "print/diagrammatic / AI活用 / 一度の全体配置で橙・青の二段プレートが上下二横画に正確に対応。"
 substitution:
   unit: "僉中段の上下二水平帯"
   strokes: [19, 20, 31, 32]
-  groups: [[19, 20], [31, 32]]
-  mode: group
+  mode: whole
   material: halftone-echo-plates
   live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 33, 34, 35, 36, 37, 38, 39, 40]
   type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"

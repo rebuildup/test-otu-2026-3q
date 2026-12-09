@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>proposal-様-brass-center-spine</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #f7f4ee; }
+  canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+  iframe.mat { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; border: 1px solid rgba(40,36,30,0.2); background: #0b0e14; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<iframe id="matFrame" class="mat" src="../../etched-brass-scale/index.html?phase=0.25"></iframe>
+<script>
+(function () {
+  "use strict";
+  const W = 1280, H = 720;
+  const GLYPH = "様";
+  const PART = {"label":"右半羕の中央垂直軸","shape":"垂直貫通する計測芯柱","asset":"etched-brass-scale","assetPage":"../../etched-brass-scale/index.html","unit":{"name":"右半羕の中央垂直軸","mode":"whole","footprint":{"x0":0.3899,"y0":0.2268,"x1":0.6643,"y1":0.9331},"ink":[{"x0":0.6101,"y0":0.2268,"x1":0.639,"y1":0.2454},{"x0":0.6101,"y0":0.2491,"x1":0.639,"y1":0.2639},{"x0":0.6101,"y0":0.2677,"x1":0.639,"y1":0.2862},{"x0":0.6101,"y0":0.29,"x1":0.639,"y1":0.3086},{"x0":0.6101,"y0":0.3717,"x1":0.639,"y1":0.3903},{"x0":0.6101,"y0":0.3941,"x1":0.639,"y1":0.4126},{"x0":0.6101,"y0":0.4164,"x1":0.639,"y1":0.4312},{"x0":0.6101,"y0":0.4349,"x1":0.639,"y1":0.4535},{"x0":0.6101,"y0":0.4572,"x1":0.639,"y1":0.4721},{"x0":0.3899,"y0":0.4758,"x1":0.6643,"y1":0.4944},{"x0":0.3899,"y0":0.4981,"x1":0.6643,"y1":0.5167},{"x0":0.6101,"y0":0.5204,"x1":0.6643,"y1":0.5353},{"x0":0.6101,"y0":0.539,"x1":0.6354,"y1":0.5576},{"x0":0.6426,"y0":0.539,"x1":0.6643,"y1":0.5576},{"x0":0.3899,"y0":0.5613,"x1":0.4079,"y1":0.5762},{"x0":0.6101,"y0":0.5613,"x1":0.6354,"y1":0.5762},{"x0":0.6498,"y0":0.5613,"x1":0.6643,"y1":0.5762},{"x0":0.3899,"y0":0.5799,"x1":0.4332,"y1":0.5985},{"x0":0.6101,"y0":0.5799,"x1":0.6354,"y1":0.5985},{"x0":0.657,"y0":0.5799,"x1":0.6643,"y1":0.5985},{"x0":0.3971,"y0":0.6022,"x1":0.4513,"y1":0.6208},{"x0":0.6101,"y0":0.6022,"x1":0.6354,"y1":0.6208},{"x0":0.4152,"y0":0.6245,"x1":0.4693,"y1":0.6394},{"x0":0.6101,"y0":0.6245,"x1":0.639,"y1":0.6394},{"x0":0.4332,"y0":0.6431,"x1":0.4874,"y1":0.6617},{"x0":0.6101,"y0":0.6431,"x1":0.639,"y1":0.6617},{"x0":0.4477,"y0":0.6654,"x1":0.4946,"y1":0.6803},{"x0":0.6101,"y0":0.6654,"x1":0.639,"y1":0.6803},{"x0":0.4621,"y0":0.684,"x1":0.491,"y1":0.7026},{"x0":0.6029,"y0":0.684,"x1":0.639,"y1":0.7026},{"x0":0.5668,"y0":0.7063,"x1":0.639,"y1":0.7249},{"x0":0.5379,"y0":0.7286,"x1":0.639,"y1":0.7435},{"x0":0.5018,"y0":0.7472,"x1":0.5848,"y1":0.7658},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.4693,"y0":0.7695,"x1":0.5487,"y1":0.7844},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.4332,"y0":0.7881,"x1":0.5199,"y1":0.8067},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.3899,"y0":0.8104,"x1":0.4874,"y1":0.829},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.8327,"x1":0.6426,"y1":0.8476},{"x0":0.6101,"y0":0.8513,"x1":0.6426,"y1":0.8699},{"x0":0.6101,"y0":0.8736,"x1":0.6426,"y1":0.8885},{"x0":0.6101,"y0":0.8922,"x1":0.6426,"y1":0.9108},{"x0":0.6029,"y0":0.9145,"x1":0.639,"y1":0.9331}],"cut":[{"x0":0.57,"y0":0.23,"x1":0.66,"y1":0.94}],"others":[{"x0":0,"y0":0,"x1":0.565,"y1":1},{"x0":0.665,"y0":0,"x1":1,"y1":1},{"x0":0.37,"y0":0.16,"x1":0.96,"y1":0.22},{"x0":0.39,"y0":0.31,"x1":0.9,"y1":0.37},{"x0":0.34,"y0":0.48,"x1":0.96,"y1":0.52},{"x0":0.49,"y0":0.935,"x1":0.64,"y1":1}],"weight":20.569681599999974,"strokeInk":[[{"x0":0.6101,"y0":0.2268,"x1":0.639,"y1":0.2454},{"x0":0.6101,"y0":0.2491,"x1":0.639,"y1":0.2639},{"x0":0.6101,"y0":0.2677,"x1":0.639,"y1":0.2862},{"x0":0.6101,"y0":0.29,"x1":0.639,"y1":0.3086}],[{"x0":0.6101,"y0":0.3717,"x1":0.639,"y1":0.3903},{"x0":0.6101,"y0":0.3941,"x1":0.639,"y1":0.4126},{"x0":0.6101,"y0":0.4164,"x1":0.639,"y1":0.4312},{"x0":0.6101,"y0":0.4349,"x1":0.639,"y1":0.4535},{"x0":0.6101,"y0":0.4572,"x1":0.639,"y1":0.4721},{"x0":0.3899,"y0":0.4758,"x1":0.6643,"y1":0.4944},{"x0":0.3899,"y0":0.4981,"x1":0.6643,"y1":0.5167},{"x0":0.6101,"y0":0.5204,"x1":0.6643,"y1":0.5353},{"x0":0.6101,"y0":0.539,"x1":0.6354,"y1":0.5576},{"x0":0.6426,"y0":0.539,"x1":0.6643,"y1":0.5576},{"x0":0.3899,"y0":0.5613,"x1":0.4079,"y1":0.5762},{"x0":0.6101,"y0":0.5613,"x1":0.6354,"y1":0.5762},{"x0":0.6498,"y0":0.5613,"x1":0.6643,"y1":0.5762},{"x0":0.3899,"y0":0.5799,"x1":0.4332,"y1":0.5985},{"x0":0.6101,"y0":0.5799,"x1":0.6354,"y1":0.5985},{"x0":0.657,"y0":0.5799,"x1":0.6643,"y1":0.5985},{"x0":0.3971,"y0":0.6022,"x1":0.4513,"y1":0.6208},{"x0":0.6101,"y0":0.6022,"x1":0.6354,"y1":0.6208},{"x0":0.4152,"y0":0.6245,"x1":0.4693,"y1":0.6394},{"x0":0.6101,"y0":0.6245,"x1":0.639,"y1":0.6394},{"x0":0.4332,"y0":0.6431,"x1":0.4874,"y1":0.6617},{"x0":0.6101,"y0":0.6431,"x1":0.639,"y1":0.6617},{"x0":0.4477,"y0":0.6654,"x1":0.4946,"y1":0.6803},{"x0":0.6101,"y0":0.6654,"x1":0.639,"y1":0.6803},{"x0":0.4621,"y0":0.684,"x1":0.491,"y1":0.7026},{"x0":0.6029,"y0":0.684,"x1":0.639,"y1":0.7026},{"x0":0.5668,"y0":0.7063,"x1":0.639,"y1":0.7249},{"x0":0.5379,"y0":0.7286,"x1":0.639,"y1":0.7435},{"x0":0.5018,"y0":0.7472,"x1":0.5848,"y1":0.7658},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.4693,"y0":0.7695,"x1":0.5487,"y1":0.7844},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.4332,"y0":0.7881,"x1":0.5199,"y1":0.8067},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.3899,"y0":0.8104,"x1":0.4874,"y1":0.829},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829}],[{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.8327,"x1":0.6426,"y1":0.8476},{"x0":0.6101,"y0":0.8513,"x1":0.6426,"y1":0.8699},{"x0":0.6101,"y0":0.8736,"x1":0.6426,"y1":0.8885},{"x0":0.6101,"y0":0.8922,"x1":0.6426,"y1":0.9108},{"x0":0.6029,"y0":0.9145,"x1":0.639,"y1":0.9331}]],"strokes":[{"region":{"x0":0.6101,"y0":0.2268,"x1":0.639,"y1":0.3086},"along":"y","count":2,"note":""},{"region":{"x0":0.3899,"y0":0.3717,"x1":0.6643,"y1":0.829},"along":"y","count":4,"note":""},{"region":{"x0":0.6029,"y0":0.7472,"x1":0.6426,"y1":0.9331},"along":"y","count":2,"note":""}],"groups":[{"cells":[{"x0":0.6101,"y0":0.2268,"x1":0.639,"y1":0.2454},{"x0":0.6101,"y0":0.2491,"x1":0.639,"y1":0.2639},{"x0":0.6101,"y0":0.2677,"x1":0.639,"y1":0.2862},{"x0":0.6101,"y0":0.29,"x1":0.639,"y1":0.3086},{"x0":0.6101,"y0":0.3717,"x1":0.639,"y1":0.3903},{"x0":0.6101,"y0":0.3941,"x1":0.639,"y1":0.4126},{"x0":0.6101,"y0":0.4164,"x1":0.639,"y1":0.4312},{"x0":0.6101,"y0":0.4349,"x1":0.639,"y1":0.4535},{"x0":0.6101,"y0":0.4572,"x1":0.639,"y1":0.4721},{"x0":0.3899,"y0":0.4758,"x1":0.6643,"y1":0.4944},{"x0":0.3899,"y0":0.4981,"x1":0.6643,"y1":0.5167},{"x0":0.6101,"y0":0.5204,"x1":0.6643,"y1":0.5353},{"x0":0.6101,"y0":0.539,"x1":0.6354,"y1":0.5576},{"x0":0.6426,"y0":0.539,"x1":0.6643,"y1":0.5576},{"x0":0.3899,"y0":0.5613,"x1":0.4079,"y1":0.5762},{"x0":0.6101,"y0":0.5613,"x1":0.6354,"y1":0.5762},{"x0":0.6498,"y0":0.5613,"x1":0.6643,"y1":0.5762},{"x0":0.3899,"y0":0.5799,"x1":0.4332,"y1":0.5985},{"x0":0.6101,"y0":0.5799,"x1":0.6354,"y1":0.5985},{"x0":0.657,"y0":0.5799,"x1":0.6643,"y1":0.5985},{"x0":0.3971,"y0":0.6022,"x1":0.4513,"y1":0.6208},{"x0":0.6101,"y0":0.6022,"x1":0.6354,"y1":0.6208},{"x0":0.4152,"y0":0.6245,"x1":0.4693,"y1":0.6394},{"x0":0.6101,"y0":0.6245,"x1":0.639,"y1":0.6394},{"x0":0.4332,"y0":0.6431,"x1":0.4874,"y1":0.6617},{"x0":0.6101,"y0":0.6431,"x1":0.639,"y1":0.6617},{"x0":0.4477,"y0":0.6654,"x1":0.4946,"y1":0.6803},{"x0":0.6101,"y0":0.6654,"x1":0.639,"y1":0.6803},{"x0":0.4621,"y0":0.684,"x1":0.491,"y1":0.7026},{"x0":0.6029,"y0":0.684,"x1":0.639,"y1":0.7026},{"x0":0.5668,"y0":0.7063,"x1":0.639,"y1":0.7249},{"x0":0.5379,"y0":0.7286,"x1":0.639,"y1":0.7435},{"x0":0.5018,"y0":0.7472,"x1":0.5848,"y1":0.7658},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.4693,"y0":0.7695,"x1":0.5487,"y1":0.7844},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.4332,"y0":0.7881,"x1":0.5199,"y1":0.8067},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.3899,"y0":0.8104,"x1":0.4874,"y1":0.829},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.8327,"x1":0.6426,"y1":0.8476},{"x0":0.6101,"y0":0.8513,"x1":0.6426,"y1":0.8699},{"x0":0.6101,"y0":0.8736,"x1":0.6426,"y1":0.8885},{"x0":0.6101,"y0":0.8922,"x1":0.6426,"y1":0.9108},{"x0":0.6029,"y0":0.9145,"x1":0.639,"y1":0.9331}],"footprint":{"x0":0.3899,"y0":0.2268,"x1":0.6643,"y1":0.9331}}],"customBoxes":null}};
+  const SPEC_PAD = {"x":-0.02,"y":0,"w":0.04,"h":0.075};
+  const FLIP_X = false;
+  const TITLE = "右半「羕」の中央縦軸を真鍮バーニア柱で置換した「様」";
+  const ABSTRACTION = "左「木」偏と「羊」の三段横画・頂点二角・「氺」左右四払いを黒活字のまま保ち、右半中央を垂直に貫通する中心縦柱（7・15・28画）を真鍮計測バーニア柱（etched-brass-scale）に置換する。";
+  const FOOTER = "proposal-様-brass-center-spine  /  etched-brass-scale (3d,abstract-space / 制御工学B)";
+  const ONLY = new URLSearchParams(location.search).get("only");
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const matFrame = document.getElementById("matFrame");
+  if (ONLY === "reconstruction") matFrame.style.display = "none";
+
+  const FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
+  const glyphCv = document.createElement("canvas");
+  glyphCv.width = 520; glyphCv.height = 520;
+  const gCtx = glyphCv.getContext("2d");
+  gCtx.fillStyle = "#181512";
+  gCtx.font = FONT;
+  gCtx.textAlign = "center";
+  gCtx.textBaseline = "middle";
+  gCtx.fillText(GLYPH, 260, 260);
+
+  const imgData = gCtx.getImageData(0, 0, 520, 520).data;
+  let minX = 520, minY = 520, maxX = 0, maxY = 0;
+  for (let y = 0; y < 520; y++) {
+    for (let x = 0; x < 520; x++) {
+      if (imgData[(y * 520 + x) * 4 + 3] > 20) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  const inkBox = { x: minX, y: minY, w: Math.max(1, maxX - minX + 1), h: Math.max(1, maxY - minY + 1) };
+
+  const CELL = { x: 60, y: 126, w: 576, h: 244 };
+  const GLYPH_CX = CELL.x + CELL.w * 0.25, GLYPH_CY = CELL.y + CELL.h * 0.5;
+  const SHAPE_CX = CELL.x + CELL.w * 1.25, SHAPE_CY = CELL.y + CELL.h * 0.5;
+  const MAT = { x: 60, y: 416, w: 576, h: 244 };
+  const REC = { x: 670, y: 416, w: 550, h: 244 };
+  const FIT = 212;
+  const INK_SCALE = FIT / Math.max(inkBox.w, inkBox.h);
+  const INK_CX = inkBox.x + inkBox.w * 0.5;
+  const INK_CY = inkBox.y + inkBox.h * 0.5;
+
+  const REC_FIT = ONLY === "reconstruction" ? 420 : 212;
+  const REC_SCALE = REC_FIT / Math.max(inkBox.w, inkBox.h);
+  const REC_CX = ONLY === "reconstruction" ? W * 0.5 : REC.x + REC.w * 0.5;
+  const REC_CY = ONLY === "reconstruction" ? H * 0.5 : REC.y + REC.h * 0.5;
+  const REC_GLYPH_X = REC_CX - INK_CX * REC_SCALE;
+  const REC_GLYPH_Y = REC_CY - INK_CY * REC_SCALE;
+
+  function glyphWithout(cut, others) {
+    const c = document.createElement("canvas");
+    c.width = 520; c.height = 520;
+    const cx = c.getContext("2d");
+    cx.drawImage(glyphCv, 0, 0);
+    if (cut && cut.length) {
+      cx.save();
+      cx.globalCompositeOperation = "destination-out";
+      cx.fillStyle = "#000";
+      for (const r of cut) {
+        cx.fillRect(inkBox.x + r.x0 * inkBox.w - 3, inkBox.y + r.y0 * inkBox.h - 3, (r.x1 - r.x0) * inkBox.w + 6, (r.y1 - r.y0) * inkBox.h + 6);
+      }
+      cx.restore();
+      if (others && others.length) {
+        const keep = document.createElement("canvas");
+        keep.width = 520; keep.height = 520;
+        const kx = keep.getContext("2d");
+        kx.drawImage(glyphCv, 0, 0);
+        const mask = document.createElement("canvas");
+        mask.width = 520; mask.height = 520;
+        const mx = mask.getContext("2d");
+        mx.fillStyle = "#000";
+        for (const r of others) {
+          mx.fillRect(inkBox.x + r.x0 * inkBox.w - 0.5, inkBox.y + r.y0 * inkBox.h - 0.5, (r.x1 - r.x0) * inkBox.w + 1, (r.y1 - r.y0) * inkBox.h + 1);
+        }
+        kx.globalCompositeOperation = "destination-in";
+        kx.drawImage(mask, 0, 0);
+        cx.drawImage(keep, 0, 0);
+      }
+    }
+    return c;
+  }
+
+  function inkRect(r) {
+    return {
+      x: REC_GLYPH_X + (inkBox.x + r.x0 * inkBox.w) * REC_SCALE,
+      y: REC_GLYPH_Y + (inkBox.y + r.y0 * inkBox.h) * REC_SCALE,
+      w: (r.x1 - r.x0) * inkBox.w * REC_SCALE,
+      h: (r.y1 - r.y0) * inkBox.h * REC_SCALE,
+    };
+  }
+
+  function buildBoxes() {
+    const u = PART.unit;
+    if (u.customBoxes && u.customBoxes.length) {
+      return u.customBoxes.map((b) => ({
+        ...inkRect(b),
+        along: b.along || "x",
+        count: b.count || 1,
+        curve: b.curve,
+      }));
+    }
+    return (u.strokes || []).map((s) => ({
+      ...inkRect(s.region),
+      along: s.along || "x",
+      count: 4,
+      curve: s.curve,
+    }));
+  }
+
+  function buildSpec() {
+    const u = PART.unit;
+    const f = u.footprint;
+    const base = {
+      x: REC_GLYPH_X + (inkBox.x + f.x0 * inkBox.w) * REC_SCALE,
+      y: REC_GLYPH_Y + (inkBox.y + f.y0 * inkBox.h) * REC_SCALE,
+      w: (f.x1 - f.x0) * inkBox.w * REC_SCALE,
+      h: (f.y1 - f.y0) * inkBox.h * REC_SCALE,
+    };
+    const bw = inkBox.w * REC_SCALE;
+    const bh = inkBox.h * REC_SCALE;
+    if (SPEC_PAD) {
+      base.x += SPEC_PAD.x * bw;
+      base.y += SPEC_PAD.y * bh;
+      base.w += SPEC_PAD.w * bw;
+      base.h += SPEC_PAD.h * bh;
+    }
+    return {
+      unit: u.name,
+      mode: u.mode,
+      unitWeight: (u.weight || 0) * REC_SCALE,
+      unitInk: (u.ink || []).map(inkRect),
+      strokeInk: (u.strokeInk || []).map((cells) => cells.map(inkRect)),
+      groups: (u.groups || []).map((g) => inkRect(g.footprint)),
+      boxes: buildBoxes(),
+      mask: glyphCv,
+      maskRect: inkBox,
+      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
+      glyphScale: REC_SCALE,
+      ...base,
+    };
+  }
+
+  function drawAbstractUnit(cx, cy) {
+    const u = PART.unit;
+    const s = FIT / Math.max(inkBox.w, inkBox.h);
+    const gx = cx - INK_CX * s;
+    const gy = cy - INK_CY * s;
+    ctx.save();
+    ctx.strokeStyle = "rgba(42,38,32,0.75)";
+    ctx.fillStyle = "rgba(184,75,47,0.16)";
+    ctx.lineWidth = 1.6;
+    const list = u.customBoxes && u.customBoxes.length
+      ? u.customBoxes
+      : (u.groups && u.groups.length ? u.groups.map((g) => g.footprint) : [u.footprint]);
+    for (const f of list) {
+      const rx = gx + (inkBox.x + f.x0 * inkBox.w) * s;
+      const ry = gy + (inkBox.y + f.y0 * inkBox.h) * s;
+      const rw = Math.max(4, (f.x1 - f.x0) * inkBox.w * s);
+      const rh = Math.max(4, (f.y1 - f.y0) * inkBox.h * s);
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeRect(rx, ry, rw, rh);
+    }
+    ctx.restore();
+  }
+
+  function renderMaterial(mat, phase) {
+    const spec = buildSpec();
+    ctx.save();
+    if (FLIP_X) {
+      const cx = spec.x + spec.w * 0.5;
+      ctx.translate(cx, 0);
+      ctx.scale(-1, 1);
+      ctx.translate(-cx, 0);
+    }
+    const matFnName = typeof mat.substitute === "function" ? "sub" : "rec";
+    // For waveguide-bundle / experimental-type-field / two-value-transition: prefer reconstruct(ctx, boxes, phase)
+    const isAgentMain = ["two-value-transition", "experimental-type-field", "waveguide-bundle", "allocation-mesh", "orthographic-grid", "ribbon-sweep"].includes(PART.asset);
+    if (isAgentMain && typeof mat.reconstruct === "function") {
+      mat.reconstruct(ctx, spec.boxes, phase);
+    } else if (typeof mat.substitute === "function") {
+      mat.substitute(ctx, spec, phase);
+    } else if (typeof mat.reconstruct === "function") {
+      mat.reconstruct(ctx, spec.boxes, phase);
+    }
+    ctx.restore();
+  }
+
+  function draw(phase) {
+    if (ONLY === "reconstruction") {
+      ctx.fillStyle = "#f7f4ee";
+      ctx.fillRect(0, 0, W, H);
+      const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
+      if (mat && (mat.ready || typeof mat.reconstruct === "function" || typeof mat.substitute === "function")) {
+        ctx.drawImage(glyphWithout(PART.unit.cut, PART.unit.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+        renderMaterial(mat, phase);
+      }
+      return;
+    }
+
+    ctx.fillStyle = "#f7f4ee";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(GLYPH_CX - INK_CX * INK_SCALE, GLYPH_CY - INK_CY * INK_SCALE);
+    ctx.scale(INK_SCALE, INK_SCALE);
+    ctx.lineWidth = 2.4 / INK_SCALE;
+    ctx.strokeStyle = "rgba(38,34,29,0.34)";
+    ctx.font = FONT;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.strokeText(GLYPH, 260, 260);
+
+    const mCv = document.createElement("canvas");
+    mCv.width = 520; mCv.height = 520;
+    const mCtx = mCv.getContext("2d");
+    mCtx.drawImage(glyphCv, 0, 0);
+    const rCv = document.createElement("canvas");
+    rCv.width = 520; rCv.height = 520;
+    const rCtx = rCv.getContext("2d");
+    rCtx.fillStyle = "#000";
+    for (const c of PART.unit.cut) {
+      rCtx.fillRect(inkBox.x + c.x0 * inkBox.w, inkBox.y + c.y0 * inkBox.h, (c.x1 - c.x0) * inkBox.w, (c.y1 - c.y0) * inkBox.h);
+    }
+    mCtx.globalCompositeOperation = "source-in";
+    mCtx.drawImage(rCv, 0, 0);
+    mCtx.fillStyle = "rgba(184,75,47,0.92)";
+    mCtx.fillRect(0, 0, 520, 520);
+    ctx.drawImage(mCv, 0, 0);
+    ctx.restore();
+
+    drawAbstractUnit(SHAPE_CX, SHAPE_CY);
+
+    ctx.save();
+    ctx.fillStyle = "#fbf9f5";
+    ctx.fillRect(REC.x, REC.y, REC.w, REC.h);
+    ctx.strokeStyle = "rgba(40,36,30,0.18)";
+    ctx.strokeRect(REC.x, REC.y, REC.w, REC.h);
+    ctx.beginPath();
+    ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
+    ctx.clip();
+    const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
+    if (mat && (mat.ready || typeof mat.reconstruct === "function" || typeof mat.substitute === "function")) {
+      ctx.drawImage(glyphWithout(PART.unit.cut, PART.unit.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+      renderMaterial(mat, phase);
+    }
+    ctx.restore();
+
+    ctx.fillStyle = "rgba(85,78,68,1)";
+    ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 12);
+    ctx.fillText("2 形の抽象化（置換単位）", SHAPE_CX, CELL.y - 12);
+    ctx.fillText("3 素材単体", MAT.x + MAT.w / 2, MAT.y - 12);
+    ctx.fillText("4 再構成（下絵なし・実素材を字形へ置換）", REC.x + REC.w / 2, REC.y - 12);
+
+    ctx.fillStyle = "rgba(38,34,29,0.88)";
+    ctx.font = "600 17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText(PART.label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 24);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(38,34,29,0.95)";
+    ctx.font = "600 24px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText(TITLE, 60, 48);
+    ctx.fillStyle = "rgba(85,78,68,1)";
+    ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText(ABSTRACTION.slice(0, 74) + (ABSTRACTION.length > 74 ? "…" : ""), 60, 76);
+
+    ctx.fillStyle = "rgba(95,88,78,0.82)";
+    ctx.font = "12px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillText(FOOTER, 60, 702);
+  }
+
+  async function boot() {
+    const dl = Date.now() + 8000;
+    while (Date.now() < dl) {
+      const m = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
+      if (m && (m.ready || typeof m.reconstruct === "function" || typeof m.substitute === "function")) break;
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    await new Promise((r) => setTimeout(r, 100));
+    window.__ready = true;
+    draw(0.25);
+    window.renderPhase = draw;
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
