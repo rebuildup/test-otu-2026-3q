@@ -1,0 +1,27 @@
+id: proposal-お-corner-facet
+kind: glyph-proposal
+name: 角を色面にした「お」
+target_glyph: お
+glyph_scope: whole
+abstraction: >-
+  「お」の折れ曲がった部分を、三つの三角の色面に置き換える。曲線のなめらかさを捨てて、面の切り替わりとして字的を作る。
+parts:
+  - asset: fold-plane
+    region: "三画の折れ曲がった部分"
+    contribution: >-
+      「お」の折れ曲がった部分を、三つの三角の色面に置き換える。曲線のなめらかさを捨てて、面の切り替わりとして字的を作る。
+    role: primary
+approach_key: お-corner-facet
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/お/corner_facet.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「三画の折れ曲がった部分」。fold-plane がその単位に自然に応えて
+  置換される。triangle として抽象し、三画の折れ曲がった部分 を fold-plane で置き換える。

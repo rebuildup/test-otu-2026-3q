@@ -1,0 +1,43 @@
+unit: "proposal-れ-right-book"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/れ/right_book.yaml, sha256: "210b764665ba9f7761909575e0bb3a9dfbf71c241efd09ec8cc01d7d962369c7"}
+  previews:
+    - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
+  materials:
+    - {id: open-book, sha256: "6496d92bab30b16d9746ead400c1045b50a55766430db2ab600585b8fbf6471d"}
+  compared_with:
+    - {proposal: proposal-れ-bend-facet, sha256: "17b783cedec0bfda0f473c92cf1e6bd55691740df00ec8aa9ef8cbe29f41873f"}
+    - {proposal: proposal-れ-vertical-weave, sha256: "469d5b3a0032686ac9c5c283c1f6c9f19f901cf4905500708dc58211d94c7746"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

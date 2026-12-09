@@ -1,0 +1,27 @@
+id: proposal-で-top-layers
+kind: glyph-proposal
+name: 上の横を層にした「で」
+target_glyph: で
+glyph_scope: whole
+abstraction: >-
+  「で」の上の横を、層をなす水平面にして置く。一本の横が層の束になる。
+parts:
+  - asset: layer-architecture
+    region: "上の横"
+    contribution: >-
+      「で」の上の横を、層をなす水平面にして置く。一本の横が層の束になる。
+    role: primary
+approach_key: で-top-layers
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/で/top_layers.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「上の横」。layer-architecture がその単位に自然に応えて
+  置換される。plane-stack として抽象し、上の横 を layer-architecture で置き換える。

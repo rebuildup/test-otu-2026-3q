@@ -1,0 +1,46 @@
+unit: "proposal-た-ligature-type"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/た/ligature_type.yaml, sha256: "4b3b0e626b1afae9d116ddcac43caab14be55921b16d39971f6b400b25a5fdc9"}
+  previews:
+    - {path: assets/previews/proposals/た/ligature_type.png, sha256: "b714415955ec750518f816135467b1ca133ffe61a15ecb570d48cd2e51730d49"}
+  materials:
+    - {id: type-ligature, sha256: "4e760636bbb8373cbfa7141bd135f45010956bf6c5129db263c849e9782981c7"}
+  compared_with:
+    - {proposal: proposal-た-band-architecture, sha256: "960efb3996aed2eea9d6381f33aa3cca40465677cc498732eb71585a78ec3ad6"}
+    - {proposal: proposal-た-sweep-ellipse, sha256: "d8c2826fd30fd9891d3ab90d9606fa932409e86f2784affaf0e505a2f110a5a5"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、活字の二形が「た」の領域を覆っている。肩と罫の彫り込みは保たれているが、二形が字全体の領域を占めており、抽象化の単位である「縦と払いの二つの部分」に対応していない。活字が置かれた位置が縦でも払いでもない。
+    evidence:
+      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "b714415955ec750518f816135467b1ca133ffe61a15ecb570d48cd2e51730d49"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      活字の二形が「た」の縦と払いの位置に個別に載っておらず、字全体にまたがっている。
+    evidence:
+      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "b714415955ec750518f816135467b1ca133ffe61a15ecb570d48cd2e51730d49"}
+  distinctness:
+    verdict: 不成立
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の band-architecture（層構造）・sweep-ellipse（数理的造形）とは、素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "b714415955ec750518f816135467b1ca133ffe61a15ecb570d48cd2e51730d49"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

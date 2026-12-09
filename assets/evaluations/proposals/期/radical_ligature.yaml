@@ -1,0 +1,46 @@
+unit: "proposal-期-radical-ligature"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/期/radical_ligature.yaml, sha256: "2163212b88f5e52691e2c6a3a724551cc89f1ebf586932448a6f20be1f8979da"}
+  previews:
+    - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "9cea2df2040012e9308204da705be8e355d2e1da8d22331cf08e35dcd11d2edd"}
+  materials:
+    - {id: type-ligature, sha256: "4e760636bbb8373cbfa7141bd135f45010956bf6c5129db263c849e9782981c7"}
+  compared_with:
+    - {proposal: proposal-期-layer-stacks, sha256: "3d32dc60ceac6ea7c77fb905664a47530c304031e4fa6805605977f44e568f1d"}
+    - {proposal: proposal-期-month-book, sha256: "540493846877decd45d307e4b2b92931090c9b08005b47555017a873b401f62a"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、活字の二形が「期」の左右に並んでいる。左が其、右が月という二つの偏が、書字の単位で一つになる。活字の肩と罫の彫り込みが見え、3面の活字と同じ質感が出ている。
+    evidence:
+      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "9cea2df2040012e9308204da705be8e355d2e1da8d22331cf08e35dcd11d2edd"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      二つの活字が実測した其と月の領域をそれぞれ占めている。
+    evidence:
+      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "9cea2df2040012e9308204da705be8e355d2e1da8d22331cf08e35dcd11d2edd"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の layer-stacks（層構造）・month-book（開いた本）とは、素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "9cea2df2040012e9308204da705be8e355d2e1da8d22331cf08e35dcd11d2edd"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

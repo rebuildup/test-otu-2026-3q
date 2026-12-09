@@ -1,0 +1,43 @@
+unit: "proposal-期-month-book"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/期/month_book.yaml, sha256: "540493846877decd45d307e4b2b92931090c9b08005b47555017a873b401f62a"}
+  previews:
+    - {path: assets/previews/proposals/期/month_book.png, sha256: "c0bb4efad103fdc20e175c0626b537a6e7cb646abe7b4785a6b03725c2e29e1a"}
+  materials:
+    - {id: open-book, sha256: "6496d92bab30b16d9746ead400c1045b50a55766430db2ab600585b8fbf6471d"}
+  compared_with:
+    - {proposal: proposal-期-layer-stacks, sha256: "3d32dc60ceac6ea7c77fb905664a47530c304031e4fa6805605977f44e568f1d"}
+    - {proposal: proposal-期-radical-ligature, sha256: "2163212b88f5e52691e2c6a3a724551cc89f1ebf586932448a6f20be1f8979da"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には、開いた本が一冊そのまま「期」の月の矩形領域に置かれている。頁の束と赤い背、捩れた前縁が見え、月という矩形の部位が本の構造に変わっている。3面の紙の質感が保たれていて、矩形の代用ではない。
+    evidence:
+      - {path: assets/previews/proposals/期/month_book.png, sha256: "c0bb4efad103fdc20e175c0626b537a6e7cb646abe7b4785a6b03725c2e29e1a"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      本が実測した月の領域に収まっている。本の背が其との境目に立ち、左右の葉が月の枠の上下に対応する。
+    evidence:
+      - {path: assets/previews/proposals/期/month_book.png, sha256: "c0bb4efad103fdc20e175c0626b537a6e7cb646abe7b4785a6b03725c2e29e1a"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の layer-stacks（層構造）・radical-ligature（活字の連字）とは、素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/期/month_book.png, sha256: "c0bb4efad103fdc20e175c0626b537a6e7cb646abe7b4785a6b03725c2e29e1a"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

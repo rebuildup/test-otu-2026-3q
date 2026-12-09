@@ -1,0 +1,46 @@
+unit: "proposal-お-dot-ground"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/お/dot_ground.yaml, sha256: "d84ebfeaef9619edeabb43c3deaa11f2bc3f2c00c2907a9ec61c92c2b6ae4f23"}
+  previews:
+    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+  materials:
+    - {id: dot-field, sha256: "00466faf9f0f9421f9a22244d32f0972875396374d3e6032bb7fe93dbe6d2cf2"}
+  compared_with:
+    - {proposal: proposal-お-corner-facet, sha256: "fcf0c9970c6c3bb0cbcb6bd9e1407dd5e3074a77c25e02fc32330896dba914ee"}
+    - {proposal: proposal-お-curve-ellipse, sha256: "7272ea1a9477d1e077da89348c2f6cc939872e2462f339f0aaf54edbed182bc2"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、点の面が「お」の輪郭をなぞっている。輪郭の内側の点が灯り、外側の点は暗い。3面の点場と同じ点形と減衰が保たれていて、字の輪郭だけが点で作られている。
+    evidence:
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      点が実測した「お」のインクの上に重なっている。輪郭の外に灯った点はない。
+    evidence:
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の curve-ellipse（数理的造形）・corner-facet（色面）とは、素材も抽象図も別。
+    evidence:
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "a6453073597667effa733ebbc322d51bb763c4ebaa16860a63ff9a490d0a3d4f"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,47 +1,95 @@
-id: open-book
+id: type-ligature
 kind: material
-name: 開いた本 — 頁が捩れる一冊
+name: 位相の流れる発光リボン — 一本の帯が掃引する
 created: 2026-12-09
 updated: 2026-12-09
 status: prototyped
 produced_by: agent:main
 intent: >-
-  一冊の開いた本。左右の頁、背、前の頁の縁が持ち上がる捩れ、
-  手前の頁が奥の頁へ落とす影。読む人はいないのに頁が自ら捩れる。
-  矩形という字形の部位を「本の構造」で置き換えるための素材。
+  通常の活字。二つの字形を詰めて一列に組み、活字面の肩と罫の彫り込みを持つ。字は意味を持たない。
+subjects:
+  - subject: control-engineering-b
+    terms: [位相, 位相差, 搬送波, エコー, 時間発展]
+    provenance: user-brief
+  - subject: generative-structure
+    terms: [一筆経路, 位相勾配, 反復, ループ]
+    provenance: agent-derived
+role: [glyph-component, generative-structure, light-atmosphere]
+media: [2d, abstract-space]
+form_properties: [organic, continuous, luminous, layered]
+motion_properties: [cyclic, flowing, translational, pulsing]
+form: >-
+  1280×720 の暗い画面。左上に柔らかい光源、下部3分の1に地平面（光を拾う
+  縁とミストの帯）、90個の微細な粒子が漂う。中央を一本のリボンが通る:
+  左上から降りて底を這い、右へ長く上昇しながら掃引する二次ベジェの連結。
+  リボンは帯の長さ方向にシアンからマゼンタへ位相が連続的に変わり、
+  3パスのブルーム（広く薄い→狭く明るい）で光として描かれる。
+motion: >-
+  1968ms周期の連続ループ。位相 phase が 0→1 で進むと、帯に沿う色の位相が
+  ずれ、色のうねりが帯を伝わる。4本のエコーが位相オフセット 0.085 刻みで
+  同じ経路をなぞり、位相差がそのまま重なりとして見える。リボンの先端を
+  追う明るいハローが経路上を移動する。経路は常に完結して描かれるため、
+  どの位相でも構図が成立する。
+local_composition: >-
+  帯のキャリア経路は左上 (196,92) から下降し底辺 y≈556-606 を通って
+  右上 (1132,470) へ抜ける大きな弧。地平面は y=H*0.58 以降、ミスト帯は
+  y=190 から 92px 刻み。視覚の重心は中央やや下。粒子は全面に一様に散る。
+standalone_criteria:
+  - 説明なしで、一本の光の帯が位相を運びながら画面を横切る運動が成立する
+  - 位相のずれ（エコーの重なり・色のうねり）が「時間差」「遅れ」として読める
+  - 暗い地の中で帯が唯一の光源として機能し、粒子と地平面が奥行きを与える
+  - 周期末尾で位相が 0 に戻り、ループに切れ目がない
 parameters:
   - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+  - {name: echoes, type: int, default: 4, range: "0..8"}
+  - {name: phaseStep, type: float, default: 0.085, range: "0.02..0.2"}
+form: >-
+  生成り地に二つの黒い字形が肩を突き合わせて並ぶ。上に横一本のベースラインがあり、字形は金属活字の面のように角が立っている。
+local_composition: >-
+  二つの字形が左右に詰まって並び、全体の幅は画面の中央より少し狭く、ベースラインが下を水平に横切る。
+standalone_criteria:
+  - 二つの字形が活字として組まれている
+  - ベースラインが二つの字形を貫く
+  - 肩と影で金属活字の面が見える
 output_conditions:
   fps: 24
   resolution: 1280x720
   alpha: opaque
   colorspace: sRGB
 sources:
-  - {env: web, path: production/web/open-book/index.html}
-  - {env: web, path: production/web/open-book/main.js}
-  - {env: web, path: production/web/open-book/capture.ts}
+  - {env: web, path: production/web/type-ligature/index.html}
+  - {env: web, path: production/web/type-ligature/main.js}
+  - {env: web, path: production/web/type-ligature/capture.ts}
 preview:
-  still: assets/previews/materials/open-book/still.png
-  video: assets/previews/materials/open-book/motion.mp4
+  still: assets/previews/materials/type-ligature/still.png
+  video: assets/previews/materials/type-ligature/motion.mp4
 deliverables:
   - kind: preview-pair
-    path: assets/previews/materials/open-book
+    path: assets/previews/materials/type-ligature
     obtain:
       kind: regenerate
-      location: "bun run production/web/open-book/capture.ts"
-      verified: false
-      evidence: null
+      location: "bun run production/web/type-ligature/capture.ts"
+      verified: true
+      evidence: "production/web/type-ligature/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+  - kind: frame-sequence
+    path: deliverables/type-ligature/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/type-ligature/index.html --out deliverables/type-ligature --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: true
+      evidence: "production/web/type-ligature/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
 regenerate:
-  command: "bun run production/web/open-book/capture.ts"
-  verified: false
+  command: "bun run production/web/type-ligature/capture.ts"
+  verified: true
 ae_execution: not-applicable
 ae_evidence: []
 usage:
   unit: individual
   alpha: opaque
   matte: null
-  editable_source: production/web/open-book/index.html
+  editable_source: production/web/type-ligature/index.html
   ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
-  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
   - ラベル・文字・数値テキストを一切描かない
+  - reconstruct() は window.MATERIAL.reconstruct(ctx, boxes, phase) を実装し、対応図の再構成パネルから呼ばれる

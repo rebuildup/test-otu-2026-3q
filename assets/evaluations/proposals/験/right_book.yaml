@@ -1,0 +1,43 @@
+unit: "proposal-験-right-book"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/験/right_book.yaml, sha256: "412213b91c3300f61a8fc5014d8e6f91cd9b4b0decf84e8e9324aef07df8258e"}
+  previews:
+    - {path: assets/previews/proposals/験/right_book.png, sha256: "b80fbd8ce20e62d015fcaa625561f937a9a568b47057a290254167842ca84574"}
+  materials:
+    - {id: open-book, sha256: "6496d92bab30b16d9746ead400c1045b50a55766430db2ab600585b8fbf6471d"}
+  compared_with:
+    - {proposal: proposal-験-crowd-strands, sha256: "59b805e736d5cd9c0f9560eb83b0e4e563577bbf09c7e8bff1fe3df3a15203c6"}
+    - {proposal: proposal-験-four-bits, sha256: "951c333466ffe469aa136b098a6f2e629d0ba695549b3909f80b876ec1997ab7"}
+axes:
+  correspondence:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "b80fbd8ce20e62d015fcaa625561f937a9a568b47057a290254167842ca84574"}
+  "glyph-fit":
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "b80fbd8ce20e62d015fcaa625561f937a9a568b47057a290254167842ca84574"}
+  distinctness:
+    verdict: 未評価
+    method: still
+    observation: >-
+      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+    evidence:
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "b80fbd8ce20e62d015fcaa625561f937a9a568b47057a290254167842ca84574"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
