@@ -1,38 +1,38 @@
 unit: "proposal-で-top-layers"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/で/top_layers.yaml, sha256: "dd12efa3f29a81b7a56a94a8bf59742c04397bb1cf272a3eb7f59002bcbe1e18"}
+    - {path: assets/proposals/で/top_layers.yaml, sha256: "25a9b37c7493eaafa0b80101b16a5cac70f6b79b4ca0dcff5b5b2b9b2a41e5fe"}
   previews:
     - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
   materials:
-    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
-    - {proposal: proposal-で-curve-gyre, sha256: "c294724eb4ee62aa2be4fa54ae3a6a651d04c0bb006c5f35c383672a5eb3c203"}
-    - {proposal: proposal-で-one-ribbon, sha256: "4af435182bec695cd8411ff3be3ff774f359ffde09eb628991122c78686261b7"}
+    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
+    - {proposal: "proposal-で-curve-gyre", sha256: "8a6a0223ec4d8e0cc29189bb99012d79038e35521e2951a7a28992cc063dc24b"}
+    - {proposal: "proposal-で-letterpress-bridge", sha256: "464a1c26d98e3c4c18c9fda684387a818db9f9126683d80c29f6bc3fa827028f"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "023eab14db3ae41a3278b81f54f0c00d87f7f048b77b0456a7032ab6223fc3cd"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "54c55f650f699568c5969d03aace43dec387ff979bd80f58519033fe63ceb2cf"}
 axes:
   correspondence:
     verdict: 成立
     method: still
-    observation: >-
-      再構成面には、水平の板が「で」の上の横の位置に積層している。板の層が横に対応し、層どうしの間に光が落ちる。3面の建築の断面と同じ階層が保たれている。
+    observation: "「で」の上部横画を水平に積層する層板（layer-architecture）で置き換え、下のC字湾曲と右上の濁点二画を活字として残している。層板は横画の高さに合わせて圧縮されているが位置・幅とも正確に収まり、再構成図（Panel 4）で「で」全体が明瞭に読める。"
     evidence:
       - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
   "glyph-fit":
     verdict: 成立
     method: still
-    observation: >-
-      板が実測した「で」の上の横の位置に重なっている。曲線の領域には板が入っていない。
+    observation: "「で」の上の横画という水平方向に伸びる構造に対し、平行な水平層の重なりが自然に照応し、破綻なく接合している。"
     evidence:
       - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
   distinctness:
     verdict: 成立
     method: still
-    observation: >-
-      同じ字の one-ribbon（位相の帯）・dakuten-book（開いた本）とは、素材も抽象図も別。
+    observation: "同じく上横を対象とするletterpress-bridge（鉛スペーサーと真鍮罫線による離散ブロック橋梁）に対し、本案は透視感を持つ連続水平層板の積層（layer-architecture）であり、また他のC字置換・濁点置換・全画置換4案とも手法・対象部位が異なる。"
     evidence:
       - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
 handoff:

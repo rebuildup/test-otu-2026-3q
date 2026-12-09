@@ -1,38 +1,38 @@
 unit: "proposal-た-sweep-ellipse"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/た/sweep_ellipse.yaml, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
+    - {path: assets/proposals/た/sweep_ellipse.yaml, sha256: "8a3af9c8fecc7eb4f1a2c1b33529c92805916a38c403e559de9808b4d4b5c931"}
   previews:
     - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
   materials:
-    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {id: "gyre-ellipse", sha256: "0ddbb4c4ca3060b3443bf3b6af0bd71275b0f30e278a7b3b0c37e778d7e03e8e"}
   compared_with:
-    - {proposal: proposal-た-band-architecture, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
-    - {proposal: proposal-た-ligature-type, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
+    - {proposal: "proposal-た-band-architecture", sha256: "aefe9dc8ef5112c10e9365b838a0c019f70d0ba3560c5ea6338f273831f87e4b"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-ligature-type", sha256: "f44363194c7b5d15b5f44030838a2a92a09e65a13ad8b9f592c6992eeea09499"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      再構成面には、扁平な三つの環が「た」の払いの部分にある。環はそれぞれの軸で回り、中心に質量が一つ。3面と同じ形と運動が出ている。
+    observation: "下部領域の置換により、再構成図（Panel 4）で左側の斜め払いの下半分と右側「こ」の下画カーブの両方が同時に消去され、その下方に一つの水平な3重楕円（gyre-ellipse）が中央配置されている。上部には「ナ一」のような断片だけが残るため、「た」の文字全体としての構造（特に「こ」の対と左脚の伸び）が成立していない。"
     evidence:
       - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      環が実測した「た」の払いの領域に重なっている。
+    observation: "左右で独立した二つの異なる下部筆画を横断して一つの扁平な3重楕円に置き換えているため、各筆画の方向性や曲率と結びつかず、下部に別図形が置かれただけの恣意的な対応に見える。"
     evidence:
       - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
   distinctness:
     verdict: 成立
     method: still
-    observation: >-
-      同じ字の band-architecture（層構造）・ligature-type（活字）とは、素材も抽象図も別。
+    observation: "他5案（band-architecture, bipartite-echo-slabs, damped-sweep-tail, ligature-type, orthogonal-divider-cross）と異なり、下部帯を閉じた3重楕円軌道（gyre-ellipse）へ変換する手法自体は他案と異なる。"
     evidence:
       - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
 handoff:

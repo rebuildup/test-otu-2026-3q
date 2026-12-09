@@ -1,0 +1,43 @@
+unit: "proposal-し-silk-thread-tension"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/silk_thread_tension.yaml, sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+  previews:
+    - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
+  materials:
+    - {id: "silk-tension-hook", sha256: "dc2af6eb65ee6971aee895efe90c1e4c09ccde1032f2c621694411b0d43b0458"}
+  compared_with:
+    - {proposal: "proposal-し-column-plate", sha256: "98290b90a23413ee1bfbc8063b47d265211d9cfce0da5f50048ca54180f435d4"}
+    - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "b5708d190db9e3e9276c93a4771c424d72ab6175b8e0d081550ae5847847b691"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d83337963b7b387ba753b448a3537c42b53fd07cf53b085a1e43c876c2c09fa3"}
+axes:
+  correspondence:
+    verdict: 不成立
+    method: still
+    observation: "Panel 1のハイライト時点で最底部の画が抜けており、再構成図（Panel 4）では黒色の縦画・中央に浮く絹糸包絡線（silk-tension-hook）・その下方に孤立して残存する黒色の底辺画片の3つに分断されている。さらに右端の立ち上がりも水平に途切れており、一筆の連続曲線としての「し」の全体対応が成立していない。"
+    evidence:
+      - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
+  "glyph-fit":
+    verdict: 不成立
+    method: still
+    observation: "直線群の包絡曲線で底の急旋回を表す着想自体は明確だが、実際の再構成図では残存した底辺活字片の真上に包絡線矩形が二重に浮かび、縦画とも滑らかに接続していないため、字形への必然的な置換に見えない。"
+    evidence:
+      - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "他5案（積層板、PCB配線、ナイキスト線図、発光帯、折り畳み三角面）と異なり、真鍮ピンと紅藍絹糸によるストリングアート包絡線（silk-tension-hook）で曲線を構成する手法自体は独自である。"
+    evidence:
+      - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

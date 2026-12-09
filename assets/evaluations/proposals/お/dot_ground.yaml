@@ -1,40 +1,25 @@
 unit: "proposal-お-dot-ground"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/お/dot_ground.yaml, sha256: "c34fa0a04cfb5daec9fc6e4c596f8cbe1d61e0edd3af6d15e4651028b7dd08f6"}
+    - {path: assets/proposals/お/dot_ground.yaml, sha256: "3a0d7742f6389c8d9a9529b83c89b1f58dcad011e38669c06a559513b57b1f27"}
   previews:
     - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
   materials:
-    - {id: dot-field, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
+    - {id: "dot-field", sha256: "b1920f929d575a9bc5e125ae889d71b07e75bd23cffa7f64a6de80b329d906db"}
   compared_with:
-    - {proposal: proposal-お-corner-facet, sha256: "c18e9012ea0cc89efdffc5619e83dd7ccca4a0bcda85854db60077b39f91739a"}
-    - {proposal: proposal-お-curve-ellipse, sha256: "28b3051693a99cdc69817e299a05e37a91978d63a48f41dcc650f6627e81fbae"}
+    - {proposal: "proposal-お-corner-facet", sha256: "28ac5dc68275e06e7973881c121fedc7d4d02c4fce9bf23ca763a0d3edb73b5c"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "192c2c1740ede692e5e6142d1f93ef9f3461a6659db11eb59daa50083b7117c5"}
+    - {proposal: "proposal-お-curve-ellipse", sha256: "ac5cf80d429a14b099c35e6c27ed84c4ec930e8b2edb8b43ef1c1eb8249802e2"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、点が「お」の輪郭をなぞっている。縦の画と上の横と右の輪が点列として現れ、外周の点は暗い赤に沈んでいる。3面と同じ点場と同じ減衰が保たれていて、字形だけが点で作られている。
-    evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      点が実測した「お」のインクの上に重なっている。輪郭の外に灯った点はない。
-    evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の curve-ellipse（数理的造形）・corner-facet（色面）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
+  correspondence: {verdict: 成立, method: still, observation: "Panel 4では暗色の格子面上で「お」の輪郭に沿った点が明色に点灯し、十・左下折れ・右弧・右上点の全体配置を「お」として判読可能な形で保持している。", evidence: [{path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "「お」の曲線や太さの特徴を点密度の場として再設計するのではなく、既成書体の細線を均等ドット格子で機械的にサンプリングしただけで斜線や弧に段切れが生じており、字形固有の必然的対応に乏しい。", evidence: [{path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「お」の他5案はいずれも部位別の立体・図形・印刷置換であり、字形全体をドット格子面として扱う手法は他案と明確に異なる。", evidence: [{path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

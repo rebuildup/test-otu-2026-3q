@@ -1,0 +1,53 @@
+unit: "bezier-tension-arcs"
+unit_kind: material
+evaluator: agent:eval-36d-m1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/bezier-tension-arcs/index.html", sha256: "01dec7b28d536e9e0ce0a2c39d886c5b7213b20f78ce0527a414ea5084f03684"}
+    - {path: "production/web/bezier-tension-arcs/main.js", sha256: "59b32745b15f00110042c0776239d10b7b7a51f6a698533ee2482c79827e1d17"}
+    - {path: "production/web/bezier-tension-arcs/provenance.json", sha256: "4ae0cb185a004798d0b28586a4d9e366b18571fd913bf7ef3202ee4cd1d5fb4d"}
+  spec:
+    - {path: "production/web/bezier-tension-arcs/record.yaml", sha256: "9191543e97584cc14eb7c5a728c11747d4228a91a84dd894b2b966476e1c5ec9"}
+  previews:
+    - {path: "assets/previews/materials/bezier-tension-arcs/still.png", sha256: "f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06"}
+    - {path: "assets/previews/materials/bezier-tension-arcs/motion.mp4", sha256: "a37184177813e0eb9ace4ea060aa8bbd297bf2bcf17116b92092f2e11f6b8ee1"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "暗色地に太い白色の3次ベジェ主曲線、両端の白アンカー円、上下へ伸びる朱赤の接線ハンドル線と制御点、周囲を沿う淡青の複数候補ゴースト曲線が明瞭に構成されている。"
+    evidence: [{path: "assets/previews/materials/bezier-tension-arcs/still.png", sha256: "f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06"}]
+  composition:
+    verdict: 成立
+    method: still
+    observation: "左下から右上への対角線上に配置されたアンカーと上下の張力ハンドルが、広い暗色余白のなかで明快な力学的緊張を作っている。"
+    evidence: [{path: "assets/previews/materials/bezier-tension-arcs/still.png", sha256: "f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06"}]
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5コマで左右の朱赤接線ハンドルが互いに逆位相で上下に大きく伸縮・揺動し、それに応じて白色の主曲線と淡青の候補ゴースト曲線群が滑らかなS字から強い波形へと連続的に変形している。"
+    evidence: [{path: "assets/previews/materials/bezier-tension-arcs/motion.mp4", sha256: "a37184177813e0eb9ace4ea060aa8bbd297bf2bcf17116b92092f2e11f6b8ee1"}]
+  design:
+    verdict: 成立
+    method: still
+    observation: "黒紺地・白の主線・薄青の候補線・朱赤の制御ハンドルという3段階のコントラスト階層により、主従と操作構造がひと目で読める。"
+    evidence: [{path: "assets/previews/materials/bezier-tension-arcs/still.png", sha256: "f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06"}]
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "AI活用の『生成・比較・局所修正』の概念を、複数の候補スプラインと張力接線ハンドルによる主曲線の動的調整機構として構造化している。"
+    evidence: [{path: "assets/previews/materials/bezier-tension-arcs/still.png", sha256: "f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06"}]
+  independence:
+    verdict: 成立
+    method: still
+    observation: "説明ラベルなしで、接線ハンドルにより張力変形する動的ベジェリグとして単独成立している。"
+    evidence: [{path: "assets/previews/materials/bezier-tension-arcs/still.png", sha256: "f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06"}]
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m1
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/bezier-tension-arcs/handoff.log", sha256: "5e53a6d53e778b640a70bf40f3debb4931b814657c95700b64591fa3084bbd84"}

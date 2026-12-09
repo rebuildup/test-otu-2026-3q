@@ -1,40 +1,25 @@
 unit: "proposal-試-mouth-book"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/試/mouth_book.yaml, sha256: "2ac703a28038f23e531425799d4588784fdea03fc4d2c84e7af78a3a00bb84a6"}
+    - {path: assets/proposals/試/mouth_book.yaml, sha256: "9c7cdf10984c6d616ced1f1aabbf7570479d4b15847b600b25d76d250fc15cb4"}
   previews:
     - {path: assets/previews/proposals/試/mouth_book.png, sha256: "f8df565ee5fb4f4cbc1c95fa2e6c11e0e23a749f43ebad8f358762fe6a621dcb"}
   materials:
-    - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
+    - {id: "open-book", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
   compared_with:
-    - {proposal: proposal-試-rite-ribbon, sha256: "c22ffd2b517954a2b83bdcc9d5e72aaf1796fa1ba459ea245e2bbb17d06581d6"}
-    - {proposal: proposal-試-speech-layers, sha256: "f10e710b89eb59699be7ee9f73efd5f2f02a4c0f875f7a8976e32e65fe0ebe5c"}
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "bbeea4c0aa57a8da115c5996b7908a7327df824414bea9e66166a7e5f224a52c"}
+    - {proposal: "proposal-試-speech-layers", sha256: "2d08d4c0f775b909f5ee0cdcf726bb845fba8947598926102b1d772f836107c3"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、開いた本が一冊そのまま「試」の言偏下の口の位置に置かれている。頁の束と赤い背、捩れて持ち上がった前縁が見え、口という四角い部位が本という構造に変わっている。3面の紙の艶と捩れが失われていない。矩形の代用ではない。
-    evidence:
-      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "f8df565ee5fb4f4cbc1c95fa2e6c11e0e23a749f43ebad8f358762fe6a621dcb"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      本が実測した口の領域に収まっている。本の背が言偏の縦の延長線上にあり、左右の葉が口の左右に納まる。
-    evidence:
-      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "f8df565ee5fb4f4cbc1c95fa2e6c11e0e23a749f43ebad8f358762fe6a621dcb"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の rite-ribbon（位相の帯）・speech-layers（層構造）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/試/mouth_book.png, sha256: "f8df565ee5fb4f4cbc1c95fa2e6c11e0e23a749f43ebad8f358762fe6a621dcb"}
+  correspondence: {verdict: 成立, method: still, observation: "パネル4で言偏下部の「口」を開いた本に置換し、上部の4横画および右側の「式」との位置・比率も適切で、「試」として明瞭に判読できる。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "f8df565ee5fb4f4cbc1c95fa2e6c11e0e23a749f43ebad8f358762fe6a621dcb"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "矩形の閉じた囲みである「口」に、見開きの四角い本の構造が無理なく収まり、自然な置き換えになっている。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "f8df565ee5fb4f4cbc1c95fa2e6c11e0e23a749f43ebad8f358762fe6a621dcb"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一部位を置換する aperture-chamber（暗色筐体の光学絞り機構）とは素材・構造原理・明暗対比が明確に異なる。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "f8df565ee5fb4f4cbc1c95fa2e6c11e0e23a749f43ebad8f358762fe6a621dcb"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

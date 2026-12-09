@@ -1,0 +1,53 @@
+unit: "architectural-plinth-grid"
+unit_kind: material
+evaluator: agent:eval-36d-m1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/architectural-plinth-grid/index.html", sha256: "554937b6a683b8a75e822b99cf7ff10bfd6ff12c1b915bc201215d99ef0ae42d"}
+    - {path: "production/web/architectural-plinth-grid/main.js", sha256: "9c567b95437f62827c56d19cc9feed3916eb9a53e0b3e63577cedf911e45aeda"}
+    - {path: "production/web/architectural-plinth-grid/provenance.json", sha256: "c9c26fd5c0f3af27e8844349e1b839a82a5ed4ce87f19d336b903f769c2fa85c"}
+  spec:
+    - {path: "production/web/architectural-plinth-grid/record.yaml", sha256: "eb169d8495ea52afdd4f0625ee67b25975c50165136ce1b18625e57277ff685d"}
+  previews:
+    - {path: "assets/previews/materials/architectural-plinth-grid/still.png", sha256: "5d1e17f8b29fe1604e1186563f1299f2d880fb7b9765c63a4e01def6c6aed87d"}
+    - {path: "assets/previews/materials/architectural-plinth-grid/motion.mp4", sha256: "15e25b120436b4283a1a4a89b55a4d7b87a2b91deac66c54ea62b65271ac41d6"}
+axes:
+  form:
+    verdict: 不成立
+    method: still
+    observation: "一点透視の細い線画グリッドの上に、立体的奥行きや段差面・コンクリート質感・奥の建築壁面を欠いた平板な単色灰色矩形が2枚置かれているだけであり、宣言された3D建築台座の造形が成立していない。"
+    evidence: [{path: "assets/previews/materials/architectural-plinth-grid/still.png", sha256: "5d1e17f8b29fe1604e1186563f1299f2d880fb7b9765c63a4e01def6c6aed87d"}]
+  composition:
+    verdict: 成立
+    method: still
+    observation: "低い地平線と中央消失点に基づく透視格子と左右2塊の配置自体は、ステージ空間としての構図の骨格を持っている。"
+    evidence: [{path: "assets/previews/materials/architectural-plinth-grid/still.png", sha256: "5d1e17f8b29fe1604e1186563f1299f2d880fb7b9765c63a4e01def6c6aed87d"}]
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "5コマを通じて、宣言された『カメラ視差揺れ』も『床の真鍮溝を滑る間接光』も一切観測されず、透視グリッドも台座矩形もほぼ静止画のまま変化が読み取れない。"
+    evidence: [{path: "assets/previews/materials/architectural-plinth-grid/motion.mp4", sha256: "15e25b120436b4283a1a4a89b55a4d7b87a2b91deac66c54ea62b65271ac41d6"}]
+  design:
+    verdict: 不成立
+    method: still
+    observation: "打放しコンクリートや真鍮溝・間接光の材質表現や陰影階層が無く、暗い画面に細い黄線グリッドと上縁だけ線を引いた単色ベタ塗り矩形を置いた仮置き図式に留まっている。"
+    evidence: [{path: "assets/previews/materials/architectural-plinth-grid/still.png", sha256: "5d1e17f8b29fe1604e1186563f1299f2d880fb7b9765c63a4e01def6c6aed87d"}]
+  "motif-embedding":
+    verdict: 該当なし
+    method: still
+    reason: "試験内容の概念を持たない世界構成用（world-craft）の空間構造素材のため"
+    evidence: []
+  independence:
+    verdict: 不成立
+    method: still
+    observation: "奥行きを演出する建築空間ステージとして単独で見るには、平面的な矩形2個と素朴な線グリッドのみでは未完成のプレースホルダに留まり独立成立しない。"
+    evidence: [{path: "assets/previews/materials/architectural-plinth-grid/still.png", sha256: "5d1e17f8b29fe1604e1186563f1299f2d880fb7b9765c63a4e01def6c6aed87d"}]
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m1
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/architectural-plinth-grid/handoff.log", sha256: "bb501f8a9e684500922e1418a4a5151f9ae8518c8185aa1465f86474e7c27649"}

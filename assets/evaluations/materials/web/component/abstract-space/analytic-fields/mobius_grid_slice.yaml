@@ -1,0 +1,31 @@
+unit: "mobius-grid-slice"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/mobius-grid-slice/index.html", sha256: "ba51c6687740ac365fdfd02ccc6220c63bfbad0418732eeb974da33708978307"}
+    - {path: "production/web/mobius-grid-slice/main.js", sha256: "b3814a6cb8b47505b51fbab70e7606b86a823b1c3d3b00dcd77471e50833a34c"}
+    - {path: "production/web/mobius-grid-slice/provenance.json", sha256: "6fa973051df67e7dab77ef1789f4d68d32a1521648a81797418aabc085a9e705"}
+    - {path: "production/web/mobius-grid-slice/generated.jpg", sha256: "e2b5a1a99a3674387de74335c90123e5c869bdd5e8153789d329cf704cb24123"}
+    - {path: "production/web/mobius-grid-slice/cutout.png", sha256: "8101346feb5ebcb09705a08d47c4d034565c62b1a7c98b2c2a40c330f14568f8"}
+  spec:
+    - {path: "production/web/mobius-grid-slice/record.yaml", sha256: "7c346007dd293b754149adeeae8af57bc8c5435e26459b183d04f900818b2e13"}
+  previews:
+    - {path: "assets/previews/materials/mobius-grid-slice/still.png", sha256: "6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053"}
+    - {path: "assets/previews/materials/mobius-grid-slice/motion.mp4", sha256: "70a5e2d9b8327d5c13c07e1280c589eb47b910a34513f596d67e48e90c330172"}
+axes:
+  form: {verdict: 成立, method: still, observation: "左右対称に配置された2つの特異点を中心にシアンと金色の等角双曲曲線群が滑らかに巻き付き、中央領域でも両座標網が連続かつ対称に連結しており、極細発光線の網目構造に破綻がない。", evidence: [{path: "assets/previews/materials/mobius-grid-slice/still.png", sha256: "6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053"}]}
+  composition: {verdict: 成立, method: still, observation: "16:9画面の水平軸上に左右対称の2極が配置され、外周へ放射する大円弧が画面全体に拡がりつつ両焦点へ視線を強く引き寄せる。", evidence: [{path: "assets/previews/materials/mobius-grid-slice/still.png", sha256: "6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053"}]}
+  motion: {verdict: 不成立, method: video, observation: "recordのmotion意図では「左右2つの複素渦が逆向きに緩やかな位相回転と輝度脈動を行う」とされているが、5フレーム連番では左右の渦同士の逆回転や曲線網に沿った位相流動が見られず、単一の静止画像（cutout.png）全体がほぼ固定状態でわずかに脈動・拡縮しているに留まる。", evidence: [{path: "assets/previews/materials/mobius-grid-slice/motion.mp4", sha256: "70a5e2d9b8327d5c13c07e1280c589eb47b910a34513f596d67e48e90c330172"}]}
+  design: {verdict: 成立, method: still, observation: "漆黒の空間上にシアンと暖金色の繊細な発光ヘアラインが重なり、特異点コアの高輝度から外周細線への輝度階層が美しく保たれている。", evidence: [{path: "assets/previews/materials/mobius-grid-slice/still.png", sha256: "6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "2極を結ぶ双対メビウス等角直交曲線網の幾何構造そのものによって、複素写像・対称座標系・特異点の概念をラベルなしで体現している。", evidence: [{path: "assets/previews/materials/mobius-grid-slice/still.png", sha256: "6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053"}]}
+  independence: {verdict: 成立, method: still, observation: "精緻な等角写像メッシュ図像として、字形や外部文脈なしでも高い美的独立性を持って成立している。", evidence: [{path: "assets/previews/materials/mobius-grid-slice/still.png", sha256: "6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/mobius-grid-slice/handoff.log", sha256: "e58de7e3ca71eb9137d72bb43562144b3562f35d2723c9846dce7952db660d1a"}

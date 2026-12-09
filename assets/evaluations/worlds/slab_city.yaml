@@ -1,74 +1,68 @@
 unit: "world-slab-city"
 unit_kind: "world-layer"
-evaluator: agent:eval-36b
+evaluator: agent:eval-36d-w
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/world-slab-city/index.html, sha256: "51a9af6e2e8384d22da9755f7b5028c4aa64a54b3f5cdc72b5c2d64778974ee2"}
-    - {path: production/web/world-slab-city/render.ts, sha256: "75b6293ffbf921dbfa8de860ddcedd8d9edc0259cdbbb13c1d052771b927eb0a"}
-    - {path: production/web/layer-plane-stack/index.html, sha256: "094bf191b1ec580f2c4e1a5e040bfb5b91db9fd4050759a49bf28040c286824a"}
-    - {path: production/web/light-shaft-field/index.html, sha256: "0406b4100ae385f82d1379ad793605d4cffdaf875f7cf2fe2a230727f076e441"}
+    - {path: "production/web/world-slab-city/index.html", sha256: "51a9af6e2e8384d22da9755f7b5028c4aa64a54b3f5cdc72b5c2d64778974ee2"}
+    - {path: "production/web/world-slab-city/render.ts", sha256: "dfec55264f9d9ebf77dcf48ca6266afeaa6a104de7e6682dd318e7dbf40ea202"}
+    - {path: "production/web/layer-plane-stack/index.html", sha256: "094bf191b1ec580f2c4e1a5e040bfb5b91db9fd4050759a49bf28040c286824a"}
+    - {path: "production/web/light-shaft-field/index.html", sha256: "0406b4100ae385f82d1379ad793605d4cffdaf875f7cf2fe2a230727f076e441"}
   spec:
-    - {path: production/web/world-slab-city/record.yaml, sha256: "7d1260960c13052ab05451498b862e3ef9e72ea89955e821a5cde164567546a3"}
+    - {path: "production/web/world-slab-city/record.yaml", sha256: "594335169d1e81bcf2e36e8bd0de5c7a8598a54a957f76c26242d63ce9be32d2"}
   previews:
-    - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
-    - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+    - {path: "assets/previews/worlds/world-slab-city/still.png", sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
+    - {path: "assets/previews/worlds/world-slab-city/motion.mp4", sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
   materials:
-    - {id: layer-plane-stack, sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
-    - {id: light-shaft-field, sha256: "ce85afcee273066af21ebbb7bfec0163a338f9ba50ae12550149f6833b9f1726"}
+    - {id: "layer-plane-stack", sha256: "2ebcc1a14b3c610aa1c2ac39faa0ffba337c41b6bb518ec641648fe8e2dc267a"}
+    - {id: "light-shaft-field", sha256: "ce85afcee273066af21ebbb7bfec0163a338f9ba50ae12550149f6833b9f1726"}
 axes:
   "visual-hierarchy":
     verdict: 成立
     method: still
     observation: >-
-      吊り下げの照明が上端に並ぶ矩形として最も明るく、光の筋がその真下へ落ちて中央の積層した面へ向かう。面の一つが暖色（琥珀）で他が寒色（青緑）で、暖色の面が一段手前に見える。床の反射帯が最下部を締める。照明 → 光の筋 → 積層面 → 床反射 の順で明度が落ちる。
+      上端に並ぶ7基の吊り下げ照明のうち左から2番目の強い発光とそこから斜めに落ちる光条、中央の青緑〜琥珀色に階層化された9枚の積層面、最下部の水平な床反射帯という明度と彩度の段階が明確で、主従が明瞭。
     evidence:
-      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
-      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+      - {path: "assets/previews/worlds/world-slab-city/still.png", sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
   "information-density":
     verdict: 成立
     method: still
     observation: >-
-      吊り灯が七灯、光の筋が七本、積層面が七枚で、対象の数で情報量が決まっている。面どうしの間隔には空白が多く、一つの面が画面の中でもっとも大きな要素として残る。左右で灯の数と傾きが違う非対称が、整った並列に見せない。
+      暗い室内空間の左右に広い余白を残しつつ、上部の吊り灯列、中央の積層面と淡い斜交床グリッド、下部の反射帯へ情報が整理されている。照明筐体の幅や光条の角度に不均等さがあり、単調な反復に陥っていない。
     evidence:
-      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
-      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+      - {path: "assets/previews/worlds/world-slab-city/still.png", sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
   "scale-relations":
     verdict: 成立
     method: still
     observation: >-
-      灯は上端で小さく、積層面は中央で大きく、床の帯は下端で薄く横へ伸びる。面の一枚の高さは灯の約三倍で、層が六枚重なると灯より高くなる。光の筋は上から下へ幅が広がるため、距離は透視だけでなく光の広がりでも表されている。
+      上端に小さく並ぶ照明器具に対し、斜めに広がる光条が画面全体を縦断し、中央に大きく浮かぶ9層の面群を主役として支え、下端の薄い床反射帯や細密な床グリッドと明快なサイズ対比を成している。
     evidence:
-      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
-      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+      - {path: "assets/previews/worlds/world-slab-city/still.png", sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
   "motion-relation":
     verdict: 成立
     method: video
     observation: >-
-      5コマを並べると、吊り灯の光筋が左右へ摇れ、積層面の��一枚が順に色を失って青緑へ統一し、また一枚が暖色に戻る。灯そのものは固定で、光の筋だけが動く。**集合（吊り灯の列）は静止し、その下の個（積層面）が入れ替わる**。層は一枚ずつ別々に色を変えるので、面どうしが一斉には変わらない。
+      5フレームを通して、上端の照明位置は固定されたまま点灯する照明と光条の明滅・角度がフレームごとに切り替わり、連動して床の反射光も左右へ移動する一方、中央の積層面は独自に上下間隔と色調（青緑統一から下層3枚の琥珀色化など）を変化させており、複数層の非同期な相対運動が確認できる。
     evidence:
-      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
-      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+      - {path: "assets/previews/worlds/world-slab-city/motion.mp4", sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
   independence:
     verdict: 成立
     method: still
     observation: >-
-      説明なしでも「灯りの下にある積層された面の彫刻の部屋」として読める。文字も数字もない。独立した映像表現として成立している。
+      文字や記号なしで、暗い展示空間に浮かぶ積層体と吊り照明の光廊という独立した建築的シーンとして読める。
     evidence:
-      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
-      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+      - {path: "assets/previews/worlds/world-slab-city/still.png", sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
   "spatial-composition":
     verdict: 成立
     method: still
     observation: >-
-      灯が一列に横並び、その真下に斜めの筋が落ちて中央の積層面へ集まる。面 slightly 左寄りで、筋は右へ開いている。左右で灯の数と傾きが異なる非対称で、中央の集積が構図の焦点になっている。上下は灯の列と床の反射帯で区切られ、余白は左右にある。
+      上端の吊り灯列と下端の床反射帯が上下のフレームを区切り、左上から右下へ落ちる斜めの光条群とわずかに左へ傾いた中央の積層面が画面中央で交差し、左右非対称の均衡を作っている。
     evidence:
-      - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
-      - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
+      - {path: "assets/previews/worlds/world-slab-city/still.png", sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
 handoff:
   readiness: ready
   reproducibility: unverified
-  checked_by: agent:eval-36b
+  checked_by: agent:eval-36d-w
   checked_at: 2026-12-09
   evidence: []

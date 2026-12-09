@@ -1,0 +1,28 @@
+unit: "proposal-れ-halftone-zig-cascade"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/れ/halftone_zig_cascade.yaml, sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+  previews:
+    - {path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "617d11b9f5500d7087dc2aad0aafd99a2929d89c6e24f878a2353ba218f86156"}
+  materials:
+    - {id: "cyanotype-zig-ribbon", sha256: "b84bd35eba14aff260a1d56bf85be9dd982c086cb902ff55504ca9422943dbb8"}
+  compared_with:
+    - {proposal: "proposal-れ-bend-facet", sha256: "121b63b99ee4b050b3a09ce47d483b1155903f848a515477d29007c0dc4597cb"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
+    - {proposal: "proposal-れ-right-book", sha256: "e14a766988462051a4a3f1666aa646c44fb373ef0455343f0f4bd437973262b3"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "a535e1f6d5fa59210ed35276ee5812437fb1428d4b365a25b8a68f5eb97ce7c0"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 4で縦軸を横切る折り返し連筆の位置に紺色のZ型ステップ帯が置かれ、残存する縦棒と右弧と合わせて「れ」全体の骨格は判読可能に保たれている。", evidence: [{path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "617d11b9f5500d7087dc2aad0aafd99a2929d89c6e24f878a2353ba218f86156"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "縦軸との交差部に水平の縞状切り抜き残渣（ゼブラ状）が残り、旧斜画の点線状残像も背後に残っているうえ、Z帯の下辺が水平に突き出て右アーチへの上昇連結と噛み合っていない。", evidence: [{path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "617d11b9f5500d7087dc2aad0aafd99a2929d89c6e24f878a2353ba218f86156"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案（三角面・真鍮柱・開いた本・ベジェ曲線・格子紐）と比べ、中央の折り返し連筆をサイアノタイプ風のZ型ステップリボンに置換する手法は明確に異なる。", evidence: [{path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "617d11b9f5500d7087dc2aad0aafd99a2929d89c6e24f878a2353ba218f86156"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

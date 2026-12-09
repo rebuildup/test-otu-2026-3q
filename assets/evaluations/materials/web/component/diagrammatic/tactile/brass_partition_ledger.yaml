@@ -1,0 +1,55 @@
+unit: "brass-partition-ledger"
+unit_kind: material
+evaluator: agent:eval-36d-m1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/brass-partition-ledger/index.html", sha256: "a864ad447ed5a73cc0bf44f60ef1f0cb30faa6657824ac4270d590368d99e146"}
+    - {path: "production/web/brass-partition-ledger/main.js", sha256: "022ccf45be99ca3c9f4d8f06d70b678ab819283e52d996ec38404fca4aa46c12"}
+    - {path: "production/web/brass-partition-ledger/provenance.json", sha256: "a2dfe2e5ce2f83c1fc07a0264e5c7ce2e2aeac472473ab273391828cf43c561c"}
+    - {path: "production/web/brass-partition-ledger/generated.jpg", sha256: "6f9ea8b9246bcf0010b679b8a7faa1540a454e3d41c147be9904fc189e6e4219"}
+    - {path: "production/web/brass-partition-ledger/cutout.png", sha256: "e009fd05cf340cf76886a536b4bf3a80329a500410633aebb78c8f5477cca1d8"}
+  spec:
+    - {path: "production/web/brass-partition-ledger/record.yaml", sha256: "f43925035905ffcf467d995e9c84a2729c9a1b0f6e4e2ffd75e2c38c8b7e28af"}
+  previews:
+    - {path: "assets/previews/materials/brass-partition-ledger/still.png", sha256: "e0283b5c79b3de41fe80e7d93bafa32eeb34498d59535d8c502ea1c11f6d1aa8"}
+    - {path: "assets/previews/materials/brass-partition-ledger/motion.mp4", sha256: "8056cfbea353a1ecf725e990d018d729cc76f1ffdd649125334bf11ba076db8a"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "温かな生成り地の中央に、ルビー軸受を持つV字真鍮腕木、左右の目盛り付き灰色の副天秤、4枚の段付きウェイト板が精密な平面機構として切り抜かれている。"
+    evidence: [{path: "assets/previews/materials/brass-partition-ledger/still.png", sha256: "e0283b5c79b3de41fe80e7d93bafa32eeb34498d59535d8c502ea1c11f6d1aa8"}]
+  composition:
+    verdict: 成立
+    method: still
+    observation: "中央ピボットを中心に左右対称の天秤構造が画面中央へ収まり、周囲に広い余白を保って独立個体として見やすく配置されている。"
+    evidence: [{path: "assets/previews/materials/brass-partition-ledger/still.png", sha256: "e0283b5c79b3de41fe80e7d93bafa32eeb34498d59535d8c502ea1c11f6d1aa8"}]
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "record.yamlでは『左右の配分腕が微少な荷重差に応じて逆位相で揺動し、均衡位置へ減衰収束する』と宣言されているが、5コマでは1枚の静止切り抜き画像（cutout.png）全体が単一の剛体ブロックとしてそのまま左右へ傾くだけであり、左右の副天秤・吊り具・ウェイト板の関節運動や重力方向の維持、減衰収束が一切生じていない。"
+    evidence: [{path: "assets/previews/materials/brass-partition-ledger/motion.mp4", sha256: "8056cfbea353a1ecf725e990d018d729cc76f1ffdd649125334bf11ba076db8a"}]
+  design:
+    verdict: 成立
+    method: still
+    observation: "淡い生成り背景上で真鍮の金・スレートグレー・中心のルビー赤点が質感よく対比され、目盛り線の繊細さも整っている。"
+    evidence: [{path: "assets/previews/materials/brass-partition-ledger/still.png", sha256: "e0283b5c79b3de41fe80e7d93bafa32eeb34498d59535d8c502ea1c11f6d1aa8"}]
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "法学Bの『分割・配分・均衡』の概念を、階層的に枝分かれした目盛り付き天秤と左右対称の分割ウェイト板の形態構造として表現している。"
+    evidence: [{path: "assets/previews/materials/brass-partition-ledger/still.png", sha256: "e0283b5c79b3de41fe80e7d93bafa32eeb34498d59535d8c502ea1c11f6d1aa8"}]
+  independence:
+    verdict: 成立
+    method: still
+    observation: "静止形態としては説明なしで精密な分割天秤機構の個体オブジェクトとして読み取れる。"
+    evidence: [{path: "assets/previews/materials/brass-partition-ledger/still.png", sha256: "e0283b5c79b3de41fe80e7d93bafa32eeb34498d59535d8c502ea1c11f6d1aa8"}]
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m1
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/brass-partition-ledger/handoff.log", sha256: "098eb6a3b074328d881aa2aaf76ce1036a89bb4eff6fefeeaddcdb824107d172"}

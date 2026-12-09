@@ -1,0 +1,29 @@
+unit: "cyanotype-zig-ribbon"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/cyanotype-zig-ribbon/index.html", sha256: "2bb763ac599c254774601c89de9ad8a7fc85e96fe8f2151a2385744cf55dd599"}
+    - {path: "production/web/cyanotype-zig-ribbon/main.js", sha256: "83fe770cbd447d86cae07d9bee39522639b81f732e4f3e6c6fd15ff4cba142c1"}
+    - {path: "production/web/cyanotype-zig-ribbon/provenance.json", sha256: "474c5a5a799deb5f4f526f0d255888d5c2f2f4dd5b87dc7a974dbab69c3a28e9"}
+  spec:
+    - {path: "production/web/cyanotype-zig-ribbon/record.yaml", sha256: "b84bd35eba14aff260a1d56bf85be9dd982c086cb902ff55504ca9422943dbb8"}
+  previews:
+    - {path: "assets/previews/materials/cyanotype-zig-ribbon/still.png", sha256: "8c04a3ace3ac6df7e55b275c663747577b4c587333cafd0c70fe868a8eca56bc"}
+    - {path: "assets/previews/materials/cyanotype-zig-ribbon/motion.mp4", sha256: "d52bc8815d71a6d0e3f986a749b7ae35a84fef086fa39b9c83d07a9b3225c17f"}
+axes:
+  form: {verdict: 成立, method: still, observation: "深いプルシアンブルー地に、鋭角の折り返し角を持つ白いZ字型ステップ帯と交差する垂直細線がシャープに描画されており、コーナーの接ぎ目に欠損や滲みの破綻がない。", evidence: [{path: "assets/previews/materials/cyanotype-zig-ribbon/still.png", sha256: "8c04a3ace3ac6df7e55b275c663747577b4c587333cafd0c70fe868a8eca56bc"}]}
+  composition: {verdict: 成立, method: still, observation: "白い折り返し帯が十分な藍色余白の中に横長配置され、上下に突き抜ける水色の垂直走査線が左側に焦点を結んでいる。", evidence: [{path: "assets/previews/materials/cyanotype-zig-ribbon/still.png", sha256: "8c04a3ace3ac6df7e55b275c663747577b4c587333cafd0c70fe868a8eca56bc"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で白いZ字帯は静止したまま、水色の垂直走査線が左端から中央・折り返し角を経て右端まで等速で滑らかに横断しており、固定図版上の波面走査が確認できる。", evidence: [{path: "assets/previews/materials/cyanotype-zig-ribbon/motion.mp4", sha256: "d52bc8815d71a6d0e3f986a749b7ae35a84fef086fa39b9c83d07a9b3225c17f"}]}
+  design: {verdict: 成立, method: still, observation: "藍色の青写真トーンと白抜き帯・水色ラインの3値による高コントラスト配色で、設計図としての明快さと余白の緊張感が保たれている。", evidence: [{path: "assets/previews/materials/cyanotype-zig-ribbon/still.png", sha256: "8c04a3ace3ac6df7e55b275c663747577b4c587333cafd0c70fe868a8eca56bc"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "折り返しステップ帯を水平に横切る垂直遷移エッジ線の走査によって、論理状態遷移やタイミングエッジの概念を文字ラベルなしで表している。", evidence: [{path: "assets/previews/materials/cyanotype-zig-ribbon/still.png", sha256: "8c04a3ace3ac6df7e55b275c663747577b4c587333cafd0c70fe868a8eca56bc"}, {path: "assets/previews/materials/cyanotype-zig-ribbon/motion.mp4", sha256: "d52bc8815d71a6d0e3f986a749b7ae35a84fef086fa39b9c83d07a9b3225c17f"}]}
+  independence: {verdict: 成立, method: still, observation: "青写真風の簡潔な幾何波形グラフィックとして単独で鑑賞・成立する。", evidence: [{path: "assets/previews/materials/cyanotype-zig-ribbon/still.png", sha256: "8c04a3ace3ac6df7e55b275c663747577b4c587333cafd0c70fe868a8eca56bc"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/cyanotype-zig-ribbon/handoff.log", sha256: "c8007595509a33d2c606048aeaed195289465552b8cdc90cf534f2af99896b7c"}

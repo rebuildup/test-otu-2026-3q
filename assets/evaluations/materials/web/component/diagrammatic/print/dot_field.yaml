@@ -1,65 +1,53 @@
 unit: "dot-field"
-unit_kind: "material"
-evaluator: agent:eval-36c
+unit_kind: material
+evaluator: agent:eval-36d-m1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/dot-field/index.html, sha256: "a3579a6ea1ea6e73e45f179feb9fb233b5d7e3bc27635a54a6869141c951d1c4"}
-    - {path: production/web/dot-field/main.js, sha256: "d65790fae46709e55b727df6f259f82570cb5b9c22e948239238cb03b8bda3da"}
-    - {path: production/web/dot-field/capture.ts, sha256: "1db67be358527d01542f6b59a53ae7ccee6aaba1ceb461d4285a289ea29bad03"}
+    - {path: "production/web/dot-field/index.html", sha256: "a3579a6ea1ea6e73e45f179feb9fb233b5d7e3bc27635a54a6869141c951d1c4"}
+    - {path: "production/web/dot-field/main.js", sha256: "a18a1d3f90f38b803607463573ef67029a3f6b37eb147fb67abf38a653c43835"}
+    - {path: "production/web/dot-field/capture.ts", sha256: "1db67be358527d01542f6b59a53ae7ccee6aaba1ceb461d4285a289ea29bad03"}
   spec:
-    - {path: production/web/dot-field/record.yaml, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
+    - {path: "production/web/dot-field/record.yaml", sha256: "b1920f929d575a9bc5e125ae889d71b07e75bd23cffa7f64a6de80b329d906db"}
   previews:
-    - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
-    - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}
+    - {path: "assets/previews/materials/dot-field/still.png", sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+    - {path: "assets/previews/materials/dot-field/motion.mp4", sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}
 axes:
-  "form":
+  form:
     verdict: 成立
     method: still
-    observation: >-
-      暗い赤みの地に等間隔の点。点的一部分だけが琥珀に灯り、残りは暗い赤に沈む。灯った点の塊が面を作る。
-    evidence:
-      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
-  "composition":
+    observation: "暗色地に等間隔の暗赤色ドット格子が広がり、中央の楕円領域のみドット径と輝度を高めた琥珀色の点群が重層的な面を作っている。"
+    evidence: [{path: "assets/previews/materials/dot-field/still.png", sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}]
+  composition:
     verdict: 成立
     method: still
-    observation: >-
-      点が画面いっぱいに等間隔に並び、灯った塊が中央よりやや左にある。周囲の暗点は，均等な網として読め、塊だけが前景になる。
-    evidence:
-      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
-  "motion":
+    observation: "全面の均等ドット格子の中で、中央の点灯塊が明確な焦点として浮かび上がり、周囲の暗点域が余白兼地として機能している。"
+    evidence: [{path: "assets/previews/materials/dot-field/still.png", sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}]
+  motion:
     verdict: 成立
     method: video
-    observation: >-
-      5コマを並べると、灯った点の塊の形がフレームごとに変わる。f0 は横に長い塊、f12 は角の立った塊、f24 は丸い塊、f36 は小さい塊、f47 は再び横長の塊。点の格子は動かないので、塊の縁だけが呼吸するように揺れる。
-    evidence:
-      - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}
-  "design":
+    observation: "5コマを通じて背景の格子点は不動のまま、中央の琥珀ドット塊の縦横幅と内部の明暗分布が呼吸するように連続変化している（横長→膨張→鋭角楕円→収縮→再拡大）。"
+    evidence: [{path: "assets/previews/materials/dot-field/motion.mp4", sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}]
+  design:
     verdict: 成立
     method: still
-    observation: >-
-      暗紅の地に琥珀の点。点の形は丸で、大きさも輝度も一様ではなく、塊の中心が明るい。色は二系統に収まっている。
-    evidence:
-      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+    observation: "暗赤と琥珀の2系統色に抑制され、点の大きさと明度の段階差だけで柔らかい輪郭と奥行きの階調を作り出している。"
+    evidence: [{path: "assets/previews/materials/dot-field/still.png", sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}]
   "motif-embedding":
+    verdict: 該当なし
+    method: still
+    reason: "試験内容の概念を持たない科目非依存のドットグラフィック素材のため"
+    evidence: []
+  independence:
     verdict: 成立
     method: still
-    observation: >-
-      文字の輪郭を点の密度で作るということ。「背景付きドットグラフィック」という扱い方の本体で、点の形ではなく点の面が絵になっている。
-    evidence:
-      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
-  "independence":
-    verdict: 成立
-    method: still
-    observation: >-
-      説明なしでも「点歌声で形.archiveされた面」として読める。独立した表現として成立している。
-    evidence:
-      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+    observation: "説明なしで点群の輝度勾配によって面が立ち上がるグラフィック表現として単独成立している。"
+    evidence: [{path: "assets/previews/materials/dot-field/still.png", sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}]
 handoff:
   readiness: verified
   reproducibility: unverified
-  checked_by: agent:eval-36c
+  checked_by: agent:eval-36d-m1
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/dot-field/handoff.log, sha256: "dff55121202c8e8a3806eb8f3ab1917864151a7c3d6794c5a9c1a8572cd929b7"}
+    - {path: "production/web/dot-field/handoff.log", sha256: "dff55121202c8e8a3806eb8f3ab1917864151a7c3d6794c5a9c1a8572cd929b7"}

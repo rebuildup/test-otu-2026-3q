@@ -1,0 +1,59 @@
+unit: "silk-tension-hook"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/silk-tension-hook/index.html", sha256: "04bb41ea2d3c197ca5e9fa2243a03e8deba5a26a19b0d76521d48c9e5d586a2a"}
+    - {path: "production/web/silk-tension-hook/main.js", sha256: "9580222aeb4be28adabd044f056af4cc13a73f5605c6a6bfb716679bfbc37a7a"}
+    - {path: "production/web/silk-tension-hook/provenance.json", sha256: "8a601dfc72bdde67105dc0fd61ee50436380b84af2ee84245d7978e91390e060"}
+  spec:
+    - {path: "production/web/silk-tension-hook/record.yaml", sha256: "dc2af6eb65ee6971aee895efe90c1e4c09ccde1032f2c621694411b0d43b0458"}
+  previews:
+    - {path: "assets/previews/materials/silk-tension-hook/still.png", sha256: "ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60"}
+    - {path: "assets/previews/materials/silk-tension-hook/motion.mp4", sha256: "49515d6cb67b70ee58070843a377ebe0af22e875ca0dba34c58efd3ec1387a33"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "縦軸と斜め横軸上に等間隔に並んだ真鍮色のピン点を、深紅と藍の2組の直線糸が結び、滑らかな双曲線状の折り返し包絡線を精密に形成している。"
+    evidence:
+      - {path: "assets/previews/materials/silk-tension-hook/still.png", sha256: "ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "暗背景の中で左上から右下へ大きく弧を描くL字型の包絡線が明確な視線誘導を作り、余白の配分も均衡が取れている。"
+    evidence:
+      - {path: "assets/previews/materials/silk-tension-hook/still.png", sha256: "ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で紅糸群と藍糸群のピン軸角度が相対的に揺動しており（特にフレーム4で左辺軸と右端ピン間のずれが明瞭に開く）、糸の交差密度と包絡線曲率が動的に変化している。"
+    evidence:
+      - {path: "assets/previews/materials/silk-tension-hook/motion.mp4", sha256: "49515d6cb67b70ee58070843a377ebe0af22e875ca0dba34c58efd3ec1387a33"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "透過対応の暗背景に深紅と藍の極細線および真鍮色の点群が端正に対比されており、直線束の密度差が繊細な階調を作っている。"
+    evidence:
+      - {path: "assets/previews/materials/silk-tension-hook/still.png", sha256: "ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "2方向のピン列間に張られた紅・藍二色の張力糸が釣り合いながら境界曲線（包絡線）を浮かび上がらせる構造により、権利境界と対立利害の均衡が表現されている。"
+    evidence:
+      - {path: "assets/previews/materials/silk-tension-hook/still.png", sha256: "ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "直線の集合から曲線的包絡が生まれるストリングアート造形として単独で美しく成立している。"
+    evidence:
+      - {path: "assets/previews/materials/silk-tension-hook/still.png", sha256: "ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/silk-tension-hook/handoff.log", sha256: "7067137f3e07d819f10f8436416be4b04e98492dcb96c0b765ba638d1e979002"}

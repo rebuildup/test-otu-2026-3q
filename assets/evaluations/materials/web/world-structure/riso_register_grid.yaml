@@ -1,0 +1,61 @@
+unit: "riso-register-grid"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/riso-register-grid/index.html", sha256: "9220b9e82fc5b6aa4ca148a58ecc1411e7c5aba06955859f5d83a6f9de1194b5"}
+    - {path: "production/web/riso-register-grid/main.js", sha256: "6dcd3a48f6ab582a89bddf7e441febc94ce2e2b07dd4eb1fdf444c1855fd4f4b"}
+    - {path: "production/web/riso-register-grid/provenance.json", sha256: "19693e833140a8a62290a5fc1b6385d47b8d1d56de0a9767a544b92391fed009"}
+    - {path: "production/web/riso-register-grid/generated.jpg", sha256: "0dfc19d7163de8c5af989bbf4a126f3e9784f744b1c7abcab323370164d6c721"}
+    - {path: "production/web/riso-register-grid/cutout.png", sha256: "2b959de79caf8f980ff928778d94d650e77010bc06fa06e7d2618e284bd7abd3"}
+  spec:
+    - {path: "production/web/riso-register-grid/record.yaml", sha256: "b291642d04f076fcdf558805fe865886151b54b88b2e334d804e1e9e7d5f545f"}
+  previews:
+    - {path: "assets/previews/materials/riso-register-grid/still.png", sha256: "c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b"}
+    - {path: "assets/previews/materials/riso-register-grid/motion.mp4", sha256: "31f04dc50d870bfa1cb75a1bb4b48dbbbdd219c016f97bab1093d6acf6b64a63"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "和紙繊維を含む生成オフホワイト紙面上に、コバルト藍と蛍光珊瑚朱の網点グラデーション、矩形セル、同心円トンボが明瞭に印刷されており、版面造形に破綻はない。"
+    evidence:
+      - {path: "assets/previews/materials/riso-register-grid/still.png", sha256: "c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "中央の大型同心円ターゲットを核として、大小の格子セルと外周トンボが画面全体に均整よく配置されている。"
+    evidence:
+      - {path: "assets/previews/materials/riso-register-grid/still.png", sha256: "c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b"}
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "「藍版と朱版がステップ周期で0.5〜2px単位の見当ずれ呼吸を行い、特定セルのアクセス権限が網点濃淡で切り替わる」と宣言されているが、5フレーム列では単一版面画像全体がほぼ静止（または全体の微小な位置・拡縮のみ）に見え、藍版と朱版の独立した版ずれ変化や特定セルの網点濃淡切替が視覚的に観測できない。"
+    evidence:
+      - {path: "assets/previews/materials/riso-register-grid/motion.mp4", sha256: "31f04dc50d870bfa1cb75a1bb4b48dbbbdd219c016f97bab1093d6acf6b64a63"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "温かみのある生成紙地に対する藍・珊瑚朱の二色リソグラフ配色と、網点密度・ベタ塗り・細線の階調構成が一貫している。"
+    evidence:
+      - {path: "assets/previews/materials/riso-register-grid/still.png", sha256: "c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "大小の矩形分割セルと網点濃淡・区画境界線の構成によって、アドレス空間やページ区画・領域分けの視覚的構造が版面上に埋め込まれている。"
+    evidence:
+      - {path: "assets/previews/materials/riso-register-grid/still.png", sha256: "c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "リソグラフ印刷物の幾何学版面標本として単体で高い完成度と視覚的魅力を備えている。"
+    evidence:
+      - {path: "assets/previews/materials/riso-register-grid/still.png", sha256: "c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/riso-register-grid/handoff.log", sha256: "20336ef15e32e94c85b8c99ab8e4d6f610a341dfeca05edddb40c7e41d8c97ec"}

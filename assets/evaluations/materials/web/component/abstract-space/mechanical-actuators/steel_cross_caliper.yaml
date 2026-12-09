@@ -1,0 +1,59 @@
+unit: "steel-cross-caliper"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/steel-cross-caliper/index.html", sha256: "d8456045e8e5725f30cc4ddd670c7c27d80fefe39f3cfa55ad81dd1c51b2642b"}
+    - {path: "production/web/steel-cross-caliper/main.js", sha256: "85ccf2cead864036665d8049924199c70e3636b726b760ef9fa345f38dbd2a83"}
+    - {path: "production/web/steel-cross-caliper/provenance.json", sha256: "d4759548d4b791e9f0c41221ba383f9c7c4a8d0fa3a0a4a016c6e17ec9c86739"}
+  spec:
+    - {path: "production/web/steel-cross-caliper/record.yaml", sha256: "a0871757958a2d14b76052202e0bd5ce5f4d36f31653c2b0be42be69e08fa2bf"}
+  previews:
+    - {path: "assets/previews/materials/steel-cross-caliper/still.png", sha256: "9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e"}
+    - {path: "assets/previews/materials/steel-cross-caliper/motion.mp4", sha256: "03af05967b55c3d1c55df9cdd3a682d824ce4b5e2ff2b99eaef35989667d4703"}
+axes:
+  form:
+    verdict: 不成立
+    method: still
+    observation: "宣言されているステンレス鋼のヘアライン質感、真鍮ローレットクランプの立体造形、定規目盛りが一切描かれておらず、無地の平坦な灰色矩形2本と単色の黄土色円1個・赤十字細線のみにとどまっている。"
+    evidence:
+      - {path: "assets/previews/materials/steel-cross-caliper/still.png", sha256: "9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "黒背景中央で縦横の矩形が直交し、交点を中心に左右・上下の余白バランスは整理されている。"
+    evidence:
+      - {path: "assets/previews/materials/steel-cross-caliper/still.png", sha256: "9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で縦アームが固定されたまま、横アームと中央円・赤い照準十字が縦アームに沿って上下に相対スライドする動きが確認できる（定規目盛りやロック反応は伴わないものの、2部材間の直動変位は成立している）。"
+    evidence:
+      - {path: "assets/previews/materials/steel-cross-caliper/motion.mp4", sha256: "03af05967b55c3d1c55df9cdd3a682d824ce4b5e2ff2b99eaef35989667d4703"}
+  design:
+    verdict: 不成立
+    method: still
+    observation: "材質感や陰影・目盛り情報のない平坦なベタ塗り図形の重ね合わせにとどまり、精密製図治具としての視覚階層と仕上がりの完成度を欠いている。"
+    evidence:
+      - {path: "assets/previews/materials/steel-cross-caliper/still.png", sha256: "9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "直交する縦横アームと交点の赤十字照準によって、境界画定と照準の位置決めという抽象構造自体は読み取れる。"
+    evidence:
+      - {path: "assets/previews/materials/steel-cross-caliper/still.png", sha256: "9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e"}
+  independence:
+    verdict: 不成立
+    method: still
+    observation: "「工業計器・製図治具の彫刻として単体で魅力がある」の基準に対し、無地の灰色帯2本と黄円1個の単純な記号的十字に見え、単独の映像表現としての魅力と密度が不足している。"
+    evidence:
+      - {path: "assets/previews/materials/steel-cross-caliper/still.png", sha256: "9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/steel-cross-caliper/handoff.log", sha256: "c3bcb9271f8774180a7bf9975c5cffbb2e743653696e69cc5186c8b2d491d8be"}

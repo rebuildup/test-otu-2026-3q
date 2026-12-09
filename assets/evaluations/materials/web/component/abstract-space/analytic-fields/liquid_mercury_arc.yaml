@@ -1,0 +1,29 @@
+unit: "liquid-mercury-arc"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/liquid-mercury-arc/index.html", sha256: "0905f4789e55ad7886d92099641af003a7d2df3648b30b8e89c0c794bf4a70b3"}
+    - {path: "production/web/liquid-mercury-arc/main.js", sha256: "fdbafc082a6613b0201b72eabb868a4b35c83207d29ff6cfd8b324212636b43e"}
+    - {path: "production/web/liquid-mercury-arc/provenance.json", sha256: "8b088bcfbc94e18d426ce99801c29dd0aed65dab90ecd163c43530c55b723e37"}
+  spec:
+    - {path: "production/web/liquid-mercury-arc/record.yaml", sha256: "b7ad13f47a295202d45318e6e81602a3b4e503d5dcdc36f84eb6d8f72bf5b2ae"}
+  previews:
+    - {path: "assets/previews/materials/liquid-mercury-arc/still.png", sha256: "82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2"}
+    - {path: "assets/previews/materials/liquid-mercury-arc/motion.mp4", sha256: "01de37dd1fc09334706aca6a8436eb795a34ed233dfdb6dbab26410c1e6e3b3b"}
+axes:
+  form: {verdict: 成立, method: still, observation: "両端が滑らかな半円キャップを持つ単一の銀色曲線帯が、長手方向に連続した青銀〜白銀のスペキュラグラデーションを伴って歪みなく描画されている。", evidence: [{path: "assets/previews/materials/liquid-mercury-arc/still.png", sha256: "82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2"}]}
+  composition: {verdict: 成立, method: still, observation: "左下から右上へ大きく弧を描いて伸びる曲線が画面中央を斜めに横断し、十分な暗色余白の中で軽快な軌道感を作っている。", evidence: [{path: "assets/previews/materials/liquid-mercury-arc/still.png", sha256: "82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で弧の銀色ハイライト帯が中央左寄りから右先端方向へ滑らかに移動しつつ、右端の跳ね上がり角度が第4フレームで高まり第5フレームで落ち着く微小な曲率変化が確認できる。", evidence: [{path: "assets/previews/materials/liquid-mercury-arc/motion.mp4", sha256: "01de37dd1fc09334706aca6a8436eb795a34ed233dfdb6dbab26410c1e6e3b3b"}]}
+  design: {verdict: 成立, method: still, observation: "黒曜石を思わせる暗色背景上に冷銀色の鏡面ハイライト階調が鮮やかに浮かび上がり、単純ながら質感とコントラストの統一感がある。", evidence: [{path: "assets/previews/materials/liquid-mercury-arc/still.png", sha256: "82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "弧に沿って先端へ滑走する金属波ハイライトと端点の微小な撓み・収束により、表面張力下の減衰と収束軌道をシンプルに表している。", evidence: [{path: "assets/previews/materials/liquid-mercury-arc/still.png", sha256: "82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2"}, {path: "assets/previews/materials/liquid-mercury-arc/motion.mp4", sha256: "01de37dd1fc09334706aca6a8436eb795a34ed233dfdb6dbab26410c1e6e3b3b"}]}
+  independence: {verdict: 成立, method: still, observation: "鏡面金属の滑らかな曲線軌道として単独で映像表現が成立している。", evidence: [{path: "assets/previews/materials/liquid-mercury-arc/still.png", sha256: "82a51d994bb8e382eb8503c9c4f30b44b782d81c662ae97cf0bd018f3a5765c2"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/liquid-mercury-arc/handoff.log", sha256: "47c98f944fc5d3a2e48cf91435c9f36b19dd88c5a1e8d374750a8b92880e6993"}

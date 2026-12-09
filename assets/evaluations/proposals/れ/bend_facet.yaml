@@ -1,40 +1,25 @@
 unit: "proposal-れ-bend-facet"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/れ/bend_facet.yaml, sha256: "276e85f26b9f323f791d8a1da0916be43062d129abba5daca64771fffbf10912"}
+    - {path: assets/proposals/れ/bend_facet.yaml, sha256: "121b63b99ee4b050b3a09ce47d483b1155903f848a515477d29007c0dc4597cb"}
   previews:
     - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   materials:
-    - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
+    - {id: "fold-plane", sha256: "90097d53c1cafbd1632647f8a40862c566d37299d574d851cad247f0f0cabeec"}
   compared_with:
-    - {proposal: proposal-れ-right-book, sha256: "737443a2c33a39dfbb601ec48a7c37657a8afd39c707c968a5908461c5444e9a"}
-    - {proposal: proposal-れ-vertical-weave, sha256: "11c76f6a623b315327f3e2a0f922aa6a80e27b903b81b8a9fda325f1b8462146"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
+    - {proposal: "proposal-れ-right-book", sha256: "e14a766988462051a4a3f1666aa646c44fb373ef0455343f0f4bd437973262b3"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "a535e1f6d5fa59210ed35276ee5812437fb1428d4b365a25b8a68f5eb97ce7c0"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、三角の色面が「れ」の折れ曲がる部分にある。折れ目を境に二つの面が向かい合い、元の丸い屈曲が面の切り替わりに置き換わっている。3面の紙の質感が保たれている。
-    evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      面が実測した「れ」の屈曲の位置に重なっている。字に無い構造の持ち込みはない。
-    evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の right-book（開いた本）・vertical-weave（交差する紐）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 4で中央部が矩形に白抜きされ、左下の斜め払いが消えて下端に孤立した黒い矩形片だけが残り、中央の三角多面体も上下の筆画と接続しておらず、「れ」の文字構造が破綻している。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "折れ曲がり連筆を三角の色面で接続するのではなく、空白の穴に無関係な向きの逆三角形を浮かせただけであり、字形の屈曲と素材が自然に結びついていない。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案（青写真Z帯・真鍮計測柱・開いた本・ベジェ曲線・格子紐）に対し、3面多面体ファセットを中央折れに用いる幾何面手法として区別できる。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

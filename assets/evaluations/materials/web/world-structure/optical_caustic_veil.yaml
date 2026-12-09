@@ -1,0 +1,59 @@
+unit: "optical-caustic-veil"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/optical-caustic-veil/index.html", sha256: "5b5acfb714c6b45f90bbfe4ea9714daaa7fd23c2be0c3473483556fc9a8257b1"}
+    - {path: "production/web/optical-caustic-veil/main.js", sha256: "7bc683a9af47c5cd9416c5b87ba3b3a40d84ea97e2fb28fc512aa723a431c75b"}
+    - {path: "production/web/optical-caustic-veil/provenance.json", sha256: "73bbe4a60c45d35814cb358e8bf2c4c7cb4c48e39152a5194cff7fdfff1779df"}
+  spec:
+    - {path: "production/web/optical-caustic-veil/record.yaml", sha256: "9790d1113a5fafcb9909f7b7e2c86d7a08a0708978a2d71b1749bff7b8866f24"}
+  previews:
+    - {path: "assets/previews/materials/optical-caustic-veil/still.png", sha256: "94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6"}
+    - {path: "assets/previews/materials/optical-caustic-veil/motion.mp4", sha256: "c0fcc54c751ea5da7a421d8351be6da9ca47816f434e723418a5efbda0fbe0d3"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "双極座標状の繊細な放射・円弧格子と軟焦点の青色・琥珀色コースティクス光斑が重なり、不自然な切り抜き痕や輪郭の破綻がない。"
+    evidence:
+      - {path: "assets/previews/materials/optical-caustic-veil/still.png", sha256: "94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "中央の暗い結節を挟んで左右に対を成す集光帯が配置され、外周の暗部へ滑らかに減衰するバランスが良い。"
+    evidence:
+      - {path: "assets/previews/materials/optical-caustic-veil/still.png", sha256: "94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で二層の軟焦点コースティクス光斑が逆方向へゆっくりと横切り、フレームごとに干渉網目と青・琥珀の光点位置が滑らかに重なり・分離して光脈を作っている。"
+    evidence:
+      - {path: "assets/previews/materials/optical-caustic-veil/motion.mp4", sha256: "c0fcc54c751ea5da7a421d8351be6da9ca47816f434e723418a5efbda0fbe0d3"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "深い暗黒空間の中に淡青の格子光と暖色アンバーの集光点が控えめな輝度階層で配置され、雰囲気層として統一感がある。"
+    evidence:
+      - {path: "assets/previews/materials/optical-caustic-veil/still.png", sha256: "94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "屈折光斑の重畳と干渉曲線格子によって、テーマである光・屈折・暗室の性質が空間の規則として表現されている。"
+    evidence:
+      - {path: "assets/previews/materials/optical-caustic-veil/still.png", sha256: "94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "単独の暗室光学エフェクトおよび世界構造レイヤーとして見応えがあり独立成立している。"
+    evidence:
+      - {path: "assets/previews/materials/optical-caustic-veil/still.png", sha256: "94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/optical-caustic-veil/handoff.log", sha256: "53434efa2e798bc67e4b04c47c4f88acc28314be77ebf196a4bb96be3306abfb"}

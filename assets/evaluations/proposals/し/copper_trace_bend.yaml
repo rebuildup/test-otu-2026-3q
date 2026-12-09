@@ -1,0 +1,43 @@
+unit: "proposal-し-copper-trace-bend"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/copper_trace_bend.yaml, sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+  previews:
+    - {path: assets/previews/proposals/し/copper_trace_bend.png, sha256: "ca2f48fd81057ccec050599262eafea3dbfb090b1f517593a8c5b2eab646f49b"}
+  materials:
+    - {id: "pcb-copper-bend", sha256: "3d38eac999b737b8cd46082db9b1c44e966db65956225128b3cc31474a3fa599"}
+  compared_with:
+    - {proposal: "proposal-し-column-plate", sha256: "98290b90a23413ee1bfbc8063b47d265211d9cfce0da5f50048ca54180f435d4"}
+    - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "b5708d190db9e3e9276c93a4771c424d72ab6175b8e0d081550ae5847847b691"}
+    - {proposal: "proposal-し-silk-thread-tension", sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d83337963b7b387ba753b448a3537c42b53fd07cf53b085a1e43c876c2c09fa3"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: "「し」の垂直下降と底部の折れ曲がりを3本平行の金色銅箔配線トレース＋水色ビア点（pcb-copper-bend）で置き換え、右端の跳ね上げを活字として残している。置換領域の左縁・下縁に極細の切り抜き線残滓がわずかに見えるものの、文字全体の流路が繋がり「し」として明確に成立している。"
+    evidence:
+      - {path: assets/previews/proposals/し/copper_trace_bend.png, sha256: "ca2f48fd81057ccec050599262eafea3dbfb090b1f517593a8c5b2eab646f49b"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: "垂直から45°面取りで水平へ曲がるプリント基板配線の設計則が、「し」の下降から底へ抜ける屈曲経路と幾何学的に噛み合っている。"
+    evidence:
+      - {path: assets/previews/proposals/し/copper_trace_bend.png, sha256: "ca2f48fd81057ccec050599262eafea3dbfb090b1f517593a8c5b2eab646f49b"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "他の部分置換案（上縦のみのcolumn-plate、底旋回のみのsilk-thread-tension・turn-facet）や全画置換案（nyquist-trajectory・one-ribbon）と異なり、下降部から底折れまでを電子基板の45°銅箔配線トレースに置換する手法を採っている。"
+    evidence:
+      - {path: assets/previews/proposals/し/copper_trace_bend.png, sha256: "ca2f48fd81057ccec050599262eafea3dbfb090b1f517593a8c5b2eab646f49b"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

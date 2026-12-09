@@ -1,0 +1,31 @@
+unit: "glazed-hook-pendulum"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/glazed-hook-pendulum/index.html", sha256: "b53fced9bd3f9806a33e5f0b79cc04db0fa51f31f223a9cd331ba78f2f273e9a"}
+    - {path: "production/web/glazed-hook-pendulum/main.js", sha256: "1089deddc42a935a4833fd8ba5a28467742a5fa20c076f7897bccf849f686e4c"}
+    - {path: "production/web/glazed-hook-pendulum/provenance.json", sha256: "9ea17ca992277110f3b8912def74c77c542a4d342af16eec146d27d5353024e0"}
+    - {path: "production/web/glazed-hook-pendulum/generated.jpg", sha256: "95f25e644e4a1dc81330ecc4fbe4954a459cbc3490c8fa8b313c4427cab333ee"}
+    - {path: "production/web/glazed-hook-pendulum/cutout.png", sha256: "26281aebab449dec2d64c373288e035afb4bcfcbe34388bed23d0a74228336ab"}
+  spec:
+    - {path: "production/web/glazed-hook-pendulum/record.yaml", sha256: "dbbdbfef32b6007364762a01b705c8159f22f9b3d234c187e040c5b387703822"}
+  previews:
+    - {path: "assets/previews/materials/glazed-hook-pendulum/still.png", sha256: "5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5"}
+    - {path: "assets/previews/materials/glazed-hook-pendulum/motion.mp4", sha256: "bd4a6533bd1fe2b48f424c3bc68fd68905f763956fc9eb753f2bf88e695fe398"}
+axes:
+  form: {verdict: 成立, method: still, observation: "上端の真鍮ローレット支点、青磁から瑠璃へ移ろう釉薬のJ字曲面体、下端湾曲部の銅線巻きと真鍮ピンが高精細に切り抜かれており、素材間の結合と輪郭に破綻がない。", evidence: [{path: "assets/previews/materials/glazed-hook-pendulum/still.png", sha256: "5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5"}]}
+  composition: {verdict: 成立, method: still, observation: "縦長のJ字振子が黒スタジオ背景の中央へ安定して懸架配置され、周囲の暗色余白とのバランスが良い。", evidence: [{path: "assets/previews/materials/glazed-hook-pendulum/still.png", sha256: "5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で上端の真鍮支点位置を固定軸としてJ字フック全体が反時計回り（第1フレーム）→時計回り（第2フレーム）→小振幅揺れ（第3〜4フレーム）→垂直静止（第5フレーム）へと減衰振子運動を行っており、宣言された支点回転の減衰収束意図と一致している。", evidence: [{path: "assets/previews/materials/glazed-hook-pendulum/motion.mp4", sha256: "bd4a6533bd1fe2b48f424c3bc68fd68905f763956fc9eb753f2bf88e695fe398"}]}
+  design: {verdict: 成立, method: still, observation: "青磁・瑠璃の艶やかな陶磁釉薬、鈍く光る真鍮金具、赤銅色のコイル巻線による質感と色彩対比が統一されている。", evidence: [{path: "assets/previews/materials/glazed-hook-pendulum/still.png", sha256: "5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "銅コイルによる電磁減衰を連想させる下部巻き線と上端支点からの減衰揺動により、振動・減衰・収束の制御概念を造形と運動に組み込んでいる。", evidence: [{path: "assets/previews/materials/glazed-hook-pendulum/still.png", sha256: "5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5"}, {path: "assets/previews/materials/glazed-hook-pendulum/motion.mp4", sha256: "bd4a6533bd1fe2b48f424c3bc68fd68905f763956fc9eb753f2bf88e695fe398"}]}
+  independence: {verdict: 成立, method: still, observation: "陶磁器・真鍮・銅からなる工芸的振子オブジェクト単体として十分に独立した視覚的完成度を持つ。", evidence: [{path: "assets/previews/materials/glazed-hook-pendulum/still.png", sha256: "5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/glazed-hook-pendulum/handoff.log", sha256: "62d1b81abae03c5396f33dae79e36aabed59766d6abfc092296fc5fdabe3af9d"}

@@ -1,0 +1,61 @@
+unit: "phase-prism-loop"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/phase-prism-loop/index.html", sha256: "4fae4c865dd60f79fdd09bcec20c7d8ad0913ab8627186f7f006ef6d1de2da77"}
+    - {path: "production/web/phase-prism-loop/main.js", sha256: "af94b847c8e012badb7060e327734a26b26afdb0fcceb8d352a6caee73d9283c"}
+    - {path: "production/web/phase-prism-loop/provenance.json", sha256: "b2f4773f470d204c25ecef68df3b5c25c59241b8fbfb5968ae897c6fafe712d0"}
+    - {path: "production/web/phase-prism-loop/generated.jpg", sha256: "c2ea7c7079e847262542cfe548128ab04ba50c602989b319c8c64766375f9a2b"}
+    - {path: "production/web/phase-prism-loop/cutout.png", sha256: "a0c21a5a68df6c059bc3eaedcd586e19d492b14a088fbb66b40a20389eb76339"}
+  spec:
+    - {path: "production/web/phase-prism-loop/record.yaml", sha256: "abf254c81fa553847cf8b7e76713d7c85098d70bfa417924dc91225db75daf22"}
+  previews:
+    - {path: "assets/previews/materials/phase-prism-loop/still.png", sha256: "fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c"}
+    - {path: "assets/previews/materials/phase-prism-loop/motion.mp4", sha256: "ed74c8e1035c78b4d782afe3689a836381d07364bd4c0afa52f134655dcc3df8"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "黒色アルミ筐体、真鍮支柱、3段の透明光学プリズム、左右を巡る銅製フィードバック配管の材質感と組み付けが精密で、水平光束との接続にも破綻がない。"
+    evidence:
+      - {path: "assets/previews/materials/phase-prism-loop/still.png", sha256: "fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "暗紺背景の中央に垂直な3/4立体シルエットが据えられ、3段の水平光束が左右の余白へ抜けることで安定した重心と視線導線を作っている。"
+    evidence:
+      - {path: "assets/previews/materials/phase-prism-loop/still.png", sha256: "fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で装置本体は接地を保ったまま、上・中・下段の3本の水平シアン／琥珀光束が位相差を伴って順次明滅・透過していく様子が明瞭に観測できる。"
+    evidence:
+      - {path: "assets/previews/materials/phase-prism-loop/motion.mp4", sha256: "ed74c8e1035c78b4d782afe3689a836381d07364bd4c0afa52f134655dcc3df8"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "暗背景に対し、黒・真鍮・銅・透明ガラスの物理色と、シアンから琥珀へ転じる透過光束の補色対比が一貫した階層を作っている。"
+    evidence:
+      - {path: "assets/previews/materials/phase-prism-loop/still.png", sha256: "fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "3段のプリズムを順番に位相遅れで抜ける光束と、右側から循環する銅製管路によって、制御工学Bのむだ時間・位相遅延・フィードバックループが光学装置の構造に具象化されている。"
+    evidence:
+      - {path: "assets/previews/materials/phase-prism-loop/still.png", sha256: "fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "字形や外部文脈を借りずとも、精密光学計測モジュール単体として高い完成度で成立している。"
+    evidence:
+      - {path: "assets/previews/materials/phase-prism-loop/still.png", sha256: "fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/phase-prism-loop/handoff.log", sha256: "93d666c5cf44bb3db15902e443b99a1d99472787f923ec5f2100bbd9130c517b"}

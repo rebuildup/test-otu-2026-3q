@@ -1,0 +1,59 @@
+unit: "torn-vellum-swatch"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/torn-vellum-swatch/index.html", sha256: "c6931beefd97727ec444c79ff77663a02ddc64add2a8d36a5a85dd2426cabf83"}
+    - {path: "production/web/torn-vellum-swatch/main.js", sha256: "a178fc2d016e6b3bfeb36ad35eb179fbafe9c2e14d8c72a6e88bf6ee3f3dee9f"}
+    - {path: "production/web/torn-vellum-swatch/provenance.json", sha256: "f4df97c999c7fd6d1035646da1da84147726426cae69d19d6322e18a187fa230"}
+  spec:
+    - {path: "production/web/torn-vellum-swatch/record.yaml", sha256: "52206e3ac234c1e6e0d17af0d7e8ab131bf34058695fa623d0130e3d8a846fb6"}
+  previews:
+    - {path: "assets/previews/materials/torn-vellum-swatch/still.png", sha256: "f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a"}
+    - {path: "assets/previews/materials/torn-vellum-swatch/motion.mp4", sha256: "2a94c36b4d486b5a5e29aa4747b3bff085b75f3cdb9066e40c3787791ae3a970"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "ちぎり縁を模したギザギザの輪郭を持つ2枚の半透明ベラム片が斜めに交差し、重なり領域の透け明度変化と中央の朱色ステッチ線が破綻なく構成されている。"
+    evidence:
+      - {path: "assets/previews/materials/torn-vellum-swatch/still.png", sha256: "f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "暗紺背景の中央にX字型に交差する2片が配置され、中央の明るい重なり領域と朱色の仮止め線へ視線が自然に集まる。"
+    evidence:
+      - {path: "assets/previews/materials/torn-vellum-swatch/still.png", sha256: "f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で2枚の半透明紙片が互いに逆向きに交差角をわずかに開閉し（フレーム1とフレーム3〜4でV字の開き角が変化）、中央の重なり形状と透け領域が呼吸変化することが確認できる。"
+    evidence:
+      - {path: "assets/previews/materials/torn-vellum-swatch/motion.mp4", sha256: "2a94c36b4d486b5a5e29aa4747b3bff085b75f3cdb9066e40c3787791ae3a970"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "暗い背景に対し生成りベラムの半透明な明暗2段と、中央を横切る朱色の1本線によるアクセント配色が一貫している。"
+    evidence:
+      - {path: "assets/previews/materials/torn-vellum-swatch/still.png", sha256: "f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "2枚の半透明断片が角度を変えて重なり、中央で朱のステッチ線によって仮止めされる構造が、文脈参照と断片統合の比喩として表れている。"
+    evidence:
+      - {path: "assets/previews/materials/torn-vellum-swatch/still.png", sha256: "f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "半透明層の重なりとちぎり輪郭・朱線のミニマルな2Dコラージュ図形として単体で成立している。"
+    evidence:
+      - {path: "assets/previews/materials/torn-vellum-swatch/still.png", sha256: "f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/torn-vellum-swatch/handoff.log", sha256: "c118c1db07aa4a98af48a286364bcf4d9f443f17b618d652ffa79703e73e251c"}

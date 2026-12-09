@@ -1,65 +1,53 @@
 unit: "fold-plane"
-unit_kind: "material"
-evaluator: agent:eval-36c
+unit_kind: material
+evaluator: agent:eval-36d-m1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/fold-plane/index.html, sha256: "ca30a5a6088ab4792d4dd5a83b61fb95f5aabf5b996024d4790c7465a74db34b"}
-    - {path: production/web/fold-plane/main.js, sha256: "f7ea82e9e607bad8048fdab1b6ff9aaa4db44ec3be079699d6b0e05adea93900"}
-    - {path: production/web/fold-plane/capture.ts, sha256: "74fd3519767c7bc7813b5216f50ba2e34be3dc325e19f3083d2cf7b75cd31499"}
+    - {path: "production/web/fold-plane/index.html", sha256: "ca30a5a6088ab4792d4dd5a83b61fb95f5aabf5b996024d4790c7465a74db34b"}
+    - {path: "production/web/fold-plane/main.js", sha256: "526e46d8bd96b755cc30dbfa17da5e327165042d6603182c8742e81bdf26643a"}
+    - {path: "production/web/fold-plane/capture.ts", sha256: "74fd3519767c7bc7813b5216f50ba2e34be3dc325e19f3083d2cf7b75cd31499"}
   spec:
-    - {path: production/web/fold-plane/record.yaml, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
+    - {path: "production/web/fold-plane/record.yaml", sha256: "90097d53c1cafbd1632647f8a40862c566d37299d574d851cad247f0f0cabeec"}
   previews:
-    - {path: assets/previews/materials/fold-plane/still.png, sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}
-    - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "3b72f591421202446a3dfe1378e05be0e961faa2ec11815a1d45d2a53c916f55"}
+    - {path: "assets/previews/materials/fold-plane/still.png", sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}
+    - {path: "assets/previews/materials/fold-plane/motion.mp4", sha256: "3b72f591421202446a3dfe1378e05be0e961faa2ec11815a1d45d2a53c916f55"}
 axes:
-  "form":
+  form:
     verdict: 成立
     method: still
-    observation: >-
-      生成り地に三つの三角の色面が一点で接している。面ごとに赤・黄・褐と色が違い、外周に細い白い線が走る。
-    evidence:
-      - {path: assets/previews/materials/fold-plane/still.png, sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}
-  "composition":
+    observation: "生成り地に赤褐・黄土・灰褐の3つの三角面が中央頂点で接し、折り目の暗線と淡い外周枠線で1枚の折られた紙面として構成されている。"
+    evidence: [{path: "assets/previews/materials/fold-plane/still.png", sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}]
+  composition:
     verdict: 成立
     method: still
-    observation: >-
-      三つの面が画面の中央で放射状に開き、面の囲む空間が空白として残る。上下には大きな余白がある。
-    evidence:
-      - {path: assets/previews/materials/fold-plane/still.png, sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}
-  "motion":
+    observation: "逆三角状に開いた3面が画面中央に据えられ、上下左右に広い生成りの余白を保って視線を中央の折れ頂点へ集めている。"
+    evidence: [{path: "assets/previews/materials/fold-plane/still.png", sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}]
+  motion:
     verdict: 成立
     method: video
-    observation: >-
-      5コマを並べると、三つの面の開き方が変わっている。f0 と f12 は広く開き、f24 と f36 は閉じて細く立ち、f47 はまた開く。折れ目が一枚の紙を畳んでいる運動として読める。
-    evidence:
-      - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "3b72f591421202446a3dfe1378e05be0e961faa2ec11815a1d45d2a53c916f55"}
-  "design":
+    observation: "5コマで3つの三角面が中央の折り目頂点を軸に開閉し、1〜2コマ目の大きく開いた形状から4コマ目の細く折り畳まれた楔形へと連続的に変形し、5コマ目で再び開く運動が明瞭。"
+    evidence: [{path: "assets/previews/materials/fold-plane/motion.mp4", sha256: "3b72f591421202446a3dfe1378e05be0e961faa2ec11815a1d45d2a53c916f55"}]
+  design:
     verdict: 成立
     method: still
-    observation: >-
-      生成り地に赤・黄・褐の三色。色は面ごとに固定で、明るさは面の向きの違いだけ。影は落到いない。
-    evidence:
-      - {path: assets/previews/materials/fold-plane/still.png, sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}
+    observation: "生成り地に対し温かみのある3色のフラットな面が過不足なく配置され、面の向きの違いによる明暗差が明快。"
+    evidence: [{path: "assets/previews/materials/fold-plane/still.png", sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}]
   "motif-embedding":
+    verdict: 該当なし
+    method: still
+    reason: "試験内容の概念を持たない科目非依存の平面折り紙造形素材のため"
+    evidence: []
+  independence:
     verdict: 成立
     method: still
-    observation: >-
-      紙を折る行為という内容を、面の切り替わりそのもので表している。折り畳まれた紙であることが形から分かる。
-    evidence:
-      - {path: assets/previews/materials/fold-plane/still.png, sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}
-  "independence":
-    verdict: 成立
-    method: still
-    observation: >-
-      説明なしでも「折り畳まれた一枚の紙」として読める。独立した表現として成立している。
-    evidence:
-      - {path: assets/previews/materials/fold-plane/still.png, sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}
+    observation: "説明なしで折り畳まれる1枚の三角面構造として単独成立している。"
+    evidence: [{path: "assets/previews/materials/fold-plane/still.png", sha256: "3a218f452446f3d1cb0d237b785e89952a318698487e6ff595307bce77bfebbd"}]
 handoff:
   readiness: verified
   reproducibility: unverified
-  checked_by: agent:eval-36c
+  checked_by: agent:eval-36d-m1
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/fold-plane/handoff.log, sha256: "deeab91fcdc672b72a92a4cf22fd38644d1faa17f00dd71eabe8bb96163411bf"}
+    - {path: "production/web/fold-plane/handoff.log", sha256: "deeab91fcdc672b72a92a4cf22fd38644d1faa17f00dd71eabe8bb96163411bf"}

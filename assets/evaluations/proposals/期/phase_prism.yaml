@@ -1,0 +1,28 @@
+unit: "proposal-期-phase-prism"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/期/phase_prism.yaml, sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
+  previews:
+    - {path: assets/previews/proposals/期/phase_prism.png, sha256: "3e6415f6b745f9660377d403320158b47a0c1648363f5907e9d3e49b31c86c79"}
+  materials:
+    - {id: "phase-prism-loop", sha256: "abf254c81fa553847cf8b7e76713d7c85098d70bfa417924dc91225db75daf22"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "70c8d800c332f01657d6525c5c3753ab3b748037bb8fd7f5568c80b95a4cb9ae"}
+    - {proposal: "proposal-期-month-book", sha256: "35cb6cca8b9fb85983045503b197a333637232fa6af96be2457604b44b59e6d5"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "bc21823c7cdb1e675dfd2dd49ab8bbb675fb6f5396833595d53aae04296dbf3c"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル4で左側の「其」の活字に対し、右側の「月」全体の縦長領域を3段プリズム循環器が過不足なく占め、文字全体として「期」の造形を明瞭に保持している（上端に極微細な輪郭線跡はあるが判読を損なわない）。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "3e6415f6b745f9660377d403320158b47a0c1648363f5907e9d3e49b31c86c79"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「月」の縦枠と3区画をなす横桟構成に、垂直筐体へ組まれた3枚の光学プリズム段と水平光線の構造が自然に呼応している。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "3e6415f6b745f9660377d403320158b47a0c1648363f5907e9d3e49b31c86c79"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他案（本の見開き、脚部天秤、水平層構造、格子版面、連字）とは異なり、右側「月」全体を3D光学循環装置として置換する独自の手法である。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "3e6415f6b745f9660377d403320158b47a0c1648363f5907e9d3e49b31c86c79"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

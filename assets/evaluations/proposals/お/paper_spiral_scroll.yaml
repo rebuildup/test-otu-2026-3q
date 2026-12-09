@@ -1,0 +1,28 @@
+unit: "proposal-お-paper-spiral-scroll"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/お/paper_spiral_scroll.yaml, sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
+  previews:
+    - {path: assets/previews/proposals/お/paper_spiral_scroll.png, sha256: "8779d9e659e8d5b9a05621beda8118b352734a406f721db2e64794975f07091f"}
+  materials:
+    - {id: "cutpaper-spiral-coil", sha256: "7e54832969b36cc79e0b24581b2d83d2dcec467ae4a17c0d5501869cb79ac584"}
+  compared_with:
+    - {proposal: "proposal-お-corner-facet", sha256: "28ac5dc68275e06e7973881c121fedc7d4d02c4fce9bf23ca763a0d3edb73b5c"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "192c2c1740ede692e5e6142d1f93ef9f3461a6659db11eb59daa50083b7117c5"}
+    - {proposal: "proposal-お-curve-ellipse", sha256: "ac5cf80d429a14b099c35e6c27ed84c4ec930e8b2edb8b43ef1c1eb8249802e2"}
+    - {proposal: "proposal-お-dot-ground", sha256: "3a0d7742f6389c8d9a9529b83c89b1f58dcad011e38669c06a559513b57b1f27"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 4で黒活字の上部アーチが水平線で不自然に切断された下方に多層切り絵コイルが分離して配置されており、連結が途切れているうえ、コイルの開口方向が右向きで「お」の左巻き終筆と逆行している。", evidence: [{path: assets/previews/proposals/お/paper_spiral_scroll.png, sha256: "8779d9e659e8d5b9a05621beda8118b352734a406f721db2e64794975f07091f"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "下部円弧の流動的な一筆に対し、開口方向が逆のC字型同心コイルを切断線の下に嵌め込んだ形になっており、形状と流向の自然な結びつきが成立していない。", evidence: [{path: assets/previews/proposals/お/paper_spiral_scroll.png, sha256: "8779d9e659e8d5b9a05621beda8118b352734a406f721db2e64794975f07091f"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案に対し、色紙を切り抜いて影付きで積層する切り絵クラフト表現を「の」の円弧部に適用する手法は独自である。", evidence: [{path: assets/previews/proposals/お/paper_spiral_scroll.png, sha256: "8779d9e659e8d5b9a05621beda8118b352734a406f721db2e64794975f07091f"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,38 +1,38 @@
 unit: "proposal-た-ligature-type"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/た/ligature_type.yaml, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
+    - {path: assets/proposals/た/ligature_type.yaml, sha256: "f44363194c7b5d15b5f44030838a2a92a09e65a13ad8b9f592c6992eeea09499"}
   previews:
     - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
   materials:
-    - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
+    - {id: "type-ligature", sha256: "f4f68f38b18d9f63302fd71e483b49e68ea222d58f28f71f89604c10db8e7295"}
   compared_with:
-    - {proposal: proposal-た-band-architecture, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
-    - {proposal: proposal-た-sweep-ellipse, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
+    - {proposal: "proposal-た-band-architecture", sha256: "aefe9dc8ef5112c10e9365b838a0c019f70d0ba3560c5ea6338f273831f87e4b"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "8a3af9c8fecc7eb4f1a2c1b33529c92805916a38c403e559de9808b4d4b5c931"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      再構成面には、活字の二形が「た」の横の帯に、ベースラインの上に乗った形で置かれている。字形は3面と同じ大きさで、肩と彫り込みとベースラインが見え、活字そのものが帯の上にある。資料の縮尺が保たれている。
+    observation: "再構成図（Panel 4）で「た」左上の「十」交差部が消去され、灰色の矩形背景を持つ欧文連字カード（nɔ＋ベースライン）がそのまま貼り付けられており、下方に孤立した斜線「／」と「こ」が残っている。「た」の文字全体の骨格が失われ、不透明カードの貼付に終わっている。"
     evidence:
       - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      活字が実測した横の帯の位置にある。ベースラインが帯の横を横切り、活字がその上に乗っている。
+    observation: "仕様上の記述自体が「縦と払いの二つの部分」と「横の帯」で食い違っており、さらに欧文活字片のカードを「十」上半分に上載せする処理は「た」の形の特徴と無関係で恣意的に見える。"
     evidence:
       - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
   distinctness:
     verdict: 成立
     method: still
-    observation: >-
-      同じ字の band-architecture（層構造）・sweep-ellipse（数理的造形）とは、素材も抽象図も別。
+    observation: "同じ左上領域矩形を用いるband-architecture（水平層板）や他4案と異なり、活字連字（type-ligature）を部品として乗せる表現アプローチ自体は他案と異なる。"
     evidence:
       - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
 handoff:

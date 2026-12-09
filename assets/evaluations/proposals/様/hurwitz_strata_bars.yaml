@@ -1,0 +1,28 @@
+unit: "proposal-様-hurwitz-strata-bars"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/様/hurwitz_strata_bars.yaml, sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
+  previews:
+    - {path: assets/previews/proposals/様/hurwitz_strata_bars.png, sha256: "6dad633b1383b98654464fef6802a1b4aea8b92d543148289baecd7674c936cd"}
+  materials:
+    - {id: "hurwitz-matrix-blocks", sha256: "5f4c71b8fd27f876876f368e6ed9be69fe664bcd913d17fe22526fc811bead44"}
+  compared_with:
+    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
+    - {proposal: "proposal-様-sheep-bands", sha256: "5d510c3f42cc7544dd7c20e02a5c84a16b573efffdbb974873aed6b0a1702ae5"}
+    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "c210ecb4bb50881dd814614a33f9d79f53106af6fd5d7e89ac9d014a45f51b83"}
+    - {proposal: "proposal-様-water-counter", sha256: "0d29f9560b9745def87f98c98243b4066fa8ecb0f7666b3e6ae34e3a1017d125"}
+    - {proposal: "proposal-様-wood-weave", sha256: "396e6de5a7d89903f505ef221f25d7c87e5b447a7b4315c298b59ed2f8e7a5a4"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 4で「羊」の3本の水平画がスレートと真鍮象嵌の3段石板（hurwitz-matrix-blocks）に置き換わり、中・短・長の比率と縦軸・上二点・「木」・「氺」との整合が保たれて「様」全体の字形を明瞭に保持している。", evidence: [{path: assets/previews/proposals/様/hurwitz_strata_bars.png, sha256: "6dad633b1383b98654464fef6802a1b4aea8b92d543148289baecd7674c936cd"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "水平方向に長さを変えながら積まれる3本の横画に対し、3段の水平石板ブロックの段構造と配置が自然かつ必然的に対応している。", evidence: [{path: assets/previews/proposals/様/hurwitz_strata_bars.png, sha256: "6dad633b1383b98654464fef6802a1b4aea8b92d543148289baecd7674c936cd"}]}
+  distinctness: {verdict: 不成立, method: still, observation: "同一字形の他案 proposal-様-sheep-bands と置換対象（「羊」の三段横画）および構成手法（平行な3段の水平帯・板の積層に置換する表現）が重複しており、造形上の手法差が小さい。", evidence: [{path: assets/previews/proposals/様/hurwitz_strata_bars.png, sha256: "6dad633b1383b98654464fef6802a1b4aea8b92d543148289baecd7674c936cd"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

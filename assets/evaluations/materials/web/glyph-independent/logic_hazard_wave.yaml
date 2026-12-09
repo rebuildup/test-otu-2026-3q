@@ -1,0 +1,29 @@
+unit: "logic-hazard-wave"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/logic-hazard-wave/index.html", sha256: "45b4746c294ecd6e93103f4c6c9804d5ec8047da5441a86b7783400532e80c87"}
+    - {path: "production/web/logic-hazard-wave/main.js", sha256: "0fc6e31713dc1ab672c49ff61344a72eb09359447b89781375907d9997163886"}
+    - {path: "production/web/logic-hazard-wave/provenance.json", sha256: "957b1352ad579a92578fc043a8efbe9294e60f70ff682e7c07a2655fceeb0936"}
+  spec:
+    - {path: "production/web/logic-hazard-wave/record.yaml", sha256: "9353e191fdca3966e35f67ee26436b2d5a7158361d47a595135afe987166ddab"}
+  previews:
+    - {path: "assets/previews/materials/logic-hazard-wave/still.png", sha256: "b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373"}
+    - {path: "assets/previews/materials/logic-hazard-wave/motion.mp4", sha256: "c5e48865414422964be5d0335f36cf1ff9d688493a8ba8c2ca59469adb33780e"}
+axes:
+  form: {verdict: 成立, method: still, observation: "上4段の緑色矩形波レーンと最下段の赤色合成波形レーンが均一な線幅で左右端まで連続して描画され、合成レーン上の鋭い三角スパイク・グリッチ谷の折線角も精密に構成されている。", evidence: [{path: "assets/previews/materials/logic-hazard-wave/still.png", sha256: "b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373"}]}
+  composition: {verdict: 成立, method: still, observation: "5本の波形レーンが16:9画面を水平横断するオシロスコープ的等間隔層配置で、上下の黒余白と波形間のリズムが整っている。", evidence: [{path: "assets/previews/materials/logic-hazard-wave/still.png", sha256: "b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で上4本の緑レーンが異なる位相速度で水平シフトしており、それに応じて最下段の赤合成波形上のスパイク幅・溝間隔がフレームごとに動的に伸縮・変化する遅延競合現象が確認できる。", evidence: [{path: "assets/previews/materials/logic-hazard-wave/motion.mp4", sha256: "c5e48865414422964be5d0335f36cf1ff9d688493a8ba8c2ca59469adb33780e"}]}
+  design: {verdict: 成立, method: still, observation: "黒背景上に信号レーン用のミントグリーンと異常スパイク強調用のコーラルレッドの2色を明確に使い分けており、視認性と階層が優れている。", evidence: [{path: "assets/previews/materials/logic-hazard-wave/still.png", sha256: "b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "並列信号レーンの伝搬遅延スキュー差が合成レーンの瞬間スパイク（ハザード）を引き起こす論理回路の因果構造を、文字や記号なしでそのまま可視化している。", evidence: [{path: "assets/previews/materials/logic-hazard-wave/still.png", sha256: "b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373"}, {path: "assets/previews/materials/logic-hazard-wave/motion.mp4", sha256: "c5e48865414422964be5d0335f36cf1ff9d688493a8ba8c2ca59469adb33780e"}]}
+  independence: {verdict: 成立, method: still, observation: "字形文脈に依存しないオシロスコープ的タイミング波形の独立映像表現として完成している。", evidence: [{path: "assets/previews/materials/logic-hazard-wave/still.png", sha256: "b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/logic-hazard-wave/handoff.log", sha256: "f1f5f0ef41a5bb6147aa34812d12fef924639efb75fac33e9a37e9a297538299"}

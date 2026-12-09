@@ -1,0 +1,28 @@
+unit: "proposal-期-risograph-register"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/期/risograph_register.yaml, sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+  previews:
+    - {path: assets/previews/proposals/期/risograph_register.png, sha256: "8b511f26b6652420989985eefe36ca66cd3fc66695cc6ff0db988e56fe2a07e5"}
+  materials:
+    - {id: "riso-register-grid", sha256: "b291642d04f076fcdf558805fe865886151b54b88b2e334d804e1e9e7d5f545f"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "70c8d800c332f01657d6525c5c3753ab3b748037bb8fd7f5568c80b95a4cb9ae"}
+    - {proposal: "proposal-期-month-book", sha256: "35cb6cca8b9fb85983045503b197a333637232fa6af96be2457604b44b59e6d5"}
+    - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "bc21823c7cdb1e675dfd2dd49ab8bbb675fb6f5396833595d53aae04296dbf3c"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "パネル4で「其」上部の格子構造を版面構成として再構築するのではなく、外枠付きのリソグラフ画像をフォント筆画のシルエット通りに切り抜いて内部を白抜きにしており、素材の網点・格子構造が筆画輪郭で分断されている。", evidence: [{path: assets/previews/proposals/期/risograph_register.png, sha256: "8b511f26b6652420989985eefe36ca66cd3fc66695cc6ff0db988e56fe2a07e5"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "実質的に筆画輪郭マスクによるテクスチャ塗りつぶし（stroke-filling）に留まっており、的模様やセルが筆画幅で不自然に切断され、素材の構造と字形が自然に結びついていない。", evidence: [{path: assets/previews/proposals/期/risograph_register.png, sha256: "8b511f26b6652420989985eefe36ca66cd3fc66695cc6ff0db988e56fe2a07e5"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案と異なり二色リソグラフ版面を用いる着想だが、筆画の輪郭塗りつぶしに留まっている。", evidence: [{path: assets/previews/proposals/期/risograph_register.png, sha256: "8b511f26b6652420989985eefe36ca66cd3fc66695cc6ff0db988e56fe2a07e5"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

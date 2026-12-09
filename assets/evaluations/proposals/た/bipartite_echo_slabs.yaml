@@ -1,0 +1,43 @@
+unit: "proposal-た-bipartite-echo-slabs"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/た/bipartite_echo_slabs.yaml, sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
+  previews:
+    - {path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "b8ec6106fd05505891492e1a1ad4296c179f961a337e0242f9ca5e0e4fbc9f43"}
+  materials:
+    - {id: "halftone-echo-plates", sha256: "8bd95dc5fa0da98059a4e9f2e5bf0bbef5562d9e3fe780a6f04fc0bb15e0002e"}
+  compared_with:
+    - {proposal: "proposal-た-band-architecture", sha256: "aefe9dc8ef5112c10e9365b838a0c019f70d0ba3560c5ea6338f273831f87e4b"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-ligature-type", sha256: "f44363194c7b5d15b5f44030838a2a92a09e65a13ad8b9f592c6992eeea09499"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "8a3af9c8fecc7eb4f1a2c1b33529c92805916a38c403e559de9808b4d4b5c931"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: "左側の「十」を活字として明瞭に残し、右側「こ」の上下二画をそれぞれ網点スリット版（halftone-echo-plates）に置き換えている。上下それぞれの位置に素材の2枚組が縮尺配置されており全体では4本の帯に見えるものの、再構成図（Panel 4）で「た」の字形構造は明確に読み取れる。"
+    evidence:
+      - {path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "b8ec6106fd05505891492e1a1ad4296c179f961a337e0242f9ca5e0e4fbc9f43"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: "「た」右側の「こ」が持つ上下平行の呼応関係に対し、網点密度が呼応し合う対向スリット版の帯構造が視覚的リズムとして自然に照応している。"
+    evidence:
+      - {path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "b8ec6106fd05505891492e1a1ad4296c179f961a337e0242f9ca5e0e4fbc9f43"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "「た」の他5案（左上の層・連字・十字治具、右下払いの液体金属弧、下部全体の3重楕円）と異なり、右側「こ」の上下対二画のみを網点密度スリット印刷版に置き換える点で対象・手法ともに独自である。"
+    evidence:
+      - {path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "b8ec6106fd05505891492e1a1ad4296c179f961a337e0242f9ca5e0e4fbc9f43"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

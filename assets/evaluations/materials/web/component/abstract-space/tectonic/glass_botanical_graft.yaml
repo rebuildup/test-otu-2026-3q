@@ -1,0 +1,29 @@
+unit: "glass-botanical-graft"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/glass-botanical-graft/index.html", sha256: "f38d6d06319d1e4675f8b55abfff5de10822ecff4fbaec965f882cb50d19bd65"}
+    - {path: "production/web/glass-botanical-graft/main.js", sha256: "83e6588ed0febb4801f6755156bae94d64bce3ef0178b6a8f8e27d0169d11a06"}
+    - {path: "production/web/glass-botanical-graft/provenance.json", sha256: "c4ec28b4e986aa595de45d9f481577092d95e293e098ef9d17ade352b776e4a6"}
+  spec:
+    - {path: "production/web/glass-botanical-graft/record.yaml", sha256: "e3e7a992646e1b02cc496e9d9ef2ea13887494e4b7c52a8bb1671c1f7abe37fa"}
+  previews:
+    - {path: "assets/previews/materials/glass-botanical-graft/still.png", sha256: "56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a"}
+    - {path: "assets/previews/materials/glass-botanical-graft/motion.mp4", sha256: "13d613a32432c168facc75a5f77fc6e574644c98f7d87ada8f26a7f96a443388"}
+axes:
+  form: {verdict: 成立, method: still, observation: "垂直主幹から左2本・右1本へ分岐する丸端半透明青灰ガラス管と、管内部を走る琥珀色流体線が接ぎ木節点で滑らかに重なり合い、破綻のない分岐管造形を作っている。", evidence: [{path: "assets/previews/materials/glass-botanical-graft/still.png", sha256: "56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a"}]}
+  composition: {verdict: 成立, method: still, observation: "垂直主軸を中心に左右へ非対称な角度で枝が広がり、黒背景に対して重心バランスと余白の緊張が取れている。", evidence: [{path: "assets/previews/materials/glass-botanical-graft/still.png", sha256: "56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番でガラス管外枠は静止したまま、内部の琥珀色パルス流体が主幹の下端から節点を経由して上方および左右各枝の先端へ向かって連続的に分岐・貫流する毛細管フローが確認できる。", evidence: [{path: "assets/previews/materials/glass-botanical-graft/motion.mp4", sha256: "13d613a32432c168facc75a5f77fc6e574644c98f7d87ada8f26a7f96a443388"}]}
+  design: {verdict: 成立, method: still, observation: "半透明の寒色ガラス外管と高彩度の琥珀色内流体の補色対比が明快で、内外二重構造の層階層が一貫している。", evidence: [{path: "assets/previews/materials/glass-botanical-graft/still.png", sha256: "56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "主幹から接ぎ木節点を経て各枝へと順に分配・伝播する流体構造により、相続・継承の樹形関係性をラベルなしで視覚化している。", evidence: [{path: "assets/previews/materials/glass-botanical-graft/still.png", sha256: "56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a"}, {path: "assets/previews/materials/glass-botanical-graft/motion.mp4", sha256: "13d613a32432c168facc75a5f77fc6e574644c98f7d87ada8f26a7f96a443388"}]}
+  independence: {verdict: 成立, method: still, observation: "透明管内を琥珀色の光流体が分岐進行するガラス樹形彫刻として単独で面白さが成立している。", evidence: [{path: "assets/previews/materials/glass-botanical-graft/still.png", sha256: "56fd38e1a4bddc66898d6c8243281097fbcf64e539b35debfd1928f69c45ea5a"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/glass-botanical-graft/handoff.log", sha256: "10a09499e32c463f27f121baa5faf2f4b15284f8034583ba4a15e7a210218d43"}

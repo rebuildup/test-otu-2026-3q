@@ -1,38 +1,38 @@
 unit: "proposal-し-column-plate"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/し/column_plate.yaml, sha256: "aab4fc78e8a08cd46bff2090bc0542debebe1e92ed4c54f686f8e11d46aaba20"}
+    - {path: assets/proposals/し/column_plate.yaml, sha256: "98290b90a23413ee1bfbc8063b47d265211d9cfce0da5f50048ca54180f435d4"}
   previews:
     - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
   materials:
-    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
-    - {proposal: proposal-し-one-ribbon, sha256: "74f387ea23d11ba20668ca1393789ab533aa3344d555f4f7c4279ccfa7e6bb25"}
-    - {proposal: proposal-し-turn-facet, sha256: "4999264a78cd344c5f6c29e56c78f5dd2893b03c655b01acf3b08cf8fc813b56"}
+    - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "b5708d190db9e3e9276c93a4771c424d72ab6175b8e0d081550ae5847847b691"}
+    - {proposal: "proposal-し-silk-thread-tension", sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d83337963b7b387ba753b448a3537c42b53fd07cf53b085a1e43c876c2c09fa3"}
 axes:
   correspondence:
     verdict: 成立
     method: still
-    observation: >-
-      再構成面には、水平の板が「し」の上端の縦の位置に積み重なっている。縦の画が段の積層に置き換わり、層と層の間に光が落ちている。板の厚みが見え、3面の建築の断面と同じ階層が保たれている。
+    observation: "「し」の上端の縦画を6段に積み重なった水平層板列（layer-architecture）で置換し、下部のU字湾曲〜跳ね上げを活字として残している。縦列の位置・太さが下部活字と真っ直ぐ繋がり、再構成図（Panel 4）で「し」全体が明瞭に読める。"
     evidence:
       - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
   "glyph-fit":
     verdict: 成立
     method: still
-    observation: >-
-      板が実測した縦の画の上端に重なっている。層の高さが縦の画の長さに比例する。
+    observation: "垂直に下りる縦画部分を水平板の垂直積層（「何段かの上階」）へ変換する構造が素直で、下部曲線への接続も自然に収まっている。"
     evidence:
       - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
   distinctness:
     verdict: 成立
     method: still
-    observation: >-
-      同じ字の one-ribbon（帯）・turn-facet（色面）とは、素材も抽象図も別。
+    observation: "「し」の他5案が底の屈曲（copper-trace-bend, silk-thread-tension, turn-facet）または一筆全体（nyquist-trajectory, one-ribbon）を対象とするのに対し、本案のみが上端の縦画だけを建築的な層板の垂直スタックに置き換えている。"
     evidence:
       - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
 handoff:

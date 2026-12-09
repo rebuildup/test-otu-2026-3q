@@ -1,0 +1,29 @@
+unit: "halftone-echo-plates"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/halftone-echo-plates/index.html", sha256: "a54af5ade457259b60990a8bb44a4d8e652afb2baa1d6e180ebd061dfe1dd088"}
+    - {path: "production/web/halftone-echo-plates/main.js", sha256: "c25a788fdf8504c1d6d09c3a58d60c89959bc45d646fd01cc828dd2acabaa3c7"}
+    - {path: "production/web/halftone-echo-plates/provenance.json", sha256: "4fd9f2e415d38d82fbdf2c2f61cfbc7afc661151f50d029ac3640eb76941608c"}
+  spec:
+    - {path: "production/web/halftone-echo-plates/record.yaml", sha256: "8bd95dc5fa0da98059a4e9f2e5bf0bbef5562d9e3fe780a6f04fc0bb15e0002e"}
+  previews:
+    - {path: "assets/previews/materials/halftone-echo-plates/still.png", sha256: "ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe"}
+    - {path: "assets/previews/materials/halftone-echo-plates/motion.mp4", sha256: "525fe316c55cfeaa4b34c83689441b9e6d5c8de37d09ab0a6896c464705a62b1"}
+axes:
+  form: {verdict: 成立, method: still, observation: "上下に対向する2枚の濃紺矩形スリット板の内部に、水平方向へ径が滑らかに漸変する網点ドット列（上段朱赤・下段青）が整然と配置されており、造形的欠損がない。", evidence: [{path: "assets/previews/materials/halftone-echo-plates/still.png", sha256: "ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe"}]}
+  composition: {verdict: 成立, method: still, observation: "上下二連の横長版が中央の黒空間ギャップを挟んで均等配置され、間隔そのものが往復対話の場として機能している。", evidence: [{path: "assets/previews/materials/halftone-echo-plates/still.png", sha256: "ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で上版の大径網点ピークが右方向へ移動し、それに一定の位相遅延を伴って下版青ドットのピークが追従移動するコール＆レスポンス型の網点密度波が明瞭に確認できる。", evidence: [{path: "assets/previews/materials/halftone-echo-plates/motion.mp4", sha256: "525fe316c55cfeaa4b34c83689441b9e6d5c8de37d09ab0a6896c464705a62b1"}]}
+  design: {verdict: 成立, method: still, observation: "濃紺スレート板の背景に鮮烈な朱赤とコバルトブルーを上下で使い分け、網点サイズの粗密グラデーションが明快な視覚リズムを作っている。", evidence: [{path: "assets/previews/materials/halftone-echo-plates/still.png", sha256: "ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "上版の網点密度波がギャップを隔てた下版へ位相差で転写・応答する運動構造により、質問と再質問の往復対話概念をラベルなしで体現している。", evidence: [{path: "assets/previews/materials/halftone-echo-plates/still.png", sha256: "ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe"}, {path: "assets/previews/materials/halftone-echo-plates/motion.mp4", sha256: "525fe316c55cfeaa4b34c83689441b9e6d5c8de37d09ab0a6896c464705a62b1"}]}
+  independence: {verdict: 成立, method: still, observation: "網点ドット密度の位相応答を示す二連版画グラフィックとして単独で成立している。", evidence: [{path: "assets/previews/materials/halftone-echo-plates/still.png", sha256: "ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/halftone-echo-plates/handoff.log", sha256: "c4e714fb1fd2aec01b50903d29563d0e725be91335bcfee134d64887bee72367"}

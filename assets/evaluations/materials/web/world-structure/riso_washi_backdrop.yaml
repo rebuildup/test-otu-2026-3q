@@ -1,0 +1,60 @@
+unit: "riso-washi-backdrop"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/riso-washi-backdrop/index.html", sha256: "1a1cc060c3f7081536d86122ed9f899d5ebdcb17a51d946fffb7e192e209ceb8"}
+    - {path: "production/web/riso-washi-backdrop/main.js", sha256: "f5db1371b694d6620b667bc5b699faf3a1e77adf692f90dcba50df0ad9b7f08b"}
+    - {path: "production/web/riso-washi-backdrop/provenance.json", sha256: "5130a310a90151a15389df15c22fb105f9515e44894f2a5c389ac043748319c0"}
+    - {path: "production/web/riso-washi-backdrop/plate_base.png", sha256: "b034402df4edc6556674e3008e0643888177c0d9bc9a4623b67b9509833eab1a"}
+  spec:
+    - {path: "production/web/riso-washi-backdrop/record.yaml", sha256: "0fdce33402a4127b5db0d0b141413d4fd555beb8b9ef996969eb3c748e64555b"}
+  previews:
+    - {path: "assets/previews/materials/riso-washi-backdrop/still.png", sha256: "fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41"}
+    - {path: "assets/previews/materials/riso-washi-backdrop/motion.mp4", sha256: "b5906daec43f1d6f9670a65a5bc905f77fa94be9f886749e1cc8ab3814263387"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "和紙調紙面にリソグラフの格子線・網点・トンボが配され、中央の矩形枠内側を半透明の薄い紙地ヴェールで抑えることで、周囲の版面構造と調和した印刷基盤面になっている。"
+    evidence:
+      - {path: "assets/previews/materials/riso-washi-backdrop/still.png", sha256: "fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "四辺外周に高密度のグリッドを残し、中央に広い呼吸余白域を確保しているため、他要素を載せる世界地としての収まりが非常に良い。"
+    evidence:
+      - {path: "assets/previews/materials/riso-washi-backdrop/still.png", sha256: "fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列では中央領域の薄いオーバープリント濃淡がごく緩やかに明滅・呼吸しつつ、印刷基盤としての静かな安定を保っており、「微細な紙目グレインと薄い朱・藍のオーバープリント層がゆっくり呼吸する」という抑制的な世界地の意図と整合している。"
+    evidence:
+      - {path: "assets/previews/materials/riso-washi-backdrop/motion.mp4", sha256: "b5906daec43f1d6f9670a65a5bc905f77fa94be9f886749e1cc8ab3814263387"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "淡い生成紙色と抑制された朱・藍インクの明度階層が背景地として過度に主張せず、外周の枠線と調和している。"
+    evidence:
+      - {path: "assets/previews/materials/riso-washi-backdrop/still.png", sha256: "fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "紙面質感・見当トンボ・余白枠組みという印刷物の構成規則そのものが空間基盤として可視化されている。"
+    evidence:
+      - {path: "assets/previews/materials/riso-washi-backdrop/still.png", sha256: "fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "上に他素材を重ねなくとも、印刷版面・製図台の『地』として単独で雰囲気と秩序が成立している。"
+    evidence:
+      - {path: "assets/previews/materials/riso-washi-backdrop/still.png", sha256: "fe9de81d614e93017b4892b22f2fe13c4b3fdd4c5a9253c9c40b3f25a92cdf41"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/riso-washi-backdrop/handoff.log", sha256: "c07bf3ea2b725b6c4274aa55a2e41d8f75dfbd520efebf5d2731a229fa68c5a7"}

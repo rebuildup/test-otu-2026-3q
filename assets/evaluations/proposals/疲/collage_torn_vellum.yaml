@@ -1,0 +1,28 @@
+unit: "proposal-疲-collage-torn-vellum"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/疲/collage_torn_vellum.yaml, sha256: "ac103158a3ca3d974325b83b056c2899127497752f24f621fe56a8555ba7cbd6"}
+  previews:
+    - {path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "30609cb52d7e6646398657e1c2c25b6915695054bf3fae2c6cb0f2f302ca5cae"}
+  materials:
+    - {id: "torn-vellum-swatch", sha256: "52206e3ac234c1e6e0d17af0d7e8ab131bf34058695fa623d0130e3d8a846fb6"}
+  compared_with:
+    - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "ade084677fee35571f631e1b5b0eafbec9f3f58bb11a5c90c38ff77380421dea"}
+    - {proposal: "proposal-疲-illness-void", sha256: "d310c8d4a7b6e935f5639e2912ba18b5d7dee8f8bf1741df1800ae67f28bca6b"}
+    - {proposal: "proposal-疲-skin-book", sha256: "983fc662f8dc171eb4eb43ae809fa6d0868391f067d856662614a71aeb75dba0"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 4で右下「又」の交叉二払いが2枚の半透明ちぎり和紙帯の交差（torn-vellum-swatch）に置き換わり、残存する「疒」と「皮」上部と正確に噛み合って「疲」全体の字形を明瞭に保持している。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "30609cb52d7e6646398657e1c2c25b6915695054bf3fae2c6cb0f2f302ca5cae"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "斜めに交差する「又」の二画構造に対し、赤糸で縫合された2片の帯状和紙のX字交差が形状・位置ともに必然的に結びついている。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "30609cb52d7e6646398657e1c2c25b6915695054bf3fae2c6cb0f2f302ca5cae"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案（片持ち庇・全面ドット・点欠落・開いた本・モアレ塗り）と比べ、右下の交差二画のみを半透明和紙コラージュへ置換する2D物質表現として明確に区別できる。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "30609cb52d7e6646398657e1c2c25b6915695054bf3fae2c6cb0f2f302ca5cae"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

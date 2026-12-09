@@ -1,0 +1,29 @@
+unit: "inkstamp-halo-mark"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/inkstamp-halo-mark/index.html", sha256: "b281f7799f945d99ef81ff83a349ddda305ba294ba7c6487b1c14f6d14d8ebcf"}
+    - {path: "production/web/inkstamp-halo-mark/main.js", sha256: "0e84e768320f900167255a168a43fb24d23f5a359b085cd0aeffe93e84a4f568"}
+    - {path: "production/web/inkstamp-halo-mark/provenance.json", sha256: "cbae5fa2ddf741dae7fdb157cb1c0a76b989d5ffefcd218e9155fa9d38832d18"}
+  spec:
+    - {path: "production/web/inkstamp-halo-mark/record.yaml", sha256: "ed78d97c1b702e24ff337526f744416fa186c45f41c273f30d05c2e3069b1c81"}
+  previews:
+    - {path: "assets/previews/materials/inkstamp-halo-mark/still.png", sha256: "3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52"}
+    - {path: "assets/previews/materials/inkstamp-halo-mark/motion.mp4", sha256: "970c08e1832785f06cc2c7a0837717b2e3a76c61e2f60721ae9f41c9ff11a086"}
+axes:
+  form: {verdict: 成立, method: still, observation: "黒背景中央の放射状グラデーションを持つ朱色円核と、それを取り囲み外側ほど細く減衰する4重の同心円リングが歪みなく精密に描画されている（和紙の粒子質感はデジタル表現として省略されているが造形上の破綻はない）。", evidence: [{path: "assets/previews/materials/inkstamp-halo-mark/still.png", sha256: "3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52"}]}
+  composition: {verdict: 成立, method: still, observation: "同心円が画面中央に配置され、周囲の広い暗色余白へと波紋が消えていく求心・拡散の両方向性を持った構図。", evidence: [{path: "assets/previews/materials/inkstamp-halo-mark/still.png", sha256: "3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で中心朱核の周囲にある同心円リング群が外周へ向かって半径を広げながら線幅と輝度を減衰させており、最外周リングが消滅し内側に新たな隙間が広がる拡散パルス運動が確認できる。", evidence: [{path: "assets/previews/materials/inkstamp-halo-mark/motion.mp4", sha256: "970c08e1832785f06cc2c7a0837717b2e3a76c61e2f60721ae9f41c9ff11a086"}]}
+  design: {verdict: 成立, method: still, observation: "濃黒背景に朱色の単色濃淡のみで核の重みと外側リングの減衰階調を作り出しており、明快な視覚階層がある。", evidence: [{path: "assets/previews/materials/inkstamp-halo-mark/still.png", sha256: "3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "単発の中心核から同心波紋が外方へ減衰拡散する構造により、クロックエッジや割り込みインパルスの伝播を文字なしで表現している。", evidence: [{path: "assets/previews/materials/inkstamp-halo-mark/still.png", sha256: "3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52"}, {path: "assets/previews/materials/inkstamp-halo-mark/motion.mp4", sha256: "970c08e1832785f06cc2c7a0837717b2e3a76c61e2f60721ae9f41c9ff11a086"}]}
+  independence: {verdict: 成立, method: still, observation: "朱色の核と同心拡散リングによるシンプルなインパルス図形として単独で成立している。", evidence: [{path: "assets/previews/materials/inkstamp-halo-mark/still.png", sha256: "3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/inkstamp-halo-mark/handoff.log", sha256: "df5575f0666dc64db1076b8b9819b1fa0f25e224c0c394f841142985c843b0e5"}

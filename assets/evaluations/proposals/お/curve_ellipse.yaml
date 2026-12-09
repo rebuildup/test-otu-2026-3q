@@ -1,40 +1,25 @@
 unit: "proposal-お-curve-ellipse"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/お/curve_ellipse.yaml, sha256: "28b3051693a99cdc69817e299a05e37a91978d63a48f41dcc650f6627e81fbae"}
+    - {path: assets/proposals/お/curve_ellipse.yaml, sha256: "ac5cf80d429a14b099c35e6c27ed84c4ec930e8b2edb8b43ef1c1eb8249802e2"}
   previews:
     - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
   materials:
-    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {id: "gyre-ellipse", sha256: "0ddbb4c4ca3060b3443bf3b6af0bd71275b0f30e278a7b3b0c37e778d7e03e8e"}
   compared_with:
-    - {proposal: proposal-お-corner-facet, sha256: "c18e9012ea0cc89efdffc5619e83dd7ccca4a0bcda85854db60077b39f91739a"}
-    - {proposal: proposal-お-dot-ground, sha256: "c34fa0a04cfb5daec9fc6e4c596f8cbe1d61e0edd3af6d15e4651028b7dd08f6"}
+    - {proposal: "proposal-お-corner-facet", sha256: "28ac5dc68275e06e7973881c121fedc7d4d02c4fce9bf23ca763a0d3edb73b5c"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "192c2c1740ede692e5e6142d1f93ef9f3461a6659db11eb59daa50083b7117c5"}
+    - {proposal: "proposal-お-dot-ground", sha256: "3a0d7742f6389c8d9a9529b83c89b1f58dcad011e38669c06a559513b57b1f27"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、扁平な三つの環が「お」の下部の弧の位置にある。環はそれぞれ別の軸に据えられていて、互いを軸にゆっくり回り、中心に質量が一つ。元の弧が持ち得ない運動に置き換わっている。3面と同じ環と質量が保たれている。
-    evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      環が実測した「お」の下の弧の領域に重なっている。中心の質量が弧の最深部にある。
-    evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の corner-facet（色面）・dot-ground（ドット面）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 4で縦棒下部から右弧への連続骨格が断絶し、左下角の下に切断された黒片が孤立残存する一方、薄色の細線楕円群が右下に浮いており、「お」全体の構造を保持できていない。", evidence: [{path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "「下部の弧」を3重楕円軌道に置換する意図に対し、淡色の細い線図形が縦棒と連結せず視覚的重みも弱いため、字形の主ループとの結びつきが恣意的に見える。", evidence: [{path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案と異なり、細い3重楕円軌道による数理的運動図形を右下に配する手法自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

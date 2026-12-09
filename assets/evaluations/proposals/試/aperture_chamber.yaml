@@ -1,0 +1,28 @@
+unit: "proposal-試-aperture-chamber"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/試/aperture_chamber.yaml, sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+  previews:
+    - {path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}
+  materials:
+    - {id: "micro-aperture-box", sha256: "6a758f56a4fc23eab085326ff79ae9ababedcade8f2b54da50a973b79632d06a"}
+  compared_with:
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-mouth-book", sha256: "9c7cdf10984c6d616ced1f1aabbf7570479d4b15847b600b25d76d250fc15cb4"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "bbeea4c0aa57a8da115c5996b7908a7327df824414bea9e66166a7e5f224a52c"}
+    - {proposal: "proposal-試-speech-layers", sha256: "2d08d4c0f775b909f5ee0cdcf726bb845fba8947598926102b1d772f836107c3"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル4で言偏下部の「口」を正方形の光学絞り框で過不足なく置き換え、言偏上部の4横画および右側の「式」の活字と明瞭に調和して「試」全体が成立している。", evidence: [{path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "四角い閉囲みである「口」の幾何構造と、正方形筐体・中心開口を持つ光学絞り機構の造形が自然に適合している。", evidence: [{path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ「口」を置換する mouth-book が開いた本の見開きであるのに対し、本案は暗色筐体内のガラス羽根絞り機構であり、表現手法と構造規則が明確に異なる。", evidence: [{path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,65 +1,53 @@
 unit: "strand-weave"
-unit_kind: "material"
-evaluator: agent:eval-36c
+unit_kind: material
+evaluator: agent:eval-36d-m1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/strand-weave/index.html, sha256: "e8e5fe024592404f564bf1fd7f1b1fca2c60736696a8e623643f1f18f50540c8"}
-    - {path: production/web/strand-weave/main.js, sha256: "eecfd1840a91712f3b93076d5e3b057294a66908a4761781890f1d6904acc7e0"}
-    - {path: production/web/strand-weave/capture.ts, sha256: "f8e55ea73e6baf866893ce72b23e4ecf5c13839cbbff78536d649a8397fb4887"}
+    - {path: "production/web/strand-weave/index.html", sha256: "e8e5fe024592404f564bf1fd7f1b1fca2c60736696a8e623643f1f18f50540c8"}
+    - {path: "production/web/strand-weave/main.js", sha256: "978e84a36271a59f2658db96526953e9ac0daded3b9ccace25dedae8b147fdca"}
+    - {path: "production/web/strand-weave/capture.ts", sha256: "f8e55ea73e6baf866893ce72b23e4ecf5c13839cbbff78536d649a8397fb4887"}
   spec:
-    - {path: production/web/strand-weave/record.yaml, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
+    - {path: "production/web/strand-weave/record.yaml", sha256: "1ac764d0934237f10f0675bf101daecafbf3cd7003b2836ca930a789338a2cd8"}
   previews:
-    - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
-    - {path: assets/previews/materials/strand-weave/motion.mp4, sha256: "d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439"}
+    - {path: "assets/previews/materials/strand-weave/still.png", sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
+    - {path: "assets/previews/materials/strand-weave/motion.mp4", sha256: "d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439"}
 axes:
-  "form":
+  form:
     verdict: 成立
     method: still
-    observation: >-
-      生成り地に琥珀の縦の紐が七本、その間に灰緑の横の紐が五本。横の紐は縦の紐の上で、影が落ちている。
-    evidence:
-      - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
-  "composition":
+    observation: "黒枠内の生成り地に7本の波打つ琥珀色の縦紐と5本の灰緑色の横紐が配置され、横紐が縦紐の上を通る交差部には影が落ちて上下関係が明瞭。"
+    evidence: [{path: "assets/previews/materials/strand-weave/still.png", sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}]
+  composition:
     verdict: 成立
     method: still
-    observation: >-
-      縦の紐が画面を等間隔に貫き、横の紐がその上を横切る。全体は淡い生成り地の地和、紐の交差だけが絵になっている。
-    evidence:
-      - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
-  "motion":
+    observation: "縦紐7本と横紐5本が画面内側の生成り矩形状領域を均等に横断し、織り目の間隔と外枠のバランスが整っている。"
+    evidence: [{path: "assets/previews/materials/strand-weave/still.png", sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}]
+  motion:
     verdict: 成立
     method: video
-    observation: >-
-      5コマを並べると、横の紐の傾きが左右で反転し、縦の紐が波打っている。f0 と f24 では横の紐の角度が逆で、f12 と f36 は中間。交差の上下は常に保たれたままだ。
-    evidence:
-      - {path: assets/previews/materials/strand-weave/motion.mp4, sha256: "d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439"}
-  "design":
+    observation: "5コマで横紐5本が交互に逆方向へ大きく傾きを反転させ（1〜2コマと4〜5コマで逆向きの扇状傾斜、3コマ目で水平）、縦紐も波打ち位相を変えながら常に上下の重なり順序を維持している。"
+    evidence: [{path: "assets/previews/materials/strand-weave/motion.mp4", sha256: "d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439"}]
+  design:
     verdict: 成立
     method: still
-    observation: >-
-      生成り地に琥珀と灰緑。影は横の紐の下にだけ落ちて、上下の関係を Telltale している。
-    evidence:
-      - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
+    observation: "生成り・琥珀・灰緑の落ち着いた3色構成に、横紐下のドロップシャドウが加わって平面と奥行きの階層が明確。"
+    evidence: [{path: "assets/previews/materials/strand-weave/still.png", sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}]
   "motif-embedding":
+    verdict: 該当なし
+    method: still
+    reason: "試験内容の概念を持たない科目非依存の交差・織物造形素材のため"
+    evidence: []
+  independence:
     verdict: 成立
     method: still
-    observation: >-
-      「交差」という内容を、上下の順序そのもので表している。紐どうしではなく交差が本体。
-    evidence:
-      - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
-  "independence":
-    verdict: 成立
-    method: still
-    observation: >-
-      説明なしでも「織りの網」として読める。独立した表現として成立している。
-    evidence:
-      - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
+    observation: "説明なしで交差して運動する紐の織り構造として単独成立している。"
+    evidence: [{path: "assets/previews/materials/strand-weave/still.png", sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}]
 handoff:
   readiness: verified
   reproducibility: unverified
-  checked_by: agent:eval-36c
+  checked_by: agent:eval-36d-m1
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/strand-weave/handoff.log, sha256: "df2704cb9f6b18a18b9d8b3ead7f088ec7a1292a6d5be4550eca4a7573cd69f9"}
+    - {path: "production/web/strand-weave/handoff.log", sha256: "df2704cb9f6b18a18b9d8b3ead7f088ec7a1292a6d5be4550eca4a7573cd69f9"}

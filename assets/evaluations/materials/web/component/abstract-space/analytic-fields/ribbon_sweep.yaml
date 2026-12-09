@@ -1,30 +1,53 @@
 unit: "ribbon-sweep"
 unit_kind: material
-evaluator: agent:eval-37e
+evaluator: agent:eval-36d-m1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/ribbon-sweep/index.html, sha256: "bca43e06bcadd91c7381ac4bb69be13af06b2191f0bca6a8a2957a51b218411f"}
-    - {path: production/web/ribbon-sweep/main.js, sha256: "8e863543e905cd474eb47331264d31cf225385d50764d0e2f61a8d9be9c7764b"}
-    - {path: production/web/ribbon-sweep/capture.ts, sha256: "bb6d513edb86c3bf4422d3fad23fb2cb19a3747c22215f630d99e417f6599409"}
+    - {path: "production/web/ribbon-sweep/index.html", sha256: "bca43e06bcadd91c7381ac4bb69be13af06b2191f0bca6a8a2957a51b218411f"}
+    - {path: "production/web/ribbon-sweep/main.js", sha256: "c2a20b0c48012b7330ec70ee23780f403ebd9971044c806370eee11eb6d2885a"}
+    - {path: "production/web/ribbon-sweep/capture.ts", sha256: "bb6d513edb86c3bf4422d3fad23fb2cb19a3747c22215f630d99e417f6599409"}
   spec:
-    - {path: production/web/ribbon-sweep/record.yaml, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+    - {path: "production/web/ribbon-sweep/record.yaml", sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   previews:
-    - {path: assets/previews/materials/ribbon-sweep/still.png, sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}
-    - {path: assets/previews/materials/ribbon-sweep/motion.mp4, sha256: "ce44b0e67a8fd9c929102fc1de97f9e03a4285d899be2b1209e6723fe2aa2158"}
+    - {path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}
+    - {path: "assets/previews/materials/ribbon-sweep/motion.mp4", sha256: "ce44b0e67a8fd9c929102fc1de97f9e03a4285d899be2b1209e6723fe2aa2158"}
 axes:
-  form: {verdict: 成立, method: still, observation: "暗い紺の地に、一本の光の帯が上端から下降して画面の右へ弧を描いている。帯は広い淡い層・狭い中層・芯の三段で描かれており、輪郭が二重に見えない。塗られた領域は一続きで、途切れた帯や継ぎ目は読み取れない。", evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]}
-  composition: {verdict: 成立, method: still, observation: "帯は画面左上端から入り、底を回って右下へ抜ける弧で、視覚の重心が中央やや下にある。左右に広い余白が残り、帯の流れる向きが常に読める。", evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]}
-  motion: {verdict: 成立, method: video, observation: "5コマ（0/12/24/36/47）を並べると帯の形は変わらず、シアンとマゼンタの位相が帯に沿って片端からもう片端へ流れ、進行方向の頭部のハローも同じ向きに動いている。周期末尾で位相が元に戻り、途切れない。", evidence: [{path: "assets/previews/materials/ribbon-sweep/motion.mp4", sha256: "ce44b0e67a8fd9c929102fc1de97f9e03a4285d899be2b1209e6723fe2aa2158"}]}
-  design: {verdict: 成立, method: still, observation: "明度の低い紺の地に、シアンからマゼンタへの発光する帯だけが光源として立つ。帯の周囲だけが三段のブルームで淡く滲んでおり、ほかの地に値の階層はない。", evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]}
-  "motif-embedding": {verdict: 成立, method: still, observation: "位相のずれが「遅れ」として帯の中に埋め込まれている。別の図としてではなく、帯の一部として現れている。", evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}, {path: "assets/previews/materials/ribbon-sweep/motion.mp4", sha256: "ce44b0e67a8fd9c929102fc1de97f9e03a4285d899be2b1209e6723fe2aa2158"}]}
-  independence: {verdict: 成立, method: still, observation: "説明なしでも「一本の光が位相を運びながら流れる」ことが形から読め、独立した映像表現として成立している。", evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]}
+  form:
+    verdict: 成立
+    method: still
+    observation: "濃紺の背景空間に薄い水平ミスト帯と細い地平線、微粒子が配され、左上から底部を這って右上へ抜ける滑らかなJ字形の発光リボンがブルームと円形ハローを伴って描かれている。"
+    evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]
+  composition:
+    verdict: 成立
+    method: still
+    observation: "画面全体を大きく横断するU字〜J字の一筆軌道が主導線となり、下3分の1の地平線と淡いミストが奥行きを支えている。"
+    evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5コマで帯の経路自体は完結したまま、シアン〜マゼンタの色の位相帯と明るい円形ハローが左上端から底部を経て右上端へと連続的に伝播しているのが明瞭に観測できる。"
+    evidence: [{path: "assets/previews/materials/ribbon-sweep/motion.mp4", sha256: "ce44b0e67a8fd9c929102fc1de97f9e03a4285d899be2b1209e6723fe2aa2158"}]
+  design:
+    verdict: 成立
+    method: still
+    observation: "深い紺地の空気層に対し、帯沿いのシアンとマゼンタの発光勾配と柔らかなハローが唯一の光源として調和している。"
+    evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "制御工学Bの位相・位相差・時間発展の概念を、同一軌道上を伝わる色の位相波と重なり合う発光ハローの運動として埋め込んでいる。"
+    evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]
+  independence:
+    verdict: 成立
+    method: still
+    observation: "説明なしで、空間を横切る位相光の帯として単独の映像表現になっている。"
+    evidence: [{path: "assets/previews/materials/ribbon-sweep/still.png", sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}]
 handoff:
   readiness: verified
-  reproducibility: verified
-  checked_by: agent:eval-36b
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m1
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/ribbon-sweep/frames.log, sha256: "e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294"}
-    - {path: assets/previews/materials/ribbon-sweep/still.png, sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}
+    - {path: "production/web/ribbon-sweep/handoff.log", sha256: "f4de71c0d69ac012ce81aea3785b24682a41fe4ca987512f144f1a396c631bbc"}

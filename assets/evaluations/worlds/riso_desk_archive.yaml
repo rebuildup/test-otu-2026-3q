@@ -1,0 +1,68 @@
+unit: "world-riso-desk-archive"
+unit_kind: "world-layer"
+evaluator: agent:eval-36d-w
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/world-riso-desk-archive/index.html", sha256: "d89559efee8fe7edb4847917e6f3de5b19e5bff1c126bbf0211fb99ad37ec04d"}
+    - {path: "production/web/world-riso-desk-archive/main.js", sha256: "5634711700c76e5bd49383011558454149da6a70be7f31fb796f188e243f504a"}
+    - {path: "production/web/world-riso-desk-archive/provenance.json", sha256: "c804a1cb4d9fe62499f810e875a6bdb927b3af9fca4a62541d89a177266cb436"}
+  spec:
+    - {path: "production/web/world-riso-desk-archive/record.yaml", sha256: "4ea90f69de84c7b9018e7c690108b541f6805616446d1c266abc13623947bd86"}
+  previews:
+    - {path: "assets/previews/worlds/world-riso-desk-archive/still.png", sha256: "4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5"}
+    - {path: "assets/previews/worlds/world-riso-desk-archive/motion.mp4", sha256: "4e2ae05721088ad0d54d45c487764458ba2bc9f73f8b3e42d7890d9bbd9725e8"}
+  materials:
+    - {id: "riso-washi-backdrop", sha256: "0fdce33402a4127b5db0d0b141413d4fd555beb8b9ef996969eb3c748e64555b"}
+    - {id: "riso-register-grid", sha256: "b291642d04f076fcdf558805fe865886151b54b88b2e334d804e1e9e7d5f545f"}
+    - {id: "prompt-echo-cards", sha256: "182e96080b553188c9ae0b7ba04741692c9a8899d9192eb2ce1983b531262ab5"}
+axes:
+  "visual-hierarchy":
+    verdict: 成立
+    method: still
+    observation: >-
+      和紙繊維の地の上に藍と朱の濃密なリソグラフ格子が広がり、そのやや右寄りに明るい生成り色・無地余白の大きい4枚組の穴あき記録カード束が柔らかな落ち影を伴って浮かび上がるため、背景版面と前景カードの階層差が明瞭。
+    evidence:
+      - {path: "assets/previews/worlds/world-riso-desk-archive/still.png", sha256: "4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5"}
+  "information-density":
+    verdict: 成立
+    method: still
+    observation: >-
+      細かなハーフトーン網点・斜線・レジストレーションマークが詰まった背景格子の中にも空白区画が点在し、前景の4枚カードは色帯と細い基準線だけの静かな面を持つため、画面全体として緻密と余白の対比が効果的に働いている。
+    evidence:
+      - {path: "assets/previews/worlds/world-riso-desk-archive/still.png", sha256: "4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5"}
+  "scale-relations":
+    verdict: 成立
+    method: still
+    observation: >-
+      画面全体を覆う大・中ブロックのリソグラフ格子、中規模の4枚束カード、繊細な十字トンボや網点・ファイリング穴という多段階のスケール関係が整っている。
+    evidence:
+      - {path: "assets/previews/worlds/world-riso-desk-archive/still.png", sha256: "4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5"}
+  "motion-relation":
+    verdict: 不成立
+    method: video
+    observation: >-
+      5フレームを並べて確認しても、背景のリソグラフ格子と前景の4枚カード束の配置がほぼ変化せず静止に見え、カード1枚ずつの扇形展開や重なり変化、藍版と朱版の見当が独立に動くといった、レイヤー間の明確な相対運動が視覚的に読み取れない。
+    evidence:
+      - {path: "assets/previews/worlds/world-riso-desk-archive/motion.mp4", sha256: "4e2ae05721088ad0d54d45c487764458ba2bc9f73f8b3e42d7890d9bbd9725e8"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: >-
+      文字に頼らず、2色リソグラフ印刷見当の版面とアーカイブカードが重なる印刷スタジオの机上情景として単独で魅力とまとまりを備えている。
+    evidence:
+      - {path: "assets/previews/worlds/world-riso-desk-archive/still.png", sha256: "4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5"}
+  "spatial-composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      正対する2D印刷空間として、直交する藍・朱グリッドが版面の秩序を保ちつつ、中央やや右に少し傾けて扇状に重ねた4枚カードと柔らかな落ち影が視線の焦点と紙面上の物理的なレイヤー奥行きを破綻なく作っている。
+    evidence:
+      - {path: "assets/previews/worlds/world-riso-desk-archive/still.png", sha256: "4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5"}
+handoff:
+  readiness: ready
+  reproducibility: unverified
+  checked_by: agent:eval-36d-w
+  checked_at: 2026-12-09
+  evidence: []

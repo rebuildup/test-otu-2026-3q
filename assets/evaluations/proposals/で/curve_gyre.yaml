@@ -1,38 +1,38 @@
 unit: "proposal-で-curve-gyre"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/で/curve_gyre.yaml, sha256: "c294724eb4ee62aa2be4fa54ae3a6a651d04c0bb006c5f35c383672a5eb3c203"}
+    - {path: assets/proposals/で/curve_gyre.yaml, sha256: "8a6a0223ec4d8e0cc29189bb99012d79038e35521e2951a7a28992cc063dc24b"}
   previews:
     - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "35d608fff34eb1bc1057d0fbaf0fdfbb4386308bd72944cad3c309f0ae6935b4"}
   materials:
-    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {id: "gyre-ellipse", sha256: "0ddbb4c4ca3060b3443bf3b6af0bd71275b0f30e278a7b3b0c37e778d7e03e8e"}
   compared_with:
-    - {proposal: proposal-で-one-ribbon, sha256: "4af435182bec695cd8411ff3be3ff774f359ffde09eb628991122c78686261b7"}
-    - {proposal: proposal-で-top-layers, sha256: "dd12efa3f29a81b7a56a94a8bf59742c04397bb1cf272a3eb7f59002bcbe1e18"}
+    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
+    - {proposal: "proposal-で-letterpress-bridge", sha256: "464a1c26d98e3c4c18c9fda684387a818db9f9126683d80c29f6bc3fa827028f"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "023eab14db3ae41a3278b81f54f0c00d87f7f048b77b0456a7032ab6223fc3cd"}
+    - {proposal: "proposal-で-top-layers", sha256: "25a9b37c7493eaafa0b80101b16a5cac70f6b79b4ca0dcff5b5b2b9b2a41e5fe"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "54c55f650f699568c5969d03aace43dec387ff979bd80f58519033fe63ceb2cf"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      再構成面には、扁平な三つの環が「で」の「て」の一筆の曲線の上に置かれている。環は互いに異なる軸で回り、中心に質量が一つ。3面と同じ形と質量が保たれていて、曲線が閉じた運動に置き換わっている。
+    observation: "再構成図（Panel 4）で「て」の横画と下向きのC字湾曲が一括で消去され、水平に並んだ3重の楕円軌道（gyre-ellipse）へ丸ごと差し替えられている。さらに残存する左濁点の上部も置換矩形に掛かって欠けており、横画から湾曲へ至る「で」の文字全体の特徴が失われている。"
     evidence:
       - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "35d608fff34eb1bc1057d0fbaf0fdfbb4386308bd72944cad3c309f0ae6935b4"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      環が実測した「て」の曲線の領域に重なっている。字に無い構造の持ち込みはない。
+    observation: "開いた横棒と大きなC字カーブからなる「て」の骨格に対し、閉じた水平3重楕円＋右水平線の造形は字形の輪郭・流れのどちらとも結びつかず、左上に置かれた軌道図形と欠けた濁点の並びにしか見えない。"
     evidence:
       - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "35d608fff34eb1bc1057d0fbaf0fdfbb4386308bd72944cad3c309f0ae6935b4"}
   distinctness:
     verdict: 成立
     method: still
-    observation: >-
-      同じ字の one-ribbon（位相の帯）・top-layers（層構造）とは、素材も抽象図も別。
+    observation: "同じ「一筆の曲線」全体を対象とするone-ribbon（発光帯）や他4案（部分置換）と異なり、閉じた3重楕円の軌道運動（gyre-ellipse）を対応づける点で表現手法自体は独自である。"
     evidence:
       - {path: assets/previews/proposals/で/curve_gyre.png, sha256: "35d608fff34eb1bc1057d0fbaf0fdfbb4386308bd72944cad3c309f0ae6935b4"}
 handoff:

@@ -1,0 +1,53 @@
+unit: "ai-candidate-prism"
+unit_kind: material
+evaluator: agent:eval-36d-m1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/ai-candidate-prism/index.html", sha256: "6792b15002f67ed8a6a7966179505d2b67dadff07eda3f46654cc8872126629d"}
+    - {path: "production/web/ai-candidate-prism/main.js", sha256: "d0dc1112a0b31f18af217d95e5ea79f197f7f15d61024ed6e87b478cccbbd426"}
+    - {path: "production/web/ai-candidate-prism/provenance.json", sha256: "59b7c0fc26d359b4710f790247efde5dc275ca353d047b4c72fc481eeea6e77f"}
+  spec:
+    - {path: "production/web/ai-candidate-prism/record.yaml", sha256: "36e39914f0a235e6f10e47383bd15918f6dd06834b78e2654c4fc721b3773f82"}
+  previews:
+    - {path: "assets/previews/materials/ai-candidate-prism/still.png", sha256: "c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4"}
+    - {path: "assets/previews/materials/ai-candidate-prism/motion.mp4", sha256: "4b74509444e3f8362b30ac74c268be2db34c480d30481cf081767d38d7121dc9"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "濃紺黒地に左から水平に入射する白色光線、中央左の半透明な三角プリズム、右へ放射状に分岐する5色の直線光束が明瞭に描かれている（再収束部は画面内に無い）。"
+    evidence: [{path: "assets/previews/materials/ai-candidate-prism/still.png", sha256: "c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4"}]
+  composition:
+    verdict: 成立
+    method: still
+    observation: "左端からの水平入射光が中央左寄りのプリズムで屈折し、画面右端へ向けて5方向に展開する16:9の方向性構図として整理されている。"
+    evidence: [{path: "assets/previews/materials/ai-candidate-prism/still.png", sha256: "c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4"}]
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5コマでプリズム三角形自体は静止し帰還ループも描かれないものの、分岐した5本の候補光線（橙・水色・赤・緑・紫）それぞれが異なる位相で太さと明度を競合的に増減させながら角度も微少に揺らいでおり、候補分岐と比較選別の運動は視覚的に成立している。"
+    evidence: [{path: "assets/previews/materials/ai-candidate-prism/motion.mp4", sha256: "4b74509444e3f8362b30ac74c268be2db34c480d30481cf081767d38d7121dc9"}]
+  design:
+    verdict: 成立
+    method: still
+    observation: "暗色背景上で白色入射光・半透明ガラス縁・5色の分岐光線の明度と彩度階層が明確に分かれている。"
+    evidence: [{path: "assets/previews/materials/ai-candidate-prism/still.png", sha256: "c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4"}]
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "AI活用の『複数候補の生成と比較選別』を、単一光線の5本分光と各光線の太さ・明度が交互に強調される光学的競合表現として組み込んでいる。"
+    evidence: [{path: "assets/previews/materials/ai-candidate-prism/still.png", sha256: "c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4"}]
+  independence:
+    verdict: 成立
+    method: still
+    observation: "説明文字なしで、光がプリズムで多色候補に分岐・選別される図式として単独成立している。"
+    evidence: [{path: "assets/previews/materials/ai-candidate-prism/still.png", sha256: "c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4"}]
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m1
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/ai-candidate-prism/handoff.log", sha256: "2c3d2e7ade8d8f29f6211b332f1b4cd135061142e33128c50fd19ad78c8af7dd"}

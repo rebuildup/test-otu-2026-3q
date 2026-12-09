@@ -1,0 +1,59 @@
+unit: "twin-register-beacons"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/twin-register-beacons/index.html", sha256: "26fb5e65db84608d0ab3c506ae646c1ae7bd3127cf3e6fabda2892d27957d807"}
+    - {path: "production/web/twin-register-beacons/main.js", sha256: "52213aace6252e03b2659affa7ec3742499ced5a65e9df7a3226f00f234c8a15"}
+    - {path: "production/web/twin-register-beacons/provenance.json", sha256: "cb8ef7d8027f51e5ccd68b958029a825b83d8af10db7f1b9af104380c1f68397"}
+  spec:
+    - {path: "production/web/twin-register-beacons/record.yaml", sha256: "52a933873e5e2dfd6a581ffaf9a107213236146104853465b7d56cb41909e69f"}
+  previews:
+    - {path: "assets/previews/materials/twin-register-beacons/still.png", sha256: "34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68"}
+    - {path: "assets/previews/materials/twin-register-beacons/motion.mp4", sha256: "046deb375be03780cdb55597fceeaa43a7234a03bbe588709bd52b10ce35ed93"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "真鍮色台座に立つ2本のカプセル型ガラス放電管と内部の発光柱が左右対称に整然と構成されており、輪郭や比率の破綻はない。"
+    evidence:
+      - {path: "assets/previews/materials/twin-register-beacons/still.png", sha256: "34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "暗紺背景の中に縦長放電管2本が適度な間隔を空けて左右対称に配置され、二者の対比関係が一目で読める。"
+    evidence:
+      - {path: "assets/previews/materials/twin-register-beacons/still.png", sha256: "34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で左管の琥珀色点灯・右管消灯（フレーム1〜3）から、左管消灯・右管のシアン点灯（フレーム4〜5）へ離散的に相補反転する動作が明瞭に確認できる。"
+    evidence:
+      - {path: "assets/previews/materials/twin-register-beacons/motion.mp4", sha256: "046deb375be03780cdb55597fceeaa43a7234a03bbe588709bd52b10ce35ed93"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "暗背景に対する真鍮の黄土・ガラス管の細縁・点灯管の鮮やかな琥珀と消灯管の抑えた灰紺の明暗差が明快で、運動時のシアンとの補色対比も一貫している。"
+    evidence:
+      - {path: "assets/previews/materials/twin-register-beacons/still.png", sha256: "34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "一方の点灯と他方の消灯が排他的に対になる二連構造と相補反転動作によって、JK-FFの状態保持および相補出力反転の論理規則が視覚化されている。"
+    evidence:
+      - {path: "assets/previews/materials/twin-register-beacons/still.png", sha256: "34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "文字説明なしで二連の電子インジケータ装置として独立成立している。"
+    evidence:
+      - {path: "assets/previews/materials/twin-register-beacons/still.png", sha256: "34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/twin-register-beacons/handoff.log", sha256: "7097fea6f616ce7ee552e6d04997a7b5f6b885ccebe7ca6063a5b17299c73887"}

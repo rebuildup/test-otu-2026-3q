@@ -1,65 +1,64 @@
 unit: "world-turing-field"
 unit_kind: "world-layer"
-evaluator: agent:eval-36b
+evaluator: agent:eval-36d-w
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/world-turing-field/index.html, sha256: "0410e5187cf9ca3cbb0529ee16e9a9190dc247a4f0f0d844402579dec14f1ff6"}
-    - {path: production/web/world-turing-field/main.js, sha256: "0ba66ff85a9df4f818df4611679127d0a78858a1654dc8b571aefab2b215fe48"}
-    - {path: production/web/world-turing-field/render.ts, sha256: "dece601737020b89c049f1225e54ad85e9af4f44588e17d9f046de2a1eff03af"}
+    - {path: "production/web/world-turing-field/index.html", sha256: "0410e5187cf9ca3cbb0529ee16e9a9190dc247a4f0f0d844402579dec14f1ff6"}
+    - {path: "production/web/world-turing-field/main.js", sha256: "723f923e7811cbba5e85b982b7070b03e8c89835fbd725f5f5504c7e5a19f7a4"}
+    - {path: "production/web/world-turing-field/render.ts", sha256: "dece601737020b89c049f1225e54ad85e9af4f44588e17d9f046de2a1eff03af"}
   spec:
-    - {path: production/web/world-turing-field/record.yaml, sha256: "379131c7f824064c9d534c2bc9357b396ab239bce840548dc2ec36ca996f4259"}
+    - {path: "production/web/world-turing-field/record.yaml", sha256: "379131c7f824064c9d534c2bc9357b396ab239bce840548dc2ec36ca996f4259"}
   previews:
-    - {path: assets/previews/worlds/world-turing-field/still.png, sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
-    - {path: assets/previews/worlds/world-turing-field/motion.mp4, sha256: "ac372d1ee539d515c120420c50373b423294d9338e36e8a638b889c16277a4f7"}
+    - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
+    - {path: "assets/previews/worlds/world-turing-field/motion.mp4", sha256: "ac372d1ee539d515c120420c50373b423294d9338e36e8a638b889c16277a4f7"}
 axes:
   "visual-hierarchy":
     verdict: 成立
     method: still
     observation: >-
-      淡い霧の空、暖色の地平線の一筋、霧に沈む遠景、手前の稜線という四段の明度構造になっている。手前の稜線だけが濃い规划和強い輪郭を持ち、遠景ほど空に溶ける。稜線の頂点は最も明るく、地平線の暖色帯が次に明るい。上下で明度が反転するので、地平線の位置がはっきりと読める。
+      淡い灰白の空、地平線直上の暖色の帯、霧に沈む淡灰緑の遠景、手前の暗い灰緑の谷と黄土色の階段状稜線という4段階の明度・彩度構造が明瞭で、奥から手前へ視線が自然に導かれる。
     evidence:
       - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
   "information-density":
     verdict: 成立
     method: still
     observation: >-
-      稜線の数は一様ではなく、奥では細かく手前では大きな塊になる。密度の勾配がそのまま距離になっている。空が画面の上三分の一を占め、格子状の面の情報量はその残り三分の一の内に集中する。背景Compatibility ではなく、地平線の帯が情報量の境を作っている。
+      画面上部の約4分の1は静かな空の余白として抜かれ、地平線より下の中央から手前に反応拡散由来の凹凸と段差が密に集まる。左右端には水平縞の余白が残り、画面全体の粗密の対比が明確。
     evidence:
       - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
   "scale-relations":
     verdict: 成立
     method: still
     observation: >-
-      同じ模様の稜線でも、奥では数ピクセル、手前では数十ピクセル。同じ地形が距離で何倍も変わっている。手前の稜線の高さは遠景の稜線の高さの五倍近い。格子は等間隔で遠近で縮むため、距離の連続は格子の intervention で保たれている。
+      同じ格子・段差構造が地平線付近では数ピクセルの微細な隆起として並び、手前へ近づくにつれて数十ピクセルの大きな塊へと段階的に拡大し、距離の連続性が保たれている。
     evidence:
       - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
   "motion-relation":
     verdict: 成立
     method: video
     observation: >-
-      5コマを並べると、稜線の形がフレームごとに別物に変わっている。f0 は幅のある塊、f12 は角の立った塊、f24 は縦の鋭い峰、f36 はまた別の形、f47 は再び横へ広い形。地形の位置は保たれたまま、模様だけが入れ替わる。**集合（稜線のパターン）が入れ替わり、個（峰の形）が一つずつ変わる**。遠景と近景で入れ替わる速さが同じではない。
+      5フレームを比較すると、空と地平線および水平の透視格子は固定されたまま、地表面の反応拡散パターンが塊状の隆起から連続する蛇行稜線、さらに孤立した斑点状の塊へとフレームごとに有機的に変形しており、固定座標系と自律変化する模様層の相対関係が明瞭。
     evidence:
       - {path: "assets/previews/worlds/world-turing-field/motion.mp4", sha256: "ac372d1ee539d515c120420c50373b423294d9338e36e8a638b889c16277a4f7"}
   independence:
     verdict: 成立
     method: still
     observation: >-
-      説明なしでも「霧のなかに丘が立ち上有している風景」として読める。文字も記号もない。独立した映像表現として成立している。
+      文字や説明記号を一切持たず、霧と地形のように立ち現れる数理生成の風景として単独で映像表現が成立している。
     evidence:
       - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
   "spatial-composition":
     verdict: 成立
     method: still
     observation: >-
-      地平線が画面の上三分の一にあり、その下に地形が下へ広がる。格子は地平線を中心に左右へ放射状に並ぶため、地平線へ収束する構図になっている。稜線の塊は中央よりやや左にあり、手前ほど太い。左右の稜線の太さが違う非対称があり、下端の影が近景を締める。
+      上3分の1付近に水平な地平線を据え、その下へ放射状の透視線と水平縞を走らせることで強い奥行きの収束を作っている。前景の稜線は左右で太さと谷の深さが異なる非対称構成で、手前下端の濃い塊が画面を引き締めている。
     evidence:
       - {path: "assets/previews/worlds/world-turing-field/still.png", sha256: "86d34ed5eb0bbe5959bb360eecf1c550b8524b0c983f4e11d8808036ae756b65"}
 handoff:
   readiness: ready
   reproducibility: unverified
-  checked_by: agent:eval-36b
+  checked_by: agent:eval-36d-w
   checked_at: 2026-12-09
-  evidence:
-    - {path: production/web/world-turing-field/frames.log, sha256: "dc2452abcf7e830c83ffab53eac6c13409f6503ca90a8f3729b50222ab79f492"}
+  evidence: []

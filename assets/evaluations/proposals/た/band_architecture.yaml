@@ -1,38 +1,38 @@
 unit: "proposal-た-band-architecture"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/た/band_architecture.yaml, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
+    - {path: assets/proposals/た/band_architecture.yaml, sha256: "aefe9dc8ef5112c10e9365b838a0c019f70d0ba3560c5ea6338f273831f87e4b"}
   previews:
     - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
   materials:
-    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
-    - {proposal: proposal-た-ligature-type, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
-    - {proposal: proposal-た-sweep-ellipse, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-ligature-type", sha256: "f44363194c7b5d15b5f44030838a2a92a09e65a13ad8b9f592c6992eeea09499"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "8a3af9c8fecc7eb4f1a2c1b33529c92805916a38c403e559de9808b4d4b5c931"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      再構成面には、水平の板が「た」の横画の連なりの位置に積層している。板の層が横画の連なりに対応し、層どうしの間に光が落ちる。3面の建築の断面と同じ階層が保たれている。
+    observation: "置換矩形が「た」左上領域全体を切り抜いたため、再構成図（Panel 4）で「十」の横画だけでなく縦画上端の交差部そのものが消滅し、3段の水平層板（layer-architecture）が宙に浮いて下に斜線「／」と「こ」が残る姿になっている。「十＋こ」という文字全体の構造が読めない。"
     evidence:
       - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      板が実測した「た」の横画の位置に重なっている。縦の主画の領域には板が入っていない。
+    observation: "「横画の連なり」という説明に反して実際には「十」の縦横交差の上半分を水平層に差し替えており、交差が失われた結果、水平層と斜線が分離して字形との自然な結びつきが成立していない。"
     evidence:
       - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
   distinctness:
     verdict: 成立
     method: still
-    observation: >-
-      同じ字の sweep-ellipse（数理的造形）・ligature-type（活字）とは、素材も抽象図も別。
+    observation: "同じ左上領域矩形を用いるligature-type（欧文連字カード貼付）や他の部分置換4案と異なり、水平層板の積層構造（layer-architecture）によって面を構成する手法自体は独自である。"
     evidence:
       - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
 handoff:

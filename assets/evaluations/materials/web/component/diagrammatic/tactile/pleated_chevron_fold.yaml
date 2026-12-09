@@ -1,0 +1,59 @@
+unit: "pleated-chevron-fold"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/pleated-chevron-fold/index.html", sha256: "b824c1e2d1bc2e0b65cb417e61ca330a2450cc2856eb3832ca08d350bcdcf5e3"}
+    - {path: "production/web/pleated-chevron-fold/main.js", sha256: "f371ca78a58194af7f94ec31979fd48d2696a72e8a2b927df7b09f6109df4472"}
+    - {path: "production/web/pleated-chevron-fold/provenance.json", sha256: "1d3545d0b160c7cfec916df9cb34d3df64c0ccbaf2fb2f66513c9c4d2ea08a73"}
+  spec:
+    - {path: "production/web/pleated-chevron-fold/record.yaml", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
+  previews:
+    - {path: "assets/previews/materials/pleated-chevron-fold/still.png", sha256: "e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171"}
+    - {path: "assets/previews/materials/pleated-chevron-fold/motion.mp4", sha256: "abfa61b91c38e712b85afb2d5c950de24fcd6c2595bbb4478a69f1db5b2d0c8f"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "頂点で接合する左右対称の折板面が金色・アルミ風の金属稜線で区切られており、多面体の凹凸・陰影と接合エッジが破綻なく連続している。"
+    evidence:
+      - {path: "assets/previews/materials/pleated-chevron-fold/still.png", sha256: "e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "黒背景中央に対称な山型切妻シルエットが十分な余白を伴って配置され、頂点への集中と左右への広がりが明快。"
+    evidence:
+      - {path: "assets/previews/materials/pleated-chevron-fold/still.png", sha256: "e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で切妻の開き角度が呼吸するように開閉しつつ（フレーム1の広角からフレーム3〜4の鋭角化、フレーム5の再展開）、各折面を斜光ハイライトが移動して明暗階調が滑らかに移り変わる様子が確認できる。"
+    evidence:
+      - {path: "assets/previews/materials/pleated-chevron-fold/motion.mp4", sha256: "abfa61b91c38e712b85afb2d5c950de24fcd6c2595bbb4478a69f1db5b2d0c8f"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "濃紺背景に無彩色コンクリートの明暗面と黄銅系金属エッジの線描が端正に組み合わされ、面の階層が読みやすい。"
+    evidence:
+      - {path: "assets/previews/materials/pleated-chevron-fold/still.png", sha256: "e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "等分割された折板モジュールの連鎖と頂点でのインターフェース接合という構造自体が、階層構造とモジュール境界の建築的モデルとして表現されている。"
+    evidence:
+      - {path: "assets/previews/materials/pleated-chevron-fold/still.png", sha256: "e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "建築折板模型の幾何学的グラフィックとして単独で十分な視覚的魅力と構造性を持つ。"
+    evidence:
+      - {path: "assets/previews/materials/pleated-chevron-fold/still.png", sha256: "e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/pleated-chevron-fold/handoff.log", sha256: "0ab0d993ded731ca58fbd6d9b784215ffc51501d3929f9c72f6f3896936ce4d7"}
