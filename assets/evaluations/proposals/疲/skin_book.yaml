@@ -1,25 +1,27 @@
 unit: "proposal-疲-skin-book"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/疲/skin_book.yaml, sha256: "983fc662f8dc171eb4eb43ae809fa6d0868391f067d856662614a71aeb75dba0"}
+    - {path: assets/proposals/疲/skin_book.yaml, sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
   previews:
     - {path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}
   materials:
     - {id: "open-book", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
   compared_with:
+    - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3a5e651e55aa9adc060ce74f96db29d8b2f879f52750261cc59919d5c9e08f93"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
     - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ac103158a3ca3d974325b83b056c2899127497752f24f621fe56a8555ba7cbd6"}
-    - {proposal: "proposal-疲-dot-ground", sha256: "ade084677fee35571f631e1b5b0eafbec9f3f58bb11a5c90c38ff77380421dea"}
-    - {proposal: "proposal-疲-illness-void", sha256: "d310c8d4a7b6e935f5639e2912ba18b5d7dee8f8bf1741df1800ae67f28bca6b"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
+    - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
+    - {proposal: "proposal-疲-logic-hazard-eave", sha256: "b69905683e70a7efe2e0c3e5b39a116133393bef47d9cac8af096fd89b159236"}
     - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で右側の「皮」全体が開いた本の不透明な長方形で覆い隠されており、「皮」の縦画・鉤・交差払いの特徴が消失し、上端に旧筆画の黒い切り残し点が残って「疲」として判読できない。", evidence: [{path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "複雑な交差と払いを持つ「皮」を平らな見開き長方形で単純に置換しており、字形の骨格と開いた本の形態が必然的に結びついていない。", evidence: [{path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他5案に対し、内側部首全体を見開き本の立体面へ置換する表現は他案と重複しない。", evidence: [{path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案に対し、内側部首全体を見開き本の立体面へ置換する表現は他案と重複しない。", evidence: [{path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

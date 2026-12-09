@@ -1,6 +1,6 @@
 unit: "proposal-末-ceramic-spine"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p1
+evaluator: agent:eval-36e-p1
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,15 +11,16 @@ subject:
   materials:
     - {id: "ceramic-spine-joint", sha256: "04e406c846d5a02e58c83cafa3bd4c400eaeee7dfe59cb405cdfeb6f81b5a0c7"}
   compared_with:
-    - {proposal: "proposal-末-cross-ligature", sha256: "5f56ed850b4c1f0b380369b8bd3d87d16a8f27f3a2ef06151dd17323e70db4b0"}
-    - {proposal: "proposal-末-dot-ground", sha256: "186617a4e20d5ae6e118004f9204ff88edf2ebb789fc9aeec9862b34ea09b1e6"}
-    - {proposal: "proposal-末-leg-ellipse", sha256: "a95a0d6faf8c4ac946dc559ae5bca3fdcf947441856f50414f14da9dc59f1fb4"}
+    - {proposal: "proposal-末-chevron-root-canopy", sha256: "8fbbcfe297ebb0316fd29b642704128063bb771d70d6a3498a6ef949b66cb954"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
+    - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
     - {proposal: "proposal-末-pole-zero-balance", sha256: "704cd6d1defb09582ebdab63cda7160ebbc81dd7e24f52cb61007fd7a0d14ebf"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で上長下短の二横画と左右の払いを活字のまま保持しつつ、中央の垂直軸を白磁と黒鉛スリップリングの同期軸で置換し、「末」としての文字全体構造が明瞭に成立している（最上端の突き抜けは極微細な線のみだが全体の判読性を損なわない）。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "すべての横画と払いの交点を通る中央垂直主幹の役割と、節構造を持つ垂直磁器軸の造形が自然に結びついている。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他案（上下横画の石英ビーム・連字、左右払いの木版根・楕円群、全体のドット場）と異なり、中央の垂直軸のみを3D彫刻的同期軸に置換する手法である。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他案（上下横画の石英ビーム・連字、左右払いの木版根・折板・楕円群、全体のドット場）と異なり、中央の垂直軸のみを3D彫刻的同期軸に置換する手法である。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

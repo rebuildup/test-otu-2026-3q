@@ -1,6 +1,6 @@
 unit: "proposal-れ-vector-bezier-nodes"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,15 +11,17 @@ subject:
   materials:
     - {id: "bezier-tension-arcs", sha256: "9191543e97584cc14eb7c5a728c11747d4228a91a84dd894b2b966476e1c5ec9"}
   compared_with:
-    - {proposal: "proposal-れ-bend-facet", sha256: "121b63b99ee4b050b3a09ce47d483b1155903f848a515477d29007c0dc4597cb"}
+    - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
+    - {proposal: "proposal-れ-chevron-left-wing", sha256: "b220109e9628a9b00e5a958e585471d8bccf2c8fd0053549fcd2d6becf5fc41f"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "f4dfd46f5035731242280085a92dc7821a679c77b65abe3a5ed0e01622039d82"}
     - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
     - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
-    - {proposal: "proposal-れ-right-book", sha256: "e14a766988462051a4a3f1666aa646c44fb373ef0455343f0f4bd437973262b3"}
-    - {proposal: "proposal-れ-vertical-weave", sha256: "a535e1f6d5fa59210ed35276ee5812437fb1428d4b365a25b8a68f5eb97ce7c0"}
+    - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で右側の跳ね上げ曲線が白背景に溶けてほぼ視認できない淡色の横向きS字に変わり、周囲には旧曲線の点線状残像が残るのみで、「れ」全体の字形を保持できていない。", evidence: [{path: assets/previews/proposals/れ/vector_bezier_nodes.png, sha256: "3f729272151c741a2a41487b95e8d732321cada3d05f32f6f64e40ebc6d8691f"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "山なりに降りて右へ跳ねる「れ」の終筆曲線に対し、向き・形状・コントラストのいずれも合致しない横倒しの薄いS字ベジェと浮遊する赤ハンドル線分を置いており、対応が破綻している。", evidence: [{path: assets/previews/proposals/れ/vector_bezier_nodes.png, sha256: "3f729272151c741a2a41487b95e8d732321cada3d05f32f6f64e40ebc6d8691f"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他5案に対し、接線ハンドル付きベジェ張力図形として右曲線を再構成する着眼自体は他案と異なる。", evidence: [{path: assets/previews/proposals/れ/vector_bezier_nodes.png, sha256: "3f729272151c741a2a41487b95e8d732321cada3d05f32f6f64e40ebc6d8691f"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案に対し、接線ハンドル付きベジェ張力図形として右曲線を再構成する着眼自体は他案と異なる。", evidence: [{path: assets/previews/proposals/れ/vector_bezier_nodes.png, sha256: "3f729272151c741a2a41487b95e8d732321cada3d05f32f6f64e40ebc6d8691f"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

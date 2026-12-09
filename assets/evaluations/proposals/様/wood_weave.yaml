@@ -1,11 +1,11 @@
 unit: "proposal-様-wood-weave"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/様/wood_weave.yaml, sha256: "396e6de5a7d89903f505ef221f25d7c87e5b447a7b4315c298b59ed2f8e7a5a4"}
+    - {path: assets/proposals/様/wood_weave.yaml, sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
   previews:
     - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   materials:
@@ -13,13 +13,15 @@ subject:
   compared_with:
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
     - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
-    - {proposal: "proposal-様-sheep-bands", sha256: "5d510c3f42cc7544dd7c20e02a5c84a16b573efffdbb974873aed6b0a1702ae5"}
+    - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
+    - {proposal: "proposal-様-solenoid-water-splash", sha256: "ad854e500f1fd2ea1643d1caf8f02cffb044858109f3eb0d85f80e3c32608ae8"}
     - {proposal: "proposal-様-tree-inheritance-graft", sha256: "c210ecb4bb50881dd814614a33f9d79f53106af6fd5d7e89ac9d014a45f51b83"}
-    - {proposal: "proposal-様-water-counter", sha256: "0d29f9560b9745def87f98c98243b4066fa8ecb0f7666b3e6ae34e3a1017d125"}
+    - {proposal: "proposal-様-twin-top-horns", sha256: "370e3bff7436f786a7d09439e9808c601a94103393906f8c623f7b1d595a5665"}
+    - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で左側の「木」偏が4〜5個のバラバラなベージュの矩形パッチに寸断された織物断片になり、端部に旧筆画の黒い角片も残存して「木」としての連続構造を失っている。", evidence: [{path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "交差する紐の織り面（Panel 3）を「木」の各画の矩形断片ごとに切り抜いて並べただけで、織り構造と「木」の骨格が自然に結びついていない。", evidence: [{path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他5案に対し、交差する紐の織り模様を「木」偏に用いる素材手法自体は他案と異なる。", evidence: [{path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案に対し、交差する紐の織り模様を「木」偏に用いる素材手法自体は他案と異なる。", evidence: [{path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

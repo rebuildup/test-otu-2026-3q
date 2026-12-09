@@ -1,0 +1,30 @@
+unit: "proposal-お-cyanotype-lower-bend"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36e-p2
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/お/cyanotype_lower_bend.yaml, sha256: "62a727712fb499f0397b60f5803803ee043dcc69ee351c4046558c9af27584ad"}
+  previews:
+    - {path: assets/previews/proposals/お/cyanotype_lower_bend.png, sha256: "210384358628a7ed1e43eb7b1f6aac249a59b4cb23f212c2e21ec713631cc6c3"}
+  materials:
+    - {id: "cyanotype-zig-ribbon", sha256: "b84bd35eba14aff260a1d56bf85be9dd982c086cb902ff55504ca9422943dbb8"}
+  compared_with:
+    - {proposal: "proposal-お-corner-facet", sha256: "56ce1e18e0723894155960e0d59acb56cd67cc749e6dc06a4d9d7a083d2b5e75"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "192c2c1740ede692e5e6142d1f93ef9f3461a6659db11eb59daa50083b7117c5"}
+    - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
+    - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
+    - {proposal: "proposal-お-hurwitz-top-bar", sha256: "5c6bb61022803a5bebc0e9d8c64a96e2893b87f0679a10bb858e9a041f36b523"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 4で上部横画・縦幹・右大弧・右上打点が黒活字のまま保たれ、左下折り返し角部の位置に紺青の青写真Z字帯（cyanotype-zig-ribbon）が置かれており、全体として「お」の骨格と可読性を保持している。", evidence: [{path: assets/previews/proposals/お/cyanotype_lower_bend.png, sha256: "210384358628a7ed1e43eb7b1f6aac249a59b4cb23f212c2e21ec713631cc6c3"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "縦幹から左下角へ降りて右上へ戻る「お」の鋭角屈曲に対し、Z字帯の上下の水平バーが縦幹下端および右弧への立ち上がりと白隙で分断されたまま横に張り出し、右下側にも字形に無い水平線が延びており、周囲に矩形切り抜きの微細な点状残渣も見られる。", evidence: [{path: assets/previews/proposals/お/cyanotype_lower_bend.png, sha256: "210384358628a7ed1e43eb7b1f6aac249a59b4cb23f212c2e21ec713631cc6c3"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（中央三角面・左上十字弁・下部楕円・全体ドット・上部3段横桁・下部切り絵渦巻・右上印影）と異なり、左下折り返し角部のみを青写真Z字帯図形で置換する印刷表現として明確に区別できる。", evidence: [{path: assets/previews/proposals/お/cyanotype_lower_bend.png, sha256: "210384358628a7ed1e43eb7b1f6aac249a59b4cb23f212c2e21ec713631cc6c3"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

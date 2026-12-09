@@ -1,25 +1,27 @@
 unit: "proposal-れ-bend-facet"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/れ/bend_facet.yaml, sha256: "121b63b99ee4b050b3a09ce47d483b1155903f848a515477d29007c0dc4597cb"}
+    - {path: assets/proposals/れ/bend_facet.yaml, sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
   previews:
     - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}
   materials:
     - {id: "fold-plane", sha256: "90097d53c1cafbd1632647f8a40862c566d37299d574d851cad247f0f0cabeec"}
   compared_with:
+    - {proposal: "proposal-れ-chevron-left-wing", sha256: "b220109e9628a9b00e5a958e585471d8bccf2c8fd0053549fcd2d6becf5fc41f"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "f4dfd46f5035731242280085a92dc7821a679c77b65abe3a5ed0e01622039d82"}
     - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
     - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
-    - {proposal: "proposal-れ-right-book", sha256: "e14a766988462051a4a3f1666aa646c44fb373ef0455343f0f4bd437973262b3"}
+    - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
     - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
-    - {proposal: "proposal-れ-vertical-weave", sha256: "a535e1f6d5fa59210ed35276ee5812437fb1428d4b365a25b8a68f5eb97ce7c0"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で中央部が矩形に白抜きされ、左下の斜め払いが消えて下端に孤立した黒い矩形片だけが残り、中央の三角多面体も上下の筆画と接続しておらず、「れ」の文字構造が破綻している。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "折れ曲がり連筆を三角の色面で接続するのではなく、空白の穴に無関係な向きの逆三角形を浮かせただけであり、字形の屈曲と素材が自然に結びついていない。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他5案（青写真Z帯・真鍮計測柱・開いた本・ベジェ曲線・格子紐）に対し、3面多面体ファセットを中央折れに用いる幾何面手法として区別できる。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（左山形折板・右磁器鉤・青写真Z帯・真鍮計測柱・開いた本・ベジェ曲線・格子紐）に対し、3面多面体ファセットを中央折れに用いる幾何面手法として区別できる。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "174fbf7391fe4fa680616dc1f913d9bccee8f989789b05c6c2dd0e591f963f9b"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

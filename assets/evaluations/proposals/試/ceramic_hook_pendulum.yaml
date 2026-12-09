@@ -1,6 +1,6 @@
 unit: "proposal-試-ceramic-hook-pendulum"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p1
+evaluator: agent:eval-36e-p1
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -12,14 +12,15 @@ subject:
     - {id: "glazed-hook-pendulum", sha256: "dbbdbfef32b6007364762a01b705c8159f22f9b3d234c187e040c5b387703822"}
   compared_with:
     - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
-    - {proposal: "proposal-試-mouth-book", sha256: "9c7cdf10984c6d616ced1f1aabbf7570479d4b15847b600b25d76d250fc15cb4"}
+    - {proposal: "proposal-試-cross-valve-work", sha256: "86fadb3b4b1a232327ad76777d667083ce900c0e07a189e243b31c5675492c7c"}
+    - {proposal: "proposal-試-mouth-book", sha256: "72d51fcec4eccb7c1c815a7989890fc308f0394420662e9c67a708f41b90594e"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
-    - {proposal: "proposal-試-rite-ribbon", sha256: "bbeea4c0aa57a8da115c5996b7908a7327df824414bea9e66166a7e5f224a52c"}
-    - {proposal: "proposal-試-speech-layers", sha256: "2d08d4c0f775b909f5ee0cdcf726bb845fba8947598926102b1d772f836107c3"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
+    - {proposal: "proposal-試-speech-layers", sha256: "c3b397e7a257aa6c6cbdee812a7a840f31166e0cb893dd701630963ca0df61c9"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「式」の「弋」画のうち横画より上へ突き抜ける縦頭部が完全に欠落（ごく薄い線跡のみ）しているうえ、J字振子も横画の下に小さく離れて配置され、旧跳ね画に沿った点線跡も残っており、「試」の右側骨格が破断している。", evidence: [{path: assets/previews/proposals/試/ceramic_hook_pendulum.png, sha256: "ea6361dc466400b09dd8cd684567e2b6783c84c7d033b6e7079c9d529bd9b041"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "J字振子単体の湾曲は「弋」の跳ねと親和性があるものの、再構成では横画を貫く上端部が失われて下方に小さく垂れ下がった配置となり、字形構造と自然に連結していない。", evidence: [{path: assets/previews/proposals/試/ceramic_hook_pendulum.png, sha256: "ea6361dc466400b09dd8cd684567e2b6783c84c7d033b6e7079c9d529bd9b041"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案と異なり、陶製J字振子によって「弋」の反り跳ね画を置換する手法をとっている。", evidence: [{path: assets/previews/proposals/試/ceramic_hook_pendulum.png, sha256: "ea6361dc466400b09dd8cd684567e2b6783c84c7d033b6e7079c9d529bd9b041"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（cross-valve-work の「工」クロス弁や rite-ribbon の発光帯等）と異なり、陶製J字振子によって「弋」の反り跳ね画を置換する手法をとっている。", evidence: [{path: assets/previews/proposals/試/ceramic_hook_pendulum.png, sha256: "ea6361dc466400b09dd8cd684567e2b6783c84c7d033b6e7079c9d529bd9b041"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

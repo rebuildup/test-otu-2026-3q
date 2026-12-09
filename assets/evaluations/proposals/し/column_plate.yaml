@@ -1,21 +1,23 @@
 unit: "proposal-し-column-plate"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p3
+evaluator: agent:eval-36e-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/し/column_plate.yaml, sha256: "98290b90a23413ee1bfbc8063b47d265211d9cfce0da5f50048ca54180f435d4"}
+    - {path: assets/proposals/し/column_plate.yaml, sha256: "fbce03c59fb0b1a5a8922c178ada592c7bf31ea0bf694c669673c02f59c68cc2"}
   previews:
     - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
   materials:
     - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
     - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-glazed-j-hook", sha256: "22d2ad6b7f719bf43d9051da01aa8e2ab6ba306a36d4eb7d973c13311789c474"}
+    - {proposal: "proposal-し-mercury-bowl-sweep", sha256: "8a8d3656292d4447425c87da65f717d27e6724a97d8dc8206456c9ec38cd2c80"}
     - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
-    - {proposal: "proposal-し-one-ribbon", sha256: "b5708d190db9e3e9276c93a4771c424d72ab6175b8e0d081550ae5847847b691"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "5e48f20e61fc373672e8731b74822aa9787b502103e5ab5a59ec5188fa947e3e"}
     - {proposal: "proposal-し-silk-thread-tension", sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
-    - {proposal: "proposal-し-turn-facet", sha256: "d83337963b7b387ba753b448a3537c42b53fd07cf53b085a1e43c876c2c09fa3"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d8b64b8507b5ac592b8641aded6c2f7a2c0d07a995e180680921b1106ad3e4fa"}
 axes:
   correspondence:
     verdict: 成立
@@ -32,7 +34,7 @@ axes:
   distinctness:
     verdict: 成立
     method: still
-    observation: "「し」の他5案が底の屈曲（copper-trace-bend, silk-thread-tension, turn-facet）または一筆全体（nyquist-trajectory, one-ribbon）を対象とするのに対し、本案のみが上端の縦画だけを建築的な層板の垂直スタックに置き換えている。"
+    observation: "「し」の他7案が底の屈曲・掃引（copper-trace-bend, mercury-bowl-sweep, silk-thread-tension, turn-facet）または一筆全体（glazed-j-hook, nyquist-trajectory, one-ribbon）を対象とするのに対し、本案のみが上端の縦画だけを建築的な層板の垂直スタックに置き換えている。"
     evidence:
       - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
 handoff:

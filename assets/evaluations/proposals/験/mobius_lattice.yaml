@@ -1,6 +1,6 @@
 unit: "proposal-験-mobius-lattice"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p1
+evaluator: agent:eval-36e-p1
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,15 +11,16 @@ subject:
   materials:
     - {id: "mobius-grid-slice", sha256: "7c346007dd293b754149adeeae8af57bc8c5435e26459b183d04f900818b2e13"}
   compared_with:
-    - {proposal: "proposal-験-crowd-strands", sha256: "1d3b63307513a5076a8040a3c76d2f4efd7da60d2e1e3ccaf8040553ae616d41"}
-    - {proposal: "proposal-験-four-bits", sha256: "97b0b672e5eed6ec7bab13415fcdd2ca1fa3b687d7d8ecc6875827d4340f250f"}
+    - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
+    - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
     - {proposal: "proposal-験-four-relay-solenoids", sha256: "5a2d2dc777537d7fc0b8d2b374be7c5b5283c39d7af73bda892cafe1e5ab132b"}
     - {proposal: "proposal-験-gable-chevron-roof", sha256: "e7170616e47455cc4453bbe48d2223a8c730c1c9c361d02217c5f51efa5e41d7"}
-    - {proposal: "proposal-験-right-book", sha256: "1f3168b159f961b7e0e0b069e741799361e6ec00dbf6c58f0ed975feabb8a1a7"}
+    - {proposal: "proposal-験-halftone-mouth-pair", sha256: "73e822a9dd2a71892426cc23ba9064b30b23841a5ed9204d1957606f55fc3fea"}
+    - {proposal: "proposal-験-right-book", sha256: "b2083d3877e14ea1ca4764ea3ad0ba2fbfc6bc2fb7af3e3ce74542719d175f08"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「僉」中段の「口・人」の筆画シルエットに沿って暗いメビウス格子画像を粗くマスク切り抜き（斜め払いには階段状のピクセル段差あり）しただけであり、素材固有の双対渦構造による再構成ではなく単なる筆画の塗りつぶしに留まっている。", evidence: [{path: assets/previews/proposals/験/mobius_lattice.png, sha256: "00526f6fa02eae0e186ce7699062fac8da699ea1a730db00d95903390418564e"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "双曲渦を持つ座標網の造形規則が活字の「口・人」の線幅内に切り詰められて消失しており、筆画シルエットのテクスチャ充填（stroke-filling）であって必然的な造形対応になっていない。", evidence: [{path: assets/previews/proposals/験/mobius_lattice.png, sha256: "00526f6fa02eae0e186ce7699062fac8da699ea1a730db00d95903390418564e"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案と異なる数理写像網を用いているが、再構成が筆画塗りつぶしに留まり不成立である。", evidence: [{path: assets/previews/proposals/験/mobius_lattice.png, sha256: "00526f6fa02eae0e186ce7699062fac8da699ea1a730db00d95903390418564e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（同中段の平行二横画を扱う halftone-mouth-pair の網点プレート対等）と異なる数理写像網を用いているが、再構成が筆画塗りつぶしに留まり不成立である。", evidence: [{path: assets/previews/proposals/験/mobius_lattice.png, sha256: "00526f6fa02eae0e186ce7699062fac8da699ea1a730db00d95903390418564e"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

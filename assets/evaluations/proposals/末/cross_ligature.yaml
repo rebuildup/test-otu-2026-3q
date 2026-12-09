@@ -1,25 +1,26 @@
 unit: "proposal-末-cross-ligature"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p1
+evaluator: agent:eval-36e-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/末/cross_ligature.yaml, sha256: "5f56ed850b4c1f0b380369b8bd3d87d16a8f27f3a2ef06151dd17323e70db4b0"}
+    - {path: assets/proposals/末/cross_ligature.yaml, sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
   previews:
     - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
   materials:
     - {id: "type-ligature", sha256: "f4f68f38b18d9f63302fd71e483b49e68ea222d58f28f71f89604c10db8e7295"}
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
-    - {proposal: "proposal-末-dot-ground", sha256: "186617a4e20d5ae6e118004f9204ff88edf2ebb789fc9aeec9862b34ea09b1e6"}
-    - {proposal: "proposal-末-leg-ellipse", sha256: "a95a0d6faf8c4ac946dc559ae5bca3fdcf947441856f50414f14da9dc59f1fb4"}
+    - {proposal: "proposal-末-chevron-root-canopy", sha256: "8fbbcfe297ebb0316fd29b642704128063bb771d70d6a3498a6ef949b66cb954"}
+    - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
     - {proposal: "proposal-末-pole-zero-balance", sha256: "704cd6d1defb09582ebdab63cda7160ebbc81dd7e24f52cb61007fd7a0d14ebf"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で上下の横画に連字素材を扁平に押し潰して重ねた結果、旧横画の黒線残渣や下端の小さなアーチ片・縦画の途切れが生じており、健全な文字対応になっていない。", evidence: [{path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "本来縦長のアーチ連字である素材を横画へ無理に潰して貼り重ねており、素材の造形と「末」の横画構造との間に必然性がない。", evidence: [{path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案と異なり type-ligature を上下横画に当てた手法だが、再構成面で破綻している。", evidence: [{path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案と異なり type-ligature を上下横画に当てた手法だが、再構成面で破綻している。", evidence: [{path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

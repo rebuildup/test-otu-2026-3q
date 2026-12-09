@@ -1,0 +1,29 @@
+unit: "proposal-試-cross-valve-work"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36e-p1
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/試/cross_valve_work.yaml, sha256: "86fadb3b4b1a232327ad76777d667083ce900c0e07a189e243b31c5675492c7c"}
+  previews:
+    - {path: assets/previews/proposals/試/cross_valve_work.png, sha256: "614040836d479600d9deb448a780d2ba2dead038855b94b29a80aaf7bb0ce2df"}
+  materials:
+    - {id: "cross-valve-pin", sha256: "98c73b882c5f9fc584fe187e32be3429bdbe353848f3ab7c75056c93fb826435"}
+  compared_with:
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-mouth-book", sha256: "72d51fcec4eccb7c1c815a7989890fc308f0394420662e9c67a708f41b90594e"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
+    - {proposal: "proposal-試-speech-layers", sha256: "c3b397e7a257aa6c6cbdee812a7a840f31166e0cb893dd701630963ca0df61c9"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "パネル4で「式」内側の「工」を直交十字弁（cross-valve-pin）に置換した結果、「工」を構成する上下二本の横画が消失して中央で交差する「十」字形へ変質しており、削除された上下横画の薄い点線跡も残って「工」の骨格対応が保たれていない。", evidence: [{path: assets/previews/proposals/試/cross_valve_work.png, sha256: "614040836d479600d9deb448a780d2ba2dead038855b94b29a80aaf7bb0ce2df"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "上下の横画と縦柱からなる「工」のI字型構造に対し、単一の水平管と垂直管が中央で交差する「＋」字型クロス弁を当てており、上下の水平端を欠く造形的必然性に乏しい。", evidence: [{path: assets/previews/proposals/試/cross_valve_work.png, sha256: "614040836d479600d9deb448a780d2ba2dead038855b94b29a80aaf7bb0ce2df"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案（言偏の層構造・修正カード束、口の絞り機構・本、弋の陶製振子・発光帯）とは異なり、「式」内側の「工」のみを機械式クロス弁に置換する着想である（ただし造形対応は不成立）。", evidence: [{path: assets/previews/proposals/試/cross_valve_work.png, sha256: "614040836d479600d9deb448a780d2ba2dead038855b94b29a80aaf7bb0ce2df"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

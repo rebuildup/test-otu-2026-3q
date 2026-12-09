@@ -1,11 +1,11 @@
 unit: "proposal-様-water-counter"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/様/water_counter.yaml, sha256: "0d29f9560b9745def87f98c98243b4066fa8ecb0f7666b3e6ae34e3a1017d125"}
+    - {path: assets/proposals/様/water_counter.yaml, sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
   previews:
     - {path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}
   materials:
@@ -13,13 +13,15 @@ subject:
   compared_with:
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
     - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
-    - {proposal: "proposal-様-sheep-bands", sha256: "5d510c3f42cc7544dd7c20e02a5c84a16b573efffdbb974873aed6b0a1702ae5"}
+    - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
+    - {proposal: "proposal-様-solenoid-water-splash", sha256: "ad854e500f1fd2ea1643d1caf8f02cffb044858109f3eb0d85f80e3c32608ae8"}
     - {proposal: "proposal-様-tree-inheritance-graft", sha256: "c210ecb4bb50881dd814614a33f9d79f53106af6fd5d7e89ac9d014a45f51b83"}
-    - {proposal: "proposal-様-wood-weave", sha256: "396e6de5a7d89903f505ef221f25d7c87e5b447a7b4315c298b59ed2f8e7a5a4"}
+    - {proposal: "proposal-様-twin-top-horns", sha256: "370e3bff7436f786a7d09439e9808c601a94103393906f8c623f7b1d595a5665"}
+    - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で右下「氺」の領域に黒地の4連デジタルカウンタ矩形がそのまま上書き貼り付けされており、「羊」の最下横画に重なるとともに左側に旧筆画の黒い斜め先端が突き出し、「氺」の字形特徴を保持できていない。", evidence: [{path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "縦軸と放射状の払い・点で構成される「氺」の領域に対し、黒背景付き4枚並びの縦長パネルを矩形範囲にそのまま貼付しており、字形との構造的結びつきがない。", evidence: [{path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他5案に対し、4段のデジタルカウンタ表示器を適用する発想自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（4連ソレノイドによる周辺4点の個別置換等を含む）に対し、「氺」領域全体に4段の黒地デジタルカウンタ表示器を面として適用する発想と構成は他案と重複しない。", evidence: [{path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

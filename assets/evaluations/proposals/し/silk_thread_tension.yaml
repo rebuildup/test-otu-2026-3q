@@ -1,6 +1,6 @@
 unit: "proposal-し-silk-thread-tension"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p3
+evaluator: agent:eval-36e-p3
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -11,11 +11,13 @@ subject:
   materials:
     - {id: "silk-tension-hook", sha256: "dc2af6eb65ee6971aee895efe90c1e4c09ccde1032f2c621694411b0d43b0458"}
   compared_with:
-    - {proposal: "proposal-し-column-plate", sha256: "98290b90a23413ee1bfbc8063b47d265211d9cfce0da5f50048ca54180f435d4"}
+    - {proposal: "proposal-し-column-plate", sha256: "fbce03c59fb0b1a5a8922c178ada592c7bf31ea0bf694c669673c02f59c68cc2"}
     - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-glazed-j-hook", sha256: "22d2ad6b7f719bf43d9051da01aa8e2ab6ba306a36d4eb7d973c13311789c474"}
+    - {proposal: "proposal-し-mercury-bowl-sweep", sha256: "8a8d3656292d4447425c87da65f717d27e6724a97d8dc8206456c9ec38cd2c80"}
     - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
-    - {proposal: "proposal-し-one-ribbon", sha256: "b5708d190db9e3e9276c93a4771c424d72ab6175b8e0d081550ae5847847b691"}
-    - {proposal: "proposal-し-turn-facet", sha256: "d83337963b7b387ba753b448a3537c42b53fd07cf53b085a1e43c876c2c09fa3"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "5e48f20e61fc373672e8731b74822aa9787b502103e5ab5a59ec5188fa947e3e"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d8b64b8507b5ac592b8641aded6c2f7a2c0d07a995e180680921b1106ad3e4fa"}
 axes:
   correspondence:
     verdict: 不成立
@@ -32,7 +34,7 @@ axes:
   distinctness:
     verdict: 成立
     method: still
-    observation: "他5案（積層板、PCB配線、ナイキスト線図、発光帯、折り畳み三角面）と異なり、真鍮ピンと紅藍絹糸によるストリングアート包絡線（silk-tension-hook）で曲線を構成する手法自体は独自である。"
+    observation: "他7案（積層板、PCB配線、3D磁器鉤振子、液体金属弧、ナイキスト線図、発光帯、折り畳み三角面）と異なり、真鍮ピンと紅藍絹糸によるストリングアート包絡線（silk-tension-hook）で曲線を構成する手法自体は独自である。"
     evidence:
       - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
 handoff:

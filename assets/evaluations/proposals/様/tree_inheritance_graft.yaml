@@ -1,6 +1,6 @@
 unit: "proposal-様-tree-inheritance-graft"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36d-p2
+evaluator: agent:eval-36e-p2
 produced_by: "agent:image-gen-01"
 evaluated_at: 2026-12-09
 subject:
@@ -13,13 +13,15 @@ subject:
   compared_with:
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
     - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
-    - {proposal: "proposal-様-sheep-bands", sha256: "5d510c3f42cc7544dd7c20e02a5c84a16b573efffdbb974873aed6b0a1702ae5"}
-    - {proposal: "proposal-様-water-counter", sha256: "0d29f9560b9745def87f98c98243b4066fa8ecb0f7666b3e6ae34e3a1017d125"}
-    - {proposal: "proposal-様-wood-weave", sha256: "396e6de5a7d89903f505ef221f25d7c87e5b447a7b4315c298b59ed2f8e7a5a4"}
+    - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
+    - {proposal: "proposal-様-solenoid-water-splash", sha256: "ad854e500f1fd2ea1643d1caf8f02cffb044858109f3eb0d85f80e3c32608ae8"}
+    - {proposal: "proposal-様-twin-top-horns", sha256: "370e3bff7436f786a7d09439e9808c601a94103393906f8c623f7b1d595a5665"}
+    - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
+    - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "Panel 4で左側の「木」偏が琥珀光を含む透明ガラス接ぎ木樹（glass-botanical-graft）に置換され、右側の「羊」と「氺」と配置が整合して「様」全体の文字構造を保持している（ただし縦幹脇の細線と左払いの点線状切り抜き残像がわずかに見える）。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "40ccd516f579c6d68ed66450cb8ee556551ce0978aea0775329a83b8e4b9c1ec"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "「木」偏の縦幹と左右に分岐する枝の構造に対し、中央管から上下左右へ枝分かれするガラス接ぎ木樹の立体造形が意味・形状の両面で自然に結びついている。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "40ccd516f579c6d68ed66450cb8ee556551ce0978aea0775329a83b8e4b9c1ec"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他5案（石板3段・水平層帯・アクリル片散乱・4ビットカウンタ・木偏織り）と比べ、左偏の樹木構造を分岐管ガラス彫刻として立ち上げる手法が明確に独自である。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "40ccd516f579c6d68ed66450cb8ee556551ce0978aea0775329a83b8e4b9c1ec"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（石板3段・水平層帯・アクリル片散乱・4連ソレノイド・頂上双対表示管・4ビットカウンタ・木偏織り）と比べ、左偏の樹木構造を分岐管ガラス彫刻として立ち上げる手法が明確に独自である。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "40ccd516f579c6d68ed66450cb8ee556551ce0978aea0775329a83b8e4b9c1ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified
