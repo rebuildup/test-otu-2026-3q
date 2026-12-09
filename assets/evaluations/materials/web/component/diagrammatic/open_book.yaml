@@ -12,7 +12,7 @@ subject:
     - {path: production/web/open-book/record.yaml, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   previews:
     - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
-    - {path: assets/previews/materials/open-book/motion.mp4, sha256: "0dd7a2fe84f3adf44507c69a4ca9670686ba078b175219fea3c5117d71c9bdd6"}
+    - {path: assets/previews/materials/open-book/motion.mp4, sha256: "2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、右頁の前縁を横切る白い線が動いている。f0 は右上の高处にあり、f12 は中央、f24 は较低く、f36 は中央に戻り、f47 は高い。頁の捩れが前景で起きていて、背は動かない。
     evidence:
-      - {path: assets/previews/materials/open-book/motion.mp4, sha256: "0dd7a2fe84f3adf44507c69a4ca9670686ba078b175219fea3c5117d71c9bdd6"}
+      - {path: assets/previews/materials/open-book/motion.mp4, sha256: "2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/open-book/handoff.log, sha256: "16e88d7685f424d20254d8bb801f9b901d4e8aa10f690619a9ef961be4a71261"}

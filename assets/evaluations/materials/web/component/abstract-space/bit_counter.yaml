@@ -12,7 +12,7 @@ subject:
     - {path: production/web/bit-counter/record.yaml, sha256: "aaf34599ef45ba0f66f908239e90c3ab2e3351cf190de34143bacd4002da0346"}
   previews:
     - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
-    - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "ae8a346afb1594e64a0ab6afa368e934a3a468b9df8b62cd48e73fbe9d195ab6"}
+    - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "0f6e5bb01a02e9d77cfe96e1c1cc70a3d8d9e0bd1c31e6d31c79eaeb83685f0c"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマ（0/12/24/36/47）を並べると、四つの段の 0/1 がそれぞれ別の時に反転している。f0 で 1,0,1,0、f12 で 0,0,1,0、f24 で 1,0,0,0、f36 で 0,1,0,0、f47 で 1,1,1,0。四段が同時に反転することはない。反転間隔が段ごとに 1,2,4,8 と伸びるため、出力波形の周期も段ごとに違う。
     evidence:
-      - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "ae8a346afb1594e64a0ab6afa368e934a3a468b9df8b62cd48e73fbe9d195ab6"}
+      - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "0f6e5bb01a02e9d77cfe96e1c1cc70a3d8d9e0bd1c31e6d31c79eaeb83685f0c"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/bit-counter/handoff.log, sha256: "975fc32911b383ce83b67ba3f2b8ac6bdc94fefe891d1eed53b44d0ae6654518"}

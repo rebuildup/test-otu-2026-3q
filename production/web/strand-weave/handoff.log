@@ -1,0 +1,8 @@
+# handoff verification — strand-weave
+date: 2026-12-09T02:18:32.138Z
+command: bun run production/web/strand-weave/capture.ts
+exit: 0
+elapsed_s: 45.7
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\strand-weave\still.png sha256=ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3 size=44872
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\strand-weave\motion.mp4 sha256=d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439 size=81830

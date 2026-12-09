@@ -1,0 +1,8 @@
+# handoff verification — dot-field
+date: 2026-12-09T02:16:04.411Z
+command: bun run production/web/dot-field/capture.ts
+exit: 0
+elapsed_s: 53.6
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\dot-field\still.png sha256=8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20 size=115943
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\dot-field\motion.mp4 sha256=4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271 size=145335

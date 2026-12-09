@@ -12,7 +12,7 @@ subject:
     - {path: production/web/fold-plane/record.yaml, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
   previews:
     - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
-    - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "f65cf6dc06a12d5a9e17f7f4f4462cf7b8f99287a59107e4050eda0bb09b5fe4"}
+    - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "a58bbfe4f364edcfc11ac471e808e6bcc13c1a8c958d92aa57585ccaa7344429"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、三つの面の開き方が変わっている。f0 と f12 は広く開き、f24 と f36 は閉じて細く立ち、f47 はまた開く。折れ目が一枚の紙を畳んでいる運動として読める。
     evidence:
-      - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "f65cf6dc06a12d5a9e17f7f4f4462cf7b8f99287a59107e4050eda0bb09b5fe4"}
+      - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "a58bbfe4f364edcfc11ac471e808e6bcc13c1a8c958d92aa57585ccaa7344429"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/fold-plane/handoff.log, sha256: "deeab91fcdc672b72a92a4cf22fd38644d1faa17f00dd71eabe8bb96163411bf"}

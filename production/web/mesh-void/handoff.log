@@ -1,0 +1,8 @@
+# handoff verification — mesh-void
+date: 2026-12-09T02:17:45.845Z
+command: bun run production/web/mesh-void/capture.ts
+exit: 0
+elapsed_s: 46.1
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\mesh-void\still.png sha256=1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de size=39135
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\mesh-void\motion.mp4 sha256=3e809dc1734ff701cc1a21521dabcd711aeccbb6d3d39a2620f93dbeba0c8256 size=99288

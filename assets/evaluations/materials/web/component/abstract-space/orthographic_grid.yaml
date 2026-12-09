@@ -26,5 +26,5 @@ handoff:
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
-    - {path: production/web/orthographic-grid/handoff.log, sha256: "5eece8635264dcf17c837e9a3f98e621decc72e310194c294dced3e9831e52f0"}
+    - {path: production/web/orthographic-grid/handoff.log, sha256: "dbd99d99915131c63adfa6eab5c5c071804586cdff9f60b7d8fce0a436cc0a29"}
     - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

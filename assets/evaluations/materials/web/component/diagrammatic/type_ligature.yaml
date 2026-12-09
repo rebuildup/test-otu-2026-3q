@@ -12,7 +12,7 @@ subject:
     - {path: production/web/type-ligature/record.yaml, sha256: "cf5216d6a230460b0b052d0bfde8bf21e26bde64739ac2ed5763a141449cc574"}
   previews:
     - {path: assets/previews/materials/type-ligature/still.png, sha256: "b75cf8fcdfb0a0ab97ab4728e0c91ceb31d4321073f341f5bf31aaec2b6d361f"}
-    - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "2d09949e70475851c4688b4927819f4438b394a3eb4d3a11746edbdc521e8afe"}
+    - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "4f09250e66335097abdd55102f35177f1c8eed281cb0bc88c6464d396f0dbd11"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、二つの活字の組がわずかに左右に摇れている。f0 は中央より左、f12 は右、f24 はさらに右、f36 は左に戻り、f47 は中央。ベースラインは動かない。
     evidence:
-      - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "2d09949e70475851c4688b4927819f4438b394a3eb4d3a11746edbdc521e8afe"}
+      - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "4f09250e66335097abdd55102f35177f1c8eed281cb0bc88c6464d396f0dbd11"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/type-ligature/still.png, sha256: "b75cf8fcdfb0a0ab97ab4728e0c91ceb31d4321073f341f5bf31aaec2b6d361f"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/type-ligature/handoff.log, sha256: "e270ec933b15437c2095d8d6e1696198d3655dcf9b710d1a3fe867301a373faf"}

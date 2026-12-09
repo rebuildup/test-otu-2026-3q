@@ -25,5 +25,5 @@ handoff:
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
-    - {path: production/web/allocator-slots/handoff.log, sha256: "d256b3298e03966f44abcbe9391d7eae433ee4f11cd31eed2f9ca5c3cf20955f"}
+    - {path: production/web/allocator-slots/handoff.log, sha256: "1812d2e542f6bd49b74bbf7cc40c42b8ad72c429d72e996566f993f2403d1a14"}
     - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

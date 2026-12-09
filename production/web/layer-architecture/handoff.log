@@ -1,0 +1,8 @@
+# handoff verification — layer-architecture
+date: 2026-12-09T02:15:13.059Z
+command: bun run production/web/layer-architecture/capture.ts
+exit: 0
+elapsed_s: 51.2
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\layer-architecture\still.png sha256=16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6 size=34442
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\layer-architecture\motion.mp4 sha256=bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010 size=34974

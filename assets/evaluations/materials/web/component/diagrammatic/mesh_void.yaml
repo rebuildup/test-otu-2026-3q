@@ -12,7 +12,7 @@ subject:
     - {path: production/web/mesh-void/record.yaml, sha256: "46b57b2437a2847a9443b0b2bdb96a69598b4d81b000a489ff554e0ed8cf714b"}
   previews:
     - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
-    - {path: assets/previews/materials/mesh-void/motion.mp4, sha256: "84a39f2ebc6a326e0030eac8ab7617fc956de25fafbb8325bdaac26474cb1784"}
+    - {path: assets/previews/materials/mesh-void/motion.mp4, sha256: "3e809dc1734ff701cc1a21521dabcd711aeccbb6d3d39a2620f93dbeba0c8256"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、格子は一定の間隔を保ったまま少しずつ横に流れる。穴の縁はその流れに追れて形を変える。穴の形は常に楕円だが、位置と長さが僅かに変わる。
     evidence:
-      - {path: assets/previews/materials/mesh-void/motion.mp4, sha256: "84a39f2ebc6a326e0030eac8ab7617fc956de25fafbb8325bdaac26474cb1784"}
+      - {path: assets/previews/materials/mesh-void/motion.mp4, sha256: "3e809dc1734ff701cc1a21521dabcd711aeccbb6d3d39a2620f93dbeba0c8256"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/mesh-void/handoff.log, sha256: "3f69302fbc02b2cccd4d00195160da7f17ef1d391d1b950cfc87bb41f737c5c5"}

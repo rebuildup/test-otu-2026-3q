@@ -12,7 +12,7 @@ subject:
     - {path: production/web/layer-architecture/record.yaml, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   previews:
     - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
-    - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "0ebb372b7ea92f98dc34a3d85247fa329ca7182071e10bf576fb43a0dccfba95"}
+    - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、板の列全体が左右にずれている。f0 は板が右寄り、f12 は中央、f24 は左寄り、f36 はさらにずれる。板は一枚ずつ別々ずれるので、列は剛体ではなく積層として流れる。
     evidence:
-      - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "0ebb372b7ea92f98dc34a3d85247fa329ca7182071e10bf576fb43a0dccfba95"}
+      - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/layer-architecture/handoff.log, sha256: "6539ec5afd42362bb2c6a91f0df4b3212dab4b7bd5b358fb8a3e47884772f00c"}

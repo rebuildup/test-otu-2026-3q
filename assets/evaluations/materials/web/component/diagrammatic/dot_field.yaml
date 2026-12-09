@@ -12,7 +12,7 @@ subject:
     - {path: production/web/dot-field/record.yaml, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
   previews:
     - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
-    - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "9cf5579fc42a400374bc6a8f90b2e3d181dd6c8243c5838d65f22ed81d4bb48f"}
+    - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、灯った点の塊の形がフレームごとに変わる。f0 は横に長い塊、f12 は角の立った塊、f24 は丸い塊、f36 は小さい塊、f47 は再び横長の塊。点の格子は動かないので、塊の縁だけが呼吸するように揺れる。
     evidence:
-      - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "9cf5579fc42a400374bc6a8f90b2e3d181dd6c8243c5838d65f22ed81d4bb48f"}
+      - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/dot-field/handoff.log, sha256: "dff55121202c8e8a3806eb8f3ab1917864151a7c3d6794c5a9c1a8572cd929b7"}

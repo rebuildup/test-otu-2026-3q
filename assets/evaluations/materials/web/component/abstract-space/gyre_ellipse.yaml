@@ -12,7 +12,7 @@ subject:
     - {path: production/web/gyre-ellipse/record.yaml, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
   previews:
     - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
-    - {path: assets/previews/materials/gyre-ellipse/motion.mp4, sha256: "384b81232c13298234e94cee67fb29d7d698a2d81d969c907c8e849e8a326d3f"}
+    - {path: assets/previews/materials/gyre-ellipse/motion.mp4, sha256: "c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、三つの環がそれぞれ別の方向へ別々の速さで回っている。f0 の環の並びと f47 の並びは違い、同じ環が同じ位置に戻らない。中心の質量は動かないまま、環だけが前進運動している。
     evidence:
-      - {path: assets/previews/materials/gyre-ellipse/motion.mp4, sha256: "384b81232c13298234e94cee67fb29d7d698a2d81d969c907c8e849e8a326d3f"}
+      - {path: assets/previews/materials/gyre-ellipse/motion.mp4, sha256: "c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/gyre-ellipse/handoff.log, sha256: "c2e796861bee9fda8ffeb22bb91ef8bb1aa909954e4ccc7c3a574caa7aa67726"}

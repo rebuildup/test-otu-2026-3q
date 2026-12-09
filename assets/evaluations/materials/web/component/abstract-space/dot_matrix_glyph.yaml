@@ -25,5 +25,5 @@ handoff:
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
-    - {path: production/web/dot-matrix-glyph/handoff.log, sha256: "bf64ffd88437c177fbc7d41316c10d3a5341ed46835bcbb354d98491f9ced13f"}
+    - {path: production/web/dot-matrix-glyph/handoff.log, sha256: "45ff9ff8390b61b12188b0a7553aa24fa9ac0d8d16117acaead20336a3b6553d"}
     - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

@@ -12,7 +12,7 @@ subject:
     - {path: production/web/strand-weave/record.yaml, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
   previews:
     - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
-    - {path: assets/previews/materials/strand-weave/motion.mp4, sha256: "ebefeff949586fbbf0227fe9c1f36f330e1bebdff6c492a92f3f7a2b2c300b66"}
+    - {path: assets/previews/materials/strand-weave/motion.mp4, sha256: "d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439"}
 axes:
   "form":
     verdict: 成立
@@ -34,7 +34,7 @@ axes:
     observation: >-
       5コマを並べると、横の紐の傾きが左右で反転し、縦の紐が波打っている。f0 と f24 では横の紐の角度が逆で、f12 と f36 は中間。交差の上下は常に保たれたままだ。
     evidence:
-      - {path: assets/previews/materials/strand-weave/motion.mp4, sha256: "ebefeff949586fbbf0227fe9c1f36f330e1bebdff6c492a92f3f7a2b2c300b66"}
+      - {path: assets/previews/materials/strand-weave/motion.mp4, sha256: "d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439"}
   "design":
     verdict: 成立
     method: still
@@ -57,8 +57,9 @@ axes:
     evidence:
       - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
 handoff:
-  readiness: incomplete
+  readiness: verified
   reproducibility: unverified
-  checked_by: null
-  checked_at: null
-  evidence: []
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
+  evidence:
+    - {path: production/web/strand-weave/handoff.log, sha256: "df2704cb9f6b18a18b9d8b3ead7f088ec7a1292a6d5be4550eca4a7573cd69f9"}

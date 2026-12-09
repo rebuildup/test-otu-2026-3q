@@ -1,0 +1,8 @@
+# handoff verification — type-ligature
+date: 2026-12-09T02:16:58.124Z
+command: bun run production/web/type-ligature/capture.ts
+exit: 0
+elapsed_s: 47.6
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\type-ligature\still.png sha256=b75cf8fcdfb0a0ab97ab4728e0c91ceb31d4321073f341f5bf31aaec2b6d361f size=34421
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\type-ligature\motion.mp4 sha256=4f09250e66335097abdd55102f35177f1c8eed281cb0bc88c6464d396f0dbd11 size=20034

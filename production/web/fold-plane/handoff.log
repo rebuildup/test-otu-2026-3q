@@ -1,0 +1,8 @@
+# handoff verification — fold-plane
+date: 2026-12-09T02:14:26.942Z
+command: bun run production/web/fold-plane/capture.ts
+exit: 0
+elapsed_s: 46.0
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\fold-plane\still.png sha256=89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413 size=33658
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\fold-plane\motion.mp4 sha256=a58bbfe4f364edcfc11ac471e808e6bcc13c1a8c958d92aa57585ccaa7344429 size=29792

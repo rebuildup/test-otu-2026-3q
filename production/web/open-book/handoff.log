@@ -1,0 +1,8 @@
+# handoff verification — open-book
+date: 2026-12-09T02:12:00.784Z
+command: bun run production/web/open-book/capture.ts
+exit: 0
+elapsed_s: 50.2
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\open-book\still.png sha256=f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b size=90907
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\open-book\motion.mp4 sha256=2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5 size=54650

@@ -1,0 +1,8 @@
+# handoff verification — gyre-ellipse
+date: 2026-12-09T02:13:39.370Z
+command: bun run production/web/gyre-ellipse/capture.ts
+exit: 0
+elapsed_s: 47.4
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\gyre-ellipse\still.png sha256=dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b size=60551
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\gyre-ellipse\motion.mp4 sha256=c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c size=193255
