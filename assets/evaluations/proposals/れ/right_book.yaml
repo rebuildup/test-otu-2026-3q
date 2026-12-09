@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/れ/right_book.yaml, sha256: "210b764665ba9f7761909575e0bb3a9dfbf71c241efd09ec8cc01d7d962369c7"}
+    - {path: assets/proposals/れ/right_book.yaml, sha256: "3edda8f5a9713708e9bbfb321fe483694e4ad4fe414b54c12d2498ccf71f4af3"}
   previews:
     - {path: assets/previews/proposals/れ/right_book.png, sha256: "b1b41f9a47919f0ad3dd7866897fc0f7213d7f4dff8f23d2f38efd01aeaa7dc7"}
   materials:
-    - {id: open-book, sha256: "6496d92bab30b16d9746ead400c1045b50a55766430db2ab600585b8fbf6471d"}
+    - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   compared_with:
-    - {proposal: proposal-れ-bend-facet, sha256: "17b783cedec0bfda0f473c92cf1e6bd55691740df00ec8aa9ef8cbe29f41873f"}
-    - {proposal: proposal-れ-vertical-weave, sha256: "469d5b3a0032686ac9c5c283c1f6c9f19f901cf4905500708dc58211d94c7746"}
+    - {proposal: proposal-れ-bend-facet, sha256: "b363e831312c58b291adf506a12100ea93209a0292538aeba2c99d4a272b11d0"}
+    - {proposal: proposal-れ-vertical-weave, sha256: "0fe61a3c7284004b88a7ba450772622802ec7a9aa4aef824aba2f1d78a3de954"}
 axes:
   correspondence:
     verdict: 未評価

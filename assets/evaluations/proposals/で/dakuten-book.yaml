@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/で/dakuten_book.yaml, sha256: "889b49b463d779bf69185ff3d0b0361c2bdcadc345bdb305ad0cfbb7de3c0952"}
+    - {path: assets/proposals/で/dakuten_book.yaml, sha256: "2523cb61a4ca0a640429ed2e8309243fbd9d28561a96113ceb2e6d4fb2436b81"}
   previews:
     - {path: assets/previews/proposals/で/dakuten_book.png, sha256: "625b6ddf49d703d63f705ce4006a88a3886c2677650ac9d84b5ead6f1c76cb0f"}
   materials:
-    - {id: open-book, sha256: "6496d92bab30b16d9746ead400c1045b50a55766430db2ab600585b8fbf6471d"}
+    - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   compared_with:
-    - {proposal: proposal-で-one-ribbon, sha256: "ccaa3f770989a7be94fd17f65a889a7c853585e64ad90af4f4b25b1071d1dc78"}
-    - {proposal: proposal-で-top-layers, sha256: "19c54d40ed19cdbc9d55e0d2529828b6bfaca2abfbe4cf7e2ddbac6d54e604c2"}
+    - {proposal: proposal-で-one-ribbon, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}
+    - {proposal: proposal-で-top-layers, sha256: "f0b8b2c03dfe10aa8cd5b4fb870b0158f63ae7ae53f61fa43746f0280c80f97e"}
 axes:
   correspondence:
     verdict: 未評価

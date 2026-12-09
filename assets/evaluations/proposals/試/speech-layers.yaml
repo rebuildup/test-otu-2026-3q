@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/試/speech_layers.yaml, sha256: "a4dfb1712232d9af854ff2333956d6184f8127d491083bb3a014a4fccbac1306"}
+    - {path: assets/proposals/試/speech_layers.yaml, sha256: "df933e17f0c39da856b9bf5133ad53c9f34c5742e50351574095c50f874b7e3f"}
   previews:
     - {path: assets/previews/proposals/試/speech_layers.png, sha256: "db5f1f785efc317df1f095947049e907347ad1d5696cd585ea230df435c675cd"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
-    - {proposal: proposal-試-mouth-book, sha256: "f38f8de0042238ca50b65daa889105922f1ee1dd3fb28ce0f1ee9a11d8047c5b"}
-    - {proposal: proposal-試-rite-ribbon, sha256: "ad4600f6f748b88c1f1baa012eb471c285990eb17bd57b79d9c1e5750125500d"}
+    - {proposal: proposal-試-mouth-book, sha256: "56d6b858aac03cfe4c6a9ef567731b20adcee90c9975a8bc2b53981c3626d49e"}
+    - {proposal: proposal-試-rite-ribbon, sha256: "ef4d242f7ad32306d107d1620526737daa80473a3499bca9fd03c30fbe47894a"}
 axes:
   correspondence:
     verdict: 成立

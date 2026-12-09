@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/期/layer_stacks.yaml, sha256: "3d32dc60ceac6ea7c77fb905664a47530c304031e4fa6805605977f44e568f1d"}
+    - {path: assets/proposals/期/layer_stacks.yaml, sha256: "d69c166e3c983969ce2beffdfd3d96041012980fac1c41166fb2dcaaab0a8dce"}
   previews:
     - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "2c3447284d36c1440ac684ed0e0b88467fbedd348443a7a39bf1b8ccb23a4cf9"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
-    - {proposal: proposal-期-month-book, sha256: "540493846877decd45d307e4b2b92931090c9b08005b47555017a873b401f62a"}
-    - {proposal: proposal-期-radical-ligature, sha256: "2163212b88f5e52691e2c6a3a724551cc89f1ebf586932448a6f20be1f8979da"}
+    - {proposal: proposal-期-month-book, sha256: "fb3fdbe3ed09c0a25481d6cb238ee0ffbe9bf8cf9b9f7e184aab704ae5ce8cf3"}
+    - {proposal: proposal-期-radical-ligature, sha256: "a7fa219f7f8df6572867acd4ac0cb75f0d587488c55b790f5843af7f861261ef"}
 axes:
   correspondence:
     verdict: 成立

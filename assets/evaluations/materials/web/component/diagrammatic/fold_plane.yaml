@@ -1,0 +1,64 @@
+unit: "fold-plane"
+unit_kind: "material"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: production/web/fold-plane/index.html, sha256: "ca30a5a6088ab4792d4dd5a83b61fb95f5aabf5b996024d4790c7465a74db34b"}
+    - {path: production/web/fold-plane/main.js, sha256: "9b3b294363b42000313f7c6b91c981f79a69d505b10f1979b152c1d07e289166"}
+    - {path: production/web/fold-plane/capture.ts, sha256: "74fd3519767c7bc7813b5216f50ba2e34be3dc325e19f3083d2cf7b75cd31499"}
+  spec:
+    - {path: production/web/fold-plane/record.yaml, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
+  previews:
+    - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
+    - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "f65cf6dc06a12d5a9e17f7f4f4462cf7b8f99287a59107e4050eda0bb09b5fe4"}
+axes:
+  "form":
+    verdict: 成立
+    method: still
+    observation: >-
+      生成り地に三つの三角の色面が一点で接している。面ごとに赤・黄・褐と色が違い、外周に細い白い線が走る。
+    evidence:
+      - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
+  "composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      三つの面が画面の中央で放射状に開き、面の囲む空間が空白として残る。上下には大きな余白がある。
+    evidence:
+      - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
+  "motion":
+    verdict: 成立
+    method: video
+    observation: >-
+      5コマを並べると、三つの面の開き方が変わっている。f0 と f12 は広く開き、f24 と f36 は閉じて細く立ち、f47 はまた開く。折れ目が一枚の紙を畳んでいる運動として読める。
+    evidence:
+      - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "f65cf6dc06a12d5a9e17f7f4f4462cf7b8f99287a59107e4050eda0bb09b5fe4"}
+  "design":
+    verdict: 成立
+    method: still
+    observation: >-
+      生成り地に赤・黄・褐の三色。色は面ごとに固定で、明るさは面の向きの違いだけ。影は落到いない。
+    evidence:
+      - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: >-
+      紙を折る行為という内容を、面の切り替わりそのもので表している。折り畳まれた紙であることが形から分かる。
+    evidence:
+      - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
+  "independence":
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「折り畳まれた一枚の紙」として読める。独立した表現として成立している。
+    evidence:
+      - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

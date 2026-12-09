@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/様/wood_weave.yaml, sha256: "4552adfb9c40f4c9ec4cd32fc9f04c347e17d3d9e8530db4b932d497522b7648"}
+    - {path: assets/proposals/様/wood_weave.yaml, sha256: "30d717bd8873d58ee13cf108c29305479f0d81a410415d288470052eefe90141"}
   previews:
     - {path: assets/previews/proposals/様/wood_weave.png, sha256: "d8117a92ec10287f9faf77ff8141e8958539aa671514c10094ed0269b9850d54"}
   materials:
-    - {id: strand-weave, sha256: "4402068a96dc0084e5f4140f2cf4643266d3a08a1454a4722806c7353b5e2163"}
+    - {id: strand-weave, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
   compared_with:
-    - {proposal: proposal-様-sheep-bands, sha256: "3c11e94b1c1ebc2fc35c448f95c9edffc10245de0a8bdd805f7dd224e368757e"}
-    - {proposal: proposal-様-water-counter, sha256: "287ce5a1a501b9c2747dd5066aecd0152d30b2a067ca21840318c0e4b204b380"}
+    - {proposal: proposal-様-sheep-bands, sha256: "c8ed63ff0be6b4a0f3fb8e46951cc39897939c5d6e1811b2c30f160061804535"}
+    - {proposal: proposal-様-water-counter, sha256: "50ca13d407db1e71a349595f512ebb8d6b0dae156d31d476ed629e19e953218d"}
 axes:
   correspondence:
     verdict: 未評価

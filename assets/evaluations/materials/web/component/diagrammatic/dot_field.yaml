@@ -1,0 +1,64 @@
+unit: "dot-field"
+unit_kind: "material"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: production/web/dot-field/index.html, sha256: "a3579a6ea1ea6e73e45f179feb9fb233b5d7e3bc27635a54a6869141c951d1c4"}
+    - {path: production/web/dot-field/main.js, sha256: "b5d63c7915894c7b901b3a059692318b9dd3f0211123a996c744521e1f5ed8a8"}
+    - {path: production/web/dot-field/capture.ts, sha256: "1db67be358527d01542f6b59a53ae7ccee6aaba1ceb461d4285a289ea29bad03"}
+  spec:
+    - {path: production/web/dot-field/record.yaml, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
+  previews:
+    - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+    - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "9cf5579fc42a400374bc6a8f90b2e3d181dd6c8243c5838d65f22ed81d4bb48f"}
+axes:
+  "form":
+    verdict: 成立
+    method: still
+    observation: >-
+      暗い赤みの地に等間隔の点。点的一部分だけが琥珀に灯り、残りは暗い赤に沈む。灯った点の塊が面を作る。
+    evidence:
+      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+  "composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      点が画面いっぱいに等間隔に並び、灯った塊が中央よりやや左にある。周囲の暗点は，均等な網として読め、塊だけが前景になる。
+    evidence:
+      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+  "motion":
+    verdict: 成立
+    method: video
+    observation: >-
+      5コマを並べると、灯った点の塊の形がフレームごとに変わる。f0 は横に長い塊、f12 は角の立った塊、f24 は丸い塊、f36 は小さい塊、f47 は再び横長の塊。点の格子は動かないので、塊の縁だけが呼吸するように揺れる。
+    evidence:
+      - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "9cf5579fc42a400374bc6a8f90b2e3d181dd6c8243c5838d65f22ed81d4bb48f"}
+  "design":
+    verdict: 成立
+    method: still
+    observation: >-
+      暗紅の地に琥珀の点。点の形は丸で、大きさも輝度も一様ではなく、塊の中心が明るい。色は二系統に収まっている。
+    evidence:
+      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: >-
+      文字の輪郭を点の密度で作るということ。「背景付きドットグラフィック」という扱い方の本体で、点の形ではなく点の面が絵になっている。
+    evidence:
+      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+  "independence":
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「点歌声で形.archiveされた面」として読める。独立した表現として成立している。
+    evidence:
+      - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

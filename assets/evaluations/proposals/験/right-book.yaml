@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/験/right_book.yaml, sha256: "412213b91c3300f61a8fc5014d8e6f91cd9b4b0decf84e8e9324aef07df8258e"}
+    - {path: assets/proposals/験/right_book.yaml, sha256: "b31c718dd7fa4ccb95c88a4d52b491154fe1b16915b4dde2fe534f07e193f21e"}
   previews:
     - {path: assets/previews/proposals/験/right_book.png, sha256: "b80fbd8ce20e62d015fcaa625561f937a9a568b47057a290254167842ca84574"}
   materials:
-    - {id: open-book, sha256: "6496d92bab30b16d9746ead400c1045b50a55766430db2ab600585b8fbf6471d"}
+    - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
   compared_with:
-    - {proposal: proposal-験-crowd-strands, sha256: "59b805e736d5cd9c0f9560eb83b0e4e563577bbf09c7e8bff1fe3df3a15203c6"}
-    - {proposal: proposal-験-four-bits, sha256: "951c333466ffe469aa136b098a6f2e629d0ba695549b3909f80b876ec1997ab7"}
+    - {proposal: proposal-験-crowd-strands, sha256: "ade1b0b71c4140bd8f82165d81155f99e62c029684458720f2185ef7971b054c"}
+    - {proposal: proposal-験-four-bits, sha256: "c6f9272791673ed96934187eafdf87f67e66bbc0c5fd6b5e2ffc02b7db950efc"}
 axes:
   correspondence:
     verdict: 未評価

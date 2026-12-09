@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/疲/illness_void.yaml, sha256: "e0f22f3268fa7762edfeae674712f9e48efa4882cd47379f50eb0b8a8e1c17c8"}
+    - {path: assets/proposals/疲/illness_void.yaml, sha256: "5e865d908536ca0fc228b1edadbde803a0857b1be33f01a3eaf7fc8270b98e6d"}
   previews:
     - {path: assets/previews/proposals/疲/illness_void.png, sha256: "a234a09feda0eaca793b2d60db8c1e82f698579071a26130796bdb92a0959545"}
   materials:
-    - {id: mesh-void, sha256: "dbcaaf0d7f097176ecc3a36e2d3b21fca186514632549eb50da24c3023dbfb59"}
+    - {id: mesh-void, sha256: "46b57b2437a2847a9443b0b2bdb96a69598b4d81b000a489ff554e0ed8cf714b"}
   compared_with:
-    - {proposal: proposal-疲-dot-ground, sha256: "a752a6300102100e11f6441c48c5dd02a407ac4bf45df4f3750f7b6b9c02b78d"}
-    - {proposal: proposal-疲-skin-book, sha256: "c2719c3422855ea1ab859a65d51d635bae4961cbe22cb78d23a2e4614a965de3"}
+    - {proposal: proposal-疲-dot-ground, sha256: "9da54dde61ccd5a08f47c27cd2c26ff854f72882d5107474165f863fb6dfd113"}
+    - {proposal: proposal-疲-skin-book, sha256: "fe599ccea01c5a0360e40a1871fd578f68bf5134494baa49c0e3506648b28449"}
 axes:
   correspondence:
     verdict: 未評価

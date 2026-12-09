@@ -1,0 +1,64 @@
+unit: "open-book"
+unit_kind: "material"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: production/web/open-book/index.html, sha256: "32fffb3491664911b57b6860cc50246c227a674d1c9c7ed4477545dbe5e1b36e"}
+    - {path: production/web/open-book/main.js, sha256: "d19a2eeccee0bc48bb5376e97dfc1407eca93844c6fd12f8ee7e4a2cdb4f2473"}
+    - {path: production/web/open-book/capture.ts, sha256: "d897a69a49e138b106f1870fb668725bd5945e65d8ea6e416a12082c73125a6a"}
+  spec:
+    - {path: production/web/open-book/record.yaml, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
+  previews:
+    - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+    - {path: assets/previews/materials/open-book/motion.mp4, sha256: "0dd7a2fe84f3adf44507c69a4ca9670686ba078b175219fea3c5117d71c9bdd6"}
+axes:
+  "form":
+    verdict: 成立
+    method: still
+    observation: >-
+      開いた本の二葉。左右に ivory の頁、背に赤い線、頁の先に罫が九本走る。頁の束（積んだ紙の厚み）が下に見えている。
+    evidence:
+      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+  "composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      本の上下が画面いっぱいに近く、左右の頁が中央の背で分かれる。背景は暗く、本だけが明るい。
+    evidence:
+      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+  "motion":
+    verdict: 成立
+    method: video
+    observation: >-
+      5コマを並べると、右頁の前縁を横切る白い線が動いている。f0 は右上の高处にあり、f12 は中央、f24 は较低く、f36 は中央に戻り、f47 は高い。頁の捩れが前景で起きていて、背は動かない。
+    evidence:
+      - {path: assets/previews/materials/open-book/motion.mp4, sha256: "0dd7a2fe84f3adf44507c69a4ca9670686ba078b175219fea3c5117d71c9bdd6"}
+  "design":
+    verdict: 成立
+    method: still
+    observation: >-
+      ivory の頁に赤い背。背景は黒。ページは罫だけで、絵や文字はない。
+    evidence:
+      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: >-
+      本という物体を、頁・背・紙束・捩れという構造そのもので表している。矩形の代用ではない。
+    evidence:
+      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+  "independence":
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「開いてる本」として読める。独立した表現として成立している。
+    evidence:
+      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

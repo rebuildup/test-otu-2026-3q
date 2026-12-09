@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "c905b5e133440bf0f9a7f0a56add8666ae125d9322f1530d3635ce47dffc0d6c"}
+    - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "f82ebf8cb36dea8497bfc4d6de8bb04561697e99ea296eecf380e51af28952af"}
   previews:
     - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9f4b73573eefe3f936a8dd725b639841c7ab89b2fa1dcea555fbd88cc28e25b1"}
   materials:
     - {id: gyre-ellipse, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
   compared_with:
-    - {proposal: proposal-末-cross-ligature, sha256: "b0a42c915527341ea131b4b8b3893e134bb709d7d2c73ae52b084a1b68912bdd"}
-    - {proposal: proposal-末-dot-ground, sha256: "cd52138c376990d37a42aff34573ee25e89086319027fb8e63796eda3722ecd4"}
+    - {proposal: proposal-末-cross-ligature, sha256: "3b31a7593c37a14724b09b41f344a2299abb95fd9665d131b3df3cbac5ccfa9b"}
+    - {proposal: proposal-末-dot-ground, sha256: "467c5790f0c57a907a6dad6be2f068f7fb7a8039911a12add614b0c33e2faf7a"}
 axes:
   correspondence:
     verdict: 未評価

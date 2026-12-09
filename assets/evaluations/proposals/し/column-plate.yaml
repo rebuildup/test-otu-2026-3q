@@ -5,14 +5,14 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/し/column_plate.yaml, sha256: "6f9d8d152a7d26d68ccd9e7a567b35144391af1f00b5c051ea6de935728b85e7"}
+    - {path: assets/proposals/し/column_plate.yaml, sha256: "5eb21e95ee7c0710f47dee2a5c181f80fbd09b6245605d316c576c64bc715ec6"}
   previews:
     - {path: assets/previews/proposals/し/column_plate.png, sha256: "b84351a136bb52bef911c1268da73b4f88079fdeea45cfd81ffbe92b485695c1"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
-    - {proposal: proposal-し-one-ribbon, sha256: "6bad72bbfaf2a3873aa563e18d04fbe96cea8317af669f355adbbbfcb0117926"}
-    - {proposal: proposal-し-turn-facet, sha256: "d479e40c1083365eb27582970ba8f16e46a6e5b8db529dfbcc6d6deae4d23584"}
+    - {proposal: proposal-し-one-ribbon, sha256: "96e7445bc8ce128632d9000a5f25175ae72d6052f4c3074b2fa3b890de0fd602"}
+    - {proposal: proposal-し-turn-facet, sha256: "55b3199ba74de26dbf806af75a5af475ff0cc72871cfae0b4305346345776643"}
 axes:
   correspondence:
     verdict: 成立

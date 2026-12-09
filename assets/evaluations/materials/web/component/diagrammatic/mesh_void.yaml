@@ -1,0 +1,64 @@
+unit: "mesh-void"
+unit_kind: "material"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: production/web/mesh-void/index.html, sha256: "2bcd1c1bcc46ff7bc2021b5c8d49e6e27973495e013bc27be73c80c036d8974e"}
+    - {path: production/web/mesh-void/main.js, sha256: "cdba898b06f0d43cd27bcf095643d9cd977ea18cbec23c121427813d6f0e1a2c"}
+    - {path: production/web/mesh-void/capture.ts, sha256: "041667f75c92782b6d1c1ecaa7f1cbbabe38d939dbea1e6c1ea870b3e67477cf"}
+  spec:
+    - {path: production/web/mesh-void/record.yaml, sha256: "46b57b2437a2847a9443b0b2bdb96a69598b4d81b000a489ff554e0ed8cf714b"}
+  previews:
+    - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
+    - {path: assets/previews/materials/mesh-void/motion.mp4, sha256: "84a39f2ebc6a326e0030eac8ab7617fc956de25fafbb8325bdaac26474cb1784"}
+axes:
+  "form":
+    verdict: 成立
+    method: still
+    observation: >-
+      生成り地に縦横の細線が等間隔で走り、そのなかに大きな楕円形の穴が空いている。穴の縁だけが濃い橙の線で引かれている。
+    evidence:
+      - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
+  "composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      格子が一面を埋め、穴は画面の中央下に一つ。下半分大きく、空の面積が地の半分以上を占める。
+    evidence:
+      - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
+  "motion":
+    verdict: 成立
+    method: video
+    observation: >-
+      5コマを並べると、格子は一定の間隔を保ったまま少しずつ横に流れる。穴の縁はその流れに追れて形を変える。穴の形は常に楕円だが、位置と長さが僅かに変わる。
+    evidence:
+      - {path: assets/previews/materials/mesh-void/motion.mp4, sha256: "84a39f2ebc6a326e0030eac8ab7617fc956de25fafbb8325bdaac26474cb1784"}
+  "design":
+    verdict: 成立
+    method: still
+    observation: >-
+      生成り地に灰青の細線。穴の中は真っ白で、縁だけが橙。線の太さは一定。
+    evidence:
+      - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: >-
+      「何かが抜けた場」という内容を、格子の欠落と縁の描線だけで表している。
+    evidence:
+      - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
+  "independence":
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「穴の開いた網の場」として読める。独立した表現として成立している。
+    evidence:
+      - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

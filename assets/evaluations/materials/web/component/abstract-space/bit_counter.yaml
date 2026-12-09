@@ -1,0 +1,64 @@
+unit: "bit-counter"
+unit_kind: "material"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: production/web/bit-counter/index.html, sha256: "da71b1123f2767764ee8a639f5ae5658d822736363a7682f24f5afa1cc6a7e7f"}
+    - {path: production/web/bit-counter/main.js, sha256: "07966c67b53a7c16f42055256e3942bd3c1022c1a3dd72443d9522c57a783b38"}
+    - {path: production/web/bit-counter/capture.ts, sha256: "739e682378395fd46815cb2689ca416cc60c3326ef912fdd75e65ac983998c87"}
+  spec:
+    - {path: production/web/bit-counter/record.yaml, sha256: "aaf34599ef45ba0f66f908239e90c3ab2e3351cf190de34143bacd4002da0346"}
+  previews:
+    - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+    - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "ae8a346afb1594e64a0ab6afa368e934a3a468b9df8b62cd48e73fbe9d195ab6"}
+axes:
+  "form":
+    verdict: 成立
+    method: still
+    observation: >-
+      暗い筐体に四つの段が横一列に並ぶ。各段は 0/1 を示す発光するプレートと琥珀のランプ、下に段ごとの出力波形を持つ。
+    evidence:
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+  "composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      四つの筐体が画面の左から中央へ等間隔で並び、上は空けて暗い地面になる。ランプの光量が画面の右端で最も強く、左へ弱くなる。
+    evidence:
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+  "motion":
+    verdict: 成立
+    method: video
+    observation: >-
+      5コマ（0/12/24/36/47）を並べると、四つの段の 0/1 がそれぞれ別の時に反転している。f0 で 1,0,1,0、f12 で 0,0,1,0、f24 で 1,0,0,0、f36 で 0,1,0,0、f47 で 1,1,1,0。四段が同時に反転することはない。反転間隔が段ごとに 1,2,4,8 と伸びるため、出力波形の周期も段ごとに違う。
+    evidence:
+      - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "ae8a346afb1594e64a0ab6afa368e934a3a468b9df8b62cd48e73fbe9d195ab6"}
+  "design":
+    verdict: 成立
+    method: still
+    observation: >-
+      地がほぼ黒で、筐体は黒と藍、波形は青緑、ランプとプレートは琥珀。白は使われず、光はランプとプレートだけで構成される。
+    evidence:
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: >-
+      4ビットカウンタという内容を、反転間隔の階段とランプの追従で表している。0/1 の数字そのものは表示の補助で、整数ではなくカウンタの運動原理が本体。
+    evidence:
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+  "independence":
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「四つの段が別々に反転する計器」として読める。文字も記号もない。
+    evidence:
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
