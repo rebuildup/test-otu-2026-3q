@@ -22,10 +22,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      最上部の吊り下げの照明が明るい矩形として並び、光の筋がその下へ落ちる。
-      中央の積層する面は淡い緑で_examples なく一番 밝く、光の筋より目立在つ。
-      床の反射帯が最下部を締める。値の階層は 照明 → 光の筋 → 面の積層 → 床反射 の順で、
-      手前の面が一番明るく、遠くの照明は暗い。
+      吊り下げの照明が上端に並ぶ矩形として最も明るく、光の筋がその真下へ落ちて中央の積層した面へ向かう。面の一つが暖色（琥珀）で他が寒色（青緑）で、暖色の面が一段手前に見える。床の反射帯が最下部を締める。照明 → 光の筋 → 積層面 → 床反射 の順で明度が落ちる。
     evidence:
       - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
       - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
@@ -33,9 +30,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      情報量の上限は照明の数と面の数で決まっており、面は11枚、照明は7灯。
-      面と光の筋が交わらない場所が大きく空いていて、密度の偏りは読めるが偏りすぎてはいない。
-      中央の面の一角だけ密度が高く、そこが視線を留める。
+      吊り灯が七灯、光の筋が七本、積層面が七枚で、対象の数で情報量が決まっている。面どうしの間隔には空白が多く、一つの面が画面の中でもっとも大きな要素として残る。左右で灯の数と傾きが違う非対称が、整った並列に見せない。
     evidence:
       - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
       - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
@@ -43,9 +38,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      照明は上端で小さく、面の積層は中央で大きく、床の帯は下端で薄く横へ伸びる。
-      同じ尺度劲儿の面が距離で5倍ほど変わっている。面の厚みは1枚の面の中で上下左右に
-      同じ厚度を保ったまま、層どうしの距離だけが開いていく。
+      灯は上端で小さく、積層面は中央で大きく、床の帯は下端で薄く横へ伸びる。面の一枚の高さは灯の約三倍で、層が六枚重なると灯より高くなる。光の筋は上から下へ幅が広がるため、距離は透視だけでなく光の広がりでも表されている。
     evidence:
       - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
       - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
@@ -53,10 +46,7 @@ axes:
     verdict: 成立
     method: video
     observation: >-
-      5コマ（0/12/24/36/47）を並べると、光の筋は照明の位置を保ったまま角度と長さが
-      少しずつ変わり、面の積層は厚みが固有モードで減衰振動する。
-      光と面は別々の時間で動いている：同じ瞬間に両方が変わっているわけではない。
-      位相のずれが層ごとに違うため、重なりが層ごとに別の速さで並んでいる。
+      5コマを並べると、吊り灯の光筋が左右へ摇れ、積層面の��一枚が順に色を失って青緑へ統一し、また一枚が暖色に戻る。灯そのものは固定で、光の筋だけが動く。**集合（吊り灯の列）は静止し、その下の個（積層面）が入れ替わる**。層は一枚ずつ別々に色を変えるので、面どうしが一斉には変わらない。
     evidence:
       - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
       - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
@@ -64,8 +54,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      説明なしでも「吊り灯の光の下にある積層された面」の情景として読める。
-      文字も計器も記号もない。独立した映像表現として成立している。
+      説明なしでも「灯りの下にある積層された面の彫刻の部屋」として読める。文字も数字もない。独立した映像表現として成立している。
     evidence:
       - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
       - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
@@ -73,9 +62,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      照明が上端に等間隔で並ぶ水平の帯、その下に斜めの光、中央に積層面。
-      中心は画面よりわずかに左で、光の筋は右へ開く。左右で照明の数と傾きが違う非対称。
-      下端は反射帯で切られ、余白が上下で作り方の違う。
+      灯が一列に横並び、その真下に斜めの筋が落ちて中央の積層面へ集まる。面 slightly 左寄りで、筋は右へ開いている。左右で灯の数と傾きが異なる非対称で、中央の集積が構図の焦点になっている。上下は灯の列と床の反射帯で区切られ、余白は左右にある。
     evidence:
       - {path: assets/previews/worlds/world-slab-city/still.png, sha256: "b5f7fc32dffbd97223791002589e8c52628820dfe17ed29cfd60dc658648daa9"}
       - {path: assets/previews/worlds/world-slab-city/motion.mp4, sha256: "219fb729a44bc935ef5fef9c87c3596aeb0e35b78f7113be2feb4468bc85ab1e"}
