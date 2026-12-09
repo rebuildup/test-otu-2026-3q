@@ -14,14 +14,14 @@ approach_key: れ-glazed-right-hook
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/れ/glazed_right_hook.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "3d/abstract-space / 制御工学B / 磁器J字鉤振子の曲線がれ右半の上昇跳ね構造と自然に一致。"
+notes: "3d/abstract-space / 制御工学B / 周囲に残存していた薄いJ曲線破線跡を完全に除去した磁器フック置換。"
 substitution:
   unit: "れ右側のJ字上昇跳ね曲線"
   strokes: [2, 13, 15, 18, 19]

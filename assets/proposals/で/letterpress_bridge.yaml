@@ -14,14 +14,14 @@ approach_key: で-letterpress-bridge
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/で/letterpress_bridge.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "print/diagrammatic / SA II / インダストリアルな鉛組版ブロックが「て」上部の水平橋を堅牢に支えている。"
+notes: "print/diagrammatic / SA II / 上横下の切断空白帯と右端の細線残りを解消し「て」下弧と直接接続。"
 substitution:
   unit: "「て」上部の水平橋"
   strokes: [0, 1, 2, 3, 4, 5, 6, 7, 8]

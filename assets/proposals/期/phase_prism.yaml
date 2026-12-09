@@ -14,20 +14,20 @@ approach_key: 期-phase-prism
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/期/phase_prism.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "3d/abstract-space / 制御工学B / image-generator製3D光学計器の3段プリズムが「月」の横桟と縦枠に自然に対応し、重量バランスも成立。"
+notes: "3d/abstract-space / 制御工学B / 「其」の右脚と「月」の境界残骸を完全に除去し、3段プリズムを月の空間へ明瞭配置。"
 substitution:
   unit: "「月」の垂直構造全体"
-  strokes: [2, 3, 4, 5, 10, 12, 13, 14, 16, 17, 23, 25, 26, 27, 33, 36]
+  strokes: [2, 3, 4, 5, 10, 12, 13, 14, 16, 17, 23, 25, 27, 33, 36]
   mode: whole
   material: phase-prism-loop
-  live_type: [0, 1, 6, 7, 8, 9, 11, 15, 18, 19, 20, 21, 22, 24, 28, 29, 30, 31, 32, 34, 35, 37]
+  live_type: [0, 1, 6, 7, 8, 9, 11, 15, 18, 19, 20, 21, 22, 24, 26, 28, 29, 30, 31, 32, 34, 35, 37]
   type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
   evidence:
     - assets/previews/proposals/期/reconstructions/phase_prism.png

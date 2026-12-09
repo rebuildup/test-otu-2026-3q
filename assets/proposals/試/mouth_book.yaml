@@ -28,7 +28,7 @@ notes: >-
 
 substitution:
   unit: "言偏下の口"
-  region: {x0: 0.04, y0: 0.7, x1: 0.34, y1: 0.98}
+  region: {x0: 0.04, y0: 0.665, x1: 0.34, y1: 1.005}
   material: open-book
   mode: whole
   type_region: >-

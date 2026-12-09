@@ -14,14 +14,14 @@ approach_key: 末-pole-zero-balance
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/末/pole_zero_balance.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "math/abstract-space / 制御工学B / 「末」の根幹である上長下短の比率対比を石英ビーム対で直截に置き換えており必然性が高い。"
+notes: "math/abstract-space / 制御工学B / 旧横画の縁点群を完全に消去し極・零点石英ビームの明瞭な対比を保持。"
 substitution:
   unit: "上下の長短二横画"
   strokes: [1, 2, 5, 6, 7]

@@ -14,14 +14,14 @@ approach_key: 末-chevron-root-canopy
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/末/chevron_root_canopy.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "2d/diagrammatic / SA II / 上長下短と中心幹を完全保持し八の字に開く払い脚をプリーツ折板化。"
+notes: "2d/diagrammatic / SA II / 交点下の黒楔や斜め点線残骸を完全除去し八の字プリーツ折板へ置換。"
 substitution:
   unit: "末の下部左右へ開く二本の払い"
   strokes: [8, 9, 11, 12, 13, 15, 16, 17]

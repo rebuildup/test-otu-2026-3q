@@ -14,14 +14,14 @@ approach_key: れ-ribbon-left-wing
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/れ/ribbon_left_wing.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "2d/abstract-space / 位相運動 / 縦柱側面や右上隅の旧画残りを除去し一筆のシアンリボンが縦幹と交差接続。"
+notes: "2d/abstract-space / 位相運動 / 右斜め上がり画（5・9画）を欠けさせずに切抜きを揃え切断境界を解消。"
 substitution:
   unit: "れ左側Z字折り返し翼"
   strokes: [4, 6, 7, 10, 12, 16, 17]

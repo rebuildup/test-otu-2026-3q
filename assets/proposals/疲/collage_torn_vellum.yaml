@@ -14,19 +14,18 @@ approach_key: 疲-collage-torn-vellum
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/疲/collage_torn_vellum.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "2d/diagrammatic / AI活用 / 硬質な漢字骨格の一角に半透明ちぎり和紙の透けが入ることで強い質感コントラストが生じる。"
+notes: "2d/diagrammatic / AI活用 / 交叉部の重複X小片化と接続欠落・点線残骸を解消し、横桁・縦芯と連続するX字和紙へ置換。"
 substitution:
   unit: "「皮」右下の交叉払い"
   strokes: [17, 21, 24, 25, 27]
-  groups: [[17], [21, 24, 25, 27]]
-  mode: group
+  mode: whole
   material: torn-vellum-swatch
   live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 22, 23, 26]
   type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"

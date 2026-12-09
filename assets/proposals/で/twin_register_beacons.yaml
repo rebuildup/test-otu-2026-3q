@@ -4,29 +4,28 @@ name: "濁点2画を二連JK-FF放電管に置換した「で」"
 target_glyph: で
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「で」を「て」から反転させる濁点二画を、相補出力Q/Q̄を交互に反転点灯する真空放電管ビーコン（twin-register-beacons）に置き換える。"
+abstraction: "「で」を「て」から反転させる濁点二画を、対をなす相補出力Q/Q̄を交互に反転点灯する一組（2本）の真空放電管ビーコン（twin-register-beacons）に置き換える。"
 parts:
   - asset: twin-register-beacons
     region: "右上の濁点二画"
-    contribution: "「で」を「て」から反転させる濁点二画を、相補出力Q/Q̄を交互に反転点灯する真空放電管ビーコン（twin-register-beacons）に置き換える。"
+    contribution: "「で」を「て」から反転させる濁点二画を、対をなす相補出力Q/Q̄を交互に反転点灯する一組（2本）の真空放電管ビーコン（twin-register-beacons）に置き換える。"
     role: primary
 approach_key: で-twin-register-beacons
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/で/twin_register_beacons.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "3d/abstract-space / 論理回路A / 文字の意味（清濁反転）と論理素子の機能（Q/Q̄相補反転）が濁点2画で完全に一致する。"
+notes: "3d/abstract-space / 論理回路A / 濁点2画が4本へ重複していた不具合を解消し、明確な2本1組の相補表示管で置換。"
 substitution:
   unit: "右上の濁点二画"
   strokes: [9, 12]
-  groups: [[9], [12]]
-  mode: group
+  mode: whole
   material: twin-register-beacons
   live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14]
   type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"

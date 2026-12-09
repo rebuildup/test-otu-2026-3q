@@ -14,14 +14,14 @@ approach_key: れ-impulse-bar-stem
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 preview:
   still: assets/previews/proposals/れ/impulse_bar_stem.png
 standalone_criteria:
   - "字形を見なくても素材単体として造形・構造が成立する"
   - "対応図で抽象部位と実素材の対応が1枚で読める"
   - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "3d/abstract-space / 制御工学B / 右側の柔らかなひらがな筆致に対し左の垂直軸を硬質計測器に置き換えることで対比が鮮烈。"
+notes: "3d/abstract-space / 制御工学B / 交差部の横縞と細縦線残骸を完全除去し明瞭な垂直真鍮軸として成立。"
 substitution:
   unit: "左側の垂直基準軸"
   strokes: [0, 8, 11, 14, 20]
