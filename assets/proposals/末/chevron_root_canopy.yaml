@@ -1,0 +1,33 @@
+id: proposal-末-chevron-root-canopy
+kind: glyph-proposal
+name: "左右に開く下部払いを山形プリーツ折板で置換した「末」"
+target_glyph: 末
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「末」の上長・下短の二横画と中心縦軸を黒活字のまま貫通させ、中央交点直下から左右八の字に広がる二本の払い脚を山形プリーツ折板（pleated-chevron-fold）に置換する。"
+parts:
+  - asset: pleated-chevron-fold
+    region: "末の下部左右へ開く二本の払い"
+    contribution: "「末」の上長・下短の二横画と中心縦軸を黒活字のまま貫通させ、中央交点直下から左右八の字に広がる二本の払い脚を山形プリーツ折板（pleated-chevron-fold）に置換する。"
+    role: primary
+approach_key: 末-chevron-root-canopy
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/末/chevron_root_canopy.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "2d/diagrammatic / SA II / 上長下短と中心幹を完全保持し八の字に開く払い脚をプリーツ折板化。"
+substitution:
+  unit: "末の下部左右へ開く二本の払い"
+  strokes: [8, 9, 11, 12, 13, 15, 16, 17]
+  mode: whole
+  material: pleated-chevron-fold
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 10, 14, 18]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/末/reconstructions/chevron_root_canopy.png

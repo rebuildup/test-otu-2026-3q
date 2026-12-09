@@ -91,7 +91,9 @@ for (const glyph of glyphs) {
     if (res.status === 0 && existsSync(still)) {
       copyFileSync(still, join(target, `${slug}.png`));
       if (solo.status === 0 && existsSync(soloStill)) {
-        copyFileSync(soloStill, join(target, `${slug}.reconstruction.png`));
+        const recDir = join(target, "reconstructions");
+        mkdirSync(recDir, { recursive: true });
+        copyFileSync(soloStill, join(recDir, `${slug}.png`));
       }
       ok += 1;
       console.log(`ok  ${glyph}/${slug}`);

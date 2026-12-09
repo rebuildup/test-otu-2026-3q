@@ -1,0 +1,33 @@
+id: proposal-た-letterpress-crossbar
+kind: glyph-proposal
+name: "左側「ナ」の横棒梁を活版金属インテル桁で置換した「た」"
+target_glyph: た
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「た」右側の「こ」二画と左「ナ」を貫く斜め縦画を黒活字のまま保ち、「ナ」最上部の左横画梁を真鍮罫線付き金属活字ブロック列（letterpress-lead-type）に置換する。"
+parts:
+  - asset: letterpress-lead-type
+    region: "ナ上部の水平横棒梁"
+    contribution: "「た」右側の「こ」二画と左「ナ」を貫く斜め縦画を黒活字のまま保ち、「ナ」最上部の左横画梁を真鍮罫線付き金属活字ブロック列（letterpress-lead-type）に置換する。"
+    role: primary
+approach_key: た-letterpress-crossbar
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/た/letterpress_crossbar.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "print/diagrammatic / SA II / こ二画やナ縦幹を傷つけず横梁のみを明快な金属活字橋へ置換。"
+substitution:
+  unit: "ナ上部の水平横棒梁"
+  strokes: [1, 2, 3, 4, 5, 6]
+  mode: whole
+  material: letterpress-lead-type
+  live_type: [0, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/た/reconstructions/letterpress_crossbar.png

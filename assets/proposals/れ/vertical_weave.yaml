@@ -34,4 +34,4 @@ substitution:
   type_region: >-
     この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
-    - assets/previews/proposals/れ/vertical_weave.reconstruction.png
+    - assets/previews/proposals/れ/reconstructions/vertical_weave.png

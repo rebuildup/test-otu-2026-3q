@@ -1,0 +1,33 @@
+id: proposal-疲-logic-hazard-eave
+kind: glyph-proposal
+name: "「疒」最上段の横庇を5連ハザード信号桁で置換した「疲」"
+target_glyph: 疲
+glyph_scope: parts
+coverage_complete: true
+abstraction: "頂点「丶」と左縦壁・「皮」すべてを黒活字のまま残し、全体を覆う「疒」最上部の水平な長い庇梁だけを時間遅延ハザード波形帯（logic-hazard-wave）へ置換する。"
+parts:
+  - asset: logic-hazard-wave
+    region: "疒上部の水平庇梁"
+    contribution: "頂点「丶」と左縦壁・「皮」すべてを黒活字のまま残し、全体を覆う「疒」最上部の水平な長い庇梁だけを時間遅延ハザード波形帯（logic-hazard-wave）へ置換する。"
+    role: primary
+approach_key: 疲-logic-hazard-eave
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/疲/logic_hazard_eave.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "math/web / 論理回路A / 他画を一切切断せず病垂れ最上横梁だけを論理波形梁として置換。"
+substitution:
+  unit: "疒上部の水平庇梁"
+  strokes: [1, 2]
+  mode: whole
+  material: logic-hazard-wave
+  live_type: [0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/疲/reconstructions/logic_hazard_eave.png
