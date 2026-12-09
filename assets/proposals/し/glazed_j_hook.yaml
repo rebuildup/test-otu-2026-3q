@@ -1,0 +1,33 @@
+id: proposal-し-glazed-j-hook
+kind: glyph-proposal
+name: "一筆の垂下と右跳ね弧を磁器J字鉤振子全体で置換した「し」"
+target_glyph: し
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「し」一文字全体の、垂直に垂れ下がって底を丸く回り右上へ抜けるJ字シルエットを、上端枢軸で減衰揺動する青磁・瑠璃磁器鉤振子（glazed-hook-pendulum）そのものに置き換える。"
+parts:
+  - asset: glazed-hook-pendulum
+    region: "し全体の一筆J字曲線"
+    contribution: "「し」一文字全体の、垂直に垂れ下がって底を丸く回り右上へ抜けるJ字シルエットを、上端枢軸で減衰揺動する青磁・瑠璃磁器鉤振子（glazed-hook-pendulum）そのものに置き換える。"
+    role: primary
+approach_key: し-glazed-j-hook
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/し/glazed_j_hook.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / 制御工学B / し一筆のJ字骨格と磁器フック振子造形が1対1で自然に対応。"
+substitution:
+  unit: "し全体の一筆J字曲線"
+  strokes: [0, 1, 2, 3, 4, 5]
+  mode: whole
+  material: glazed-hook-pendulum
+  live_type: []
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/し/reconstructions/glazed_j_hook.png

@@ -1,0 +1,33 @@
+id: proposal-お-hurwitz-top-bar
+kind: glyph-proposal
+name: "上部横画を多段指標横桁で置換した「お」"
+target_glyph: お
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「お」の縦幹・左下ループ・右大弧・打点を活字のまま維持し、上端を横に貫く一本の横画梁だけを3段指標ブロック横桁（hurwitz-matrix-blocks）に置換する。"
+parts:
+  - asset: hurwitz-matrix-blocks
+    region: "お上部を貫く横画梁"
+    contribution: "「お」の縦幹・左下ループ・右大弧・打点を活字のまま維持し、上端を横に貫く一本の横画梁だけを3段指標ブロック横桁（hurwitz-matrix-blocks）に置換する。"
+    role: primary
+approach_key: お-hurwitz-top-bar
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/お/hurwitz_top_bar.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "math/abstract-space / 制御工学B / 縦画を無傷で貫通させ上部横梁のみを精密多段ブロック群で置換。"
+substitution:
+  unit: "お上部を貫く横画梁"
+  strokes: [3, 5]
+  mode: whole
+  material: hurwitz-matrix-blocks
+  live_type: [0, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/お/reconstructions/hurwitz_top_bar.png

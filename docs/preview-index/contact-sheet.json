@@ -428,11 +428,25 @@
       "still": "assets/previews/proposals/お/curve_ellipse.png"
     },
     {
+      "id": "proposal-お-cyanotype-lower-bend",
+      "name": "左下折り返し角部を青写真Z字帯で置換した「お」",
+      "kind": "proposal",
+      "glyph": "お",
+      "still": "assets/previews/proposals/お/cyanotype_lower_bend.png"
+    },
+    {
       "id": "proposal-お-dot-ground",
       "name": "背景付きドットグラフィックとして「お」",
       "kind": "proposal",
       "glyph": "お",
       "still": "assets/previews/proposals/お/dot_ground.png"
+    },
+    {
+      "id": "proposal-お-hurwitz-top-bar",
+      "name": "上部横画を多段指標横桁で置換した「お」",
+      "kind": "proposal",
+      "glyph": "お",
+      "still": "assets/previews/proposals/お/hurwitz_top_bar.png"
     },
     {
       "id": "proposal-お-paper-spiral-scroll",
@@ -461,6 +475,20 @@
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/copper_trace_bend.png"
+    },
+    {
+      "id": "proposal-し-glazed-j-hook",
+      "name": "一筆の垂下と右跳ね弧を磁器J字鉤振子全体で置換した「し」",
+      "kind": "proposal",
+      "glyph": "し",
+      "still": "assets/previews/proposals/し/glazed_j_hook.png"
+    },
+    {
+      "id": "proposal-し-mercury-bowl-sweep",
+      "name": "下底の湾曲掃引を流体金属弧で置換した「し」",
+      "kind": "proposal",
+      "glyph": "し",
+      "still": "assets/previews/proposals/し/mercury_bowl_sweep.png"
     },
     {
       "id": "proposal-し-nyquist-trajectory",
@@ -510,6 +538,13 @@
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/damped_sweep_tail.png"
+    },
+    {
+      "id": "proposal-た-letterpress-crossbar",
+      "name": "左側「ナ」の横棒梁を活版金属インテル桁で置換した「た」",
+      "kind": "proposal",
+      "glyph": "た",
+      "still": "assets/previews/proposals/た/letterpress_crossbar.png"
     },
     {
       "id": "proposal-た-ligature-type",
@@ -582,6 +617,20 @@
       "still": "assets/previews/proposals/れ/bend_facet.png"
     },
     {
+      "id": "proposal-れ-chevron-left-wing",
+      "name": "左側のZ字折り返し翼を山形折板で置換した「れ」",
+      "kind": "proposal",
+      "glyph": "れ",
+      "still": "assets/previews/proposals/れ/chevron_left_wing.png"
+    },
+    {
+      "id": "proposal-れ-glazed-right-hook",
+      "name": "右側上昇ループと跳ねを磁器J字鉤振子で置換した「れ」",
+      "kind": "proposal",
+      "glyph": "れ",
+      "still": "assets/previews/proposals/れ/glazed_right_hook.png"
+    },
+    {
       "id": "proposal-れ-halftone-zig-cascade",
       "name": "折り返し連筆を青写真ステップ波形に置換した「れ」",
       "kind": "proposal",
@@ -624,6 +673,13 @@
       "still": "assets/previews/proposals/期/estate_partition.png"
     },
     {
+      "id": "proposal-期-hurwitz-crossbars",
+      "name": "「其」の天板・地板横桁を多段ブロック群で置換した「期」",
+      "kind": "proposal",
+      "glyph": "期",
+      "still": "assets/previews/proposals/期/hurwitz_crossbars.png"
+    },
+    {
       "id": "proposal-期-layer-stacks",
       "name": "其の横棒群を層構造にした「期」",
       "kind": "proposal",
@@ -659,11 +715,25 @@
       "still": "assets/previews/proposals/期/risograph_register.png"
     },
     {
+      "id": "proposal-期-twin-foot-beacons",
+      "name": "「其」の下部二脚を相補表示管ペアで置換した「期」",
+      "kind": "proposal",
+      "glyph": "期",
+      "still": "assets/previews/proposals/期/twin_foot_beacons.png"
+    },
+    {
       "id": "proposal-末-ceramic-spine",
       "name": "中央縦軸を磁器クロック脊椎に置換した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/ceramic_spine.png"
+    },
+    {
+      "id": "proposal-末-chevron-root-canopy",
+      "name": "左右に開く下部払いを山形プリーツ折板で置換した「末」",
+      "kind": "proposal",
+      "glyph": "末",
+      "still": "assets/previews/proposals/末/chevron_root_canopy.png"
     },
     {
       "id": "proposal-末-cross-ligature",
@@ -722,11 +792,25 @@
       "still": "assets/previews/proposals/様/sheep_bands.png"
     },
     {
+      "id": "proposal-様-solenoid-water-splash",
+      "name": "「氺」下部四点の跳ねを4連ソレノイドで置換した「様」",
+      "kind": "proposal",
+      "glyph": "様",
+      "still": "assets/previews/proposals/様/solenoid_water_splash.png"
+    },
+    {
       "id": "proposal-様-tree-inheritance-graft",
       "name": "「木」偏を琥珀ガラス接ぎ木樹に置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/tree_inheritance_graft.png"
+    },
+    {
+      "id": "proposal-様-twin-top-horns",
+      "name": "「羊」頂上の二角点を双対表示管ペアで置換した「様」",
+      "kind": "proposal",
+      "glyph": "様",
+      "still": "assets/previews/proposals/様/twin_top_horns.png"
     },
     {
       "id": "proposal-様-water-counter",
@@ -741,6 +825,13 @@
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/wood_weave.png"
+    },
+    {
+      "id": "proposal-疲-brass-vertical-wall",
+      "name": "「疒」左壁の垂直ノ払いを真鍮バーニア柱で置換した「疲」",
+      "kind": "proposal",
+      "glyph": "疲",
+      "still": "assets/previews/proposals/疲/brass_vertical_wall.png"
     },
     {
       "id": "proposal-疲-cantilever-canopy",
@@ -771,6 +862,13 @@
       "still": "assets/previews/proposals/疲/illness_void.png"
     },
     {
+      "id": "proposal-疲-logic-hazard-eave",
+      "name": "「疒」最上段の横庇を5連ハザード信号桁で置換した「疲」",
+      "kind": "proposal",
+      "glyph": "疲",
+      "still": "assets/previews/proposals/疲/logic_hazard_eave.png"
+    },
+    {
       "id": "proposal-疲-skin-book",
       "name": "皮の構文を開いた本にした「疲」",
       "kind": "proposal",
@@ -797,6 +895,13 @@
       "kind": "proposal",
       "glyph": "試",
       "still": "assets/previews/proposals/試/ceramic_hook_pendulum.png"
+    },
+    {
+      "id": "proposal-試-cross-valve-work",
+      "name": "「式」内側の「工」構造を機械式クロス弁で置換した「試」",
+      "kind": "proposal",
+      "glyph": "試",
+      "still": "assets/previews/proposals/試/cross_valve_work.png"
     },
     {
       "id": "proposal-試-mouth-book",
@@ -853,6 +958,13 @@
       "kind": "proposal",
       "glyph": "験",
       "still": "assets/previews/proposals/験/gable_chevron_roof.png"
+    },
+    {
+      "id": "proposal-験-halftone-mouth-pair",
+      "name": "「僉」中段の上下二横帯を網点位相差プレートで置換した「験」",
+      "kind": "proposal",
+      "glyph": "験",
+      "still": "assets/previews/proposals/験/halftone_mouth_pair.png"
     },
     {
       "id": "proposal-験-mobius-lattice",

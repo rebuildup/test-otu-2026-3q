@@ -34,4 +34,4 @@ substitution:
   type_region: >-
     この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
-    - assets/previews/proposals/様/water_counter.reconstruction.png
+    - assets/previews/proposals/様/reconstructions/water_counter.png

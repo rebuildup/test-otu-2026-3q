@@ -1,0 +1,33 @@
+id: proposal-れ-chevron-left-wing
+kind: glyph-proposal
+name: "左側のZ字折り返し翼を山形折板で置換した「れ」"
+target_glyph: れ
+glyph_scope: parts
+coverage_complete: true
+abstraction: "中央縦軸と右側の高いアーチ・跳ねを活字のまま残し、左側へ横に張り出して左下へ鋭く折り返すZ字折れ返し翼をプリーツ折板（pleated-chevron-fold）に置換する。"
+parts:
+  - asset: pleated-chevron-fold
+    region: "れ左側Z字折り返し翼"
+    contribution: "中央縦軸と右側の高いアーチ・跳ねを活字のまま残し、左側へ横に張り出して左下へ鋭く折り返すZ字折れ返し翼をプリーツ折板（pleated-chevron-fold）に置換する。"
+    role: primary
+approach_key: れ-chevron-left-wing
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/れ/chevron_left_wing.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "2d/diagrammatic / SA II / 縦柱と右ループを無傷で保ち左側折れ翼だけを建築折板へ置換。"
+substitution:
+  unit: "れ左側Z字折り返し翼"
+  strokes: [4, 6, 7, 10, 12, 16, 17]
+  mode: whole
+  material: pleated-chevron-fold
+  live_type: [0, 1, 2, 3, 5, 8, 9, 11, 13, 14, 15, 18, 19, 20]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/れ/reconstructions/chevron_left_wing.png

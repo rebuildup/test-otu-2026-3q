@@ -1,0 +1,33 @@
+id: proposal-疲-brass-vertical-wall
+kind: glyph-proposal
+name: "「疒」左壁の垂直ノ払いを真鍮バーニア柱で置換した「疲」"
+target_glyph: 疲
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「疒」頂点・上屋根横棒と内側の「皮」全体を活字のまま保ち、左端で垂直から左下へ流れる長壁画を真鍮計測バーニア柱（etched-brass-scale）に置換する。"
+parts:
+  - asset: etched-brass-scale
+    region: "疒左壁の長縦払い"
+    contribution: "「疒」頂点・上屋根横棒と内側の「皮」全体を活字のまま保ち、左端で垂直から左下へ流れる長壁画を真鍮計測バーニア柱（etched-brass-scale）に置換する。"
+    role: primary
+approach_key: 疲-brass-vertical-wall
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/疲/brass_vertical_wall.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / 制御工学B / 左二点を含む疒左壁を垂直目盛柱へ置換し皮と屋根を明瞭に保全。"
+substitution:
+  unit: "疒左壁の長縦払い"
+  strokes: [3, 5, 8, 12, 18, 19, 20, 23, 26]
+  mode: whole
+  material: etched-brass-scale
+  live_type: [0, 1, 2, 4, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 21, 22, 24, 25, 27]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/疲/reconstructions/brass_vertical_wall.png

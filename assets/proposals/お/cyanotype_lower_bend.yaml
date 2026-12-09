@@ -1,0 +1,33 @@
+id: proposal-お-cyanotype-lower-bend
+kind: glyph-proposal
+name: "左下折り返し角部を青写真Z字帯で置換した「お」"
+target_glyph: お
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「お」の上部横画・縦幹・右大弧・右上打点を黒活字のまま残し、下端で左下へ突き出して折り返す三角形の折れ曲がり角部を紺青の青写真Z帯（cyanotype-zig-ribbon）に置換する。"
+parts:
+  - asset: cyanotype-zig-ribbon
+    region: "お左下折り返し角部"
+    contribution: "「お」の上部横画・縦幹・右大弧・右上打点を黒活字のまま残し、下端で左下へ突き出して折り返す三角形の折れ曲がり角部を紺青の青写真Z帯（cyanotype-zig-ribbon）に置換する。"
+    role: primary
+approach_key: お-cyanotype-lower-bend
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/お/cyanotype_lower_bend.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "print/diagrammatic / 論理回路A / 青写真の鋭いZ字帯と左下折れ返し角部の向き・緊張が合致。"
+substitution:
+  unit: "お左下折り返し角部"
+  strokes: [12, 13, 14, 15, 16, 17]
+  mode: whole
+  material: cyanotype-zig-ribbon
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/お/reconstructions/cyanotype_lower_bend.png

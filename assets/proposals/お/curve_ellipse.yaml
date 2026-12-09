@@ -34,4 +34,4 @@ substitution:
   type_region: >-
     この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
-    - assets/previews/proposals/お/curve_ellipse.reconstruction.png
+    - assets/previews/proposals/お/reconstructions/curve_ellipse.png

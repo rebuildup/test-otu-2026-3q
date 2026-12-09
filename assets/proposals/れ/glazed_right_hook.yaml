@@ -1,0 +1,33 @@
+id: proposal-れ-glazed-right-hook
+kind: glyph-proposal
+name: "右側上昇ループと跳ねを磁器J字鉤振子で置換した「れ」"
+target_glyph: れ
+glyph_scope: parts
+coverage_complete: true
+abstraction: "「れ」左側の縦柱とZ字折り返し翼を活字で残し、右半分を形成する垂直下降から底を回って右上へ跳ね上がる一筆全体を釉薬磁器J字鉤振子（glazed-hook-pendulum）に置換する。"
+parts:
+  - asset: glazed-hook-pendulum
+    region: "れ右側のJ字上昇跳ね曲線"
+    contribution: "「れ」左側の縦柱とZ字折り返し翼を活字で残し、右半分を形成する垂直下降から底を回って右上へ跳ね上がる一筆全体を釉薬磁器J字鉤振子（glazed-hook-pendulum）に置換する。"
+    role: primary
+approach_key: れ-glazed-right-hook
+status: prototyped
+produced_by: agent:image-gen-02
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/れ/glazed_right_hook.png
+standalone_criteria:
+  - "字形を見なくても素材単体として造形・構造が成立する"
+  - "対応図で抽象部位と実素材の対応が1枚で読める"
+  - "再構成面で活字残存部と置換素材の境界が明瞭である"
+notes: "3d/abstract-space / 制御工学B / 磁器J字鉤振子の曲線がれ右半の上昇跳ね構造と自然に一致。"
+substitution:
+  unit: "れ右側のJ字上昇跳ね曲線"
+  strokes: [2, 13, 15, 18, 19]
+  mode: whole
+  material: glazed-hook-pendulum
+  live_type: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 20]
+  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  evidence:
+    - assets/previews/proposals/れ/reconstructions/glazed_right_hook.png
