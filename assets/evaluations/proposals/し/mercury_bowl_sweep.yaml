@@ -1,0 +1,30 @@
+unit: "proposal-し-mercury-bowl-sweep"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36f-p3
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/mercury_bowl_sweep.yaml, sha256: "4e8798804673379313dcf7b1dd64532695b9ea5b96967251b5b131b1e6ffffcb"}
+  previews:
+    - {path: assets/previews/proposals/し/mercury_bowl_sweep.png, sha256: "2f81fc3336f1a3855e0c370c2b87369f0aa3810727bd4fedd97cf2abb204d344"}
+  materials:
+    - {id: "liquid-mercury-arc", sha256: "b7ad13f47a295202d45318e6e81602a3b4e503d5dcdc36f84eb6d8f72bf5b2ae"}
+  compared_with:
+    - {proposal: "proposal-し-column-plate", sha256: "fbce03c59fb0b1a5a8922c178ada592c7bf31ea0bf694c669673c02f59c68cc2"}
+    - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-glazed-j-hook", sha256: "c4fbe1640551bc1162193383cd85275e849edf270dd619a4493e2add537ed012"}
+    - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "5e48f20e61fc373672e8731b74822aa9787b502103e5ab5a59ec5188fa947e3e"}
+    - {proposal: "proposal-し-silk-thread-tension", sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d8b64b8507b5ac592b8641aded6c2f7a2c0d07a995e180680921b1106ad3e4fa"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 1で「し」の下底湾曲から右上への払いが強調され、Panel 2で下部横長矩形に抽象化され、Panel 3の銀青グラデーションの液体金属弧（liquid-mercury-arc）がPanel 4で上端からの黒活字縦幹下端に途切れや残滓なく接合し、底の丸みから右上端への掃引を描いて「し」全体の字形を明瞭に成立させている。", evidence: [{path: assets/previews/proposals/し/mercury_bowl_sweep.png, sha256: "2f81fc3336f1a3855e0c370c2b87369f0aa3810727bd4fedd97cf2abb204d344"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "垂直に降りた縦幹が底で滑らかに弧を描いて右上へ抜ける連続掃引部に対し、丸頭端を持ち滑らかな曲率で右上方へ反り上がる流体金属弧の形状と接続位置が自然に適合している。", evidence: [{path: assets/previews/proposals/し/mercury_bowl_sweep.png, sha256: "2f81fc3336f1a3855e0c370c2b87369f0aa3810727bd4fedd97cf2abb204d344"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（上縦積層板・PCB配線・3D磁器鉤振子・ナイキスト線図・発光帯・絹糸包絡・折り三角面）と比べ、縦幹を活字のまま残し下底の湾曲掃引部だけを途切れのない単一の流体金属弧へ連続置換する手法が明確に異なる。", evidence: [{path: assets/previews/proposals/し/mercury_bowl_sweep.png, sha256: "2f81fc3336f1a3855e0c370c2b87369f0aa3810727bd4fedd97cf2abb204d344"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

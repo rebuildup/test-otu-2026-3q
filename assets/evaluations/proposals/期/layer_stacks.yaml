@@ -1,6 +1,6 @@
 unit: "proposal-期-layer-stacks"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p1
+evaluator: agent:eval-36f-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
@@ -12,16 +12,16 @@ subject:
     - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
     - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
-    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "4527eaca55c19f809bdfdc6dee4088a86210d9fad736eee0c0d85b91b7f7088f"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "58f323ad803fd68f60106148bdb9bfa77d93f2649ae8b32ca5d51f939353164b"}
     - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
     - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
     - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-twin-foot-beacons", sha256: "8098401562c35baeaa7488ce984fefd26b08ede5b48dc904e0f2052b4361e2a8"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「其」上部の横棒群だけでなく貫通する2本の縦画（廿の上端）まで矩形範囲で消去したうえ、左側に切断された黒い横画片と右側に黒点が残留しており、「其」の骨格対応が破綻している。", evidence: [{path: assets/previews/proposals/期/layer_stacks.png, sha256: "471218cfb2837ed272b9052169740aa7c437ac159628119b72a6f84cd225b7f4"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "縦画が貫通する「廿」の構造を単なる水平層板の積層に置換したため上下の連続性が断たれ、左側に横画端片が残るなど残存活字との接合が不自然である。", evidence: [{path: assets/previews/proposals/期/layer_stacks.png, sha256: "471218cfb2837ed272b9052169740aa7c437ac159628119b72a6f84cd225b7f4"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案（上下横桁の hurwitz-crossbars や上部の risograph-register 格子版面等）と異なり、「其」上部を水平面層の積層（layer-architecture）として扱う手法をとっている。", evidence: [{path: assets/previews/proposals/期/layer_stacks.png, sha256: "471218cfb2837ed272b9052169740aa7c437ac159628119b72a6f84cd225b7f4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（3段横桁の hurwitz-crossbars、二本縦柱の two-value-pillars、上部格子版面の risograph-register 等）と異なり、「其」上部を光沢のある水平面層の積層（layer-architecture）として扱う手法をとっている。", evidence: [{path: assets/previews/proposals/期/layer_stacks.png, sha256: "471218cfb2837ed272b9052169740aa7c437ac159628119b72a6f84cd225b7f4"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

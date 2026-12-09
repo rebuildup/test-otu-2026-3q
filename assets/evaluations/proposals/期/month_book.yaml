@@ -1,6 +1,6 @@
 unit: "proposal-期-month-book"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p1
+evaluator: agent:eval-36f-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
@@ -12,16 +12,16 @@ subject:
     - {id: "open-book", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
   compared_with:
     - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
-    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "4527eaca55c19f809bdfdc6dee4088a86210d9fad736eee0c0d85b91b7f7088f"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "58f323ad803fd68f60106148bdb9bfa77d93f2649ae8b32ca5d51f939353164b"}
     - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
     - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
     - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-twin-foot-beacons", sha256: "8098401562c35baeaa7488ce984fefd26b08ede5b48dc904e0f2052b4361e2a8"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「月」の中段矩形のみを本見開きで置換した結果、最上部の細い黒横線と最下部の縦脚・跳ね先が切り残されて上下に浮遊しており、「月」全体の構造が分断されている。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "縦長で下に抜ける「月」の造形に対し、上下の端画を切り落とす形で開いた本を中段に当てはめており、字形の特徴との必然的な結びつきがない。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同じく右側「月」を扱う phase-prism が3D光学循環器であるのに対し、本案は開いた本の見開き面を充てる別手法であり、左偏「其」を置換する他6案とも明確に異なる。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じく右側「月」を扱う phase-prism が3D光学循環器であるのに対し、本案は開いた本の見開き面を充てる別手法であり、左偏「其」を置換する他5案（hurwitz-crossbars・two-value-pillars 等）および連字案とも明確に異なる。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

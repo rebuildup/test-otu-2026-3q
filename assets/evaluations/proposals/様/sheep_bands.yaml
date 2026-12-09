@@ -1,6 +1,6 @@
 unit: "proposal-様-sheep-bands"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p2
+evaluator: agent:eval-36f-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
@@ -11,11 +11,11 @@ subject:
   materials:
     - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
+    - {proposal: "proposal-様-brass-center-spine", sha256: "d6f3b9e6c057e39e86b243281eb3aa89dd4b56cfc223e7ab31b2779606d3c302"}
+    - {proposal: "proposal-様-chevron-water-spray", sha256: "e413b7856b079118173fda5fecb05467cefbbf7d61ea4e108a85d960620d6aeb"}
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
     - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
-    - {proposal: "proposal-様-solenoid-water-splash", sha256: "ad854e500f1fd2ea1643d1caf8f02cffb044858109f3eb0d85f80e3c32608ae8"}
     - {proposal: "proposal-様-tree-inheritance-graft", sha256: "c210ecb4bb50881dd814614a33f9d79f53106af6fd5d7e89ac9d014a45f51b83"}
-    - {proposal: "proposal-様-twin-top-horns", sha256: "370e3bff7436f786a7d09439e9808c601a94103393906f8c623f7b1d595a5665"}
     - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
     - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:

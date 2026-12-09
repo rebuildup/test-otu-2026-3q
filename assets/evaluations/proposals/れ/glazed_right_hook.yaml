@@ -1,6 +1,6 @@
 unit: "proposal-れ-glazed-right-hook"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p2
+evaluator: agent:eval-36f-p2
 produced_by: "agent:image-gen-02"
 evaluated_at: 2026-12-09
 subject:
@@ -12,16 +12,16 @@ subject:
     - {id: "glazed-hook-pendulum", sha256: "dbbdbfef32b6007364762a01b705c8159f22f9b3d234c187e040c5b387703822"}
   compared_with:
     - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
-    - {proposal: "proposal-れ-chevron-left-wing", sha256: "b220109e9628a9b00e5a958e585471d8bccf2c8fd0053549fcd2d6becf5fc41f"}
     - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
     - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
+    - {proposal: "proposal-れ-ribbon-left-wing", sha256: "bcdb98f480560bb62a56a1f92a75db44e4ea3d19a7ff58b8a06b073b51ae1cb9"}
     - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
     - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
     - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "Panel 4で左側の縦柱・Z字折り返し翼・右上アーチの導入部が黒活字で明瞭に保たれ、右側の下降と跳ね上がり曲線が釉薬磁器J字鉤振子（glazed-hook-pendulum）に置き換わり、「れ」全体の骨格と可読性を十分に維持している。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "86447a773101b0252b86ccf74e0970db46e9c10cbc317a7a3932789fd0470778"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "垂直に降りて底を回り右上へ跳ね上がる「れ」右側のJ字終筆に対し、磁器J字鉤振子の曲線軌道と跳ね先の向きが構造的に一致している（上端アーチとの接続隙間と旧筆画の微細な点線残像はわずかに見られるが、形態の対応は自然である）。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "86447a773101b0252b86ccf74e0970db46e9c10cbc317a7a3932789fd0470778"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他7案（中央三角面・左折板翼・青写真Z帯・左真鍮柱・右開いた本・右ベジェ・全体織り）に対し、右側のJ字跳ね曲線のみを3D釉薬磁器と銅線コイルの振子造形で置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "86447a773101b0252b86ccf74e0970db46e9c10cbc317a7a3932789fd0470778"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（中央三角面・青写真Z帯・左真鍮柱・左翼発光リボン・右開いた本・右ベジェ・全体織り）に対し、右側のJ字跳ね曲線のみを3D釉薬磁器と銅線コイルの振子造形で置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "86447a773101b0252b86ccf74e0970db46e9c10cbc317a7a3932789fd0470778"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

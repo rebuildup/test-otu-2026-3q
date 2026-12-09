@@ -1,6 +1,6 @@
 unit: "proposal-試-rite-ribbon"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p1
+evaluator: agent:eval-36f-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
@@ -13,14 +13,14 @@ subject:
   compared_with:
     - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
     - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
-    - {proposal: "proposal-試-cross-valve-work", sha256: "86fadb3b4b1a232327ad76777d667083ce900c0e07a189e243b31c5675492c7c"}
+    - {proposal: "proposal-試-halftone-work", sha256: "6bd4b8b83ee3302e793f9f5c3c391e5f4bdaa7ae25329983e08f09a8545294ce"}
     - {proposal: "proposal-試-mouth-book", sha256: "72d51fcec4eccb7c1c815a7989890fc308f0394420662e9c67a708f41b90594e"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
     - {proposal: "proposal-試-speech-layers", sha256: "c3b397e7a257aa6c6cbdee812a7a840f31166e0cb893dd701630963ca0df61c9"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル3の細く鋭い発光リボンの曲線がパネル4の再構成では失われ、青と桃色の滲んだ水彩状のぼやけた塊として「式」右側へ塗り重ねられており、活字の横画や点とも不鮮明に干渉して字形対応が崩れている。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "0c5b35af8dccfbaf62592fbaaccf559f97ae9e96ccbbd711312f7049fc6e2778"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "一筆の軌道を示すリボンではなく輪郭の曖昧な滲み塊が覆いかぶさっており、「弋」の払いと跳ねの造形と自然に結びついていない。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "0c5b35af8dccfbaf62592fbaaccf559f97ae9e96ccbbd711312f7049fc6e2778"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他6案（同部位の ceramic-hook-pendulum や式内側の cross-valve-work 等）と異なり発光リボンの軌跡を「式」に当てる着想だが、再構成面で破綻している。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "0c5b35af8dccfbaf62592fbaaccf559f97ae9e96ccbbd711312f7049fc6e2778"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他6案（同部位の ceramic-hook-pendulum や式内側の halftone-work 等）と異なり発光リボンの軌跡を「式」に当てる着想だが、再構成面で破綻している。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "0c5b35af8dccfbaf62592fbaaccf559f97ae9e96ccbbd711312f7049fc6e2778"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

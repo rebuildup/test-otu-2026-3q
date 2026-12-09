@@ -1,0 +1,30 @@
+unit: "proposal-お-letterpress-top-bar"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36f-p2
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/お/letterpress_top_bar.yaml, sha256: "5c90322fa3c4f0139b0d31b61d5d502e56b54b3b59e2639e7020923efa8c9adb"}
+  previews:
+    - {path: assets/previews/proposals/お/letterpress_top_bar.png, sha256: "37e1806b075c6e36896ea2d6c004936702e1b36ff4201af1c26e2bad60fbef03"}
+  materials:
+    - {id: "letterpress-lead-type", sha256: "57101b5525a011da2725b074c199fa4c5be37fe571ee206251117726118ae509"}
+  compared_with:
+    - {proposal: "proposal-お-brass-vertical-spine", sha256: "9672f1e91e52a6c12e768eae91bb291fbc8588e63395ba08bf419bed81ec1fb4"}
+    - {proposal: "proposal-お-corner-facet", sha256: "56ce1e18e0723894155960e0d59acb56cd67cc749e6dc06a4d9d7a083d2b5e75"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "192c2c1740ede692e5e6142d1f93ef9f3461a6659db11eb59daa50083b7117c5"}
+    - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
+    - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 1で「お」の上部横画のみを抽出し、Panel 2の水平矩形、Panel 3の真鍮罫線付き金属活字ブロック6連（letterpress-lead-type）を経て、Panel 4では上部横画だけが同ブロック列に置き換わっている。貫通する黒活字の縦幹・左下折り返し・右大弧・右上打点はいずれも無傷で位置整合し、「お」全体の字形を明瞭に保持している。", evidence: [{path: assets/previews/proposals/お/letterpress_top_bar.png, sha256: "37e1806b075c6e36896ea2d6c004936702e1b36ff4201af1c26e2bad60fbef03"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「お」の縦幹上部を水平に貫く横画梁の直線構造に対し、真鍮罫線で一列に串刺し配列された活版金属ブロック列のスパンと向きが自然に結びついており、交差する縦幹との噛み合いも破綻がない。", evidence: [{path: assets/previews/proposals/お/letterpress_top_bar.png, sha256: "37e1806b075c6e36896ea2d6c004936702e1b36ff4201af1c26e2bad60fbef03"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（中心縦幹真鍮柱・中央ファセット・左上十字管路弁・下部楕円軌道・全体ドット格子・下部色紙スパイラル・右上印影波紋）と比べ、上部横画梁のみを金属活字インテルブロックと真鍮罫線の水平列へ置換する活版印刷表現として明確に独自である。", evidence: [{path: assets/previews/proposals/お/letterpress_top_bar.png, sha256: "37e1806b075c6e36896ea2d6c004936702e1b36ff4201af1c26e2bad60fbef03"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

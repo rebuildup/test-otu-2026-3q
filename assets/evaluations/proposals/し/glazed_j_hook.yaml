@@ -1,0 +1,30 @@
+unit: "proposal-し-glazed-j-hook"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36f-p3
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/glazed_j_hook.yaml, sha256: "c4fbe1640551bc1162193383cd85275e849edf270dd619a4493e2add537ed012"}
+  previews:
+    - {path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "e8221efea770efab9d2d7db0e6776e4ca6628e4024b2249b1165a52bc8f2e490"}
+  materials:
+    - {id: "glazed-hook-pendulum", sha256: "dbbdbfef32b6007364762a01b705c8159f22f9b3d234c187e040c5b387703822"}
+  compared_with:
+    - {proposal: "proposal-し-column-plate", sha256: "fbce03c59fb0b1a5a8922c178ada592c7bf31ea0bf694c669673c02f59c68cc2"}
+    - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-mercury-bowl-sweep", sha256: "4e8798804673379313dcf7b1dd64532695b9ea5b96967251b5b131b1e6ffffcb"}
+    - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "5e48f20e61fc373672e8731b74822aa9787b502103e5ab5a59ec5188fa947e3e"}
+    - {proposal: "proposal-し-silk-thread-tension", sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d8b64b8507b5ac592b8641aded6c2f7a2c0d07a995e180680921b1106ad3e4fa"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 1で「し」全画が強調され、Panel 2で縦長矩形に抽象化され、Panel 3の左右反転配置された青磁・瑠璃磁器鉤振子（glazed-hook-pendulum）がPanel 4で背景や旧筆画の残滓なく単一の立体造形で配置されている。垂直降下から底の銅線巻き湾曲部を経て右上端の真鍮ピン先端へ抜ける流れが「し」全体のJ字骨格を明瞭に保持している。", evidence: [{path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "e8221efea770efab9d2d7db0e6776e4ca6628e4024b2249b1165a52bc8f2e490"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "一筆で垂れ下がり底を回って右上へ抜ける「し」の曲線に対し、軸金具を頂点に持ち湾曲底部を銅線で補強して右向きに開く単一の磁器鉤振子を左右反転配置した立体構造が自然に噛み合っている。", evidence: [{path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "e8221efea770efab9d2d7db0e6776e4ca6628e4024b2249b1165a52bc8f2e490"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（積層板・PCB配線・流体金属弧・ナイキスト線図・発光帯・絹糸包絡・折り三角面）と異なり、「し」一文字全体を左右反転した3D磁器・真鍮・銅線の立体鉤振子彫刻として具象化する手法が独自である。", evidence: [{path: assets/previews/proposals/し/glazed_j_hook.png, sha256: "e8221efea770efab9d2d7db0e6776e4ca6628e4024b2249b1165a52bc8f2e490"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,0 +1,30 @@
+unit: "proposal-期-two-value-pillars"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36f-p1
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/期/two_value_pillars.yaml, sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
+  previews:
+    - {path: assets/previews/proposals/期/two_value_pillars.png, sha256: "daf3a2ce8740d1e43dd34a15983666869c62f2d9d00e737a5d12c5df4b318b72"}
+  materials:
+    - {id: "two-value-transition", sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "58f323ad803fd68f60106148bdb9bfa77d93f2649ae8b32ca5d51f939353164b"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
+    - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
+    - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「其」を貫く2本縦柱を赤く示し、パネル2の平行2縦帯を経て、パネル4では全ての横桁・八脚・右側「月」を黒活字のまま残して2本の縦柱だけを二値遷移セル列（two-value-transition）で置換しており、文字全体の構造が過不足なく対応している。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "daf3a2ce8740d1e43dd34a15983666869c62f2d9d00e737a5d12c5df4b318b72"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "パネル3の円盤・リングがセルごとに並ぶ二値遷移パターンの2列分を左右の垂直柱に割り当てており、黒活字の横桁が2列のセル間を明瞭に横断する交差関係も自然で必然性がある。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "daf3a2ce8740d1e43dd34a15983666869c62f2d9d00e737a5d12c5df4b318b72"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（横桁を置換する hurwitz-crossbars、上部面・格子を置換する layer-stacks / risograph-register、脚部の estate-partition、右偏の month-book / phase-prism、全体の radical-ligature）と異なり、「其」を縦に貫く2本縦柱のみを離散二値状態セル列へ置き換える独自の手法である。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "daf3a2ce8740d1e43dd34a15983666869c62f2d9d00e737a5d12c5df4b318b72"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
