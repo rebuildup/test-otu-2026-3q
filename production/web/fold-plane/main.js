@@ -17,9 +17,13 @@
   function render(ctx, x, y, w, h, phase) {
     const open = 0.5 + 0.5 * Math.sin(phase * Math.PI * 2);
     const cx = x + w * 0.5, cy = y + h * 0.52;
-    const s = Math.min(w, h);
+    // the facets are the material's whole form: they have to reach the
+    // region's corners, or the character is cut open where the material does
+    // not reach
+    const s = Math.max(w, h);
     ctx.save();
     ctx.translate(cx, cy);
+    ctx.scale(w / s, h / s);
     // three facets meeting at a point, opening and closing
     const spread = 0.35 + open * 0.85;
     const pts = [

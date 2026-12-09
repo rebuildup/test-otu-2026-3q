@@ -117,10 +117,10 @@ const PROPOSALS: Proposal[] = [
         shape: "triangle",
         asset: "fold-plane",
         assetPage: "production/web/fold-plane/index.html",
-        regions: [{ x0: 0.16, y0: 0.08, x1: 0.92, y1: 0.94 }],
+        regions: [{ x0: 0.22, y0: 0.52, x1: 0.62, y1: 0.8 }],
         substitution: {
           unit: "三画の折れ曲がった部分",
-          region: { x0: 0.16, y0: 0.08, x1: 0.92, y1: 0.94 },
+          region: { x0: 0.22, y0: 0.52, x1: 0.62, y1: 0.8 },
           mode: "whole",
           count: 1,
           shape: "triangle",

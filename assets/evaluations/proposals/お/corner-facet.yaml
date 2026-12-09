@@ -5,9 +5,9 @@ produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/お/corner_facet.yaml, sha256: "289a0602169a114f47beb7dcd7afb195f823b2caa39e319fede2b5f3f8162d3f"}
+    - {path: assets/proposals/お/corner_facet.yaml, sha256: "c18e9012ea0cc89efdffc5619e83dd7ccca4a0bcda85854db60077b39f91739a"}
   previews:
-    - {path: assets/previews/proposals/お/corner_facet.png, sha256: "acb4e7a07b027f6041f2d92aebb74673150ed0c8962c9f7ce5253e95b626d586"}
+    - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
   materials:
     - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、三つの三角の色面が「お」の折れ曲がった部分にある。面どうしの切り替わりが元の丸みを置き換えており、3面の紙と面の質感が保たれている。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "acb4e7a07b027f6041f2d92aebb74673150ed0c8962c9f7ce5253e95b626d586"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       面が実測した「お」の折れ曲がりの位置に重なっている。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "acb4e7a07b027f6041f2d92aebb74673150ed0c8962c9f7ce5253e95b626d586"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の curve-ellipse（数理的造形）・dot-ground（ドット面）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "acb4e7a07b027f6041f2d92aebb74673150ed0c8962c9f7ce5253e95b626d586"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

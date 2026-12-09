@@ -26,5 +26,5 @@ handoff:
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
-    - {path: production/web/complex-map/handoff.log, sha256: "f848a7750084a30c0b35404c9cd74877c8ec10296281bf784f30a9b8fe09eeb9"}
+    - {path: production/web/complex-map/handoff.log, sha256: "413163d6a49d762558c5ffe9c0dd24f959762965e414459638b0ab4ea6d319c9"}
     - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

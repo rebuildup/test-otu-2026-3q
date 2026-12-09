@@ -7,11 +7,11 @@ subject:
   spec:
     - {path: assets/proposals/お/dot_ground.yaml, sha256: "c34fa0a04cfb5daec9fc6e4c596f8cbe1d61e0edd3af6d15e4651028b7dd08f6"}
   previews:
-    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
+    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
   materials:
     - {id: dot-field, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
   compared_with:
-    - {proposal: proposal-お-corner-facet, sha256: "289a0602169a114f47beb7dcd7afb195f823b2caa39e319fede2b5f3f8162d3f"}
+    - {proposal: proposal-お-corner-facet, sha256: "c18e9012ea0cc89efdffc5619e83dd7ccca4a0bcda85854db60077b39f91739a"}
     - {proposal: proposal-お-curve-ellipse, sha256: "28b3051693a99cdc69817e299a05e37a91978d63a48f41dcc650f6627e81fbae"}
 axes:
   correspondence:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       再構成面には、点が「お」の輪郭をなぞっている。縦の画と上の横と右の輪が点列として現れ、外周の点は暗い赤に沈んでいる。3面と同じ点場と同じ減衰が保たれていて、字形だけが点で作られている。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
       点が実測した「お」のインクの上に重なっている。輪郭の外に灯った点はない。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
       同じ字の curve-ellipse（数理的造形）・corner-facet（色面）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e58563c8bf1a9460a0162f2c67f6119d27aba015ba2c026c6fcd660f9782954e"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
 handoff:
   readiness: incomplete
   reproducibility: unverified
