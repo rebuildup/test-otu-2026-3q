@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-末-dot-ground, sha256: "467c5790f0c57a907a6dad6be2f068f7fb7a8039911a12add614b0c33e2faf7a"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、扁平な三つの環が「末」の左右の払いの位置に一つずつある。環は互いに異なる軸で回り、中心に質量が一つ。3面と同じ形と質量が保たれている。
     evidence:
       - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      環が実測した「末」の左右の払いの領域に重なっている。字に無い構造の持ち込みはない。
     evidence:
       - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の cross-ligature・dot-ground とは素材が別。
     evidence:
       - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
 handoff:

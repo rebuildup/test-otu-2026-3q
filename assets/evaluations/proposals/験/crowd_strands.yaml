@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-験-right-book, sha256: "b31c718dd7fa4ccb95c88a4d52b491154fe1b16915b4dde2fe534f07e193f21e"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、琥珀の縦の紐と灰緑の横の紐が「験」の僉の横画群に沿って交差している。横の紐が縦の紐の上で、影が重なりの手前に出る。交差が字の交差そのものになっている。
     evidence:
       - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "e05f2dd830d54262654eac5617e4da355ba03a49e0dd4f282149fc7d17dcf4c9"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      紐が実測した僉の横画群の上にある。交差の位置が字の交差と一致する。
     evidence:
       - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "e05f2dd830d54262654eac5617e4da355ba03a49e0dd4f282149fc7d17dcf4c9"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の four-bits（カウンタ）・right-book（開いた本）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "e05f2dd830d54262654eac5617e4da355ba03a49e0dd4f282149fc7d17dcf4c9"}
 handoff:

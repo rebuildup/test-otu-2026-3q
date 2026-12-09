@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-験-four-bits, sha256: "c6f9272791673ed96934187eafdf87f67e66bbc0c5fd6b5e2ffc02b7db950efc"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、開いた本が一冊そのまま「験」の右側の矩形領域に置かれている。頁の束と赤い背、捩れた前縁が見え、右側の矩形が本の構造に変わっている。矩形の代用ではない。
     evidence:
       - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      本が実測した右側の矩形領域に収まっている。左右の葉が右側の構文の上下に対応している。
     evidence:
       - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の four-bits・crowd-strands とは素材が別。
     evidence:
       - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
 handoff:

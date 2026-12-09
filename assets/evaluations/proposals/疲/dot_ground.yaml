@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-疲-skin-book, sha256: "fe599ccea01c5a0360e40a1871fd578f68bf5134494baa49c0e3506648b28449"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、点が「疲」の輪郭をなぞっている。疒の点と横画、上下の构文が点列として現れ、外周の点は暗い赤に沈んでいる。字形だけが点で作られている。
     evidence:
       - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      点が実測した「疲」のインクの上に重なっている。輪郭の外に灯った点はない。
     evidence:
       - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の illness-void（抜けた場）・skin-book（開いた本）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
 handoff:

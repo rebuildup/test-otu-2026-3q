@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-験-right-book, sha256: "b31c718dd7fa4ccb95c88a4d52b491154fe1b16915b4dde2fe534f07e193f21e"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、4段のカウンタのモジュールが「験」の馬の下部の四点の位置に並んでいる。各モジュールは0/1のプレートと琥珀のランプを持ち、下に段ごとの出力波形が付く。四点が四ビットになり、反転の間隔が段ごとに違う。
     evidence:
       - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      四つのモジュールが実測した馬下部の四点の位置に並んでいる。四つの等しい印が四段の計器になる。
     evidence:
       - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の crowd-strands（交差する紐）・right-book（開いた本）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
 handoff:

@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-様-wood-weave, sha256: "30d717bd8873d58ee13cf108c29305479f0d81a410415d288470052eefe90141"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、4段のカウンタのモジュールが「様」の水の部分の四つの所に並んでいる。各モジュールは0/1のプレートと琥珀のランプを持ち、下に段ごとの波形が付く。反転間隔が段ごとに違う。
     evidence:
       - {path: assets/previews/proposals/様/water_counter.png, sha256: "2604e0a94d0cef0c859dcc143a128f902ba41b870e1b0ff58ce45938472164dd"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      四つのモジュールが実測した水の下部の四つの位置に並んでいる。四つの等しい印が四段の計器になる。
     evidence:
       - {path: assets/previews/proposals/様/water_counter.png, sha256: "2604e0a94d0cef0c859dcc143a128f902ba41b870e1b0ff58ce45938472164dd"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の sheep-bands・wood-weave とは素材が別。
     evidence:
       - {path: assets/previews/proposals/様/water_counter.png, sha256: "2604e0a94d0cef0c859dcc143a128f902ba41b870e1b0ff58ce45938472164dd"}
 handoff:

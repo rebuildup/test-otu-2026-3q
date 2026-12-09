@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-末-leg-ellipse, sha256: "f82ebf8cb36dea8497bfc4d6de8bb04561697e99ea296eecf380e51af28952af"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、点が「末」の輪郭をなぞっている。縦の幹と二本の横と左右の払いが点列として現れ、外周の点は暗い赤に沈んでいる。
     evidence:
       - {path: assets/previews/proposals/末/dot_ground.png, sha256: "d86b30e566d0661235ec31213ff0d42e3113b20b1ece1379a0d233df9a9c8059"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      点が実測した「末」のインクの上に重なっている。輪郭の外に灯った点はない。
     evidence:
       - {path: assets/previews/proposals/末/dot_ground.png, sha256: "d86b30e566d0661235ec31213ff0d42e3113b20b1ece1379a0d233df9a9c8059"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の cross-ligature（活字）・leg-ellipse（数理的造形）とは、素材も抽象図も別。
     evidence:
       - {path: assets/previews/proposals/末/dot_ground.png, sha256: "d86b30e566d0661235ec31213ff0d42e3113b20b1ece1379a0d233df9a9c8059"}
 handoff:

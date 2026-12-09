@@ -15,24 +15,24 @@ subject:
     - {proposal: proposal-疲-illness-void, sha256: "5e865d908536ca0fc228b1edadbde803a0857b1be33f01a3eaf7fc8270b98e6d"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、開いた本が一冊そのまま「疲」の皮の構文の位置に置かれている。頁の束と赤い背、捩れた前縁が見え、下半の構文が本の構造に変わっている。
     evidence:
       - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      本が実測した皮の構文の領域に収まっている。本の背が疒との境目に立ち、左右の葉が皮の画に対応する。
     evidence:
       - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の dot-ground・illness-void とは素材が別。
     evidence:
       - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
 handoff:
