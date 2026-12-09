@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "25161c4e29dd4bc282093aceb8fd7a7ee805985b727d10952a5056f5393f6d30"}
   materials:
-    - {id: type-ligature, sha256: "cf5216d6a230460b0b052d0bfde8bf21e26bde64739ac2ed5763a141449cc574"}
+    - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
     - {proposal: proposal-末-dot-ground, sha256: "467c5790f0c57a907a6dad6be2f068f7fb7a8039911a12add614b0c33e2faf7a"}
     - {proposal: proposal-末-leg-ellipse, sha256: "f82ebf8cb36dea8497bfc4d6de8bb04561697e99ea296eecf380e51af28952af"}

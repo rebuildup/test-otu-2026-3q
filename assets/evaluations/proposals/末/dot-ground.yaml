@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/末/dot_ground.png, sha256: "d86b30e566d0661235ec31213ff0d42e3113b20b1ece1379a0d233df9a9c8059"}
   materials:
-    - {id: dot-field, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
+    - {id: dot-field, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
   compared_with:
     - {proposal: proposal-末-cross-ligature, sha256: "3b31a7593c37a14724b09b41f344a2299abb95fd9665d131b3df3cbac5ccfa9b"}
     - {proposal: proposal-末-leg-ellipse, sha256: "f82ebf8cb36dea8497bfc4d6de8bb04561697e99ea296eecf380e51af28952af"}

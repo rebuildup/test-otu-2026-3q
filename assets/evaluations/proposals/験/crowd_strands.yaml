@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "e05f2dd830d54262654eac5617e4da355ba03a49e0dd4f282149fc7d17dcf4c9"}
   materials:
-    - {id: strand-weave, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
+    - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
     - {proposal: proposal-験-four-bits, sha256: "c6f9272791673ed96934187eafdf87f67e66bbc0c5fd6b5e2ffc02b7db950efc"}
     - {proposal: proposal-験-right-book, sha256: "b31c718dd7fa4ccb95c88a4d52b491154fe1b16915b4dde2fe534f07e193f21e"}

@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "945d214cb7084f22aa65a26d38530b733a83c162660496a1730a3030f328728e"}
   materials:
-    - {id: gyre-ellipse, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
+    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
   compared_with:
     - {proposal: proposal-た-band-architecture, sha256: "03e72eea4c745a3b02061ef2fab215b2d75345945c25500ebf53ade4c3f6d60f"}
     - {proposal: proposal-た-ligature-type, sha256: "3ca3e7aed9a74f532543719b201233ea4fb9cf8fbd110e95a36529c6eec45952"}

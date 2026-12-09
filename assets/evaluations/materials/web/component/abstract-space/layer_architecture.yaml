@@ -9,7 +9,7 @@ subject:
     - {path: production/web/layer-architecture/main.js, sha256: "5232666f70b19b636cab6412ed0cb62ed8f5c402f5e2d6de39333f1746d30a7b"}
     - {path: production/web/layer-architecture/capture.ts, sha256: "9829d7bc386f84c422a27cec345c96cef99e17c5586fbec078ec42252d7bc5bf"}
   spec:
-    - {path: production/web/layer-architecture/record.yaml, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
+    - {path: production/web/layer-architecture/record.yaml, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   previews:
     - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
     - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}

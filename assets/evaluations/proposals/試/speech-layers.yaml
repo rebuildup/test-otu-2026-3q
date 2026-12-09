@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/試/speech_layers.png, sha256: "428fa1528703fbeec7e3f0d6e7cd9fcee45ca882fba6660a1626335c8a0eab12"}
   materials:
-    - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
+    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
     - {proposal: proposal-試-mouth-book, sha256: "56d6b858aac03cfe4c6a9ef567731b20adcee90c9975a8bc2b53981c3626d49e"}
     - {proposal: proposal-試-rite-ribbon, sha256: "ef4d242f7ad32306d107d1620526737daa80473a3499bca9fd03c30fbe47894a"}

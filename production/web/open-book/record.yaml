@@ -1,56 +1,41 @@
 id: open-book
 kind: material
-name: 位相の流れる発光リボン — 一本の帯が掃引する
+name: 開いた本 — 頁が捩れる一冊
 created: 2026-12-09
 updated: 2026-12-09
 status: prototyped
 produced_by: agent:main
 intent: >-
-  一冊の開いた本。左右の頁、背、前の頁の縁が持ち上がる捩れ、手前の頁が奥の頁へ落とす影。読む人はいないのに頁が自ら捩れる。
+  一冊の開いた本。左右の頁と背、前の��の縁が持ち上がる捩れ。
+  手前の頁が奥の頁へ落とす影があり、読む人はいないのに頁が自ら捩れる。
+  矩形という字形の部位を「本の構造」で置き換えるための素材。
 subjects:
-  - subject: control-engineering-b
-    terms: [位相, 位相差, 搬送波, エコー, 時間発展]
-    provenance: user-brief
-  - subject: generative-structure
-    terms: [一筆経路, 位相勾配, 反復, ループ]
-    provenance: agent-derived
-role: [glyph-component, generative-structure, light-atmosphere]
+  - paper
+  - book
+  - page-turn
+  - warm-white
+role: [glyph-component, generative-structure, paper-texture]
 media: [2d, diagrammatic]
-form_properties: [organic, continuous, luminous, layered]
-motion_properties: [cyclic, flowing, translational, pulsing]
+form_properties: [organic, layered, warm]
+motion_properties: [cyclic, fluttering, asymmetric]
 form: >-
-  1280×720 の暗い画面。左上に柔らかい光源、下部3分の1に地平面（光を拾う
-  縁とミストの帯）、90個の微細な粒子が漂う。中央を一本のリボンが通る:
-  左上から降りて底を這い、右へ長く上昇しながら掃引する二次ベジェの連結。
-  リボンは帯の長さ方向にシアンからマゼンタへ位相が連続的に変わり、
-  3パスのブルーム（広く薄い→狭く明るい）で光として描かれる。
+  左右に開いた二葉。背が中央にあり、前縁の頁だけが持ち上がって捩れる。
+  頁には細い罫が九本走り、頁の束（積んだ紙の厚み）が下に見えている。
+  形は左右非対称で、二葉が同じ高さで揃っていない。
 motion: >-
-  1968ms周期の連続ループ。位相 phase が 0→1 で進むと、帯に沿う色の位相が
-  ずれ、色のうねりが帯を伝わる。4本のエコーが位相オフセット 0.085 刻みで
-  同じ経路をなぞり、位相差がそのまま重なりとして見える。リボンの先端を
-  追う明るいハローが経路上を移動する。経路は常に完結して描かれるため、
-  どの位相でも構図が成立する。
+  捩れは左右で位相がずれ、手前の頁の縁だけが先に立つ。
+  影は捩れ量に応じて形を変え、頁の束は動かない。
+  周期末尾で頁は元の開いた位置に戻る。
 local_composition: >-
-  帯のキャリア経路は左上 (196,92) から下降し底辺 y≈556-606 を通って
-  右上 (1132,470) へ抜ける大きな弧。地平面は y=H*0.58 以降、ミスト帯は
-  y=190 から 92px 刻み。視覚の重心は中央やや下。粒子は全面に一様に散る。
+  二葉が画面の中央を背で分かれ、上下に紙面が詰まる。
+  背景は暗く本だけが明るいので、視線は一葉から他葉へ渡る。
+  ベースラインに相当する背が縦に一本通り、左右を分ける。
 standalone_criteria:
-  - 説明なしで、一本の光の帯が位相を運びながら画面を横切る運動が成立する
-  - 位相のずれ（エコーの重なり・色のうねり）が「時間差」「遅れ」として読める
-  - 暗い地の中で帯が唯一の光源として機能し、粒子と地平面が奥行きを与える
-  - 周期末尾で位相が 0 に戻り、ループに切れ目がない
+  - 二葉が活字の開いた組として読める
+  - 頁の捩れが前後左右で非同期に読める
+  - 紙の質感（罫・かすれ・頁の厚み）が前景に出る
 parameters:
   - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
-  - {name: echoes, type: int, default: 4, range: "0..8"}
-  - {name: phaseStep, type: float, default: 0.085, range: "0.02..0.2"}
-form: >-
-  左右に開いた二葉。背が中央にあり、前縁の頁だけが持ち上がって捩れる。頁には細い罫が九本走り、影は手前の頁が奥の頁へ落とす。
-local_composition: >-
-  二葉が画面の中央を左右に分かれ、背が縦に一本通り、前縁の頁の線だけが斜めに浮く。頁の捩れに合わせて影が形を変える。
-standalone_criteria:
-  - 頁が捩れる運動が前後左右で非同期に読める
-  - 背を境に左右の頁が対称ではない
-  - 紙の質感（罫・かすれ・頁の厚み）が前景に出る
 output_conditions:
   fps: 24
   resolution: 1280x720
@@ -70,14 +55,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/open-book/capture.ts"
       verified: true
-      evidence: "production/web/open-book/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+      evidence: "production/web/open-book/handoff.log (sha256=16e88d7685f424d20254d8bb801f9b901d4e8aa10f690619a9ef961be4a71261)"
   - kind: frame-sequence
     path: deliverables/open-book/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/open-book/index.html --out deliverables/open-book --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: true
-      evidence: "production/web/open-book/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/open-book/capture.ts"
   verified: true
@@ -88,8 +73,11 @@ usage:
   alpha: opaque
   matte: null
   editable_source: production/web/open-book/index.html
-  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+  ae_notes: >-
+    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque 的一块であり、
+    AE に取り込むのは deliverables/open-book/frames の連番 PNG である。連番はそのまま
+    footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
-  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
   - ラベル・文字・数値テキストを一切描かない
-  - reconstruct() は window.MATERIAL.reconstruct(ctx, boxes, phase) を実装し、対応図の再構成パネルから呼ばれる
+  - プレビューと AE 用の連番は別の成果物であり、前者をそのまま footage として扱わない

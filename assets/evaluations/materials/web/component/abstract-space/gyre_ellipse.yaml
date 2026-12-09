@@ -9,7 +9,7 @@ subject:
     - {path: production/web/gyre-ellipse/main.js, sha256: "ea5e7119b38c745aa4b923c32082fe37d49b328fce98b4348027916a059c1719"}
     - {path: production/web/gyre-ellipse/capture.ts, sha256: "4ccbb77f7dee7a51c2d474b78d7d53fc24dde74cd98cb5e0b359ea1e0d7e3022"}
   spec:
-    - {path: production/web/gyre-ellipse/record.yaml, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
+    - {path: production/web/gyre-ellipse/record.yaml, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
   previews:
     - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
     - {path: assets/previews/materials/gyre-ellipse/motion.mp4, sha256: "c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c"}

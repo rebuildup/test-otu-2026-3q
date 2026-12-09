@@ -9,7 +9,7 @@ subject:
     - {path: production/web/fold-plane/main.js, sha256: "9b3b294363b42000313f7c6b91c981f79a69d505b10f1979b152c1d07e289166"}
     - {path: production/web/fold-plane/capture.ts, sha256: "74fd3519767c7bc7813b5216f50ba2e34be3dc325e19f3083d2cf7b75cd31499"}
   spec:
-    - {path: production/web/fold-plane/record.yaml, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
+    - {path: production/web/fold-plane/record.yaml, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   previews:
     - {path: assets/previews/materials/fold-plane/still.png, sha256: "89b0762c86ae9f57a2e0c3b4042a18b6d16d101837fed254e9706ce83b15d413"}
     - {path: assets/previews/materials/fold-plane/motion.mp4, sha256: "a58bbfe4f364edcfc11ac471e808e6bcc13c1a8c958d92aa57585ccaa7344429"}

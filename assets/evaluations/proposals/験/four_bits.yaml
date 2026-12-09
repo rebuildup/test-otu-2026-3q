@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/験/four_bits.png, sha256: "3c314b4759d7d81d4c20d6c38f8bda66ee3dbeb505bbdd312c74b509f398387e"}
   materials:
-    - {id: bit-counter, sha256: "aaf34599ef45ba0f66f908239e90c3ab2e3351cf190de34143bacd4002da0346"}
+    - {id: bit-counter, sha256: "8a16d802fa1cc44bf4de35591f0e2dc019c5605f4f6ffa2d600fa6dfdeefcfd1"}
   compared_with:
     - {proposal: proposal-験-crowd-strands, sha256: "ade1b0b71c4140bd8f82165d81155f99e62c029684458720f2185ef7971b054c"}
     - {proposal: proposal-験-right-book, sha256: "b31c718dd7fa4ccb95c88a4d52b491154fe1b16915b4dde2fe534f07e193f21e"}

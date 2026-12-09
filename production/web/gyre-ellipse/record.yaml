@@ -1,56 +1,39 @@
 id: gyre-ellipse
 kind: material
-name: 位相の流れる発光リボン — 一本の帯が掃引する
+name: 楕円の数理造形 — 三つの環を持つ陀螺儀
 created: 2026-12-09
 updated: 2026-12-09
 status: prototyped
 produced_by: agent:main
 intent: >-
-  扁平な環が三つ、互いを軸に据えて、それぞれ自分の速さで回る。中心に質量が一つ。環は前進運動をなし、質量だけが動かない。
+  扁平な環が三つ、互いを軸に据えて、それぞれ自分の速さで回る。
+  中心に質量が一つ。環は前進運動をなし、質量だけが動かない。
+  曲線という部位を「一つの数理的造形」で置き換えるための素材。
 subjects:
-  - subject: control-engineering-b
-    terms: [位相, 位相差, 搬送波, エコー, 時間発展]
-    provenance: user-brief
-  - subject: generative-structure
-    terms: [一筆経路, 位相勾配, 反復, ループ]
-    provenance: agent-derived
-role: [glyph-component, generative-structure, light-atmosphere]
+  - geometry
+  - ring
+  - precession
+  - mass
+role: [glyph-component, generative-structure, geometric-figure]
 media: [2d, abstract-space]
-form_properties: [organic, continuous, luminous, layered]
-motion_properties: [cyclic, flowing, translational, pulsing]
+form_properties: [geometric, linear, cool]
+motion_properties: [cyclic, precessing, multi-rate]
 form: >-
-  1280×720 の暗い画面。左上に柔らかい光源、下部3分の1に地平面（光を拾う
-  縁とミストの帯）、90個の微細な粒子が漂う。中央を一本のリボンが通る:
-  左上から降りて底を這い、右へ長く上昇しながら掃引する二次ベジェの連結。
-  リボンは帯の長さ方向にシアンからマゼンタへ位相が連続的に変わり、
-  3パスのブルーム（広く薄い→狭く明るい）で光として描かれる。
+  三つの扁平な環が互いに直交する軸で重なった状態。環ごとに色と線幅が違い、
+  環上を小さな珠が一周する。中心に質量が一つ。
 motion: >-
-  1968ms周期の連続ループ。位相 phase が 0→1 で進むと、帯に沿う色の位相が
-  ずれ、色のうねりが帯を伝わる。4本のエコーが位相オフセット 0.085 刻みで
-  同じ経路をなぞり、位相差がそのまま重なりとして見える。リボンの先端を
-  追う明るいハローが経路上を移動する。経路は常に完結して描かれるため、
-  どの位相でも構図が成立する。
+  三つの環の回転速度が互いに違い、同じ環が同じ位置に戻ることはない。
+  環は自分の軸のまわりにしか前進せず、質量は固定されている。
 local_composition: >-
-  帯のキャリア経路は左上 (196,92) から下降し底辺 y≈556-606 を通って
-  右上 (1132,470) へ抜ける大きな弧。地平面は y=H*0.58 以降、ミスト帯は
-  y=190 から 92px 刻み。視覚の重心は中央やや下。粒子は全面に一様に散る。
-standalone_criteria:
-  - 説明なしで、一本の光の帯が位相を運びながら画面を横切る運動が成立する
-  - 位相のずれ（エコーの重なり・色のうねり）が「時間差」「遅れ」として読める
-  - 暗い地の中で帯が唯一の光源として機能し、粒子と地平面が奥行きを与える
-  - 周期末尾で位相が 0 に戻り、ループに切れ目がない
-parameters:
-  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
-  - {name: echoes, type: int, default: 4, range: "0..8"}
-  - {name: phaseStep, type: float, default: 0.085, range: "0.02..0.2"}
-form: >-
-  三つの扁平な環が互いに直交する軸で重なった状態。環ごとに色と線幅が違い、環上を小さな珠が一周する。
-local_composition: >-
-  環の群が画面の中央を囲み、地平線方向に長い扁平が横、縦に傾いたものが交差する。中心の質量が動かず、環だけが前進する。
+  環の群が画面の中央を囲み、中心の質量が焦点になる。左右には余白があり、
+  地は上下で暗い。環が扁平に潰れた分だけ横へ広く見える。
 standalone_criteria:
   - 三つの環の回転速度が互いに違う
-  - 前進運動が了自己的軸のまわりにしか起こらない
+  - 前進運動が自分の軸のまわりにしか起こらない
   - 中心の質量が固定されている
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+  - {name: rings, type: int, default: 3, range: "2..5"}
 output_conditions:
   fps: 24
   resolution: 1280x720
@@ -70,14 +53,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/gyre-ellipse/capture.ts"
       verified: true
-      evidence: "production/web/gyre-ellipse/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+      evidence: "production/web/gyre-ellipse/handoff.log (sha256=c2e796861bee9fda8ffeb22bb91ef8bb1aa909954e4ccc7c3a574caa7aa67726)"
   - kind: frame-sequence
     path: deliverables/gyre-ellipse/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/gyre-ellipse/index.html --out deliverables/gyre-ellipse --frames 48 --fps 24 --size 1280x720 --step 41"
-      verified: true
-      evidence: "production/web/gyre-ellipse/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+      verified: false
+      evidence: null
 regenerate:
   command: "bun run production/web/gyre-ellipse/capture.ts"
   verified: true
@@ -88,8 +71,11 @@ usage:
   alpha: opaque
   matte: null
   editable_source: production/web/gyre-ellipse/index.html
-  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+  ae_notes: >-
+    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque 的一块であり、
+    AE に取り込むのは deliverables/gyre-ellipse/frames の連番 PNG である。連番はそのまま
+    footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
-  - 運動はすべてJSの経過時間から算出する。CSSの@keyframesは使わない（キャプチャの仮想時計では進まないため）
+  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
   - ラベル・文字・数値テキストを一切描かない
-  - reconstruct() は window.MATERIAL.reconstruct(ctx, boxes, phase) を実装し、対応図の再構成パネルから呼ばれる
+  - プレビューと AE 用の連番は別の成果物であり、前者をそのまま footage として扱わない

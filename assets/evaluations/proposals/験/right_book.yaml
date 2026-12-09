@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/験/right_book.png, sha256: "cec52686e13d0c1ea97b2f65ee6a91edf6e9bf19560eb9d14c211d21ee1df082"}
   materials:
-    - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
+    - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
     - {proposal: proposal-験-crowd-strands, sha256: "ade1b0b71c4140bd8f82165d81155f99e62c029684458720f2185ef7971b054c"}
     - {proposal: proposal-験-four-bits, sha256: "c6f9272791673ed96934187eafdf87f67e66bbc0c5fd6b5e2ffc02b7db950efc"}

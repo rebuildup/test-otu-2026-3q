@@ -9,7 +9,7 @@ subject:
     - {path: production/web/bit-counter/main.js, sha256: "07966c67b53a7c16f42055256e3942bd3c1022c1a3dd72443d9522c57a783b38"}
     - {path: production/web/bit-counter/capture.ts, sha256: "739e682378395fd46815cb2689ca416cc60c3326ef912fdd75e65ac983998c87"}
   spec:
-    - {path: production/web/bit-counter/record.yaml, sha256: "aaf34599ef45ba0f66f908239e90c3ab2e3351cf190de34143bacd4002da0346"}
+    - {path: production/web/bit-counter/record.yaml, sha256: "8a16d802fa1cc44bf4de35591f0e2dc019c5605f4f6ffa2d600fa6dfdeefcfd1"}
   previews:
     - {path: assets/previews/materials/bit-counter/still.png, sha256: "d00812f00eaa95b6a3a74e90deed98f22ec30e965545d2c2a6920fc9fa4246cb"}
     - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "0f6e5bb01a02e9d77cfe96e1c1cc70a3d8d9e0bd1c31e6d31c79eaeb83685f0c"}

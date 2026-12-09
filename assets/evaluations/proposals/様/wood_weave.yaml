@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/様/wood_weave.png, sha256: "ea4b2ba72275521a3791d5b7f024ad91c4a00a1e5540b794ff8dba665acb2976"}
   materials:
-    - {id: strand-weave, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
+    - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
     - {proposal: proposal-様-sheep-bands, sha256: "c8ed63ff0be6b4a0f3fb8e46951cc39897939c5d6e1811b2c30f160061804535"}
     - {proposal: proposal-様-water-counter, sha256: "50ca13d407db1e71a349595f512ebb8d6b0dae156d31d476ed629e19e953218d"}

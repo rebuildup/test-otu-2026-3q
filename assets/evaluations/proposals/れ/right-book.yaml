@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/れ/right_book.png, sha256: "0fcd9d4e5605ffa755476312e82c6fb1070bdaadbf6442b3f7d7ccbe3e799eb1"}
   materials:
-    - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
+    - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
     - {proposal: proposal-れ-bend-facet, sha256: "b363e831312c58b291adf506a12100ea93209a0292538aeba2c99d4a272b11d0"}
     - {proposal: proposal-れ-vertical-weave, sha256: "0fe61a3c7284004b88a7ba450772622802ec7a9aa4aef824aba2f1d78a3de954"}

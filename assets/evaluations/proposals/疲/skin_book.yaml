@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/疲/skin_book.png, sha256: "d0b6da030437f658242b90e9d301e06b6496f596d06c7ef88e812efa324ae57e"}
   materials:
-    - {id: open-book, sha256: "31933125aa1feb24f79c99284fd6f2b3d55cf9feb3440b3b54165fe28de5b622"}
+    - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
   compared_with:
     - {proposal: proposal-疲-dot-ground, sha256: "9da54dde61ccd5a08f47c27cd2c26ff854f72882d5107474165f863fb6dfd113"}
     - {proposal: proposal-疲-illness-void, sha256: "5e865d908536ca0fc228b1edadbde803a0857b1be33f01a3eaf7fc8270b98e6d"}

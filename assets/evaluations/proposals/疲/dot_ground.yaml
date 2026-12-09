@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/疲/dot_ground.png, sha256: "66753a74f4dd29c060d939c89b088dc5d20f3be645bd933bf6ce667ba4a20a4e"}
   materials:
-    - {id: dot-field, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
+    - {id: dot-field, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
   compared_with:
     - {proposal: proposal-疲-illness-void, sha256: "5e865d908536ca0fc228b1edadbde803a0857b1be33f01a3eaf7fc8270b98e6d"}
     - {proposal: proposal-疲-skin-book, sha256: "fe599ccea01c5a0360e40a1871fd578f68bf5134494baa49c0e3506648b28449"}

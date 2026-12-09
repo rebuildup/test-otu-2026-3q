@@ -9,7 +9,7 @@ subject:
     - {path: production/web/dot-field/main.js, sha256: "d65790fae46709e55b727df6f259f82570cb5b9c22e948239238cb03b8bda3da"}
     - {path: production/web/dot-field/capture.ts, sha256: "1db67be358527d01542f6b59a53ae7ccee6aaba1ceb461d4285a289ea29bad03"}
   spec:
-    - {path: production/web/dot-field/record.yaml, sha256: "ae90e9189528b571c0418bffe19333de0ad23ad0ec2e9cdb0c9809826edf38d2"}
+    - {path: production/web/dot-field/record.yaml, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
   previews:
     - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
     - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}

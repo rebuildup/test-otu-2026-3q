@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "586b03476e69e7eec32febfbfe976c48be45e8c2aa4f72282961d84bee043521"}
   materials:
-    - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
+    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
     - {proposal: proposal-様-water-counter, sha256: "50ca13d407db1e71a349595f512ebb8d6b0dae156d31d476ed629e19e953218d"}
     - {proposal: proposal-様-wood-weave, sha256: "30d717bd8873d58ee13cf108c29305479f0d81a410415d288470052eefe90141"}

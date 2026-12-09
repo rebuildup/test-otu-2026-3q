@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
   materials:
-    - {id: strand-weave, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
+    - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   compared_with:
     - {proposal: proposal-れ-bend-facet, sha256: "b363e831312c58b291adf506a12100ea93209a0292538aeba2c99d4a272b11d0"}
     - {proposal: proposal-れ-right-book, sha256: "3edda8f5a9713708e9bbfb321fe483694e4ad4fe414b54c12d2498ccf71f4af3"}

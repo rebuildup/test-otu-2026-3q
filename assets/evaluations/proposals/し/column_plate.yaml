@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/し/column_plate.png, sha256: "608281ae5ff16813bf470cbb76c38c12d9b7da677575f698039a43390089e583"}
   materials:
-    - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
+    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
     - {proposal: proposal-し-one-ribbon, sha256: "96e7445bc8ce128632d9000a5f25175ae72d6052f4c3074b2fa3b890de0fd602"}
     - {proposal: proposal-し-turn-facet, sha256: "55b3199ba74de26dbf806af75a5af475ff0cc72871cfae0b4305346345776643"}

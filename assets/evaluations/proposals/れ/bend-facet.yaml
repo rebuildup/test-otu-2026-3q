@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "6501c0fd4856d848bb9618ff9e9e46d2df7cb0efe74087b7d73be8a6b4dc4b1e"}
   materials:
-    - {id: fold-plane, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
+    - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   compared_with:
     - {proposal: proposal-れ-right-book, sha256: "3edda8f5a9713708e9bbfb321fe483694e4ad4fe414b54c12d2498ccf71f4af3"}
     - {proposal: proposal-れ-vertical-weave, sha256: "0fe61a3c7284004b88a7ba450772622802ec7a9aa4aef824aba2f1d78a3de954"}

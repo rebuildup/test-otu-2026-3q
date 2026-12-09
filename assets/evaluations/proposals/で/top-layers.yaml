@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/で/top_layers.png, sha256: "2513d55a3615356f3e0195b72d346124af3831c678e2181cc22557e449e90f82"}
   materials:
-    - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
+    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
     - {proposal: proposal-で-curve-gyre, sha256: "c3d4206e5b75e9885c3e1c89c6408efc988727405926d3005ab92b9a67c8300e"}
     - {proposal: proposal-で-one-ribbon, sha256: "ef1eaf7fe8968694c61b6fda8d7d8ff57ecfb219dc07ab46315bb2a4cc93021e"}

@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/期/layer_stacks.png, sha256: "36577cdfe30fc556c8eb6a4aa08009555e8f7a82a6274974233a9a8ca0596ad6"}
   materials:
-    - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
+    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
   compared_with:
     - {proposal: proposal-期-month-book, sha256: "fb3fdbe3ed09c0a25481d6cb238ee0ffbe9bf8cf9b9f7e184aab704ae5ce8cf3"}
     - {proposal: proposal-期-radical-ligature, sha256: "a7fa219f7f8df6572867acd4ac0cb75f0d587488c55b790f5843af7f861261ef"}

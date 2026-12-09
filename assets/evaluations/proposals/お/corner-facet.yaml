@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/お/corner_facet.png, sha256: "79fafca6d1ad124e4c3ecbd9d9e8af87300f5d15a4a9583879927d019a0e97cd"}
   materials:
-    - {id: fold-plane, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
+    - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   compared_with:
     - {proposal: proposal-お-curve-ellipse, sha256: "b65b37a5395f6d6ee7d15abba4014747ae366065d3cda64fc09283ae9f81779d"}
     - {proposal: proposal-お-dot-ground, sha256: "b6bc88ce6181080681d6e78978c0905d5e732fa2591b9f6b5cc2544a81e60096"}

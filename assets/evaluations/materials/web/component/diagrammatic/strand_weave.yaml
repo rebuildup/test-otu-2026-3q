@@ -9,7 +9,7 @@ subject:
     - {path: production/web/strand-weave/main.js, sha256: "eecfd1840a91712f3b93076d5e3b057294a66908a4761781890f1d6904acc7e0"}
     - {path: production/web/strand-weave/capture.ts, sha256: "f8e55ea73e6baf866893ce72b23e4ecf5c13839cbbff78536d649a8397fb4887"}
   spec:
-    - {path: production/web/strand-weave/record.yaml, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
+    - {path: production/web/strand-weave/record.yaml, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
   previews:
     - {path: assets/previews/materials/strand-weave/still.png, sha256: "ff68ac80a8facd9c62e656602f30565b29a163ebd0bc5724d564dbade976d9b3"}
     - {path: assets/previews/materials/strand-weave/motion.mp4, sha256: "d0bcb9d047255363d583f262b5aaeb86846ac724dcee24a34fd2e5874828c439"}

@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/た/ligature_type.png, sha256: "5854fbedb5059ffe10790115c2bf2825b32e1d82cb9bca8dbe23cf73e3cd52f7"}
   materials:
-    - {id: type-ligature, sha256: "cf5216d6a230460b0b052d0bfde8bf21e26bde64739ac2ed5763a141449cc574"}
+    - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
     - {proposal: proposal-た-band-architecture, sha256: "03e72eea4c745a3b02061ef2fab215b2d75345945c25500ebf53ade4c3f6d60f"}
     - {proposal: proposal-た-sweep-ellipse, sha256: "2f017b2152be11bb471ff17c24169f4de2765a96d7ce05c22d658b83a5bf5ffa"}

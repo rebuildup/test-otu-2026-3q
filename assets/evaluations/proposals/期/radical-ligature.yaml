@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "76af681f84e7c620cc9af44e55c89be112e85cefa137d105fca36b69fde19cfc"}
   materials:
-    - {id: type-ligature, sha256: "cf5216d6a230460b0b052d0bfde8bf21e26bde64739ac2ed5763a141449cc574"}
+    - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
   compared_with:
     - {proposal: proposal-期-layer-stacks, sha256: "d69c166e3c983969ce2beffdfd3d96041012980fac1c41166fb2dcaaab0a8dce"}
     - {proposal: proposal-期-month-book, sha256: "fb3fdbe3ed09c0a25481d6cb238ee0ffbe9bf8cf9b9f7e184aab704ae5ce8cf3"}

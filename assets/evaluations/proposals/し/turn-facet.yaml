@@ -9,7 +9,7 @@ subject:
   previews:
     - {path: assets/previews/proposals/し/turn_facet.png, sha256: "c6f39024dfb8b53f9c79cbbd180f98460290c2f18eddd92e28a49fc7b977d7db"}
   materials:
-    - {id: fold-plane, sha256: "f4b52dd356a27b9f91b2a9205f9a08b54f7406342c887af75bfef136972e4daf"}
+    - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
   compared_with:
     - {proposal: proposal-し-column-plate, sha256: "5eb21e95ee7c0710f47dee2a5c181f80fbd09b6245605d316c576c64bc715ec6"}
     - {proposal: proposal-し-one-ribbon, sha256: "96e7445bc8ce128632d9000a5f25175ae72d6052f4c3074b2fa3b890de0fd602"}

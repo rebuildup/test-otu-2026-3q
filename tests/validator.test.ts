@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { validateRepo } from "../scripts/lib/check";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { duplicateTopLevelKeys, validateRepo } from "../scripts/lib/check";
 import {
   attachEvaluation,
   buildEvaluation,
@@ -326,5 +329,33 @@ describe("stale vs invalid evidence", () => {
     ev.axes.form.evidence[0].sha256 = "0".repeat(64);
     const broken = makeTestRepo({ records: { mat: materialRec("mat") }, evaluations: { mat: ev } });
     expect(errorCodes(validateRepo(broken))).toContain("C5");
+  });
+});
+
+describe("duplicate keys", () => {
+  test("a key repeated in the same mapping is an error", () => {
+    const text = ["id: mat", "kind: material", "form: one", "form: two", "status: prototyped"].join(String.fromCharCode(10));
+    expect(duplicateTopLevelKeys(text)).toEqual(["form"]);
+  });
+
+  test("the same key at different depths is not a duplicate", () => {
+    const text = ["form: one", "parameters:", "  - {name: form, type: int}"].join(String.fromCharCode(10));
+    expect(duplicateTopLevelKeys(text)).toEqual([]);
+  });
+
+  test("a record with a repeated key is rejected", () => {
+    const repo = validMaterialRepo();
+    const dir = mkdtempSync(join(tmpdir(), "dupkey-"));
+    const path = join(dir, "record.yaml");
+    writeFileSync(
+      path,
+      ["id: mat", "kind: material", "form: one", "form: two", "status: prototyped"].join(String.fromCharCode(10)),
+      "utf8",
+    );
+    repo.recordPaths["mat"] = path;
+    const found = validateRepo(repo).filter((i) => i.code === "C17");
+    expect(found.length).toBe(1);
+    expect(found[0].message).toContain("form");
+    rmSync(dir, { recursive: true, force: true });
   });
 });

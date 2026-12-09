@@ -1,5 +1,7 @@
-// Validator (C1–C16) and coverage aggregation.
+// Validator (C1–C17) and coverage aggregation.
 // Operates on an in-memory Repo so tests can build fixtures without disk IO.
+
+import { readFileSync } from "node:fs";
 
 import {
   AnyRecord,
@@ -197,6 +199,31 @@ function checkSubjectIntegrity(repo: Repo, file: string, evalRec: AnyRecord, kin
   // the failure code names the distinctness comparison explicitly).
 }
 
+
+/**
+ * The keys a YAML file repeats inside one mapping.
+ *
+ * A YAML mapping with the same key twice parses to the LAST value and says
+ * nothing about the first. That is how a record ends up carrying one
+ * material's name and another material's spec: the file reads as correct and is
+ * not. The repeat has to be found in the text, not in the parse.
+ *
+ * Only the top level of the document is scanned -- that is where a record's
+ * schema lives, and where the duplication was found.
+ */
+export function duplicateTopLevelKeys(text: string): string[] {
+  const seen = new Set<string>();
+  const dups = new Set<string>();
+  for (const line of text.split(String.fromCharCode(10))) {
+    const m = /^([A-Za-z_][A-Za-z0-9_]*):(?:\s|$)/.exec(line);
+    if (!m) continue;
+    const key = m[1];
+    if (seen.has(key)) dups.add(key);
+    seen.add(key);
+  }
+  return [...dups];
+}
+
 export function validateRepo(repo: Repo): Issue[] {
   const issues: Issue[] = [];
 
@@ -213,6 +240,21 @@ export function validateRepo(repo: Repo): Issue[] {
   };
 
   for (const { id, rec, path, kind } of allUnits) {
+    // C17 duplicate keys in the raw YAML.
+    //
+    // A YAML mapping with the same key twice parses to the LAST value and
+    // says nothing. That is how a record can carry one material's name and
+    // another material's spec: the file looks right and is not. The duplicate
+    // has to be found in the text, not in the parse.
+    let raw = "";
+    try {
+      raw = readFileSync(path, "utf8");
+    } catch {
+      // an in-memory fixture has no file to read; the check needs the text
+    }
+    for (const dup of duplicateTopLevelKeys(raw)) {
+      issues.push({ code: "C17", severity: "error", file: path, message: `duplicate key '${dup}' in the same mapping` });
+    }
     // C1 required keys / closed sets
     for (const k of required[kind]) {
       if (!(k in rec)) issues.push({ code: "C1", severity: "error", file: path, message: `missing required key '${k}'` });
