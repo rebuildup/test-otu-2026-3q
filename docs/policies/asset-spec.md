@@ -16,7 +16,7 @@
 - `<env>` は `sources[0].env`（`web` / `blender` / `ae`）。`production/<env>/<id>/` がその単位の制作ディレクトリで、`record.yaml` とソース・`handoff.log` を同居させる。
 - proposal の `<glyph>` は `target_glyph`、`<slug>` は id の `proposal-<glyph>-` 以降を `_` 区切りにしたもの。例: `proposal-期-counter` → `assets/proposals/期/counter.yaml`。
 - world-layer の record も material と同じ `production/<env>/<id>/record.yaml`。`kind: world-layer` で区別する。
-- evaluation のパスは単位種別で分かれる: `assets/evaluations/proposals/<glyph>/<slug>.yaml`、`assets/evaluations/worlds/<slug>.yaml`（`world-` 接頭辞を除き `_` 区切り）、material は `assets/evaluations/materials/{native|web}/...`（native = web 以外の env。web は role により `glyph-independent` / `world-structure` / `component`（さらに `abstract-space/{analytic|mechanical|tectonic}` / `diagrammatic` で細分））。
+- evaluation のパスは単位種別で分かれる: `assets/evaluations/proposals/<glyph>/<slug>.yaml`、`assets/evaluations/worlds/<slug>.yaml`（`world-` 接頭辞を除き `_` 区切り）、material は `assets/evaluations/materials/{native|web}/...`（native = web 以外の env。web は role により `glyph-independent` / `world-structure` / `component`（さらに `abstract-space/{analytic-fields|analytic-optics|mechanical-actuators|mechanical-logic|tectonic}` / `diagrammatic/{print|tactile|schematic}` で細分））。
 - 同じ素材が複数の案から参照されてよい。ただし同一字形の案どうしで素材集合が同一になってはならない（C8）。
 - production 配下のディレクトリ名は `<id>`（ハイフン）。proposals / evaluations のファイル名は `<id>` のハイフンを `_` に置き換えたもの。
 - プレビューは `assets/previews/materials/<id>/`（still.png + motion.mp4）、`assets/previews/worlds/<id>/`、proposal は対応図1枚 `assets/previews/proposals/<glyph>/<slug>.png`。**1ファイル 2MB 上限。**

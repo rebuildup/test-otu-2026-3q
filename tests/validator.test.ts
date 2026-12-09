@@ -372,14 +372,28 @@ describe("canonical evaluation paths and duplicate detection", () => {
         media: ["2d", "abstract-space"],
         role: ["nyquist-plot"],
       }),
-    ).toBe("assets/evaluations/materials/web/component/abstract-space/analytic/nyquist_locus.yaml");
+    ).toBe("assets/evaluations/materials/web/component/abstract-space/analytic-optics/nyquist_locus.yaml");
+    expect(
+      evalRelPath("material", "conformal-arc-map", {
+        sources: [{ env: "web" }],
+        media: ["math", "abstract-space"],
+        role: ["conformal-strip"],
+      }),
+    ).toBe("assets/evaluations/materials/web/component/abstract-space/analytic-fields/conformal_arc_map.yaml");
     expect(
       evalRelPath("material", "bit-counter", {
         sources: [{ env: "web" }],
         media: ["2d", "abstract-space"],
         role: ["mechanical-system"],
       }),
-    ).toBe("assets/evaluations/materials/web/component/abstract-space/mechanical/bit_counter.yaml");
+    ).toBe("assets/evaluations/materials/web/component/abstract-space/mechanical-logic/bit_counter.yaml");
+    expect(
+      evalRelPath("material", "solenoid-relay-bank", {
+        sources: [{ env: "web" }],
+        media: ["2d", "abstract-space"],
+        role: ["electromechanical"],
+      }),
+    ).toBe("assets/evaluations/materials/web/component/abstract-space/mechanical-actuators/solenoid_relay_bank.yaml");
     expect(
       evalRelPath("material", "book-spread", {
         sources: [{ env: "web" }],
@@ -387,6 +401,13 @@ describe("canonical evaluation paths and duplicate detection", () => {
         role: ["book"],
       }),
     ).toBe("assets/evaluations/materials/web/component/abstract-space/tectonic/book_spread.yaml");
+    expect(
+      evalRelPath("material", "cyanotype-zig-ribbon", {
+        sources: [{ env: "web" }],
+        media: ["print", "diagrammatic"],
+        role: ["cyanotype-blueprint"],
+      }),
+    ).toBe("assets/evaluations/materials/web/component/diagrammatic/print/cyanotype_zig_ribbon.yaml");
   });
 
   test("loadRepo and validateRepo reject hyphenated alias duplicate evaluations with C3 and exclude them from coverage", () => {

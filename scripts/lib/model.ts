@@ -254,27 +254,35 @@ function materialMediaFamily(rec: AnyRecord): string {
   return f === "abstract-space" || f === "diagrammatic" ? f : "";
 }
 
+const ANALYTIC_FIELDS_ROLES = new Set([
+  "conformal-strip",
+  "fluid-metal",
+  "grid",
+  "light-atmosphere",
+  "mathematical-field",
+  "mathematical-interference",
+]);
+
 const ANALYTIC_ROLES = new Set([
+  ...ANALYTIC_FIELDS_ROLES,
   "mathematical-space",
   "geometric-figure",
   "measured-series",
-  "grid",
-  "light-atmosphere",
   "mathematical-reticle",
-  "mathematical-field",
-  "mathematical-interference",
-  "conformal-strip",
   "nyquist-plot",
   "matrix-strata",
   "optical-instrument",
   "optical-aperture",
-  "fluid-metal",
 ]);
 
-const MECHANICAL_ROLES = new Set([
+const MECHANICAL_LOGIC_ROLES = new Set([
   "machine",
   "mechanical-system",
   "display-field",
+]);
+
+const MECHANICAL_ROLES = new Set([
+  ...MECHANICAL_LOGIC_ROLES,
   "mechanical-axis",
   "mechanical-valve",
   "electromechanical",
@@ -284,11 +292,38 @@ const MECHANICAL_ROLES = new Set([
   "circuit-trace",
 ]);
 
+const DIAGRAMMATIC_PRINT_ROLES = new Set([
+  "typography",
+  "paper-texture",
+  "editorial-artifact",
+]);
+
+const DIAGRAMMATIC_TACTILE_ROLES = new Set([
+  "mechanical-balance",
+  "paper-sculpture",
+  "colour-field",
+  "fragment-mosaic",
+  "architectural-fold",
+  "string-art",
+  "textile",
+  "tactile-collage",
+]);
+
 function abstractSpaceDomain(rec: AnyRecord): string {
   const roles = Array.isArray(rec?.role) ? rec.role.map(String) : [];
-  if (roles.some((r) => ANALYTIC_ROLES.has(r))) return "analytic";
-  if (roles.some((r) => MECHANICAL_ROLES.has(r))) return "mechanical";
+  if (roles.some((r) => ANALYTIC_FIELDS_ROLES.has(r))) return "analytic-fields";
+  if (roles.some((r) => ANALYTIC_ROLES.has(r))) return "analytic-optics";
+  if (roles.some((r) => MECHANICAL_LOGIC_ROLES.has(r))) return "mechanical-logic";
+  if (roles.some((r) => MECHANICAL_ROLES.has(r))) return "mechanical-actuators";
   return "tectonic";
+}
+
+function diagrammaticDomain(rec: AnyRecord): string {
+  const media = Array.isArray(rec?.media) ? rec.media.map(String) : [];
+  const roles = Array.isArray(rec?.role) ? rec.role.map(String) : [];
+  if (media[0] === "print" || roles.some((r) => DIAGRAMMATIC_PRINT_ROLES.has(r))) return "print";
+  if (roles.some((r) => DIAGRAMMATIC_TACTILE_ROLES.has(r))) return "tactile";
+  return "schematic";
 }
 
 // rec is the evaluated unit's record (needed for material env/role/media).
@@ -308,6 +343,9 @@ export function evalRelPath(unitKind: string, unitId: string, rec?: AnyRecord): 
   const mf = materialMediaFamily(r);
   if (mf === "abstract-space") {
     return `assets/evaluations/materials/web/component/abstract-space/${abstractSpaceDomain(r)}/${file}`;
+  }
+  if (mf === "diagrammatic") {
+    return `assets/evaluations/materials/web/component/diagrammatic/${diagrammaticDomain(r)}/${file}`;
   }
   return mf
     ? `assets/evaluations/materials/web/component/${mf}/${file}`
