@@ -1,0 +1,12 @@
+# handoff verification — nyquist-glow-curve
+date: 2026-12-09T14:40:21.670Z
+command: bun run production/image-gen/tools/capture_all.ts --only nyquist-glow-curve
+exit: 0
+elapsed_s: 6.4
+--- produced preview pair ---
+assets/previews/materials/nyquist-glow-curve/still.png sha256=7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e size=331308
+assets/previews/materials/nyquist-glow-curve/motion.mp4 sha256=cb6f2f180bc4b232c9c4504a3a7e989ece6356c2ba5a3e080f7f6ea68878c095 size=31595
+--- source and sprite deliverables ---
+production/web/nyquist-glow-curve/index.html sha256=b4b4a493d0de2efde005530088598a6e59bb2bc9a85a2474c89fea7eb13ca003 size=1287
+production/web/nyquist-glow-curve/main.js sha256=0b36023d181dc7a1dbbd6088c8a3df54a773be5b9775fc0617245d55b48dab25 size=556
+production/web/nyquist-glow-curve/provenance.json sha256=063b9643e48fe642313132813b28f6c3421d2c5004013aa6f624c51c1b8073f5 size=451

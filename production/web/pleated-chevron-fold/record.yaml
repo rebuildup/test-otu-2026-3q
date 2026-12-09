@@ -40,15 +40,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only pleated-chevron-fold"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/pleated-chevron-fold/handoff.log (sha256=0ab0d993ded731ca58fbd6d9b784215ffc51501d3929f9c72f6f3896936ce4d7), still sha256=e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171 size=347999, motion.mp4 sha256=abfa61b91c38e712b85afb2d5c950de24fcd6c2595bbb4478a69f1db5b2d0c8f size=105456"
   - kind: editable-source
     path: production/web/pleated-chevron-fold/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only pleated-chevron-fold"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/pleated-chevron-fold/handoff.log (sha256=0ab0d993ded731ca58fbd6d9b784215ffc51501d3929f9c72f6f3896936ce4d7), still sha256=e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171 size=347999, motion.mp4 sha256=abfa61b91c38e712b85afb2d5c950de24fcd6c2595bbb4478a69f1db5b2d0c8f size=105456"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only pleated-chevron-fold"
   verified: false

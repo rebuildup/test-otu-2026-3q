@@ -1,0 +1,14 @@
+# handoff verification — mobius-grid-slice
+date: 2026-12-09T14:39:56.963Z
+command: bun run production/image-gen/tools/capture_all.ts --only mobius-grid-slice
+exit: 0
+elapsed_s: 8.8
+--- produced preview pair ---
+assets/previews/materials/mobius-grid-slice/still.png sha256=6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053 size=956147
+assets/previews/materials/mobius-grid-slice/motion.mp4 sha256=70a5e2d9b8327d5c13c07e1280c589eb47b910a34513f596d67e48e90c330172 size=344966
+--- source and sprite deliverables ---
+production/web/mobius-grid-slice/index.html sha256=ba51c6687740ac365fdfd02ccc6220c63bfbad0418732eeb974da33708978307 size=1286
+production/web/mobius-grid-slice/main.js sha256=b3814a6cb8b47505b51fbab70e7606b86a823b1c3d3b00dcd77471e50833a34c size=538
+production/web/mobius-grid-slice/provenance.json sha256=0003ec37f24b80e3abe69dc032cfdf5263094c3b3e18df12d487d7711c6f832f size=1004
+production/web/mobius-grid-slice/generated.jpg sha256=e2b5a1a99a3674387de74335c90123e5c869bdd5e8153789d329cf704cb24123 size=732722
+production/web/mobius-grid-slice/cutout.png sha256=8101346feb5ebcb09705a08d47c4d034565c62b1a7c98b2c2a40c330f14568f8 size=1749018

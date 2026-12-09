@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-root-fan"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/woodcut-root-fan/handoff.log (sha256=42a3107399eaddffbde3610cd6d1571738a021e81624583d61c13e4e26b260b7), still sha256=246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e size=566948, motion.mp4 sha256=a522f5b6bd8e2f45eed9dd0742f25272913547fce6eb3bfb05d4988a725d550d size=128852"
   - kind: editable-source
     path: production/web/woodcut-root-fan/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only woodcut-root-fan"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/woodcut-root-fan/handoff.log (sha256=42a3107399eaddffbde3610cd6d1571738a021e81624583d61c13e4e26b260b7), still sha256=246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e size=566948, motion.mp4 sha256=a522f5b6bd8e2f45eed9dd0742f25272913547fce6eb3bfb05d4988a725d550d size=128852"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only woodcut-root-fan"
   verified: false

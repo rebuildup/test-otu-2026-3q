@@ -1,0 +1,12 @@
+# handoff verification — inkstamp-halo-mark
+date: 2026-12-09T14:39:22.035Z
+command: bun run production/image-gen/tools/capture_all.ts --only inkstamp-halo-mark
+exit: 0
+elapsed_s: 6.9
+--- produced preview pair ---
+assets/previews/materials/inkstamp-halo-mark/still.png sha256=3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52 size=365977
+assets/previews/materials/inkstamp-halo-mark/motion.mp4 sha256=970c08e1832785f06cc2c7a0837717b2e3a76c61e2f60721ae9f41c9ff11a086 size=92568
+--- source and sprite deliverables ---
+production/web/inkstamp-halo-mark/index.html sha256=b281f7799f945d99ef81ff83a349ddda305ba294ba7c6487b1c14f6d14d8ebcf size=1287
+production/web/inkstamp-halo-mark/main.js sha256=0e84e768320f900167255a168a43fb24d23f5a359b085cd0aeffe93e84a4f568 size=544
+production/web/inkstamp-halo-mark/provenance.json sha256=cbae5fa2ddf741dae7fdb157cb1c0a76b989d5ffefcd218e9155fa9d38832d18 size=425

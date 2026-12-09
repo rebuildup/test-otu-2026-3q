@@ -11,7 +11,7 @@ subjects:
     terms: ["振動", "減衰", "収束"]
     provenance: user-brief
 role: ["glyph-component", "sculptural-pendulum"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["ceramic-glaze", "copper-coil", "curved-j"]
 motion_properties: ["damped-oscillation", "pendulum"]
 form: "上端に真鍮ローレット支点、下端の鉤先に銅コイル巻きと真鍮ピンを持つ青磁〜瑠璃グラデーション釉薬のJ字曲面体。"
@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only glazed-hook-pendulum"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/glazed-hook-pendulum/handoff.log (sha256=62d1b81abae03c5396f33dae79e36aabed59766d6abfc092296fc5fdabe3af9d), still sha256=5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5 size=442509, motion.mp4 sha256=bd4a6533bd1fe2b48f424c3bc68fd68905f763956fc9eb753f2bf88e695fe398 size=69565"
   - kind: editable-source
     path: production/web/glazed-hook-pendulum/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only glazed-hook-pendulum"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/glazed-hook-pendulum/handoff.log (sha256=62d1b81abae03c5396f33dae79e36aabed59766d6abfc092296fc5fdabe3af9d), still sha256=5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5 size=442509, motion.mp4 sha256=bd4a6533bd1fe2b48f424c3bc68fd68905f763956fc9eb753f2bf88e695fe398 size=69565"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only glazed-hook-pendulum"
   verified: false
@@ -61,7 +61,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/glazed-hook-pendulum/cutout.png
-  ae_notes: "black-flood(thresh=8)透過cutout.png。上端真鍮ピボットをアンカーポイントに設定すればそのまま回転振動可能。"
+  ae_notes: "black-flood(thresh=8)透過cutout.png。上端真鍮ピボットをアンカーポイントに設定すればそのまま回転振動可能。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=image-generator; 詳細は production/web/glazed-hook-pendulum/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

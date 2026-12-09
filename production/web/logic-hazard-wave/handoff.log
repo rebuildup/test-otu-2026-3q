@@ -1,0 +1,12 @@
+# handoff verification — logic-hazard-wave
+date: 2026-12-09T14:39:42.862Z
+command: bun run production/image-gen/tools/capture_all.ts --only logic-hazard-wave
+exit: 0
+elapsed_s: 6.1
+--- produced preview pair ---
+assets/previews/materials/logic-hazard-wave/still.png sha256=b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373 size=268163
+assets/previews/materials/logic-hazard-wave/motion.mp4 sha256=c5e48865414422964be5d0335f36cf1ff9d688493a8ba8c2ca59469adb33780e size=100490
+--- source and sprite deliverables ---
+production/web/logic-hazard-wave/index.html sha256=45b4746c294ecd6e93103f4c6c9804d5ec8047da5441a86b7783400532e80c87 size=1286
+production/web/logic-hazard-wave/main.js sha256=0fc6e31713dc1ab672c49ff61344a72eb09359447b89781375907d9997163886 size=549
+production/web/logic-hazard-wave/provenance.json sha256=957b1352ad579a92578fc043a8efbe9294e60f70ff682e7c07a2655fceeb0936 size=404

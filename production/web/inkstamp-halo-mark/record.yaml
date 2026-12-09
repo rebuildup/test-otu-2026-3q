@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only inkstamp-halo-mark"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/inkstamp-halo-mark/handoff.log (sha256=df5575f0666dc64db1076b8b9819b1fa0f25e224c0c394f841142985c843b0e5), still sha256=3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52 size=365977, motion.mp4 sha256=970c08e1832785f06cc2c7a0837717b2e3a76c61e2f60721ae9f41c9ff11a086 size=92568"
   - kind: editable-source
     path: production/web/inkstamp-halo-mark/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only inkstamp-halo-mark"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/inkstamp-halo-mark/handoff.log (sha256=df5575f0666dc64db1076b8b9819b1fa0f25e224c0c394f841142985c843b0e5), still sha256=3ccb55090f1f214f1193cfcd5821df92ed6504cc010b2cecc7b4e7a57b04fc52 size=365977, motion.mp4 sha256=970c08e1832785f06cc2c7a0837717b2e3a76c61e2f60721ae9f41c9ff11a086 size=92568"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only inkstamp-halo-mark"
   verified: false

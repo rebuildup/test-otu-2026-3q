@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only logic-hazard-wave"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/logic-hazard-wave/handoff.log (sha256=f1f5f0ef41a5bb6147aa34812d12fef924639efb75fac33e9a37e9a297538299), still sha256=b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373 size=268163, motion.mp4 sha256=c5e48865414422964be5d0335f36cf1ff9d688493a8ba8c2ca59469adb33780e size=100490"
   - kind: editable-source
     path: production/web/logic-hazard-wave/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only logic-hazard-wave"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/logic-hazard-wave/handoff.log (sha256=f1f5f0ef41a5bb6147aa34812d12fef924639efb75fac33e9a37e9a297538299), still sha256=b90872968475360b390c440f0edfaf340cbcb92f85e6cbfedf2788bec58d2373 size=268163, motion.mp4 sha256=c5e48865414422964be5d0335f36cf1ff9d688493a8ba8c2ca59469adb33780e size=100490"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only logic-hazard-wave"
   verified: false

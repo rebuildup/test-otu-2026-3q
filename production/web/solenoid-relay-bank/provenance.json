@@ -5,10 +5,10 @@
   "repo_raw_image": "production/web/solenoid-relay-bank/generated.jpg",
   "repo_cutout_png": "production/web/solenoid-relay-bank/cutout.png",
   "derived_subsprites": [
-    "production/web/solenoid-relay-bank/unit_1.png",
-    "production/web/solenoid-relay-bank/unit_2.png",
-    "production/web/solenoid-relay-bank/unit_3.png",
-    "production/web/solenoid-relay-bank/unit_4.png"
+    "production/web/solenoid-relay-bank/sprites/unit_1.png",
+    "production/web/solenoid-relay-bank/sprites/unit_2.png",
+    "production/web/solenoid-relay-bank/sprites/unit_3.png",
+    "production/web/solenoid-relay-bank/sprites/unit_4.png"
   ],
   "model_reported": "Antigravity image-generator (generate_image); underlying model name not exposed in tool schema or success output",
   "transparency": {

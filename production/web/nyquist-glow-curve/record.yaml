@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only nyquist-glow-curve"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/nyquist-glow-curve/handoff.log (sha256=d63674279f34e417646ff4aa89ad30ddc7573b40735c614280e3d031d44e9315), still sha256=7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e size=331308, motion.mp4 sha256=cb6f2f180bc4b232c9c4504a3a7e989ece6356c2ba5a3e080f7f6ea68878c095 size=31595"
   - kind: editable-source
     path: production/web/nyquist-glow-curve/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only nyquist-glow-curve"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/nyquist-glow-curve/handoff.log (sha256=d63674279f34e417646ff4aa89ad30ddc7573b40735c614280e3d031d44e9315), still sha256=7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e size=331308, motion.mp4 sha256=cb6f2f180bc4b232c9c4504a3a7e989ece6356c2ba5a3e080f7f6ea68878c095 size=31595"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only nyquist-glow-curve"
   verified: false

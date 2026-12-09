@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only riso-register-grid"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/riso-register-grid/handoff.log (sha256=20336ef15e32e94c85b8c99ab8e4d6f610a341dfeca05edddb40c7e41d8c97ec), still sha256=c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b size=1508828, motion.mp4 sha256=31f04dc50d870bfa1cb75a1bb4b48dbbbdd219c016f97bab1093d6acf6b64a63 size=368751"
   - kind: editable-source
     path: production/web/riso-register-grid/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only riso-register-grid"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/riso-register-grid/handoff.log (sha256=20336ef15e32e94c85b8c99ab8e4d6f610a341dfeca05edddb40c7e41d8c97ec), still sha256=c15daa97f0b79a495a6b9b865390006c0684a9442e586cd1ea671d0c592d547b size=1508828, motion.mp4 sha256=31f04dc50d870bfa1cb75a1bb4b48dbbbdd219c016f97bab1093d6acf6b64a63 size=368751"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only riso-register-grid"
   verified: false

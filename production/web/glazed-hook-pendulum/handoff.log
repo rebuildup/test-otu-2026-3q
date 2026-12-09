@@ -1,0 +1,14 @@
+# handoff verification — glazed-hook-pendulum
+date: 2026-12-09T14:39:04.044Z
+command: bun run production/image-gen/tools/capture_all.ts --only glazed-hook-pendulum
+exit: 0
+elapsed_s: 7.5
+--- produced preview pair ---
+assets/previews/materials/glazed-hook-pendulum/still.png sha256=5d718f96321c506ad7122e68a55d3ffe087d88a4d84c2d61bb8577b341a54bd5 size=442509
+assets/previews/materials/glazed-hook-pendulum/motion.mp4 sha256=bd4a6533bd1fe2b48f424c3bc68fd68905f763956fc9eb753f2bf88e695fe398 size=69565
+--- source and sprite deliverables ---
+production/web/glazed-hook-pendulum/index.html sha256=b53fced9bd3f9806a33e5f0b79cc04db0fa51f31f223a9cd331ba78f2f273e9a size=1289
+production/web/glazed-hook-pendulum/main.js sha256=1089deddc42a935a4833fd8ba5a28467742a5fa20c076f7897bccf849f686e4c size=552
+production/web/glazed-hook-pendulum/provenance.json sha256=d8163dd0c10d9a75f3fd3583e3523093625bea1c31ca17bf74d7378eb6e3ce82 size=984
+production/web/glazed-hook-pendulum/generated.jpg sha256=95f25e644e4a1dc81330ecc4fbe4954a459cbc3490c8fa8b313c4427cab333ee size=383459
+production/web/glazed-hook-pendulum/cutout.png sha256=26281aebab449dec2d64c373288e035afb4bcfcbe34388bed23d0a74228336ab size=762294

@@ -1,0 +1,12 @@
+# handoff verification — bezier-tension-arcs
+date: 2026-12-09T14:37:59.769Z
+command: bun run production/image-gen/tools/capture_all.ts --only bezier-tension-arcs
+exit: 0
+elapsed_s: 7.0
+--- produced preview pair ---
+assets/previews/materials/bezier-tension-arcs/still.png sha256=f76599d9a8f56486186856f7b59e45f1167344a812911c311580b7c6ff6b5a06 size=298767
+assets/previews/materials/bezier-tension-arcs/motion.mp4 sha256=a37184177813e0eb9ace4ea060aa8bbd297bf2bcf17116b92092f2e11f6b8ee1 size=75442
+--- source and sprite deliverables ---
+production/web/bezier-tension-arcs/index.html sha256=01dec7b28d536e9e0ce0a2c39d886c5b7213b20f78ce0527a414ea5084f03684 size=1288
+production/web/bezier-tension-arcs/main.js sha256=59b32745b15f00110042c0776239d10b7b7a51f6a698533ee2482c79827e1d17 size=557
+production/web/bezier-tension-arcs/provenance.json sha256=4ae0cb185a004798d0b28586a4d9e366b18571fd913bf7ef3202ee4cd1d5fb4d size=441

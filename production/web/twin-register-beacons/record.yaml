@@ -11,7 +11,7 @@ subjects:
     terms: ["JK-FF", "状態保持、反転", "論理演算"]
     provenance: user-brief
 role: ["glyph-component", "vacuum-indicator"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["vacuum-tube", "twin-complementary", "amber-cyan"]
 motion_properties: ["complementary-flip", "discrete-toggle"]
 form: "真鍮ソケットに立てられた2本の細長いガラス放電管。片方が琥珀色に点灯するとき他方がシアンに静まり、相補状態を示す。"
@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only twin-register-beacons"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/twin-register-beacons/handoff.log (sha256=7097fea6f616ce7ee552e6d04997a7b5f6b885ccebe7ca6063a5b17299c73887), still sha256=34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68 size=321592, motion.mp4 sha256=046deb375be03780cdb55597fceeaa43a7234a03bbe588709bd52b10ce35ed93 size=17309"
   - kind: editable-source
     path: production/web/twin-register-beacons/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only twin-register-beacons"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/twin-register-beacons/handoff.log (sha256=7097fea6f616ce7ee552e6d04997a7b5f6b885ccebe7ca6063a5b17299c73887), still sha256=34700157cfc2b8d754c64a3d079b916cd8cfaa145ef4fd4dd74a61ce5de7bb68 size=321592, motion.mp4 sha256=046deb375be03780cdb55597fceeaa43a7234a03bbe588709bd52b10ce35ed93 size=17309"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only twin-register-beacons"
   verified: false
@@ -58,7 +58,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/twin-register-beacons/index.html
-  ae_notes: "Web Canvas生成。groupモードで濁点2画それぞれにQ/Q̄管を配置。"
+  ae_notes: "Web Canvas生成。groupモードで濁点2画それぞれにQ/Q̄管を配置。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=procedural-web-canvas; 詳細は production/web/twin-register-beacons/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

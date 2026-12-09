@@ -30,8 +30,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only world-complex-phase-atelier"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/world-complex-phase-atelier/handoff.log (sha256=37e44c223275e4d18dc032b41343567d367a37b8a1c3558886ce10261d509bff), still sha256=5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e size=916037, motion.mp4 sha256=c422241a6cf38bffc2c1feeccd983ff6da85fc7b317be36ff4ed1dd230a0403c size=211858"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only world-complex-phase-atelier"
   verified: false

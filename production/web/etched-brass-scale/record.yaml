@@ -11,7 +11,7 @@ subjects:
     terms: ["フィードバック", "安定判別", "回転"]
     provenance: user-brief
 role: ["glyph-component", "measurement-column"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["brass", "vernier-ticks", "vertical-pillar"]
 motion_properties: ["sliding-cursor", "damped-seek"]
 form: "長手方向に細かい副尺目盛りとスリットが彫られた重厚な真鍮角柱と、その溝を上下する発光光学カーソル。"
@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only etched-brass-scale"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/etched-brass-scale/handoff.log (sha256=ab076c97a40c8eeb3e0de07fb82e0c1389e503e22381780f685e70ffd319c45c), still sha256=bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7 size=339262, motion.mp4 sha256=38bac30b5092bb4896be5c5907d65676072edad9dd530e9afbd75c1b8faffb41 size=20496"
   - kind: editable-source
     path: production/web/etched-brass-scale/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only etched-brass-scale"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/etched-brass-scale/handoff.log (sha256=ab076c97a40c8eeb3e0de07fb82e0c1389e503e22381780f685e70ffd319c45c), still sha256=bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7 size=339262, motion.mp4 sha256=38bac30b5092bb4896be5c5907d65676072edad9dd530e9afbd75c1b8faffb41 size=20496"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only etched-brass-scale"
   verified: false
@@ -58,7 +58,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/etched-brass-scale/index.html
-  ae_notes: "Web Canvas生成。縦画単体の置換にそのまま適合する高アスペクト比素材。"
+  ae_notes: "Web Canvas生成。縦画単体の置換にそのまま適合する高アスペクト比素材。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=procedural-web-canvas; 詳細は production/web/etched-brass-scale/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

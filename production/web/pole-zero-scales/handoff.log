@@ -1,0 +1,16 @@
+# handoff verification — pole-zero-scales
+date: 2026-12-09T14:40:55.217Z
+command: bun run production/image-gen/tools/capture_all.ts --only pole-zero-scales
+exit: 0
+elapsed_s: 8.0
+--- produced preview pair ---
+assets/previews/materials/pole-zero-scales/still.png sha256=cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be size=458024
+assets/previews/materials/pole-zero-scales/motion.mp4 sha256=dfad778de4f469f08ed618c6476043ec90b273766709c3418e5fe5f5ce270bc3 size=75896
+--- source and sprite deliverables ---
+production/web/pole-zero-scales/index.html sha256=c42ee146b4532edd97b4f078024d5173230a1ae83cb513d2a960c6e3cfa9f665 size=1285
+production/web/pole-zero-scales/main.js sha256=2143c8071c7ae8c459f0fb4c16a611de25ccae0e785e1f81d3568576e7075272 size=548
+production/web/pole-zero-scales/provenance.json sha256=081bbdda22a2185a8f6785a5cff49219692cd606ae0c0c53741c96a3a4fe6b70 size=1091
+production/web/pole-zero-scales/generated.jpg sha256=1a07ccfc521c738d4e720de13bec85338955f92a85eb181485019be2ec69a1ed size=290870
+production/web/pole-zero-scales/cutout.png sha256=3ed1c50e8c29cf5d02cf49eb77c19fdc8de7efb94bbdb57899835f6df93b45ec size=524126
+production/web/pole-zero-scales/beam_upper.png sha256=c466f458c96c1e866e4834466ba2b5cfee975a493cae6ee92e5d3846a2e9f1c5 size=264262
+production/web/pole-zero-scales/beam_lower.png sha256=37ef45ca3f8b3080c77accc863eaa4e26b076cf0837f20a0e61d16877605247a size=211812

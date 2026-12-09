@@ -1,0 +1,12 @@
+# handoff verification — pleated-chevron-fold
+date: 2026-12-09T14:40:48.693Z
+command: bun run production/image-gen/tools/capture_all.ts --only pleated-chevron-fold
+exit: 0
+elapsed_s: 6.5
+--- produced preview pair ---
+assets/previews/materials/pleated-chevron-fold/still.png sha256=e174f1d0b35858d8ce36b90afab2daef39890c53148e101c5a44b0c8ee964171 size=347999
+assets/previews/materials/pleated-chevron-fold/motion.mp4 sha256=abfa61b91c38e712b85afb2d5c950de24fcd6c2595bbb4478a69f1db5b2d0c8f size=105456
+--- source and sprite deliverables ---
+production/web/pleated-chevron-fold/index.html sha256=b824c1e2d1bc2e0b65cb417e61ca330a2450cc2856eb3832ca08d350bcdcf5e3 size=1289
+production/web/pleated-chevron-fold/main.js sha256=f371ca78a58194af7f94ec31979fd48d2696a72e8a2b927df7b09f6109df4472 size=558
+production/web/pleated-chevron-fold/provenance.json sha256=1d3545d0b160c7cfec916df9cb34d3df64c0ccbaf2fb2f66513c9c4d2ea08a73 size=463

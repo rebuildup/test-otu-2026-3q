@@ -1,0 +1,11 @@
+# handoff verification — world-slab-city
+date: 2026-12-09T14:47:17.291Z
+command: bun run production/web/world-slab-city/render.ts
+exit: 0
+elapsed_s: 32.1
+--- produced preview pair ---
+assets/previews/worlds/world-slab-city/still.png sha256=6f0d92a8f35d20b48e329a4398bd87642922c259b993e7ba3f649745f86ba9b9 size=869243
+assets/previews/worlds/world-slab-city/motion.mp4 sha256=272534b57f45434149856c27b695615a2556e75fb318c76a9ba662dd52e8f131 size=230862
+--- source deliverables ---
+production/web/world-slab-city/index.html sha256=51a9af6e2e8384d22da9755f7b5028c4aa64a54b3f5cdc72b5c2d64778974ee2
+production/web/world-slab-city/render.ts sha256=dfec55264f9d9ebf77dcf48ca6266afeaa6a104de7e6682dd318e7dbf40ea202

@@ -1,0 +1,12 @@
+# handoff verification — silk-tension-hook
+date: 2026-12-09T14:41:38.330Z
+command: bun run production/image-gen/tools/capture_all.ts --only silk-tension-hook
+exit: 0
+elapsed_s: 6.8
+--- produced preview pair ---
+assets/previews/materials/silk-tension-hook/still.png sha256=ddc7f131c492f0721667f2dbbd5c63c0fb037af3eb52025281e7879cbb1f3d60 size=337365
+assets/previews/materials/silk-tension-hook/motion.mp4 sha256=49515d6cb67b70ee58070843a377ebe0af22e875ca0dba34c58efd3ec1387a33 size=66669
+--- source and sprite deliverables ---
+production/web/silk-tension-hook/index.html sha256=04bb41ea2d3c197ca5e9fa2243a03e8deba5a26a19b0d76521d48c9e5d586a2a size=1286
+production/web/silk-tension-hook/main.js sha256=9580222aeb4be28adabd044f056af4cc13a73f5605c6a6bfb716679bfbc37a7a size=552
+production/web/silk-tension-hook/provenance.json sha256=8a601dfc72bdde67105dc0fd61ee50436380b84af2ee84245d7978e91390e060 size=439

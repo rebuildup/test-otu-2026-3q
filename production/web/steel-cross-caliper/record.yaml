@@ -11,7 +11,7 @@ subjects:
     terms: ["境界", "権利", "平等"]
     provenance: user-brief
 role: ["glyph-component", "precision-caliper"]
-media: ["3d", "abstract-space"]
+media: ["2d", "abstract-space"]
 form_properties: ["brushed-steel", "orthogonal-arms", "optical-crosshair"]
 motion_properties: ["vernier-clamp", "calibrated-slide"]
 form: "細かなヘアライン磨きを施したステンレス鋼の縦横直交アームと、交点を固定する真鍮ローレットクランプ。"
@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only steel-cross-caliper"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/steel-cross-caliper/handoff.log (sha256=c3bcb9271f8774180a7bf9975c5cffbb2e743653696e69cc5186c8b2d491d8be), still sha256=9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e size=279196, motion.mp4 sha256=03af05967b55c3d1c55df9cdd3a682d824ce4b5e2ff2b99eaef35989667d4703 size=24738"
   - kind: editable-source
     path: production/web/steel-cross-caliper/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only steel-cross-caliper"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/steel-cross-caliper/handoff.log (sha256=c3bcb9271f8774180a7bf9975c5cffbb2e743653696e69cc5186c8b2d491d8be), still sha256=9293f1207b6f8a31cdcd233cd32c5309e7f7ba3dcb39d853d36ef10dad931f1e size=279196, motion.mp4 sha256=03af05967b55c3d1c55df9cdd3a682d824ce4b5e2ff2b99eaef35989667d4703 size=24738"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only steel-cross-caliper"
   verified: false
@@ -58,7 +58,8 @@ usage:
   alpha: straight
   matte: null
   editable_source: production/web/steel-cross-caliper/index.html
-  ae_notes: "Web Canvas生成。直交アームごとのレイヤー分離が容易。"
+  ae_notes: "Web Canvas生成。直交アームごとのレイヤー分離が容易。 Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
 constraints:
+  - "Blender等の実3D編集可能シーンではなく、2D生成画像/Canvas透視投影による3D風レンダリング（編集可能ソースはPNGスプライトおよびindex.html/main.js）"
   - "origin=procedural-web-canvas; 詳細は production/web/steel-cross-caliper/provenance.json を参照"
   - "ラベル・文字テキストを素材内に描かない"

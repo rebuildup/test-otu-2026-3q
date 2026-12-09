@@ -1,0 +1,12 @@
+# handoff verification — world-riso-desk-archive
+date: 2026-12-09T14:42:48.242Z
+command: bun run production/image-gen/tools/capture_all.ts --only world-riso-desk-archive
+exit: 0
+elapsed_s: 14.2
+--- produced preview pair ---
+assets/previews/worlds/world-riso-desk-archive/still.png sha256=4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5 size=1711919
+assets/previews/worlds/world-riso-desk-archive/motion.mp4 sha256=4e2ae05721088ad0d54d45c487764458ba2bc9f73f8b3e42d7890d9bbd9725e8 size=557067
+--- source and sprite deliverables ---
+production/web/world-riso-desk-archive/index.html sha256=d89559efee8fe7edb4847917e6f3de5b19e5bff1c126bbf0211fb99ad37ec04d size=1192
+production/web/world-riso-desk-archive/main.js sha256=5634711700c76e5bd49383011558454149da6a70be7f31fb796f188e243f504a size=535
+production/web/world-riso-desk-archive/provenance.json sha256=c804a1cb4d9fe62499f810e875a6bdb927b3af9fca4a62541d89a177266cb436 size=607

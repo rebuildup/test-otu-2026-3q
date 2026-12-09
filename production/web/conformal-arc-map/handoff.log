@@ -1,0 +1,12 @@
+# handoff verification — conformal-arc-map
+date: 2026-12-09T14:38:26.620Z
+command: bun run production/image-gen/tools/capture_all.ts --only conformal-arc-map
+exit: 0
+elapsed_s: 7.5
+--- produced preview pair ---
+assets/previews/materials/conformal-arc-map/still.png sha256=ae6b29e14212f8b653c94d03a3e65e01474179eff52256584edfd11b9794ad18 size=375004
+assets/previews/materials/conformal-arc-map/motion.mp4 sha256=68a7772f529d174f5be548da197cbf1d3bcb31abcd6b4884972e7b1735e7d2e8 size=93129
+--- source and sprite deliverables ---
+production/web/conformal-arc-map/index.html sha256=b917d80970d40bbae2eebc655d094fa200e8335200c39be9ffb60c3f8bc51b60 size=1286
+production/web/conformal-arc-map/main.js sha256=4734746b974e6a19694943f4f305e5fa35a1903e39de1e293a1a08bcf2d99973 size=531
+production/web/conformal-arc-map/provenance.json sha256=bddc1ba55a5cb9e4fc1265031c694fb95a992f47c8f533a6000455b68699defc size=433

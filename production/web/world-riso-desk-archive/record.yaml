@@ -30,8 +30,8 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only world-riso-desk-archive"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/world-riso-desk-archive/handoff.log (sha256=439cb0d7a659233bb68bae56a578433699b1c199ac223c55881b46f7551ca34c), still sha256=4d8e0692305bbe07eefa416485e907bd82fda34c483f01144adf942383e7f3c5 size=1711919, motion.mp4 sha256=4e2ae05721088ad0d54d45c487764458ba2bc9f73f8b3e42d7890d9bbd9725e8 size=557067"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only world-riso-desk-archive"
   verified: false

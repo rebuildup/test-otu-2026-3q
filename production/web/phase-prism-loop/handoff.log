@@ -1,0 +1,14 @@
+# handoff verification — phase-prism-loop
+date: 2026-12-09T14:40:41.241Z
+command: bun run production/image-gen/tools/capture_all.ts --only phase-prism-loop
+exit: 0
+elapsed_s: 7.4
+--- produced preview pair ---
+assets/previews/materials/phase-prism-loop/still.png sha256=fb3aed5e39ea0fe2824d6d15ec8bad07b95725170ed3409bdc269863f750d72c size=531303
+assets/previews/materials/phase-prism-loop/motion.mp4 sha256=ed74c8e1035c78b4d782afe3689a836381d07364bd4c0afa52f134655dcc3df8 size=86232
+--- source and sprite deliverables ---
+production/web/phase-prism-loop/index.html sha256=4fae4c865dd60f79fdd09bcec20c7d8ad0913ab8627186f7f006ef6d1de2da77 size=1285
+production/web/phase-prism-loop/main.js sha256=af94b847c8e012badb7060e327734a26b26afdb0fcceb8d352a6caee73d9283c size=547
+production/web/phase-prism-loop/provenance.json sha256=8a3e910a13b5be57e1c7c25cedbacb20d286e05b8d2b680659dab75448a5010e size=1021
+production/web/phase-prism-loop/generated.jpg sha256=c2ea7c7079e847262542cfe548128ab04ba50c602989b319c8c64766375f9a2b size=391494
+production/web/phase-prism-loop/cutout.png sha256=a0c21a5a68df6c059bc3eaedcd586e19d492b14a088fbb66b40a20389eb76339 size=781660

@@ -15,6 +15,13 @@
       "still": "assets/previews/materials/aefield-soft-focus/still.png"
     },
     {
+      "id": "ai-candidate-prism",
+      "name": "多候補生成と文脈剪定の分光プリズム",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/ai-candidate-prism/still.png"
+    },
+    {
       "id": "allocation-mesh",
       "name": "確保メッシュ — 領域ごとに独立して満ち引きするセル格子",
       "kind": "material",
@@ -27,6 +34,20 @@
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/allocator-slots/still.png"
+    },
+    {
+      "id": "architectural-plinth-grid",
+      "name": "打放しコンクリート台座と真鍮基準溝の3D空間",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/architectural-plinth-grid/still.png"
+    },
+    {
+      "id": "bezier-tension-arcs",
+      "name": "ベジェ制御点と張力接線ハンドルの軌道",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/bezier-tension-arcs/still.png"
     },
     {
       "id": "bit-counter",
@@ -43,11 +64,32 @@
       "still": "assets/previews/materials/book-spread/still.png"
     },
     {
+      "id": "brass-partition-ledger",
+      "name": "真鍮天秤と分割配分プレート",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/brass-partition-ledger/still.png"
+    },
+    {
       "id": "candidate-tree",
       "name": "候補木 — 比較淘汰と遺伝子継承の放射樹",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/candidate-tree/still.png"
+    },
+    {
+      "id": "cantilever-beam-eave",
+      "name": "片持ち梁とoak支柱の庇シェルター",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/cantilever-beam-eave/still.png"
+    },
+    {
+      "id": "ceramic-spine-joint",
+      "name": "磁器椎骨と黒鉛スリップリングの同期軸",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/ceramic-spine-joint/still.png"
     },
     {
       "id": "complex-conjugate-pair",
@@ -64,11 +106,39 @@
       "still": "assets/previews/materials/complex-map/still.png"
     },
     {
+      "id": "conformal-arc-map",
+      "name": "w=z²等角写像の湾曲座標帯",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/conformal-arc-map/still.png"
+    },
+    {
       "id": "counter-stages",
       "name": "カウンタ・ステージ — 4段の非同期リップルカウンタ",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/counter-stages/still.png"
+    },
+    {
+      "id": "cross-valve-pin",
+      "name": "直交アルミ管路と境界アクセス弁",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/cross-valve-pin/still.png"
+    },
+    {
+      "id": "cutpaper-spiral-coil",
+      "name": "色紙積層による反復修正スパイラル",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/cutpaper-spiral-coil/still.png"
+    },
+    {
+      "id": "cyanotype-zig-ribbon",
+      "name": "青写真焼付けステップ応答波形リボン",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/cyanotype-zig-ribbon/still.png"
     },
     {
       "id": "decay-bar-stack",
@@ -90,6 +160,13 @@
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/dot-matrix-glyph/still.png"
+    },
+    {
+      "id": "etched-brass-scale",
+      "name": "バーニア目盛り彫り込み真鍮計測柱",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/etched-brass-scale/still.png"
     },
     {
       "id": "experimental-type-field",
@@ -120,11 +197,32 @@
       "still": "assets/previews/materials/fold-plane/still.png"
     },
     {
+      "id": "glass-botanical-graft",
+      "name": "琥珀硼珪酸ガラスの親等継承接ぎ木樹",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/glass-botanical-graft/still.png"
+    },
+    {
+      "id": "glazed-hook-pendulum",
+      "name": "青磁・瑠璃釉陶製フックの減衰振子",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/glazed-hook-pendulum/still.png"
+    },
+    {
       "id": "gyre-ellipse",
       "name": "楕円の数理造形 — 三つの環を持つ陀螺儀",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/gyre-ellipse/still.png"
+    },
+    {
+      "id": "halftone-echo-plates",
+      "name": "対向スリット網点の二連スクリーン印刷版",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/halftone-echo-plates/still.png"
     },
     {
       "id": "heap-fragment",
@@ -134,11 +232,25 @@
       "still": "assets/previews/materials/heap-fragment/still.png"
     },
     {
+      "id": "hurwitz-matrix-blocks",
+      "name": "フルビッツ安定判別の段差スレート板群",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/hurwitz-matrix-blocks/still.png"
+    },
+    {
       "id": "inheritance-fork",
       "name": "相続の分岐 — 幹が二股に分かれ、枝長が相続分を表す樹形",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/inheritance-fork/still.png"
+    },
+    {
+      "id": "inkstamp-halo-mark",
+      "name": "活版インク滲みとパルス同心印影",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/inkstamp-halo-mark/still.png"
     },
     {
       "id": "layer-architecture",
@@ -155,6 +267,13 @@
       "still": "assets/previews/materials/layer-plane-stack/still.png"
     },
     {
+      "id": "letterpress-lead-type",
+      "name": "活版印刷の鉛インテルと真鍮罫線橋梁",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/letterpress-lead-type/still.png"
+    },
+    {
       "id": "light-shaft-field",
       "name": "光の帯フィールド — 一列の面光源が床に散らす光だまり",
       "kind": "material",
@@ -162,11 +281,60 @@
       "still": "assets/previews/materials/light-shaft-field/still.png"
     },
     {
+      "id": "liquid-mercury-arc",
+      "name": "黒曜石面を滑る液体金属の減衰メニスカス",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/liquid-mercury-arc/still.png"
+    },
+    {
+      "id": "logic-hazard-wave",
+      "name": "伝搬遅延競合とハザード・グリッチ波形",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/logic-hazard-wave/still.png"
+    },
+    {
       "id": "mesh-void",
       "name": "網目の空白 — 場が引いた線、抜けている輪郭",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/mesh-void/still.png"
+    },
+    {
+      "id": "micro-aperture-box",
+      "name": "光学絞り式ページング隔壁セル",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/micro-aperture-box/still.png"
+    },
+    {
+      "id": "mobius-grid-slice",
+      "name": "双対メビウス複素写像の渦流格子",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/mobius-grid-slice/still.png"
+    },
+    {
+      "id": "moire-damping-screen",
+      "name": "減衰振動モアレ干渉スクリーン",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/moire-damping-screen/still.png"
+    },
+    {
+      "id": "mosaic-heap-splinter",
+      "name": "メモリ解放断片のアクリル散乱モザイク",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/mosaic-heap-splinter/still.png"
+    },
+    {
+      "id": "nyquist-glow-curve",
+      "name": "安定限界点(-1,0)を回避するナイキスト軌跡",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/nyquist-glow-curve/still.png"
     },
     {
       "id": "nyquist-locus",
@@ -183,11 +351,32 @@
       "still": "assets/previews/materials/open-book/still.png"
     },
     {
+      "id": "optical-caustic-veil",
+      "name": "暗室ガラス集光コースティクスと微粒子ヴェール",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/optical-caustic-veil/still.png"
+    },
+    {
       "id": "orthographic-grid",
       "name": "直交格子の消費 — 密度勾配を横切る旅人線",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/orthographic-grid/still.png"
+    },
+    {
+      "id": "pcb-copper-bend",
+      "name": "金メッキプリント基板のインピーダンス配線路",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/pcb-copper-bend/still.png"
+    },
+    {
+      "id": "phase-prism-loop",
+      "name": "真鍮と燻製ガラスの位相差プリズム循環器",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/phase-prism-loop/still.png"
     },
     {
       "id": "plate-field",
@@ -197,11 +386,39 @@
       "still": "assets/previews/materials/plate-field/still.png"
     },
     {
+      "id": "pleated-chevron-fold",
+      "name": "折板コンクリートとアルミ肋材の階層庇",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/pleated-chevron-fold/still.png"
+    },
+    {
+      "id": "pole-zero-scales",
+      "name": "不等長石英ビームの極・零点レティクル天秤",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/pole-zero-scales/still.png"
+    },
+    {
+      "id": "prompt-echo-cards",
+      "name": "反復修正インデックスカードの層束",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/prompt-echo-cards/still.png"
+    },
+    {
       "id": "proposal-お-corner-facet",
       "name": "角を色面にした「お」",
       "kind": "proposal",
       "glyph": "お",
       "still": "assets/previews/proposals/お/corner_facet.png"
+    },
+    {
+      "id": "proposal-お-cross-junction-valve",
+      "name": "左上の十字交差をアクセス弁管路に置換した「お」",
+      "kind": "proposal",
+      "glyph": "お",
+      "still": "assets/previews/proposals/お/cross_junction_valve.png"
     },
     {
       "id": "proposal-お-curve-ellipse",
@@ -218,6 +435,20 @@
       "still": "assets/previews/proposals/お/dot_ground.png"
     },
     {
+      "id": "proposal-お-paper-spiral-scroll",
+      "name": "「の」の円弧を色紙スパイラル彫刻に置換した「お」",
+      "kind": "proposal",
+      "glyph": "お",
+      "still": "assets/previews/proposals/お/paper_spiral_scroll.png"
+    },
+    {
+      "id": "proposal-お-stamp-droplet",
+      "name": "右上の点を活版インパルス印影に置換した「お」",
+      "kind": "proposal",
+      "glyph": "お",
+      "still": "assets/previews/proposals/お/stamp_droplet.png"
+    },
+    {
       "id": "proposal-し-column-plate",
       "name": "縦を層にした「し」",
       "kind": "proposal",
@@ -225,11 +456,32 @@
       "still": "assets/previews/proposals/し/column_plate.png"
     },
     {
+      "id": "proposal-し-copper-trace-bend",
+      "name": "縦から底の流路を金メッキPCB配線に置換した「し」",
+      "kind": "proposal",
+      "glyph": "し",
+      "still": "assets/previews/proposals/し/copper_trace_bend.png"
+    },
+    {
+      "id": "proposal-し-nyquist-trajectory",
+      "name": "一筆全体をナイキスト線図軌跡に置換した「し」",
+      "kind": "proposal",
+      "glyph": "し",
+      "still": "assets/previews/proposals/し/nyquist_trajectory.png"
+    },
+    {
       "id": "proposal-し-one-ribbon",
       "name": "一筆の位相を運ぶ帯としての「し」",
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/one_ribbon.png"
+    },
+    {
+      "id": "proposal-し-silk-thread-tension",
+      "name": "底の折れ上がりを絹糸張力包絡に置換した「し」",
+      "kind": "proposal",
+      "glyph": "し",
+      "still": "assets/previews/proposals/し/silk_thread_tension.png"
     },
     {
       "id": "proposal-し-turn-facet",
@@ -246,11 +498,32 @@
       "still": "assets/previews/proposals/た/band_architecture.png"
     },
     {
+      "id": "proposal-た-bipartite-echo-slabs",
+      "name": "「こ」二画を対向網点印刷版に置換した「た」",
+      "kind": "proposal",
+      "glyph": "た",
+      "still": "assets/previews/proposals/た/bipartite_echo_slabs.png"
+    },
+    {
+      "id": "proposal-た-damped-sweep-tail",
+      "name": "右下の払いを液体金属メニスカスに置換した「た」",
+      "kind": "proposal",
+      "glyph": "た",
+      "still": "assets/previews/proposals/た/damped_sweep_tail.png"
+    },
+    {
       "id": "proposal-た-ligature-type",
       "name": "二画を活字の連字にした「た」",
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/ligature_type.png"
+    },
+    {
+      "id": "proposal-た-orthogonal-divider-cross",
+      "name": "「十」交差をステンレス直交治具に置換した「た」",
+      "kind": "proposal",
+      "glyph": "た",
+      "still": "assets/previews/proposals/た/orthogonal_divider_cross.png"
     },
     {
       "id": "proposal-た-sweep-ellipse",
@@ -260,11 +533,25 @@
       "still": "assets/previews/proposals/た/sweep_ellipse.png"
     },
     {
+      "id": "proposal-で-conformal-arc-sweep",
+      "name": "「て」の主湾曲を等角写像帯に置換した「で」",
+      "kind": "proposal",
+      "glyph": "で",
+      "still": "assets/previews/proposals/で/conformal_arc_sweep.png"
+    },
+    {
       "id": "proposal-で-curve-gyre",
       "name": "一筆の曲線を数理的造形にした「で」",
       "kind": "proposal",
       "glyph": "で",
       "still": "assets/previews/proposals/で/curve_gyre.png"
+    },
+    {
+      "id": "proposal-で-letterpress-bridge",
+      "name": "「て」の上横を活版鉛インテル橋に置換した「で」",
+      "kind": "proposal",
+      "glyph": "で",
+      "still": "assets/previews/proposals/で/letterpress_bridge.png"
     },
     {
       "id": "proposal-で-one-ribbon",
@@ -281,11 +568,32 @@
       "still": "assets/previews/proposals/で/top_layers.png"
     },
     {
+      "id": "proposal-で-twin-register-beacons",
+      "name": "濁点2画を二連JK-FF放電管に置換した「で」",
+      "kind": "proposal",
+      "glyph": "で",
+      "still": "assets/previews/proposals/で/twin_register_beacons.png"
+    },
+    {
       "id": "proposal-れ-bend-facet",
       "name": "折れ曲がりを三角の色面にした「れ」",
       "kind": "proposal",
       "glyph": "れ",
       "still": "assets/previews/proposals/れ/bend_facet.png"
+    },
+    {
+      "id": "proposal-れ-halftone-zig-cascade",
+      "name": "折り返し連筆を青写真ステップ波形に置換した「れ」",
+      "kind": "proposal",
+      "glyph": "れ",
+      "still": "assets/previews/proposals/れ/halftone_zig_cascade.png"
+    },
+    {
+      "id": "proposal-れ-impulse-bar-stem",
+      "name": "左縦軸を真鍮バーニア計測柱に置換した「れ」",
+      "kind": "proposal",
+      "glyph": "れ",
+      "still": "assets/previews/proposals/れ/impulse_bar_stem.png"
     },
     {
       "id": "proposal-れ-right-book",
@@ -295,11 +603,25 @@
       "still": "assets/previews/proposals/れ/right_book.png"
     },
     {
+      "id": "proposal-れ-vector-bezier-nodes",
+      "name": "右下跳ね弧をベジェ張力リグに置換した「れ」",
+      "kind": "proposal",
+      "glyph": "れ",
+      "still": "assets/previews/proposals/れ/vector_bezier_nodes.png"
+    },
+    {
       "id": "proposal-れ-vertical-weave",
       "name": "縦の交差を紐にした「れ」",
       "kind": "proposal",
       "glyph": "れ",
       "still": "assets/previews/proposals/れ/vertical_weave.png"
+    },
+    {
+      "id": "proposal-期-estate-partition",
+      "name": "「其」の脚を真鍮分割天秤に置換した「期」",
+      "kind": "proposal",
+      "glyph": "期",
+      "still": "assets/previews/proposals/期/estate_partition.png"
     },
     {
       "id": "proposal-期-layer-stacks",
@@ -316,11 +638,32 @@
       "still": "assets/previews/proposals/期/month_book.png"
     },
     {
+      "id": "proposal-期-phase-prism",
+      "name": "「月」を位相差プリズム循環器に置換した「期」",
+      "kind": "proposal",
+      "glyph": "期",
+      "still": "assets/previews/proposals/期/phase_prism.png"
+    },
+    {
       "id": "proposal-期-radical-ligature",
       "name": "二つの偏を活字の連字にした「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/radical_ligature.png"
+    },
+    {
+      "id": "proposal-期-risograph-register",
+      "name": "「其」の格子を二色リソグラフ版面に置換した「期」",
+      "kind": "proposal",
+      "glyph": "期",
+      "still": "assets/previews/proposals/期/risograph_register.png"
+    },
+    {
+      "id": "proposal-末-ceramic-spine",
+      "name": "中央縦軸を磁器クロック脊椎に置換した「末」",
+      "kind": "proposal",
+      "glyph": "末",
+      "still": "assets/previews/proposals/末/ceramic_spine.png"
     },
     {
       "id": "proposal-末-cross-ligature",
@@ -344,11 +687,46 @@
       "still": "assets/previews/proposals/末/leg_ellipse.png"
     },
     {
+      "id": "proposal-末-pole-zero-balance",
+      "name": "上下二横画を不等長石英極零点天秤に置換した「末」",
+      "kind": "proposal",
+      "glyph": "末",
+      "still": "assets/previews/proposals/末/pole_zero_balance.png"
+    },
+    {
+      "id": "proposal-末-woodcut-canopy",
+      "name": "左右の払いを木版代襲根系に置換した「末」",
+      "kind": "proposal",
+      "glyph": "末",
+      "still": "assets/previews/proposals/末/woodcut_canopy.png"
+    },
+    {
+      "id": "proposal-様-hurwitz-strata-bars",
+      "name": "「羊」三横画をフルビッツ石板群に置換した「様」",
+      "kind": "proposal",
+      "glyph": "様",
+      "still": "assets/previews/proposals/様/hurwitz_strata_bars.png"
+    },
+    {
+      "id": "proposal-様-pixel-mosaic-splash",
+      "name": "「氺」を解放メモリ・アクリル断片に置換した「様」",
+      "kind": "proposal",
+      "glyph": "様",
+      "still": "assets/previews/proposals/様/pixel_mosaic_splash.png"
+    },
+    {
       "id": "proposal-様-sheep-bands",
       "name": "羊の三段を層構造にした「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/sheep_bands.png"
+    },
+    {
+      "id": "proposal-様-tree-inheritance-graft",
+      "name": "「木」偏を琥珀ガラス接ぎ木樹に置換した「様」",
+      "kind": "proposal",
+      "glyph": "様",
+      "still": "assets/previews/proposals/様/tree_inheritance_graft.png"
     },
     {
       "id": "proposal-様-water-counter",
@@ -363,6 +741,20 @@
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/wood_weave.png"
+    },
+    {
+      "id": "proposal-疲-cantilever-canopy",
+      "name": "「疒」の外郭を片持ち庇模型に置換した「疲」",
+      "kind": "proposal",
+      "glyph": "疲",
+      "still": "assets/previews/proposals/疲/cantilever_canopy.png"
+    },
+    {
+      "id": "proposal-疲-collage-torn-vellum",
+      "name": "「皮」の交叉払いをちぎり和紙片に置換した「疲」",
+      "kind": "proposal",
+      "glyph": "疲",
+      "still": "assets/previews/proposals/疲/collage_torn_vellum.png"
     },
     {
       "id": "proposal-疲-dot-ground",
@@ -386,11 +778,39 @@
       "still": "assets/previews/proposals/疲/skin_book.png"
     },
     {
+      "id": "proposal-疲-wave-interference-mesh",
+      "name": "「皮」領域を減衰モアレ干渉場に置換した「疲」",
+      "kind": "proposal",
+      "glyph": "疲",
+      "still": "assets/previews/proposals/疲/wave_interference_mesh.png"
+    },
+    {
+      "id": "proposal-試-aperture-chamber",
+      "name": "「口」の閉囲みを光学絞り窓に置換した「試」",
+      "kind": "proposal",
+      "glyph": "試",
+      "still": "assets/previews/proposals/試/aperture_chamber.png"
+    },
+    {
+      "id": "proposal-試-ceramic-hook-pendulum",
+      "name": "「弋」の反り跳ねを陶製減衰振子に置換した「試」",
+      "kind": "proposal",
+      "glyph": "試",
+      "still": "assets/previews/proposals/試/ceramic_hook_pendulum.png"
+    },
+    {
       "id": "proposal-試-mouth-book",
       "name": "言偏下の口を開いた本にした「試」",
       "kind": "proposal",
       "glyph": "試",
       "still": "assets/previews/proposals/試/mouth_book.png"
+    },
+    {
+      "id": "proposal-試-prompt-echo-cards",
+      "name": "「言」の横画列を修正カード束に置換した「試」",
+      "kind": "proposal",
+      "glyph": "試",
+      "still": "assets/previews/proposals/試/prompt_echo_cards.png"
     },
     {
       "id": "proposal-試-rite-ribbon",
@@ -421,6 +841,27 @@
       "still": "assets/previews/proposals/験/four_bits.png"
     },
     {
+      "id": "proposal-験-four-relay-solenoids",
+      "name": "「馬」の四点を4連ソレノイドに置換した「験」",
+      "kind": "proposal",
+      "glyph": "験",
+      "still": "assets/previews/proposals/験/four_relay_solenoids.png"
+    },
+    {
+      "id": "proposal-験-gable-chevron-roof",
+      "name": "「僉」の屋根を折板コンクリート庇に置換した「験」",
+      "kind": "proposal",
+      "glyph": "験",
+      "still": "assets/previews/proposals/験/gable_chevron_roof.png"
+    },
+    {
+      "id": "proposal-験-mobius-lattice",
+      "name": "「僉」中段を双対メビウス写像網に置換した「験」",
+      "kind": "proposal",
+      "glyph": "験",
+      "still": "assets/previews/proposals/験/mobius_lattice.png"
+    },
+    {
       "id": "proposal-験-right-book",
       "name": "右側の矩形を開いた本にした「験」",
       "kind": "proposal",
@@ -442,11 +883,46 @@
       "still": "assets/previews/materials/ribbon-sweep/still.png"
     },
     {
+      "id": "riso-register-grid",
+      "name": "二色見当ずれリソグラフ格子版面",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/riso-register-grid/still.png"
+    },
+    {
+      "id": "riso-washi-backdrop",
+      "name": "和紙繊維とリソグラフ見当グリッドの印刷地",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/riso-washi-backdrop/still.png"
+    },
+    {
       "id": "rooted-hierarchy",
       "name": "根分岐の成長 — 幅が配分を担う樹形構造",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/rooted-hierarchy/still.png"
+    },
+    {
+      "id": "silk-tension-hook",
+      "name": "ピン留め絹糸による均衡張力ストリング弧",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/silk-tension-hook/still.png"
+    },
+    {
+      "id": "solenoid-relay-bank",
+      "name": "透明樹脂封入4連ソレノイド遅延リレー",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/solenoid-relay-bank/still.png"
+    },
+    {
+      "id": "steel-cross-caliper",
+      "name": "ステンレス精密製図キャリパーの直交治具",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/steel-cross-caliper/still.png"
     },
     {
       "id": "strand-weave",
@@ -461,6 +937,20 @@
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/taxonomy-levels/still.png"
+    },
+    {
+      "id": "torn-vellum-swatch",
+      "name": "ちぎりトレーシング和紙と墨払いの重なり",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/torn-vellum-swatch/still.png"
+    },
+    {
+      "id": "twin-register-beacons",
+      "name": "二連JK-FFガラス管状態反転ビーコン",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/twin-register-beacons/still.png"
     },
     {
       "id": "two-value-transition",
@@ -484,6 +974,27 @@
       "still": "assets/previews/materials/waveguide-bundle/still.png"
     },
     {
+      "id": "woodcut-inheritance-tree",
+      "name": "水平双対木版による代襲相続分岐樹",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/woodcut-inheritance-tree/still.png"
+    },
+    {
+      "id": "woodcut-root-fan",
+      "name": "木版彫り代襲分岐の扇形根系",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/woodcut-root-fan/still.png"
+    },
+    {
+      "id": "world-complex-phase-atelier",
+      "name": "双対メビウス渦と極・零点・ナイキスト軌跡の数理空間",
+      "kind": "world",
+      "glyph": null,
+      "still": "assets/previews/worlds/world-complex-phase-atelier/still.png"
+    },
+    {
       "id": "world-depth-strata",
       "name": "奥行きの地層 — 距離で速度と密度が変わる光の壁",
       "kind": "world",
@@ -491,11 +1002,25 @@
       "still": "assets/previews/worlds/world-depth-strata/still.png"
     },
     {
+      "id": "world-optical-bench-hall",
+      "name": "暗室コンクリート台座と光学計器ベンチの3D空間",
+      "kind": "world",
+      "glyph": null,
+      "still": "assets/previews/worlds/world-optical-bench-hall/still.png"
+    },
+    {
       "id": "world-plate-field",
       "name": "印刷世界 — 紙面の上を走る方眼トラベラー",
       "kind": "world",
       "glyph": null,
       "still": "assets/previews/worlds/world-plate-field/still.png"
+    },
+    {
+      "id": "world-riso-desk-archive",
+      "name": "リソグラフ見当版面と記録カードの印刷机空間",
+      "kind": "world",
+      "glyph": null,
+      "still": "assets/previews/worlds/world-riso-desk-archive/still.png"
     },
     {
       "id": "world-slab-city",

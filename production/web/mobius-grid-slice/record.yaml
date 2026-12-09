@@ -42,15 +42,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only mobius-grid-slice"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/mobius-grid-slice/handoff.log (sha256=e58de7e3ca71eb9137d72bb43562144b3562f35d2723c9846dce7952db660d1a), still sha256=6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053 size=956147, motion.mp4 sha256=70a5e2d9b8327d5c13c07e1280c589eb47b910a34513f596d67e48e90c330172 size=344966"
   - kind: editable-source
     path: production/web/mobius-grid-slice/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only mobius-grid-slice"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/mobius-grid-slice/handoff.log (sha256=e58de7e3ca71eb9137d72bb43562144b3562f35d2723c9846dce7952db660d1a), still sha256=6cd4eb966f1fa9fd056a495eda59b551b83dd3d2b5ae6acff40cf56daaa61053 size=956147, motion.mp4 sha256=70a5e2d9b8327d5c13c07e1280c589eb47b910a34513f596d67e48e90c330172 size=344966"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only mobius-grid-slice"
   verified: false

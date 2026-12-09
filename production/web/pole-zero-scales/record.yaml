@@ -44,15 +44,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only pole-zero-scales"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/pole-zero-scales/handoff.log (sha256=3ce8b8c6e72d8b5f4070c5f2095a5583bfb5652bddcca9ef0b68932f03df49ab), still sha256=cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be size=458024, motion.mp4 sha256=dfad778de4f469f08ed618c6476043ec90b273766709c3418e5fe5f5ce270bc3 size=75896"
   - kind: editable-source
     path: production/web/pole-zero-scales/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only pole-zero-scales"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/pole-zero-scales/handoff.log (sha256=3ce8b8c6e72d8b5f4070c5f2095a5583bfb5652bddcca9ef0b68932f03df49ab), still sha256=cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be size=458024, motion.mp4 sha256=dfad778de4f469f08ed618c6476043ec90b273766709c3418e5fe5f5ce270bc3 size=75896"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only pole-zero-scales"
   verified: false

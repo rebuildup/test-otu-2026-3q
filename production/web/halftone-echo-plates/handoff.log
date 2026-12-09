@@ -1,0 +1,12 @@
+# handoff verification — halftone-echo-plates
+date: 2026-12-09T14:39:11.516Z
+command: bun run production/image-gen/tools/capture_all.ts --only halftone-echo-plates
+exit: 0
+elapsed_s: 5.3
+--- produced preview pair ---
+assets/previews/materials/halftone-echo-plates/still.png sha256=ed643e48dbeda5742979ad78be18c6ea8dc71b2ec212ee01b2fae9a72dcd2cfe size=224655
+assets/previews/materials/halftone-echo-plates/motion.mp4 sha256=525fe316c55cfeaa4b34c83689441b9e6d5c8de37d09ab0a6896c464705a62b1 size=62404
+--- source and sprite deliverables ---
+production/web/halftone-echo-plates/index.html sha256=a54af5ade457259b60990a8bb44a4d8e652afb2baa1d6e180ebd061dfe1dd088 size=1289
+production/web/halftone-echo-plates/main.js sha256=c25a788fdf8504c1d6d09c3a58d60c89959bc45d646fd01cc828dd2acabaa3c7 size=562
+production/web/halftone-echo-plates/provenance.json sha256=4fd9f2e415d38d82fbdf2c2f61cfbc7afc661151f50d029ac3640eb76941608c size=431

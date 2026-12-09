@@ -1,0 +1,12 @@
+# handoff verification — pcb-copper-bend
+date: 2026-12-09T14:40:38.763Z
+command: bun run production/image-gen/tools/capture_all.ts --only pcb-copper-bend
+exit: 0
+elapsed_s: 2.5
+--- produced preview pair ---
+assets/previews/materials/pcb-copper-bend/still.png sha256=34cda25b548604a97a78e8c9d9a5b69499f6f35a07ff55e882b7309f81cd14bd size=9824
+assets/previews/materials/pcb-copper-bend/motion.mp4 sha256=e357b4d8c45d75701275d941355975196641aa0cfe85827be90c695797581363 size=11430
+--- source and sprite deliverables ---
+production/web/pcb-copper-bend/index.html sha256=9104a1371806cb6f817710c53a420e38f4dcdd48e2abb0a95ade55578aefaffe size=1284
+production/web/pcb-copper-bend/main.js sha256=ff30d44e751e99dbb724c1c8a31eb2ebb0e05b9478d1578982453df279b2c7ce size=548
+production/web/pcb-copper-bend/provenance.json sha256=d684ac07fb00365add1e189db048b5c0a8279dcc354ed67a2037afc8b5cb7222 size=422

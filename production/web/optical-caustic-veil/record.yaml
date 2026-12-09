@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only optical-caustic-veil"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/optical-caustic-veil/handoff.log (sha256=53434efa2e798bc67e4b04c47c4f88acc28314be77ebf196a4bb96be3306abfb), still sha256=94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6 size=597298, motion.mp4 sha256=c0fcc54c751ea5da7a421d8351be6da9ca47816f434e723418a5efbda0fbe0d3 size=193328"
   - kind: editable-source
     path: production/web/optical-caustic-veil/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only optical-caustic-veil"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/optical-caustic-veil/handoff.log (sha256=53434efa2e798bc67e4b04c47c4f88acc28314be77ebf196a4bb96be3306abfb), still sha256=94eb23a683ebe654841a5f265a2338a1169141d107794ece7e44e44f46659ca6 size=597298, motion.mp4 sha256=c0fcc54c751ea5da7a421d8351be6da9ca47816f434e723418a5efbda0fbe0d3 size=193328"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only optical-caustic-veil"
   verified: false

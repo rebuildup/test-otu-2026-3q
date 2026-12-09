@@ -1,0 +1,12 @@
+# handoff verification — letterpress-lead-type
+date: 2026-12-09T14:39:28.999Z
+command: bun run production/image-gen/tools/capture_all.ts --only letterpress-lead-type
+exit: 0
+elapsed_s: 7.0
+--- produced preview pair ---
+assets/previews/materials/letterpress-lead-type/still.png sha256=003eb848b7a27535602cd887e4b060b5fbab8a9d0feb342fbe205f9c88def997 size=296297
+assets/previews/materials/letterpress-lead-type/motion.mp4 sha256=f5c7ea04520f64b9a29658837032f9f2d3e40bf35cd15323b14895bcfde66067 size=23302
+--- source and sprite deliverables ---
+production/web/letterpress-lead-type/index.html sha256=c2e1dfd5b2d0ce122ee7da0887fd1c1896d19ad9b875e86730d9e663ce8c524c size=1290
+production/web/letterpress-lead-type/main.js sha256=322a722859c94115fc5d113ce35dbeda49e65d9447cb000ac84209ac8cc74b97 size=564
+production/web/letterpress-lead-type/provenance.json sha256=e5f8528e0a0a3241828d4aa5ae3e23222b8297b45f13db370cb24ef7301b159f size=434

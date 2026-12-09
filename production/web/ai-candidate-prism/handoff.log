@@ -1,0 +1,12 @@
+# handoff verification — ai-candidate-prism
+date: 2026-12-09T14:37:45.572Z
+command: bun run production/image-gen/tools/capture_all.ts --only ai-candidate-prism
+exit: 0
+elapsed_s: 7.0
+--- produced preview pair ---
+assets/previews/materials/ai-candidate-prism/still.png sha256=c58752beb537ccd08d3f436ab97d4c549b9f285ac23a1f69a340e5d11bbb87b4 size=304415
+assets/previews/materials/ai-candidate-prism/motion.mp4 sha256=4b74509444e3f8362b30ac74c268be2db34c480d30481cf081767d38d7121dc9 size=143733
+--- source and sprite deliverables ---
+production/web/ai-candidate-prism/index.html sha256=6792b15002f67ed8a6a7966179505d2b67dadff07eda3f46654cc8872126629d size=1287
+production/web/ai-candidate-prism/main.js sha256=d0dc1112a0b31f18af217d95e5ea79f197f7f15d61024ed6e87b478cccbbd426 size=545
+production/web/ai-candidate-prism/provenance.json sha256=59b7c0fc26d359b4710f790247efde5dc275ca353d047b4c72fc481eeea6e77f size=445

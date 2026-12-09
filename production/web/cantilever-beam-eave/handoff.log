@@ -1,0 +1,12 @@
+# handoff verification — cantilever-beam-eave
+date: 2026-12-09T14:38:13.677Z
+command: bun run production/image-gen/tools/capture_all.ts --only cantilever-beam-eave
+exit: 0
+elapsed_s: 6.1
+--- produced preview pair ---
+assets/previews/materials/cantilever-beam-eave/still.png sha256=96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade size=264402
+assets/previews/materials/cantilever-beam-eave/motion.mp4 sha256=4a2663e6803575f8466cad249c4a0c183ec833a67fce8bd826bdecf642144dd8 size=17346
+--- source and sprite deliverables ---
+production/web/cantilever-beam-eave/index.html sha256=b361ed357497c00fccfc157a46a853baee29b8a8706b24ed4c8eadbf9eb5c2f9 size=1289
+production/web/cantilever-beam-eave/main.js sha256=e78ca0064acafc44d968e3b324e710d501fd9a3cde0daa58103d8119232f5f32 size=552
+production/web/cantilever-beam-eave/provenance.json sha256=f4a8426fb807e155050ea24d94d826531acce3cd30c658fff11ea8b0bc2989a4 size=441

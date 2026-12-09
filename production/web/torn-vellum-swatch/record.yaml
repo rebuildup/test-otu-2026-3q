@@ -39,15 +39,15 @@ deliverables:
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only torn-vellum-swatch"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/torn-vellum-swatch/handoff.log (sha256=c118c1db07aa4a98af48a286364bcf4d9f443f17b618d652ffa79703e73e251c), still sha256=f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a size=294208, motion.mp4 sha256=2a94c36b4d486b5a5e29aa4747b3bff085b75f3cdb9066e40c3787791ae3a970 size=39713"
   - kind: editable-source
     path: production/web/torn-vellum-swatch/index.html
     obtain:
       kind: regenerate
       location: "bun run production/image-gen/tools/capture_all.ts --only torn-vellum-swatch"
-      verified: false
-      evidence: null
+      verified: true
+      evidence: "production/web/torn-vellum-swatch/handoff.log (sha256=c118c1db07aa4a98af48a286364bcf4d9f443f17b618d652ffa79703e73e251c), still sha256=f9509cc2a69adb62fdd18d2570f63cbc296678b62ab39f417728aefa90a8bb3a size=294208, motion.mp4 sha256=2a94c36b4d486b5a5e29aa4747b3bff085b75f3cdb9066e40c3787791ae3a970 size=39713"
 regenerate:
   command: "bun run production/image-gen/tools/capture_all.ts --only torn-vellum-swatch"
   verified: false
