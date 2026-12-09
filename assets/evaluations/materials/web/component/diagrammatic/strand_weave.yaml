@@ -6,7 +6,7 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/strand-weave/index.html, sha256: "e8e5fe024592404f564bf1fd7f1b1fca2c60736696a8e623643f1f18f50540c8"}
-    - {path: production/web/strand-weave/main.js, sha256: "318b3e6d4fc27674e51a757b3fddf7c5819d688b72a574beabd302aea733d5f4"}
+    - {path: production/web/strand-weave/main.js, sha256: "eecfd1840a91712f3b93076d5e3b057294a66908a4761781890f1d6904acc7e0"}
     - {path: production/web/strand-weave/capture.ts, sha256: "f8e55ea73e6baf866893ce72b23e4ecf5c13839cbbff78536d649a8397fb4887"}
   spec:
     - {path: production/web/strand-weave/record.yaml, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}

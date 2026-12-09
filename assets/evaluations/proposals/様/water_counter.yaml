@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/water_counter.yaml, sha256: "50ca13d407db1e71a349595f512ebb8d6b0dae156d31d476ed629e19e953218d"}
   previews:
-    - {path: assets/previews/proposals/様/water_counter.png, sha256: "737f1be9661b69eca2be3c89d298c81e515962fd42175bc26ec9c9ba93dfd15a"}
+    - {path: assets/previews/proposals/様/water_counter.png, sha256: "2604e0a94d0cef0c859dcc143a128f902ba41b870e1b0ff58ce45938472164dd"}
   materials:
     - {id: bit-counter, sha256: "aaf34599ef45ba0f66f908239e90c3ab2e3351cf190de34143bacd4002da0346"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/water_counter.png, sha256: "737f1be9661b69eca2be3c89d298c81e515962fd42175bc26ec9c9ba93dfd15a"}
+      - {path: assets/previews/proposals/様/water_counter.png, sha256: "2604e0a94d0cef0c859dcc143a128f902ba41b870e1b0ff58ce45938472164dd"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/water_counter.png, sha256: "737f1be9661b69eca2be3c89d298c81e515962fd42175bc26ec9c9ba93dfd15a"}
+      - {path: assets/previews/proposals/様/water_counter.png, sha256: "2604e0a94d0cef0c859dcc143a128f902ba41b870e1b0ff58ce45938472164dd"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/water_counter.png, sha256: "737f1be9661b69eca2be3c89d298c81e515962fd42175bc26ec9c9ba93dfd15a"}
+      - {path: assets/previews/proposals/様/water_counter.png, sha256: "2604e0a94d0cef0c859dcc143a128f902ba41b870e1b0ff58ce45938472164dd"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

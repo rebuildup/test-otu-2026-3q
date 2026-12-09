@@ -60,11 +60,75 @@
     }
   }
 
+  /**
+   * Substitute the weave for the character's crossings.
+   *
+   * The weave's own form is strands crossing with a definite over-under order.
+   * Filling a region with that weave says nothing about the character, so the
+   * strands are laid along the character's own strokes instead: the vertical
+   * strands run down the vertical strokes, the horizontal ones across the
+   * horizontal strokes, and the crossing IS the character's crossing.
+   */
+  function substitute(ctx, spec, phase) {
+    var boxes = spec.boxes || [];
+    if (!boxes.length) {
+      render(ctx, spec.x, spec.y, spec.w, spec.h, phase);
+      return;
+    }
+    ctx.save();
+    // the ground the weave is woven on
+    ctx.fillStyle = "#efeade";
+    ctx.fillRect(spec.x, spec.y, spec.w, spec.h);
+
+    var verticals = [];
+    var horizontals = [];
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i];
+      if (b.h >= b.w) verticals.push(b); else horizontals.push(b);
+    }
+
+    // the vertical strands, one per vertical stroke, running its length
+    ctx.strokeStyle = "rgba(" + A[0] + "," + A[1] + "," + A[2] + ",1)";
+    ctx.lineWidth = Math.max(1.2, spec.w * 0.012);
+    for (var v = 0; v < verticals.length; v++) {
+      var vb = verticals[v];
+      ctx.beginPath();
+      for (var k = 0; k <= 12; k++) {
+        var t = k / 12;
+        var px = vb.x + vb.w * 0.5 + Math.sin(t * 3.1 + v) * vb.w * 0.22;
+        var py = vb.y + t * vb.h;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    // the horizontal strands, over and under, one per horizontal stroke
+    for (var j = 0; j < horizontals.length; j++) {
+      var hb = horizontals[j];
+      var tilt = (j % 2 === 0 ? 1 : -1) * hb.h * 0.22;
+      ctx.save();
+      ctx.strokeStyle = "rgba(" + B[0] + "," + B[1] + "," + B[2] + ",1)";
+      ctx.lineWidth = Math.max(1.1, spec.w * 0.011);
+      ctx.beginPath();
+      ctx.moveTo(hb.x, hb.y + hb.h * 0.5 + tilt);
+      ctx.lineTo(hb.x + hb.w, hb.y + hb.h * 0.5 - tilt);
+      ctx.stroke();
+      // the shadow it drops on what it crosses
+      ctx.strokeStyle = "rgba(" + SHADE[0] + "," + SHADE[1] + "," + SHADE[2] + ",0.24)";
+      ctx.lineWidth = Math.max(0.9, spec.w * 0.004);
+      ctx.beginPath();
+      ctx.moveTo(hb.x, hb.y + hb.h * 0.5 + tilt + spec.w * 0.008);
+      ctx.lineTo(hb.x + hb.w, hb.y + hb.h * 0.5 - tilt + spec.w * 0.008);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   window.MATERIAL = {
     id: "strand-weave",
     width: W, height: H,
     palette: { a: A, b: B },
     draw(ctx, phase) { render(ctx, W * 0.08, H * 0.1, W * 0.84, H * 0.8, phase); },
-    substitute(ctx, spec, phase) { render(ctx, spec.x, spec.y, spec.w, spec.h, phase); },
+    substitute: substitute,
   };
 })();

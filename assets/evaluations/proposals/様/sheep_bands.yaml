@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/様/sheep_bands.yaml, sha256: "c8ed63ff0be6b4a0f3fb8e46951cc39897939c5d6e1811b2c30f160061804535"}
   previews:
-    - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "173b57b0daaefdd602e0b3e05bb60f61ad0d279c0d3da9cd662048e181921ea3"}
+    - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "586b03476e69e7eec32febfbfe976c48be45e8c2aa4f72282961d84bee043521"}
   materials:
     - {id: layer-architecture, sha256: "66a6f943c4553e80b326ddc085568de24eb902accf6826e5f1e20a4805ba7588"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "173b57b0daaefdd602e0b3e05bb60f61ad0d279c0d3da9cd662048e181921ea3"}
+      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "586b03476e69e7eec32febfbfe976c48be45e8c2aa4f72282961d84bee043521"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "173b57b0daaefdd602e0b3e05bb60f61ad0d279c0d3da9cd662048e181921ea3"}
+      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "586b03476e69e7eec32febfbfe976c48be45e8c2aa4f72282961d84bee043521"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "173b57b0daaefdd602e0b3e05bb60f61ad0d279c0d3da9cd662048e181921ea3"}
+      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "586b03476e69e7eec32febfbfe976c48be45e8c2aa4f72282961d84bee043521"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

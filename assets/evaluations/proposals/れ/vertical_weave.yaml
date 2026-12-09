@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/れ/vertical_weave.yaml, sha256: "0fe61a3c7284004b88a7ba450772622802ec7a9aa4aef824aba2f1d78a3de954"}
   previews:
-    - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "012bb1e413ddbfc5e8c7504a593f07483b4a2d8732b766cdbe1f6953f1115275"}
+    - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
   materials:
     - {id: strand-weave, sha256: "a56c7eff56de4715f495664f50aa863957e7cdc76b5ff2517193c20d5ee42952"}
   compared_with:
@@ -15,26 +15,26 @@ subject:
     - {proposal: proposal-れ-right-book, sha256: "3edda8f5a9713708e9bbfb321fe483694e4ad4fe414b54c12d2498ccf71f4af3"}
 axes:
   correspondence:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      再構成面には、琥珀の縦の紐が「れ」の縦と曲線に沿って通り、灰緑の横の紐が「れ」の横を横切っている。交差が字の交差そのものになっている。横の紐が上、縦の紐が下で、影が重なりの手前に出る。
     evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "012bb1e413ddbfc5e8c7504a593f07483b4a2d8732b766cdbe1f6953f1115275"}
+      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
   "glyph-fit":
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      紐が実測した「れ」の縦と横の画の上にある。交差の位置が字の交差と一致する。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "012bb1e413ddbfc5e8c7504a593f07483b4a2d8732b766cdbe1f6953f1115275"}
+      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
   distinctness:
-    verdict: 未評価
+    verdict: 成立
     method: still
     observation: >-
-      この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
+      同じ字の bend-facet（色面）・right-book（開いた本）とは、素材も抽象図も別。
     evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "012bb1e413ddbfc5e8c7504a593f07483b4a2d8732b766cdbe1f6953f1115275"}
+      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "d939fca1eca60c749f5120c7e8d6366dda8a75e3b04a77acbb380e1dfbfdad5b"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

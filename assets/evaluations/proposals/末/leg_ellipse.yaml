@@ -7,7 +7,7 @@ subject:
   spec:
     - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "f82ebf8cb36dea8497bfc4d6de8bb04561697e99ea296eecf380e51af28952af"}
   previews:
-    - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9375623af19de35e46036fc9edd875667c8f0ffb169c39168b25b28294e8a2ef"}
+    - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
   materials:
     - {id: gyre-ellipse, sha256: "0167249697910165a723720d1bd1e7fe0d0d8ca190d64c8c627749d3932d98f7"}
   compared_with:
@@ -20,21 +20,21 @@ axes:
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9375623af19de35e46036fc9edd875667c8f0ffb169c39168b25b28294e8a2ef"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
   "glyph-fit":
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9375623af19de35e46036fc9edd875667c8f0ffb169c39168b25b28294e8a2ef"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
   distinctness:
     verdict: 未評価
     method: still
     observation: >-
       この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、実画像を見て判断するため未評価とする。成立を既定にしない。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "9375623af19de35e46036fc9edd875667c8f0ffb169c39168b25b28294e8a2ef"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "6476f8ad66f979990cc819a190fb5bf5999d4cdd78a70406a0583a8ba986d46e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified
