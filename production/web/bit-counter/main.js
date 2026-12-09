@@ -26,7 +26,6 @@
   function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
 
   const BODY = [20, 24, 28];
-  const BODY_LIT = [34, 41, 46];
   const EDGE = [64, 74, 82];
   const LAMP_OFF = [58, 40, 30];
   const LAMP_ON = [255, 168, 72];
@@ -128,9 +127,8 @@
   }
 
   /** The stage's own output waveform: high for 2^k clocks, low for 2^k. */
-  function stageWave(ctx, x, y, w, h, k, clock) {
+  function stageWave(ctx, x, y, w, h, k) {
     const half = Math.pow(2, k);          // the half period
-    const period = half * 2;              // 2^(k+1): the OUTPUT's period
     ctx.save();
     ctx.strokeStyle = rgba(WAVE, 0.92);
     ctx.lineWidth = Math.max(0.8, w * 0.012);
@@ -202,7 +200,7 @@
     // each stage's own output waveform
     for (let k = 0; k < STAGES; k++) {
       const x = ox + k * (cw + gap);
-      stageWave(ctx, x + cw * 0.06, oy + ch * 0.76, cw * 0.88, ch * 0.2, k, clock);
+      stageWave(ctx, x + cw * 0.06, oy + ch * 0.76, cw * 0.88, ch * 0.2, k);
     }
 
     // the carry: it lights when the chain leaves all-ones

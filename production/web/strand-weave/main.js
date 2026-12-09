@@ -70,7 +70,7 @@
    * horizontal strokes, and the crossing IS the character's crossing.
    */
   function substitute(ctx, spec, phase) {
-    var boxes = spec.boxes || [];
+    const boxes = spec.boxes || [];
     if (!boxes.length) {
       render(ctx, spec.x, spec.y, spec.w, spec.h, phase);
       return;
@@ -80,31 +80,31 @@
     ctx.fillStyle = "#efeade";
     ctx.fillRect(spec.x, spec.y, spec.w, spec.h);
 
-    var verticals = [];
-    var horizontals = [];
-    for (var i = 0; i < boxes.length; i++) {
-      var b = boxes[i];
+    const verticals = [];
+    const horizontals = [];
+    for (let i = 0; i < boxes.length; i++) {
+      const b = boxes[i];
       if (b.h >= b.w) verticals.push(b); else horizontals.push(b);
     }
 
     // the vertical strands, one per vertical stroke, running its length
     ctx.strokeStyle = "rgba(" + A[0] + "," + A[1] + "," + A[2] + ",1)";
     ctx.lineWidth = Math.max(1.2, spec.w * 0.012);
-    for (var v = 0; v < verticals.length; v++) {
-      var vb = verticals[v];
+    for (let v = 0; v < verticals.length; v++) {
+      const vb = verticals[v];
       ctx.beginPath();
-      for (var k = 0; k <= 12; k++) {
-        var t = k / 12;
-        var px = vb.x + vb.w * 0.5 + Math.sin(t * 3.1 + v) * vb.w * 0.22;
-        var py = vb.y + t * vb.h;
+      for (let k = 0; k <= 12; k++) {
+        const t = k / 12;
+        const px = vb.x + vb.w * 0.5 + Math.sin(t * 3.1 + v) * vb.w * 0.22;
+        const py = vb.y + t * vb.h;
         if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
       ctx.stroke();
     }
     // the horizontal strands, over and under, one per horizontal stroke
-    for (var j = 0; j < horizontals.length; j++) {
-      var hb = horizontals[j];
-      var tilt = (j % 2 === 0 ? 1 : -1) * hb.h * 0.22;
+    for (let j = 0; j < horizontals.length; j++) {
+      const hb = horizontals[j];
+      const tilt = (j % 2 === 0 ? 1 : -1) * hb.h * 0.22;
       ctx.save();
       ctx.strokeStyle = "rgba(" + B[0] + "," + B[1] + "," + B[2] + ",1)";
       ctx.lineWidth = Math.max(1.1, spec.w * 0.011);

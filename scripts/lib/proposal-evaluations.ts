@@ -6,12 +6,12 @@
 // rule the review set: a judgement is never the default, and 未評価 must not
 // read as success.
 //
-// Usage: bun run scripts/lib/make-proposal-evaluations.ts
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+// Usage: bun run scripts/lib/proposal-evaluations.ts
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 
 import { VISUAL_OBSERVATIONS, NOT_ESTABLISHED } from "./visual-observations";
-import { loadRepo, sha256 } from "./model";
+import { evalRelPath, loadRepo, sha256 } from "./model";
 
 const root = resolve(process.cwd());
 const repo = loadRepo(root);
@@ -52,24 +52,13 @@ function axisBlock(unit: string, obs: any, preview: string, hash: string): strin
   return out.join("\n");
 }
 
-const UNREAD =
-  "この案の対応図はまだ直接閲覧していない。画素計測でも説明文の照合でもなく、" +
-  "実画像を見て判断するため未評価とする。成立を既定にしない。";
-
-function fold(text: string): string {
-  return text.split("\n").map((l) => "      " + l).join("\n");
-}
-
 let created = 0;
-let updated = 0;
 
 for (const unit of Object.keys(repo.proposals)) {
   const record = repo.proposals[unit];
   const glyph = String(record.target_glyph);
-  const slug = unit.replace(/^proposal-[^-]+-/, "");
-  const dir = join(root, "assets", "evaluations", "proposals", glyph);
-  const file = join(dir, `${slug.replace(/-/g, "_")}.yaml`);
-  mkdirSync(dir, { recursive: true });
+  const file = join(root, evalRelPath("glyph-proposal", unit, record));
+  mkdirSync(dirname(file), { recursive: true });
 
   const preview = record.preview?.still;
   const previewHash = preview && repo.readBytes(preview) ? sha256(repo.readBytes(preview)!) : "";

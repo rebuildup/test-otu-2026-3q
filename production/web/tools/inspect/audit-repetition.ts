@@ -10,12 +10,12 @@
 // the spread is visible rather than assumed.
 //
 // Usage:
-//   bun run production/web/tools/audit-repetition.ts
+//   bun run production/web/tools/inspect/audit-repetition.ts
 
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const root = resolve(import.meta.dir, "../../..");
+const root = resolve(import.meta.dir, "../../../..");
 const proposalsRoot = join(root, "assets", "proposals");
 
 interface Row {
