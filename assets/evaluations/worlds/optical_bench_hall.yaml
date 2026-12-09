@@ -1,0 +1,69 @@
+unit: "world-optical-bench-hall"
+unit_kind: "world-layer"
+evaluator: agent:eval-36d-w
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/world-optical-bench-hall/index.html", sha256: "6f34b390294ec324492b37e31b4c6197975fb6406a3dbf6e189801402f548b2f"}
+    - {path: "production/web/world-optical-bench-hall/main.js", sha256: "d40878da3675fcd394c2ec28fcfa865b9fc42e870bad828564c5640ea9f1dc06"}
+    - {path: "production/web/world-optical-bench-hall/provenance.json", sha256: "5462b9287c2385c638a7fd5dd76e58fd90482e821a91c1e4e9f2b3914ddc90ba"}
+  spec:
+    - {path: "production/web/world-optical-bench-hall/record.yaml", sha256: "32be4ae01a8eb2b1ccc649bc1de8f4fdd7b79ae3d23ba3ff403bf0adee750bd1"}
+  previews:
+    - {path: "assets/previews/worlds/world-optical-bench-hall/still.png", sha256: "9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b"}
+    - {path: "assets/previews/worlds/world-optical-bench-hall/motion.mp4", sha256: "69efeb4fd1a57c5273bf72b4ab0067092fe3e5788aacb07d472fca4110cf3a2f"}
+  materials:
+    - {id: "architectural-plinth-grid", sha256: "eb169d8495ea52afdd4f0625ee67b25975c50165136ce1b18625e57277ff685d"}
+    - {id: "phase-prism-loop", sha256: "abf254c81fa553847cf8b7e76713d7c85098d70bfa417924dc91225db75daf22"}
+    - {id: "solenoid-relay-bank", sha256: "c66724544ecc77a748729840b9c7345cfc895f623270d75004217ccbe7c83b5e"}
+    - {id: "optical-caustic-veil", sha256: "9790d1113a5fafcb9909f7b7e2c86d7a08a0708978a2d71b1749bff7b8866f24"}
+axes:
+  "visual-hierarchy":
+    verdict: 成立
+    method: still
+    observation: >-
+      暗紺背景と淡い透視グリッドの上に、金属とガラスの質感・強いハイライトを持つ左側の垂直プリズム計器と右側の4連ソレノイドが明瞭な主役として立ち上がり、被視面積と明暗差による焦点は読める。
+    evidence:
+      - {path: "assets/previews/worlds/world-optical-bench-hall/still.png", sha256: "9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b"}
+  "information-density":
+    verdict: 成立
+    method: still
+    observation: >-
+      機械・光学部品の高密度な細部が左右の計器2群に集中し、中央の遠景と上下外周は暗い背景と疎らなグリッド線に保たれており、情報の粗密対比はある。
+    evidence:
+      - {path: "assets/previews/worlds/world-optical-bench-hall/still.png", sha256: "9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b"}
+  "scale-relations":
+    verdict: 成立
+    method: still
+    observation: >-
+      縦長で大型の左プリズム装置と、横長で段階的に高さが増す右の4連プランジャー群、および背後の広いグリッドとのあいだに明確な大小比とリズムがある。
+    evidence:
+      - {path: "assets/previews/worlds/world-optical-bench-hall/still.png", sha256: "9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b"}
+  "motion-relation":
+    verdict: 不成立
+    method: video
+    observation: >-
+      5フレームを比較すると、左のプリズム計器と右の4連ソレノイドが切り抜き画像丸ごとの剛体として上下に数ピクセルわずかに揺れる（浮遊する）のみで、ソレノイドのプランジャー伸縮やプリズム内部の光学変化、コースティクスの流れが一切起きず、台座から浮き上がる不自然な剛体移動に留まっている。
+    evidence:
+      - {path: "assets/previews/worlds/world-optical-bench-hall/motion.mp4", sha256: "69efeb4fd1a57c5273bf72b4ab0067092fe3e5788aacb07d472fca4110cf3a2f"}
+  independence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      本作は実3D空間ではなく2D疑似3D合成（2D pseudo-3D composite）であり、左右2点の計器スプライトの背後にそれぞれ半透明の灰色の矩形パッチと金色の横線が中途半端に貼り付き、背景にも関連性の薄い双対メビウス図と細い黄色の線画グリッドが透けているため、統一された実験室情景ではなく切り抜き素材の寄せ集めに見える。
+    evidence:
+      - {path: "assets/previews/worlds/world-optical-bench-hall/still.png", sha256: "9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b"}
+  "spatial-composition":
+    verdict: 不成立
+    method: still
+    observation: >-
+      実3Dではなく2D疑似3D合成（2D pseudo-3D composite）である上、左のプリズム計器は見下ろし気味の俯瞰角度、右の4連ソレノイドはほぼ正面平行投影で視点が一致せず、背後の細い透視線の消失点とも噛み合っていない。また各計器の下にある灰色の半透明矩形が連続した床や台座に見えず、接地感と空間整合性を欠く。
+    evidence:
+      - {path: "assets/previews/worlds/world-optical-bench-hall/still.png", sha256: "9e9d0fdd5031586fadecaa15a20afedeed247ee62c15f9aad59992820069257b"}
+handoff:
+  readiness: ready
+  reproducibility: unverified
+  checked_by: agent:eval-36d-w
+  checked_at: 2026-12-09
+  evidence: []

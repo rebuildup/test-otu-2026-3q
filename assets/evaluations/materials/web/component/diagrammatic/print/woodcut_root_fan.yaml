@@ -1,0 +1,61 @@
+unit: "woodcut-root-fan"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/woodcut-root-fan/index.html", sha256: "64bbc1ac83db38803456a705d438971d717c47831ca07db0d53ef104ca57e810"}
+    - {path: "production/web/woodcut-root-fan/main.js", sha256: "06e3bd999432e8c16c85bdfbccef807b5f42b612ff010cae6958a5122096b4a1"}
+    - {path: "production/web/woodcut-root-fan/provenance.json", sha256: "b3652f91297dd7a8f6ae667f044b19fd3d072ff4c6c0377b539be395476405e6"}
+    - {path: "production/web/woodcut-root-fan/generated.jpg", sha256: "ee3209cd2442f2a2746508727ef4510143a80c6326a7b7f1a4236ec37a437b40"}
+    - {path: "production/web/woodcut-root-fan/cutout.png", sha256: "54ef26bbe7555fca60be9c098a6ba2b53b6462c4f32f5409a8c76178fe23acac"}
+  spec:
+    - {path: "production/web/woodcut-root-fan/record.yaml", sha256: "9aa1686dcffdcef381cf1f5947e09a94ec53e7fd018fa62d41b359b0356865ee"}
+  previews:
+    - {path: "assets/previews/materials/woodcut-root-fan/still.png", sha256: "246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e"}
+    - {path: "assets/previews/materials/woodcut-root-fan/motion.mp4", sha256: "a522f5b6bd8e2f45eed9dd0742f25272913547fce6eb3bfb05d4988a725d550d"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "上端の絡み合う幹から下方へ末広がりに分岐する左右対称の根系が、墨黒の木版彫刻線と朱土色の彩色で精巧に描かれており、細根の切り抜きにも破綻がない。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-root-fan/still.png", sha256: "246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "中央上部の幹を頂点として下方へ扇形に広がる均整の取れた配置で、左右の対称性と余白のバランスが良い。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-root-fan/still.png", sha256: "246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e"}
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "「根の先端に向かって版画インクの摺り圧が脈動し、左右分岐が微細に開閉する」と宣言されているが、5フレーム列では単一の静止切り抜き画像全体がほぼ静止（または全体微小拡縮）しているだけで、左右分岐の独立した開閉や根先へ向かう摺り圧の脈動変化は確認できない。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-root-fan/motion.mp4", sha256: "a522f5b6bd8e2f45eed9dd0742f25272913547fce6eb3bfb05d4988a725d550d"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "淡い生成り紙地に対して墨と朱土色の二色刷り木版表現が調和し、彫り跡の線の密度が立体感を作っている。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-root-fan/still.png", sha256: "246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "一本の幹から左右対称に分岐を重ねて下方へ配分される扇形根系の造形によって、代襲相続と枝分かれ配分の概念が視覚的に組み込まれている。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-root-fan/still.png", sha256: "246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "左右均衡の取れた単独の木版画造形として、文脈説明なしに美術的な見応えが成立している。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-root-fan/still.png", sha256: "246b6a44624b24e9babf71521fe3388c067523f41e4c482076d9211c09d54a3e"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/woodcut-root-fan/handoff.log", sha256: "42a3107399eaddffbde3610cd6d1571738a021e81624583d61c13e4e26b260b7"}

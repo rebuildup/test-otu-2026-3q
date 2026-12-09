@@ -1,40 +1,25 @@
 unit: "proposal-疲-illness-void"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/疲/illness_void.yaml, sha256: "91ad1949675c0cb13cfa323c7968291e2ed064c01a59c6f6fda4b02343787164"}
+    - {path: assets/proposals/疲/illness_void.yaml, sha256: "d310c8d4a7b6e935f5639e2912ba18b5d7dee8f8bf1741df1800ae67f28bca6b"}
   previews:
     - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
   materials:
-    - {id: mesh-void, sha256: "a1c8c2403ccc072eb8275452b825d1da0fa39323d48d8e667b13644a82c71d3b"}
+    - {id: "mesh-void", sha256: "8dc9e7e66c4bfaa92f3e56a698eff682c221e1af486a8e43c93024d1af5689f5"}
   compared_with:
-    - {proposal: proposal-疲-dot-ground, sha256: "495c85088c2a8b70a499d34cccd3c2690ee1370e43f9b71767ad4123ae89f37e"}
-    - {proposal: proposal-疲-skin-book, sha256: "3b55f4500de4d79968adea9473bf21101d3c8aa5700f474093baac7a9fb84bfc"}
+    - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
+    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ac103158a3ca3d974325b83b056c2899127497752f24f621fe56a8555ba7cbd6"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "ade084677fee35571f631e1b5b0eafbec9f3f58bb11a5c90c38ff77380421dea"}
+    - {proposal: "proposal-疲-skin-book", sha256: "983fc662f8dc171eb4eb43ae809fa6d0868391f067d856662614a71aeb75dba0"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、規則的な格子の一部が「疲」の疒の点の位置にあり、その中だけが楕円形に抜けている。地の格子は等間隔のまま、抜けの縁だけが濃い橙で引かれている。
-    evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      抜けた部分が実測した「疲」の疒の点の位置に重なっている。格子そのものは字の外にも続く。
-    evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の dot-ground（ドット面）・skin-book（開いた本）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 2の抽象図が別素材の3重楕円軌道にすり替わっており対応図として整合せず、Panel 4でも格子穴（mesh-void）が頂点の極小な灰色T字片に潰れており、対応関係が成立していない。", evidence: [{path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "「疒の点」を格子の欠落穴として見せる意図に対し、Panel 4は周囲の格子場を伴わない小さな灰色のT字金具状の貼付になっており、形状の必然性がない。", evidence: [{path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「疒」の頂点一点のみを欠落ホール表現に割り当てる着眼自体は他5案と異なる。", evidence: [{path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

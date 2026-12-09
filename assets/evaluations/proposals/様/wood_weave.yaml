@@ -1,40 +1,25 @@
 unit: "proposal-様-wood-weave"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/様/wood_weave.yaml, sha256: "cdd67d9814280ff0f012d8bb955658ae4bb442b1a094b9ccd0249b2feea4e93f"}
+    - {path: assets/proposals/様/wood_weave.yaml, sha256: "396e6de5a7d89903f505ef221f25d7c87e5b447a7b4315c298b59ed2f8e7a5a4"}
   previews:
     - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
   materials:
-    - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
+    - {id: "strand-weave", sha256: "1ac764d0934237f10f0675bf101daecafbf3cd7003b2836ca930a789338a2cd8"}
   compared_with:
-    - {proposal: proposal-様-sheep-bands, sha256: "9ad759ba88f354972de1b1bf8934ed11d7932c352733ae851d513725c55f70c2"}
-    - {proposal: proposal-様-water-counter, sha256: "b1060088b77d3b1b099a60506cfce7fcb6d2f63e922497a53f232285118d0ecc"}
+    - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
+    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
+    - {proposal: "proposal-様-sheep-bands", sha256: "5d510c3f42cc7544dd7c20e02a5c84a16b573efffdbb974873aed6b0a1702ae5"}
+    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "c210ecb4bb50881dd814614a33f9d79f53106af6fd5d7e89ac9d014a45f51b83"}
+    - {proposal: "proposal-様-water-counter", sha256: "0d29f9560b9745def87f98c98243b4066fa8ecb0f7666b3e6ae34e3a1017d125"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、琥珀の縦の紐が「様」の木偏の縦と払いに沿い、灰緑の横の紐が木偏の横と水の上の横を横切っている。交差が字の交差そのものになっている。
-    evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      紐が実測した木偏の縦と払いの上にあり、交差の位置が字の交差と一致する。
-    evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の sheep-bands（層構造）・water-counter（カウンタ）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 4で左側の「木」偏が4〜5個のバラバラなベージュの矩形パッチに寸断された織物断片になり、端部に旧筆画の黒い角片も残存して「木」としての連続構造を失っている。", evidence: [{path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "交差する紐の織り面（Panel 3）を「木」の各画の矩形断片ごとに切り抜いて並べただけで、織り構造と「木」の骨格が自然に結びついていない。", evidence: [{path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案に対し、交差する紐の織り模様を「木」偏に用いる素材手法自体は他案と異なる。", evidence: [{path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

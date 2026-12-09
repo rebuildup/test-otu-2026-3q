@@ -1,0 +1,61 @@
+unit: "woodcut-inheritance-tree"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/woodcut-inheritance-tree/index.html", sha256: "87e17973c77f2217390a2f4bf606d52b5076a2bd15b0887169cc18a682709e64"}
+    - {path: "production/web/woodcut-inheritance-tree/main.js", sha256: "e322ac590671eb0579a2e85ef9383f107e46186c9a266d5d8d93f8d775e31ec2"}
+    - {path: "production/web/woodcut-inheritance-tree/provenance.json", sha256: "5f290f5c3f105d03c8b4dd6c403492c6dc6d08af922b9921585e1447afd1b33b"}
+    - {path: "production/web/woodcut-inheritance-tree/generated.jpg", sha256: "350d4dfaedda6edff6ea1d502920a47f423305bfc65de3874b3c5082e3d594fe"}
+    - {path: "production/web/woodcut-inheritance-tree/cutout.png", sha256: "787da94c7c003598c6aa8bc33d62f9ec48e88c7ad5753cc442071e77390febc1"}
+  spec:
+    - {path: "production/web/woodcut-inheritance-tree/record.yaml", sha256: "48155ba702ee1fad2d1ab4e0133101a002ef5bc73a0b1ac84f794b784710d778"}
+  previews:
+    - {path: "assets/previews/materials/woodcut-inheritance-tree/still.png", sha256: "c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc"}
+    - {path: "assets/previews/materials/woodcut-inheritance-tree/motion.mp4", sha256: "e0ea979ac8f9925ebc462b6a5042bfcb8b39bc1468f59c69147e02aafe49fa48"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "生成りの和紙調背景上に、中央の交叉根元から左右へ対称に分岐する木版画が墨黒の鋭い彫り線と朱土色の版画塗りで緻密に構成されており、細枝の末端まで輪郭が鮮明。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-inheritance-tree/still.png", sha256: "c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "広い余白を周囲に取った中央配置で、水平対称に広がる双対樹形の均衡と重心が安定している。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-inheritance-tree/still.png", sha256: "c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc"}
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "「中央の交叉から左右の末端枝へと版画の朱色がゆっくりと脈動伝搬する」と宣言されているが、5フレーム列では単一の木版切り抜き画像が実質的に静止（または全体のごく微細な拡縮のみ）しており、中央から枝先へ向かって朱色が伝搬・脈動する変化や枝ごとの動きが視覚的に確認できない。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-inheritance-tree/motion.mp4", sha256: "e0ea979ac8f9925ebc462b6a5042bfcb8b39bc1468f59c69147e02aafe49fa48"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "温かみのある楮紙調オフホワイト地に対する墨黒と朱の伝統的な二色木版配色が端正で、木目の彫り跡の質感も統一されている。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-inheritance-tree/still.png", sha256: "c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "中央の交叉根から左右対称に多段階の細枝へと分岐していく樹形構造により、親族関係と代襲相続の系譜・分岐が造形で表現されている。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-inheritance-tree/still.png", sha256: "c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "字形制約に依存しない独立した木版画グラフィック作品として高い造形的完成度で成立している。"
+    evidence:
+      - {path: "assets/previews/materials/woodcut-inheritance-tree/still.png", sha256: "c19937a695520989ee318c12899116dbf9f12de7634030eb6ed549ed6d776bdc"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/woodcut-inheritance-tree/handoff.log", sha256: "a385497dedcd20b2fa9c13d76d6a048f7a9ed4a4ceb8c5820b412cd8ad4751e6"}

@@ -1,0 +1,59 @@
+unit: "pcb-copper-bend"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/pcb-copper-bend/index.html", sha256: "9104a1371806cb6f817710c53a420e38f4dcdd48e2abb0a95ade55578aefaffe"}
+    - {path: "production/web/pcb-copper-bend/main.js", sha256: "ff30d44e751e99dbb724c1c8a31eb2ebb0e05b9478d1578982453df279b2c7ce"}
+    - {path: "production/web/pcb-copper-bend/provenance.json", sha256: "d684ac07fb00365add1e189db048b5c0a8279dcc354ed67a2037afc8b5cb7222"}
+  spec:
+    - {path: "production/web/pcb-copper-bend/record.yaml", sha256: "3d38eac999b737b8cd46082db9b1c44e966db65956225128b3cc31474a3fa599"}
+  previews:
+    - {path: "assets/previews/materials/pcb-copper-bend/still.png", sha256: "7e9b682c6b2121e5deb35649487d7b8bbb3e6e323faebad6d5fb4f6b6460565c"}
+    - {path: "assets/previews/materials/pcb-copper-bend/motion.mp4", sha256: "d270cc5a9afeb1c0f616bf26fd8d814ee253a00430ff3cd2f0fcd3c047b5b57a"}
+axes:
+  form:
+    verdict: 不成立
+    method: still
+    observation: "丸いスルーホールビアや並走する銅箔配線束は存在せず、単一のL字折れ線のみ。さらに下辺の水平線は左の屈曲部から右端にかけて不自然に太くなるテーパー状の歪みがあり、線幅と端部の処理が破綻している。"
+    evidence:
+      - {path: "assets/previews/materials/pcb-copper-bend/still.png", sha256: "7e9b682c6b2121e5deb35649487d7b8bbb3e6e323faebad6d5fb4f6b6460565c"}
+  composition:
+    verdict: 不成立
+    method: still
+    observation: "広大な無地の濃緑面に対し、左寄りの単一折れ線と空白域に孤立した薄荷色の円1個が置かれているだけで、電子基板クローズアップとしての焦点や密度の秩序が成立していない。"
+    evidence:
+      - {path: "assets/previews/materials/pcb-copper-bend/still.png", sha256: "7e9b682c6b2121e5deb35649487d7b8bbb3e6e323faebad6d5fb4f6b6460565c"}
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "ビア端点がなく、5フレーム列のフレーム1〜2では薄荷色の信号パルス円が金色の折れ線から大きく外れた空白領域を浮遊しており、配線上を走る信号伝搬としての空間的一致が破綻している。またディファレンシャル対ではなく単一の点のみ。"
+    evidence:
+      - {path: "assets/previews/materials/pcb-copper-bend/motion.mp4", sha256: "d270cc5a9afeb1c0f616bf26fd8d814ee253a00430ff3cd2f0fcd3c047b5b57a"}
+  design:
+    verdict: 不成立
+    method: still
+    observation: "濃緑一色の背景に平坦な黄土色の単一折れ線と無関係な位置の薄荷色円があるのみで、基板の質感・階層・光パルスと配線の視覚的関係が欠如している。"
+    evidence:
+      - {path: "assets/previews/materials/pcb-copper-bend/still.png", sha256: "7e9b682c6b2121e5deb35649487d7b8bbb3e6e323faebad6d5fb4f6b6460565c"}
+  "motif-embedding":
+    verdict: 不成立
+    method: still
+    observation: "信号パルスを示す点が配線路上に乗らずに浮遊しており、伝搬遅延と信号経路の視覚的規則が成立していない。"
+    evidence:
+      - {path: "assets/previews/materials/pcb-copper-bend/still.png", sha256: "7e9b682c6b2121e5deb35649487d7b8bbb3e6e323faebad6d5fb4f6b6460565c"}
+  independence:
+    verdict: 不成立
+    method: still
+    observation: "単純な太さ不均一の折れ線1本と浮いた円1個のみにとどまり、プリント基板マクログラフィック単体としての造形密度や面白さが成立していない。"
+    evidence:
+      - {path: "assets/previews/materials/pcb-copper-bend/still.png", sha256: "7e9b682c6b2121e5deb35649487d7b8bbb3e6e323faebad6d5fb4f6b6460565c"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/pcb-copper-bend/handoff.log", sha256: "4facc62058c6ba170fb2d99096067e14ce6e29d4e39b4aa92f75a377cd7d4066"}

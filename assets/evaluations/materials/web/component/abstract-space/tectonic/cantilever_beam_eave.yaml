@@ -1,0 +1,53 @@
+unit: "cantilever-beam-eave"
+unit_kind: material
+evaluator: agent:eval-36d-m1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/cantilever-beam-eave/index.html", sha256: "b361ed357497c00fccfc157a46a853baee29b8a8706b24ed4c8eadbf9eb5c2f9"}
+    - {path: "production/web/cantilever-beam-eave/main.js", sha256: "e78ca0064acafc44d968e3b324e710d501fd9a3cde0daa58103d8119232f5f32"}
+    - {path: "production/web/cantilever-beam-eave/provenance.json", sha256: "f4a8426fb807e155050ea24d94d826531acce3cd30c658fff11ea8b0bc2989a4"}
+  spec:
+    - {path: "production/web/cantilever-beam-eave/record.yaml", sha256: "bb3a1449a49e8c8a890dbaf418c73170692cd4761eb4df58ae61b3f3ee70978b"}
+  previews:
+    - {path: "assets/previews/materials/cantilever-beam-eave/still.png", sha256: "96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade"}
+    - {path: "assets/previews/materials/cantilever-beam-eave/motion.mp4", sha256: "4a2663e6803575f8466cad249c4a0c183ec833a67fce8bd826bdecf642144dd8"}
+axes:
+  form:
+    verdict: 不成立
+    method: still
+    observation: "宣言された『3/4等角投影・頂点ピン・左端を貫く木質支柱』が確認できず、正面向きの単調な茶色縦長方形、上部の灰色横長方形、右側の半透明灰色台形の3図形を並べただけの平板な2D構成になっている。"
+    evidence: [{path: "assets/previews/materials/cantilever-beam-eave/still.png", sha256: "96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade"}]
+  composition:
+    verdict: 成立
+    method: still
+    observation: "左側の垂直柱と上部の水平梁によるL字型の片持ち配置自体は画面内で偏りなく収まっている。"
+    evidence: [{path: "assets/previews/materials/cantilever-beam-eave/still.png", sha256: "96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade"}]
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "record.yamlでは『天窓からの光角が緩やかに移動し、庇の下に落ちる境界影が伸縮する』と宣言されているが、5コマはほぼ完全に同一に見え、天窓光の移動も庇下の境界影の伸縮も視覚的に読み取れない。"
+    evidence: [{path: "assets/previews/materials/cantilever-beam-eave/motion.mp4", sha256: "4a2663e6803575f8466cad249c4a0c183ec833a67fce8bd826bdecf642144dd8"}]
+  design:
+    verdict: 不成立
+    method: still
+    observation: "単純な線形グラデーションの柱・梁と薄い半透明グレーの四角形のみで、木と鉄の質感対比や光影による境界階層が形成されていない。"
+    evidence: [{path: "assets/previews/materials/cantilever-beam-eave/still.png", sha256: "96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade"}]
+  "motif-embedding":
+    verdict: 不成立
+    method: still
+    observation: "法学Bの『権利保護領域・境界』を示す建築的庇の緊張や光影の境界が、平板な3図形の組み合わせから読み取れない。"
+    evidence: [{path: "assets/previews/materials/cantilever-beam-eave/still.png", sha256: "96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade"}]
+  independence:
+    verdict: 不成立
+    method: still
+    observation: "説明なしで『ミニマル建築パビリオンの模型』として単独成立するだけの造形密度と立体感が不足しており、未完成の2D図形ブロックに見える。"
+    evidence: [{path: "assets/previews/materials/cantilever-beam-eave/still.png", sha256: "96930b546f4b8a8885c9646c810dbb14c146c6bda7194b3d8b1ff6ff6935dade"}]
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m1
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/cantilever-beam-eave/handoff.log", sha256: "d0efc06ba200315bf2518fd0d13875780464630da5377220e3bc6dfd7690e8f2"}

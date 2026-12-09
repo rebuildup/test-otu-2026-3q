@@ -1,65 +1,53 @@
 unit: "open-book"
-unit_kind: "material"
-evaluator: agent:eval-36c
+unit_kind: material
+evaluator: agent:eval-36d-m1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/open-book/index.html, sha256: "32fffb3491664911b57b6860cc50246c227a674d1c9c7ed4477545dbe5e1b36e"}
-    - {path: production/web/open-book/main.js, sha256: "d19a2eeccee0bc48bb5376e97dfc1407eca93844c6fd12f8ee7e4a2cdb4f2473"}
-    - {path: production/web/open-book/capture.ts, sha256: "d897a69a49e138b106f1870fb668725bd5945e65d8ea6e416a12082c73125a6a"}
+    - {path: "production/web/open-book/index.html", sha256: "32fffb3491664911b57b6860cc50246c227a674d1c9c7ed4477545dbe5e1b36e"}
+    - {path: "production/web/open-book/main.js", sha256: "d19a2eeccee0bc48bb5376e97dfc1407eca93844c6fd12f8ee7e4a2cdb4f2473"}
+    - {path: "production/web/open-book/capture.ts", sha256: "d897a69a49e138b106f1870fb668725bd5945e65d8ea6e416a12082c73125a6a"}
   spec:
-    - {path: production/web/open-book/record.yaml, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
+    - {path: "production/web/open-book/record.yaml", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
   previews:
-    - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
-    - {path: assets/previews/materials/open-book/motion.mp4, sha256: "2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5"}
+    - {path: "assets/previews/materials/open-book/still.png", sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+    - {path: "assets/previews/materials/open-book/motion.mp4", sha256: "2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5"}
 axes:
-  "form":
+  form:
     verdict: 成立
     method: still
-    observation: >-
-      開いた本の二葉。左右に ivory の頁、背に赤い線、頁の先に罫が九本走る。頁の束（積んだ紙の厚み）が下に見えている。
-    evidence:
-      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
-  "composition":
+    observation: "黒地に生成りの見開き2頁が大きく広がり、中央の背の縦線、各頁9本の横罫線、下縁の積まれた紙束の層と右上頁の淡い光の帯が描かれている。"
+    evidence: [{path: "assets/previews/materials/open-book/still.png", sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}]
+  composition:
     verdict: 成立
     method: still
-    observation: >-
-      本の上下が画面いっぱいに近く、左右の頁が中央の背で分かれる。背景は暗く、本だけが明るい。
-    evidence:
-      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
-  "motion":
+    observation: "画面中央の背を基準に左右の見開きが均整を保ち、上下に暗い黒枠をわずかに残して紙面の広がりを前面に出している。"
+    evidence: [{path: "assets/previews/materials/open-book/still.png", sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}]
+  motion:
     verdict: 成立
     method: video
-    observation: >-
-      5コマを並べると、右頁の前縁を横切る白い線が動いている。f0 は右上の高处にあり、f12 は中央、f24 は较低く、f36 は中央に戻り、f47 は高い。頁の捩れが前景で起きていて、背は動かない。
-    evidence:
-      - {path: assets/previews/materials/open-book/motion.mp4, sha256: "2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5"}
-  "design":
+    observation: "5コマで左右の頁の上下端の反り曲率と下部の紙束との隙間が非同期に変化しており（2コマ目は左頁上縁が高く持ち上がり、4〜5コマ目にかけて左右の撓みが反転・整う）、頁の捩れ運動が読み取れる。"
+    evidence: [{path: "assets/previews/materials/open-book/motion.mp4", sha256: "2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5"}]
+  design:
     verdict: 成立
     method: still
-    observation: >-
-      ivory の頁に赤い背。背景は黒。ページは罫だけで、絵や文字はない。
-    evidence:
-      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+    observation: "黒地と温かな生成り紙面の明暗対比に、控えめな罫線と紙面下部のグラデーション陰影が調和している。"
+    evidence: [{path: "assets/previews/materials/open-book/still.png", sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}]
   "motif-embedding":
+    verdict: 該当なし
+    method: still
+    reason: "試験内容の概念を持たない科目非依存の書籍・紙面構造素材のため"
+    evidence: []
+  independence:
     verdict: 成立
     method: still
-    observation: >-
-      本という物体を、頁・背・紙束・捩れという構造そのもので表している。矩形の代用ではない。
-    evidence:
-      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
-  "independence":
-    verdict: 成立
-    method: still
-    observation: >-
-      説明なしでも「開いてる本」として読める。独立した表現として成立している。
-    evidence:
-      - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
+    observation: "説明なしで横罫入りの開いた本として単独成立している。"
+    evidence: [{path: "assets/previews/materials/open-book/still.png", sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}]
 handoff:
   readiness: verified
   reproducibility: unverified
-  checked_by: agent:eval-36c
+  checked_by: agent:eval-36d-m1
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/open-book/handoff.log, sha256: "16e88d7685f424d20254d8bb801f9b901d4e8aa10f690619a9ef961be4a71261"}
+    - {path: "production/web/open-book/handoff.log", sha256: "16e88d7685f424d20254d8bb801f9b901d4e8aa10f690619a9ef961be4a71261"}

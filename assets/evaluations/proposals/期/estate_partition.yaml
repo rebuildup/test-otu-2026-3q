@@ -1,0 +1,28 @@
+unit: "proposal-期-estate-partition"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/期/estate_partition.yaml, sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+  previews:
+    - {path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}
+  materials:
+    - {id: "brass-partition-ledger", sha256: "f43925035905ffcf467d995e9c84a2729c9a1b0f6e4e2ffd75e2c38c8b7e28af"}
+  compared_with:
+    - {proposal: "proposal-期-layer-stacks", sha256: "70c8d800c332f01657d6525c5c3753ab3b748037bb8fd7f5568c80b95a4cb9ae"}
+    - {proposal: "proposal-期-month-book", sha256: "35cb6cca8b9fb85983045503b197a333637232fa6af96be2457604b44b59e6d5"}
+    - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "bc21823c7cdb1e675dfd2dd49ab8bbb675fb6f5396833595d53aae04296dbf3c"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "パネル4で「其」下部の水平土台と二脚（八）を置換する真鍮天秤が上部の「甘」に対して極端に小さく、水平幅と開脚支持の構造を保持できていないうえ、「其」と「月」の間に未除去の黒い筆画片が1点残留している。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "小型化された天秤が「甘」の下に間隙を空けて浮いたように置かれており、「其」の水平土台と左右の脚を支える構造として必然的に結びついていない。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他案（上部の層構造・格子版面、右側の本・プリズム循環器、全体の連字）と異なり、「其」下部の脚部を機械的分割天秤に置換する手法をとっている。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

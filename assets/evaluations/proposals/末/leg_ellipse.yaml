@@ -1,40 +1,25 @@
 unit: "proposal-末-leg-ellipse"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "1c12a5febe98ea4bdc7a01b345d3604c33bf35b383e6e2630fb0d180506b4ded"}
+    - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "a95a0d6faf8c4ac946dc559ae5bca3fdcf947441856f50414f14da9dc59f1fb4"}
   previews:
     - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
   materials:
-    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {id: "gyre-ellipse", sha256: "0ddbb4c4ca3060b3443bf3b6af0bd71275b0f30e278a7b3b0c37e778d7e03e8e"}
   compared_with:
-    - {proposal: proposal-末-cross-ligature, sha256: "8a40092686425936aee0a21bedc43402520f5b75b5ad94c583d04693ce0b2300"}
-    - {proposal: proposal-末-dot-ground, sha256: "4031ed118244b0f7e6456ec3474a468af3443a58ffab05fd7561200d7423ac0f"}
+    - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "5f56ed850b4c1f0b380369b8bd3d87d16a8f27f3a2ef06151dd17323e70db4b0"}
+    - {proposal: "proposal-末-dot-ground", sha256: "186617a4e20d5ae6e118004f9204ff88edf2ebb789fc9aeec9862b34ea09b1e6"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "704cd6d1defb09582ebdab63cda7160ebbc81dd7e24f52cb61007fd7a0d14ebf"}
+    - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、扁平な三つの環が「末」の左右の払いの位置に一つずつある。環は互いに異なる軸で回り、中心に質量が一つ。3面と同じ形と質量が保たれている。
-    evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      環が実測した「末」の左右の払いの領域に重なっている。字に無い構造の持ち込みはない。
-    evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の cross-ligature・dot-ground とは素材が別。
-    evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
+  correspondence: {verdict: 不成立, method: still, observation: "パネル4で左右の払いと下部縦画の筆画上に極小の楕円アイコンを均等にスタンプ配置したうえ、その下に黒い筆画の断片が多数残留しており、一体の造形による置換になっていない。", evidence: [{path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "「二つの払いが一つの運動体になる」という意図に反し、元の筆画軌跡に沿って小アイコンを等間隔に並べただけの断片的な点描処理に留まっている。", evidence: [{path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}]}
+  distinctness: {verdict: 成立, method: still, observation: "下部払い領域を軌道楕円で扱う着想自体は他案（木版分岐根系等）と異なるが、筆画スタンプ化により不成立である。", evidence: [{path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

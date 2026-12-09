@@ -1,65 +1,53 @@
 unit: "layer-architecture"
-unit_kind: "material"
-evaluator: agent:eval-36c
+unit_kind: material
+evaluator: agent:eval-36d-m1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/layer-architecture/index.html, sha256: "24728b618707804239f66e1e317e56a76be1d9591f72010d555fe67595c6114f"}
-    - {path: production/web/layer-architecture/main.js, sha256: "5232666f70b19b636cab6412ed0cb62ed8f5c402f5e2d6de39333f1746d30a7b"}
-    - {path: production/web/layer-architecture/capture.ts, sha256: "9829d7bc386f84c422a27cec345c96cef99e17c5586fbec078ec42252d7bc5bf"}
+    - {path: "production/web/layer-architecture/index.html", sha256: "24728b618707804239f66e1e317e56a76be1d9591f72010d555fe67595c6114f"}
+    - {path: "production/web/layer-architecture/main.js", sha256: "5232666f70b19b636cab6412ed0cb62ed8f5c402f5e2d6de39333f1746d30a7b"}
+    - {path: "production/web/layer-architecture/capture.ts", sha256: "9829d7bc386f84c422a27cec345c96cef99e17c5586fbec078ec42252d7bc5bf"}
   spec:
-    - {path: production/web/layer-architecture/record.yaml, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {path: "production/web/layer-architecture/record.yaml", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   previews:
-    - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
-    - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}
+    - {path: "assets/previews/materials/layer-architecture/still.png", sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
+    - {path: "assets/previews/materials/layer-architecture/motion.mp4", sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}
 axes:
-  "form":
+  form:
     verdict: 成立
     method: still
-    observation: >-
-      暗い空間に水平な板が階段状に並ぶ。各板は上が明るく、縁に明るい線があり、下に落ちる影が板の厚みを語る。
-    evidence:
-      - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
-  "composition":
+    observation: "暗色空間に水平な6枚の台形板が上下に重なり、上面の明るい縁線と下面の暗い落とす影により板の厚みと積層が表現されている。"
+    evidence: [{path: "assets/previews/materials/layer-architecture/still.png", sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}]
+  composition:
     verdict: 成立
     method: still
-    observation: >-
-      板の列が画面の奥へ上がり、手前の板が大きく奥の板が小さい。等角投影の透視線に沿って等間隔。左右に広い余白が残る。
-    evidence:
-      - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
-  "motion":
+    observation: "上段から下段へ幅が段階的に狭まる6枚の板が画面中央を水平に占有し、左右の暗い余白が層構造の輪郭を際立たせている。"
+    evidence: [{path: "assets/previews/materials/layer-architecture/still.png", sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}]
+  motion:
     verdict: 成立
     method: video
-    observation: >-
-      5コマを並べると、板の列全体が左右にずれている。f0 は板が右寄り、f12 は中央、f24 は左寄り、f36 はさらにずれる。板は一枚ずつ別々ずれるので、列は剛体ではなく積層として流れる。
-    evidence:
-      - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}
-  "design":
+    observation: "5コマを比べると、6枚の板が一枚の剛体としてではなく、各層ごとにわずかに異なる位相で左右へ水平ずれしているのが確認できる（特に下段・中段の左右端の段差がコマごとに反転・移動する）。"
+    evidence: [{path: "assets/previews/materials/layer-architecture/motion.mp4", sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}]
+  design:
     verdict: 成立
     method: still
-    observation: >-
-      暗い青緑の地に薄板の淡い緑と黄土。影が黒で、板の縁だけが明るい。値の階層は板の上下面の二段階。
-    evidence:
-      - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
+    observation: "濃紺黒地に淡い青緑・灰青・黄土の3調の板が交互に配され、明るい輪郭線と層間の暗い影による明暗階層が一貫している。"
+    evidence: [{path: "assets/previews/materials/layer-architecture/still.png", sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}]
   "motif-embedding":
+    verdict: 該当なし
+    method: still
+    reason: "試験内容の概念を持たない科目非依存の建築断面風層構造素材のため"
+    evidence: []
+  independence:
     verdict: 成立
     method: still
-    observation: >-
-      建築の断面という内容を、層と層の間の光で表している。
-    evidence:
-      - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
-  "independence":
-    verdict: 成立
-    method: still
-    observation: >-
-      説明なしでも「層をなす板の断面」として読める。独立した表現として成立している。
-    evidence:
-      - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
+    observation: "説明なしで遠近を持つ水平積層板の断面構造として単独成立している。"
+    evidence: [{path: "assets/previews/materials/layer-architecture/still.png", sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}]
 handoff:
   readiness: verified
   reproducibility: unverified
-  checked_by: agent:eval-36c
+  checked_by: agent:eval-36d-m1
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/layer-architecture/handoff.log, sha256: "6539ec5afd42362bb2c6a91f0df4b3212dab4b7bd5b358fb8a3e47884772f00c"}
+    - {path: "production/web/layer-architecture/handoff.log", sha256: "6539ec5afd42362bb2c6a91f0df4b3212dab4b7bd5b358fb8a3e47884772f00c"}

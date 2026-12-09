@@ -1,65 +1,53 @@
 unit: "gyre-ellipse"
-unit_kind: "material"
-evaluator: agent:eval-36c
+unit_kind: material
+evaluator: agent:eval-36d-m1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   sources:
-    - {path: production/web/gyre-ellipse/index.html, sha256: "c12a5275c18c34a10ee5622cafaa7204d697b3ae93991a1e59552098fd3c87f6"}
-    - {path: production/web/gyre-ellipse/main.js, sha256: "ea5e7119b38c745aa4b923c32082fe37d49b328fce98b4348027916a059c1719"}
-    - {path: production/web/gyre-ellipse/capture.ts, sha256: "4ccbb77f7dee7a51c2d474b78d7d53fc24dde74cd98cb5e0b359ea1e0d7e3022"}
+    - {path: "production/web/gyre-ellipse/index.html", sha256: "c12a5275c18c34a10ee5622cafaa7204d697b3ae93991a1e59552098fd3c87f6"}
+    - {path: "production/web/gyre-ellipse/main.js", sha256: "ea5e7119b38c745aa4b923c32082fe37d49b328fce98b4348027916a059c1719"}
+    - {path: "production/web/gyre-ellipse/capture.ts", sha256: "4ccbb77f7dee7a51c2d474b78d7d53fc24dde74cd98cb5e0b359ea1e0d7e3022"}
   spec:
-    - {path: production/web/gyre-ellipse/record.yaml, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {path: "production/web/gyre-ellipse/record.yaml", sha256: "0ddbb4c4ca3060b3443bf3b6af0bd71275b0f30e278a7b3b0c37e778d7e03e8e"}
   previews:
-    - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
-    - {path: assets/previews/materials/gyre-ellipse/motion.mp4, sha256: "c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c"}
+    - {path: "assets/previews/materials/gyre-ellipse/still.png", sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
+    - {path: "assets/previews/materials/gyre-ellipse/motion.mp4", sha256: "c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c"}
 axes:
-  "form":
+  form:
     verdict: 成立
     method: still
-    observation: >-
-      三つの扁平な環が互いに異なる軸で重なった状態。環は青緑・黄土・青と色が違い、各環の縁に小さな珠が一周する。中心に琥珀の質量が一つ。
-    evidence:
-      - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
-  "composition":
+    observation: "深い紺黒地に淡青・黄土・薄荷緑の3つの扁平楕円環が交差し、各環に周回する小珠と中心の琥珀の核、右へ伸びる水平基準線が描かれている。"
+    evidence: [{path: "assets/previews/materials/gyre-ellipse/still.png", sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}]
+  composition:
     verdict: 成立
     method: still
-    observation: >-
-      環の群が画面の中央を囲み、中心の質量がその焦点になる。左右には余白があり、地は上下で暗い。
-    evidence:
-      - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
-  "motion":
+    observation: "中心の核を焦点に3つの楕円環が中央へ重なり、水平軸線が右方への方向性を与えている。周囲の余白配分も安定。"
+    evidence: [{path: "assets/previews/materials/gyre-ellipse/still.png", sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}]
+  motion:
     verdict: 成立
     method: video
-    observation: >-
-      5コマを並べると、三つの環がそれぞれ別の方向へ別々の速さで回っている。f0 の環の並びと f47 の並びは違い、同じ環が同じ位置に戻らない。中心の質量は動かないまま、環だけが前進運動している。
-    evidence:
-      - {path: assets/previews/materials/gyre-ellipse/motion.mp4, sha256: "c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c"}
-  "design":
+    observation: "5コマで中心の核と水平線は不動のまま、3つの環がそれぞれ異なる角速度と傾きで独立して回転・歳差運動しており、環上の小珠も周回位置を変えている。"
+    evidence: [{path: "assets/previews/materials/gyre-ellipse/motion.mp4", sha256: "c3b7bdc0728b3908ffb4328a06b8c365bbd7c82554898945346228a8dea8051c"}]
+  design:
     verdict: 成立
     method: still
-    observation: >-
-      暗い藍の地に三つの環の色。質量が一番明るい琥珀で、視線の中心になる。
-    evidence:
-      - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
+    observation: "暗紺地に対して3つの環の繊細な寒暖色と明るい琥珀の中心核が明快な明度差を持ち、視線が中心へ自然に収束する。"
+    evidence: [{path: "assets/previews/materials/gyre-ellipse/still.png", sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}]
   "motif-embedding":
+    verdict: 該当なし
+    method: still
+    reason: "試験内容の概念を持たない科目非依存の数理幾何造形素材のため"
+    evidence: []
+  independence:
     verdict: 成立
     method: still
-    observation: >-
-      前進運動という数理的現象を、扁平な環と質量の関係として表している。
-    evidence:
-      - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
-  "independence":
-    verdict: 成立
-    method: still
-    observation: >-
-      説明なしでも「三つの環が回る陀螺儀」として読める。独立した表現として成立している。
-    evidence:
-      - {path: assets/previews/materials/gyre-ellipse/still.png, sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}
+    observation: "説明なしで3軸の環が独立回転する陀螺儀的構造として単独成立している。"
+    evidence: [{path: "assets/previews/materials/gyre-ellipse/still.png", sha256: "dafffd5ffa16e6196b7637f84a08d6079bc4d9dc5db4fd62ecef69f8c4a8325b"}]
 handoff:
   readiness: verified
   reproducibility: unverified
-  checked_by: agent:eval-36c
+  checked_by: agent:eval-36d-m1
   checked_at: 2026-12-09
   evidence:
-    - {path: production/web/gyre-ellipse/handoff.log, sha256: "c2e796861bee9fda8ffeb22bb91ef8bb1aa909954e4ccc7c3a574caa7aa67726"}
+    - {path: "production/web/gyre-ellipse/handoff.log", sha256: "c2e796861bee9fda8ffeb22bb91ef8bb1aa909954e4ccc7c3a574caa7aa67726"}

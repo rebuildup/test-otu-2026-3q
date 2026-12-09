@@ -1,0 +1,59 @@
+unit: "mosaic-heap-splinter"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/mosaic-heap-splinter/index.html", sha256: "46f85b093a56948119af7461238dde08005cb01b07480e5b9d07b795ffe598a7"}
+    - {path: "production/web/mosaic-heap-splinter/main.js", sha256: "3be235ead4fa2bc1a73ea4c670b1760c08bda218fd61b70a5975b09f39259cef"}
+    - {path: "production/web/mosaic-heap-splinter/provenance.json", sha256: "0c48a3c840178a2cd88051125ca047cabc7a9601166dad4cdb4668a197c3c167"}
+  spec:
+    - {path: "production/web/mosaic-heap-splinter/record.yaml", sha256: "7ba3202c682e903d738f982ff3fc8ef9c40e44fa2a951541417ed73c46d0bec7"}
+  previews:
+    - {path: "assets/previews/materials/mosaic-heap-splinter/still.png", sha256: "7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26"}
+    - {path: "assets/previews/materials/mosaic-heap-splinter/motion.mp4", sha256: "240ab2e6b981d1caf348e4cddba016c4bb260f6e7ba973cafe943dc10cdedd9a"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "黒紺背景上に珊瑚色・コバルト青・山吹色・薄荷色の矩形片が14枚配置され、角や辺の輪郭が鮮明で造形上の破綻はない。運動時の重なりで半透明性も確認できる。"
+    evidence:
+      - {path: "assets/previews/materials/mosaic-heap-splinter/still.png", sha256: "7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "中央の暗い余白を起点として四方へ放射状に小片群が散開しており、各片の大きさ差と間隔のリズムに偏りや詰まりの破綻がない。"
+    evidence:
+      - {path: "assets/previews/materials/mosaic-heap-splinter/still.png", sha256: "7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で14枚の小片が個別の放射軌道に沿って外周へ散開（フレーム1〜2）したのち、中央領域へ引き寄せられて半透明に重なり合い（フレーム3〜4）、再び展開する動きが確認できる。"
+    evidence:
+      - {path: "assets/previews/materials/mosaic-heap-splinter/motion.mp4", sha256: "240ab2e6b981d1caf348e4cddba016c4bb260f6e7ba973cafe943dc10cdedd9a"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "暗い背景に対する珊瑚色・青・山吹・薄荷の4色パレットの明度と彩度バランスが統一されており、平面的グラフィックとして明快。"
+    evidence:
+      - {path: "assets/previews/materials/mosaic-heap-splinter/still.png", sha256: "7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "複数の色彩小片が散乱状態と中央への集約状態を往復する構造により、メモリの解放・断片化と再割り当ての規則が視覚的に組み込まれている。"
+    evidence:
+      - {path: "assets/previews/materials/mosaic-heap-splinter/still.png", sha256: "7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "説明文や字形文脈なしでも、色面断片の散乱と再集合の抽象2Dモーショングラフィックとして成立している。"
+    evidence:
+      - {path: "assets/previews/materials/mosaic-heap-splinter/still.png", sha256: "7b51a180fc4d74bb09bc07e1430c688716c31b7cd6452e5d4cbcf916e630da26"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/mosaic-heap-splinter/handoff.log", sha256: "5ab3ce2176206efe432db51b4e4e65c62f0980cee7f5bf129b6e719408690616"}

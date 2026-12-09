@@ -1,40 +1,25 @@
 unit: "proposal-れ-vertical-weave"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p2
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/れ/vertical_weave.yaml, sha256: "11c76f6a623b315327f3e2a0f922aa6a80e27b903b81b8a9fda325f1b8462146"}
+    - {path: assets/proposals/れ/vertical_weave.yaml, sha256: "a535e1f6d5fa59210ed35276ee5812437fb1428d4b365a25b8a68f5eb97ce7c0"}
   previews:
     - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
   materials:
-    - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
+    - {id: "strand-weave", sha256: "1ac764d0934237f10f0675bf101daecafbf3cd7003b2836ca930a789338a2cd8"}
   compared_with:
-    - {proposal: proposal-れ-bend-facet, sha256: "276e85f26b9f323f791d8a1da0916be43062d129abba5daca64771fffbf10912"}
-    - {proposal: proposal-れ-right-book, sha256: "737443a2c33a39dfbb601ec48a7c37657a8afd39c707c968a5908461c5444e9a"}
+    - {proposal: "proposal-れ-bend-facet", sha256: "121b63b99ee4b050b3a09ce47d483b1155903f848a515477d29007c0dc4597cb"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
+    - {proposal: "proposal-れ-right-book", sha256: "e14a766988462051a4a3f1666aa646c44fb373ef0455343f0f4bd437973262b3"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、琥珀の縦の紐が「れ」の縦と曲線に沿って通り、灰緑の横の紐が「れ」の横を横切っている。交差が字の交差そのものになっている。横の紐が上、縦の紐が下で、影が重なりの手前に出る。
-    evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      紐が実測した「れ」の縦と横の画の上にある。交差の位置が字の交差と一致する。字に無い構造の持ち込みはない。
-    evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の bend-facet（色面）・right-book（開いた本）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 4で字形全体がベージュ矩形上の細切れの緑・黄土の線分に分解され、縦棒・折り返し・右弧の連続が完全に失われており、「れ」として判読できない。", evidence: [{path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "「縦と横の交差」という織り面（Panel 3）を細い字形輪郭の断片ごとに切り落として貼っただけで、織り構造と「れ」の筆画構造が結びついていない。", evidence: [{path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案に対し、交差する紐の織りパターンを全体へ適用する手法自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/れ/vertical_weave.png, sha256: "47a05ef1181ee85986c86c70fb8101d3112cc96842da67054b1e6dcb78c4f159"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

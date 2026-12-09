@@ -1,0 +1,59 @@
+unit: "nyquist-glow-curve"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/nyquist-glow-curve/index.html", sha256: "b4b4a493d0de2efde005530088598a6e59bb2bc9a85a2474c89fea7eb13ca003"}
+    - {path: "production/web/nyquist-glow-curve/main.js", sha256: "0b36023d181dc7a1dbbd6088c8a3df54a773be5b9775fc0617245d55b48dab25"}
+    - {path: "production/web/nyquist-glow-curve/provenance.json", sha256: "063b9643e48fe642313132813b28f6c3421d2c5004013aa6f624c51c1b8073f5"}
+  spec:
+    - {path: "production/web/nyquist-glow-curve/record.yaml", sha256: "2f8bb36b3d9b7a941087148650916dc7ce6e23a06cdf3f1fffdd8a97fc11323f"}
+  previews:
+    - {path: "assets/previews/materials/nyquist-glow-curve/still.png", sha256: "7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e"}
+    - {path: "assets/previews/materials/nyquist-glow-curve/motion.mp4", sha256: "cb6f2f180bc4b232c9c4504a3a7e989ece6356c2ba5a3e080f7f6ea68878c095"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "極座標を成す3重の細い同心円グリッド、赤い小十字マーカー、滑らかな青緑色のJ字状軌跡曲線、白点が明瞭に描かれており、曲線自体の連続性に破綻はない。"
+    evidence:
+      - {path: "assets/previews/materials/nyquist-glow-curve/still.png", sha256: "7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "黒背景の中で左寄りの同心円群と右下方へ抜ける軌跡曲線、赤十字マーカーの配置が数理図像としての緊張と視線誘導を作っている。"
+    evidence:
+      - {path: "assets/previews/materials/nyquist-glow-curve/still.png", sha256: "7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e"}
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "「位相点と接線ベクトルが軌跡上を連続走査し、余裕距離の計測線を描き出す」と宣言されているが、5フレーム列では白い位相点が青緑色の軌跡線上を辿らず、フレーム1〜3では曲線の内側（右側）の空白を浮遊し、フレーム4〜5では曲線の下側へ外れて移動している。また接線ベクトルおよび余裕距離の計測線も描画されていない。"
+    evidence:
+      - {path: "assets/previews/materials/nyquist-glow-curve/motion.mp4", sha256: "cb6f2f180bc4b232c9c4504a3a7e989ece6356c2ba5a3e080f7f6ea68878c095"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "暗背景に対して淡い紺の補助円、鮮やかな翡翠色の主軌道、赤い臨界十字、白点の4要素のコントラスト階層が明快に分離している。"
+    evidence:
+      - {path: "assets/previews/materials/nyquist-glow-curve/still.png", sha256: "7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "臨界点を示す赤い十字の左側を迂回して底を回り込む軌道と極座標同心円により、ナイキスト線図による安定判別の幾何構造が静止画に組み込まれている。"
+    evidence:
+      - {path: "assets/previews/materials/nyquist-glow-curve/still.png", sha256: "7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "ラベルなしの幾何学的軌跡図像単体として視覚構造が読み取れる。"
+    evidence:
+      - {path: "assets/previews/materials/nyquist-glow-curve/still.png", sha256: "7a46135c8d70a7169e7d039b3dbbf1032fdbe9e8840429e067138023f1de885e"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/nyquist-glow-curve/handoff.log", sha256: "d63674279f34e417646ff4aa89ad30ddc7573b40735c614280e3d031d44e9315"}

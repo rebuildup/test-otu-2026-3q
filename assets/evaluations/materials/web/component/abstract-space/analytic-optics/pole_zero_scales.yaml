@@ -1,0 +1,63 @@
+unit: "pole-zero-scales"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/pole-zero-scales/index.html", sha256: "c42ee146b4532edd97b4f078024d5173230a1ae83cb513d2a960c6e3cfa9f665"}
+    - {path: "production/web/pole-zero-scales/main.js", sha256: "2143c8071c7ae8c459f0fb4c16a611de25ccae0e785e1f81d3568576e7075272"}
+    - {path: "production/web/pole-zero-scales/provenance.json", sha256: "5aa1857d41119f6fa446e900c65c98d02a62a064b70a23456aac890ffdada99c"}
+    - {path: "production/web/pole-zero-scales/generated.jpg", sha256: "1a07ccfc521c738d4e720de13bec85338955f92a85eb181485019be2ec69a1ed"}
+    - {path: "production/web/pole-zero-scales/cutout.png", sha256: "3ed1c50e8c29cf5d02cf49eb77c19fdc8de7efb94bbdb57899835f6df93b45ec"}
+    - {path: "production/web/pole-zero-scales/beam_upper.png", sha256: "c466f458c96c1e866e4834466ba2b5cfee975a493cae6ee92e5d3846a2e9f1c5"}
+    - {path: "production/web/pole-zero-scales/beam_lower.png", sha256: "37ef45ca3f8b3080c77accc863eaa4e26b076cf0837f20a0e61d16877605247a"}
+  spec:
+    - {path: "production/web/pole-zero-scales/record.yaml", sha256: "ae44ac856f3e4ba97a19a2703ed1a14b45a9cde5e3aa4d264965b80392670679"}
+  previews:
+    - {path: "assets/previews/materials/pole-zero-scales/still.png", sha256: "cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be"}
+    - {path: "assets/previews/materials/pole-zero-scales/motion.mp4", sha256: "dfad778de4f469f08ed618c6476043ec90b273766709c3418e5fe5f5ce270bc3"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "中央にV字の支点切り欠きを持つ上下不等長のすりガラス石英バー2本に、左側のシアン同心円標的と右側のマゼンタ同心円標的・弧線が明瞭に重ねられている（標的周囲にわずかな暗色切り抜き痕があるが構造の破綻はない）。"
+    evidence:
+      - {path: "assets/previews/materials/pole-zero-scales/still.png", sha256: "cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "上段の長尺バーと下段の短尺バーが黒背景中央に上下平行に組まれ、長さ比の対比と中央支点の均衡が画面の緊張を作っている。"
+    evidence:
+      - {path: "assets/previews/materials/pole-zero-scales/still.png", sha256: "cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be"}
+  motion:
+    verdict: 成立
+    method: video
+    observation: "5フレーム列で上段バーと下段バーが互いに逆位相で交互に傾動する動き（フレーム2とフレーム4で上下逆向きに傾斜）に加え、左右のシアン・マゼンタ同心レティクルと弧線の明滅変化が確認できる。"
+    evidence:
+      - {path: "assets/previews/materials/pole-zero-scales/motion.mp4", sha256: "dfad778de4f469f08ed618c6476043ec90b273766709c3418e5fe5f5ce270bc3"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "半透明石英の無彩色バーを媒介に、シアンとマゼンタの発光レティクルが左右対称軸上で鮮やかに補色対比されており、配色の統一感が高い。"
+    evidence:
+      - {path: "assets/previews/materials/pole-zero-scales/still.png", sha256: "cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "支点を持つ不等長天秤構造と左右に分かれた極（シアン）・零点（マゼンタ）の同心標的・弧状軌跡によって、安定判別と極・零点配置の概念が直接的に造形化されている。"
+    evidence:
+      - {path: "assets/previews/materials/pole-zero-scales/still.png", sha256: "cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "文字説明なしで、精密な数理天秤・光学レティクル計器として単独で成立している。"
+    evidence:
+      - {path: "assets/previews/materials/pole-zero-scales/still.png", sha256: "cd827cc9dbd3ea2f81e02371a1bdd6e0e2089797388a8acea9764dce2cb602be"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/pole-zero-scales/handoff.log", sha256: "3ce8b8c6e72d8b5f4070c5f2095a5583bfb5652bddcca9ef0b68932f03df49ab"}

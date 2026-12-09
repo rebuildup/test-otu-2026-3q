@@ -1,0 +1,31 @@
+unit: "micro-aperture-box"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/micro-aperture-box/index.html", sha256: "7f8ceefcd779c251e2c0661f1dc00f8f697e3de8fe174c16b448758d5ae6b09b"}
+    - {path: "production/web/micro-aperture-box/main.js", sha256: "edccce60c85fd00fac8accb0e1ef4896b03600aad7ac05d4bbdc8f631c14b067"}
+    - {path: "production/web/micro-aperture-box/provenance.json", sha256: "cf3fb5179d461406b97b5db597bdb59221e1aec7c8ccfb117a5f90b5ce0b12f3"}
+    - {path: "production/web/micro-aperture-box/generated.jpg", sha256: "2cccdc0e2e94914c9b9291a82e1c7829923a0a0e54c46c5f93056a798e5e71a4"}
+    - {path: "production/web/micro-aperture-box/cutout.png", sha256: "1dde8d5ef84b8aefe805995fbddf6038944a238a8399f464ea411c8430e29dd6"}
+  spec:
+    - {path: "production/web/micro-aperture-box/record.yaml", sha256: "6a758f56a4fc23eab085326ff79ae9ababedcade8f2b54da50a973b79632d06a"}
+  previews:
+    - {path: "assets/previews/materials/micro-aperture-box/still.png", sha256: "9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2"}
+    - {path: "assets/previews/materials/micro-aperture-box/motion.mp4", sha256: "93c1f74e02c860f94167104d8db27ad84b4c62604fc48b770c6d61ba4f653354"}
+axes:
+  form: {verdict: 成立, method: still, observation: "四隅に六角ボルト孔と面取りエッジを備えた艶消し黒正方形筐体の内部に、琥珀色と氷青色の半透明ガラス絞り羽根およびリンクピンが螺旋状に噛み合い、精密な光学モジュールとして破綻なく造形されている。", evidence: [{path: "assets/previews/materials/micro-aperture-box/still.png", sha256: "9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2"}]}
+  composition: {verdict: 成立, method: still, observation: "完全正対の正方形筐体が16:9画面中央に配置され、中心の多角形絞り開口へ視線が強く集中する安定した構図。", evidence: [{path: "assets/previews/materials/micro-aperture-box/still.png", sha256: "9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2"}]}
+  motion: {verdict: 不成立, method: video, observation: "recordのmotion意図では「内側の透明ガラス羽根リングが呼吸するように開閉回転し、中心開口面積を動的に変化させる」とされているが、5フレーム連番を確認すると単一の静止切り抜き画像（cutout.png）全体がわずかに変化するのみで、内部のガラス絞り羽根の回転や中心開口面積の開閉変化が一切発生していない。", evidence: [{path: "assets/previews/materials/micro-aperture-box/motion.mp4", sha256: "93c1f74e02c860f94167104d8db27ad84b4c62604fc48b770c6d61ba4f653354"}]}
+  design: {verdict: 成立, method: still, observation: "艶消し黒のアノダイズド外装に対し、琥珀と氷青の半透明ガラス羽根の縁ハイライトと透過重なりが明瞭な質感対比を作っている。", evidence: [{path: "assets/previews/materials/micro-aperture-box/still.png", sha256: "9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "堅牢な正方形隔壁筐体と内部の重ね合わせ光学絞り構造によって、メモリページング・モジュール境界・アクセス権限の遮蔽と透過をラベルなしで表現している。", evidence: [{path: "assets/previews/materials/micro-aperture-box/still.png", sha256: "9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2"}]}
+  independence: {verdict: 成立, method: still, observation: "精密カメラ絞り機構の静止グラフィックオブジェクトとして、外部文脈なしでも高い完成度で独立成立している。", evidence: [{path: "assets/previews/materials/micro-aperture-box/still.png", sha256: "9435acf415dc6c2800a80756f17791bb1ac7baf859ddbe802e1721ac2af92db2"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/micro-aperture-box/handoff.log", sha256: "c8cc73cc3dbc9171fa6049f956ce4781f921a08977161e94377f9455afaecbda"}

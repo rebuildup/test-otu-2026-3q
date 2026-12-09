@@ -1,0 +1,69 @@
+unit: "world-complex-phase-atelier"
+unit_kind: "world-layer"
+evaluator: agent:eval-36d-w
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/world-complex-phase-atelier/index.html", sha256: "b0097861f5dc2d37d9482885c1d083389a6dac4b4ab46a9043894881eba2eda7"}
+    - {path: "production/web/world-complex-phase-atelier/main.js", sha256: "ee23d52f7c1b1e5ebbbaf951219a02bb7930aa74e37079218df1fe6be1787e9a"}
+    - {path: "production/web/world-complex-phase-atelier/provenance.json", sha256: "1b739575483e86e8f3283d5b46f22d12a15efd14065e8a9b0e20fd6af026df8d"}
+  spec:
+    - {path: "production/web/world-complex-phase-atelier/record.yaml", sha256: "c5653e7fc8b87b60b1d86fb4971bd38b9ebc765265eb9dd4f180f2f2dd098a43"}
+  previews:
+    - {path: "assets/previews/worlds/world-complex-phase-atelier/still.png", sha256: "5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e"}
+    - {path: "assets/previews/worlds/world-complex-phase-atelier/motion.mp4", sha256: "c422241a6cf38bffc2c1feeccd983ff6da85fc7b317be36ff4ed1dd230a0403c"}
+  materials:
+    - {id: "optical-caustic-veil", sha256: "9790d1113a5fafcb9909f7b7e2c86d7a08a0708978a2d71b1749bff7b8866f24"}
+    - {id: "mobius-grid-slice", sha256: "7c346007dd293b754149adeeae8af57bc8c5435e26459b183d04f900818b2e13"}
+    - {id: "pole-zero-scales", sha256: "ae44ac856f3e4ba97a19a2703ed1a14b45a9cde5e3aa4d264965b80392670679"}
+    - {id: "nyquist-glow-curve", sha256: "2f8bb36b3d9b7a941087148650916dc7ce6e23a06cdf3f1fffdd8a97fc11323f"}
+axes:
+  "visual-hierarchy":
+    verdict: 成立
+    method: still
+    observation: >-
+      濃紺の背景に対して高輝度ミントグリーンのJ字曲線と白い点が最も手前に浮かび、左上の半透明ガラス状の2本の水平バーが中間層、背後の青と琥珀の双対メビウス座標網が地として後退しており、コントラスト差による前後階層は読める。
+    evidence:
+      - {path: "assets/previews/worlds/world-complex-phase-atelier/still.png", sha256: "5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e"}
+  "information-density":
+    verdict: 成立
+    method: still
+    observation: >-
+      中央の左右2つの特異点周辺に細密な等高線・流線状の座標線が集中し、外周部や四隅は暗い余白として大きく開けられており、密度の集中と開放の対比がある。
+    evidence:
+      - {path: "assets/previews/worlds/world-complex-phase-atelier/still.png", sha256: "5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e"}
+  "scale-relations":
+    verdict: 成立
+    method: still
+    observation: >-
+      画面全体を覆う双対座標網、中景のJ字曲線と長さの異なる上下2本の水平バー、小さな白い円点と微小な赤桃色のバツ印という大・中・小のスケール段階が確認できる。
+    evidence:
+      - {path: "assets/previews/worlds/world-complex-phase-atelier/still.png", sha256: "5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e"}
+  "motion-relation":
+    verdict: 不成立
+    method: video
+    observation: >-
+      5フレームを確認すると、ミントグリーンの曲線に沿って白い点が左上から右下へ移動するだけで、曲線自体の伸縮や変形はなく、左上の2本の水平バーは完全に静止し、背後の双対メビウス網も視覚的に変化しない。また宣言されているコースティクス光層も見えず、複数要素が数理法則で連動する運動関係が成立していない。
+    evidence:
+      - {path: "assets/previews/worlds/world-complex-phase-atelier/motion.mp4", sha256: "c422241a6cf38bffc2c1feeccd983ff6da85fc7b317be36ff4ed1dd230a0403c"}
+  independence:
+    verdict: 不成立
+    method: still
+    observation: >-
+      緻密な発光する双対座標画像の上に、切り抜き感の強い写実寄りの灰色の水平ガラスバー2本と、平坦で単調な太さのCanvas描画曲線・無装飾の白丸・極小の赤バツ印が視覚様式を揃えないまま重ねられており、素材同士の寄せ集めに見える。
+    evidence:
+      - {path: "assets/previews/worlds/world-complex-phase-atelier/still.png", sha256: "5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e"}
+  "spatial-composition":
+    verdict: 不成立
+    method: still
+    observation: >-
+      数理グラフィックとして中心対称の座標網を敷きながら、左上の水平バー2本はその座標系や特異点と無関係な位置に浮き、さらに中央の緑曲線の平坦な上端が下側の水平バー底面に不自然に突き当たっており、空間・座標秩序の破綻が見える。
+    evidence:
+      - {path: "assets/previews/worlds/world-complex-phase-atelier/still.png", sha256: "5f733a508d58b55872bb46c0a144d4ab3c11653bcae304de5ff92cdd0dce556e"}
+handoff:
+  readiness: ready
+  reproducibility: unverified
+  checked_by: agent:eval-36d-w
+  checked_at: 2026-12-09
+  evidence: []

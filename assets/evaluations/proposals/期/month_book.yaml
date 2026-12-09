@@ -1,40 +1,25 @@
 unit: "proposal-期-month-book"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p1
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/期/month_book.yaml, sha256: "0c2dcd35538b08484d85a0b242e79662739641db530f4e94ef6a4ad29321d70d"}
+    - {path: assets/proposals/期/month_book.yaml, sha256: "35cb6cca8b9fb85983045503b197a333637232fa6af96be2457604b44b59e6d5"}
   previews:
     - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
   materials:
-    - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
+    - {id: "open-book", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
   compared_with:
-    - {proposal: proposal-期-layer-stacks, sha256: "b9105e8ea6373e4661ada5407d0c034e86491dd3153615c8b2c6167b24964662"}
-    - {proposal: proposal-期-radical-ligature, sha256: "c27e2c54d32c5ba58febcd7c105285a1e16935a8c8c48d86af717f0eba33a026"}
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "70c8d800c332f01657d6525c5c3753ab3b748037bb8fd7f5568c80b95a4cb9ae"}
+    - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "bc21823c7cdb1e675dfd2dd49ab8bbb675fb6f5396833595d53aae04296dbf3c"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: >-
-      再構成面には、開いた本が一冊そのまま「期」の月の矩形領域に置かれている。頁の束と赤い背、捩れた前縁が見え、月という矩形の部位が本の構造に変わっている。3面の紙の質感が保たれていて、矩形の代用ではない。
-    evidence:
-      - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: >-
-      本が実測した月の領域に収まっている。本の背が其との境目に立ち、左右の葉が月の枠の上下に対応する。
-    evidence:
-      - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: >-
-      同じ字の layer-stacks（層構造）・radical-ligature（活字の連字）とは、素材も抽象図も別。
-    evidence:
-      - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
+  correspondence: {verdict: 不成立, method: still, observation: "パネル4で「月」の中段矩形のみを本見開きで置換した結果、最上部の細い黒横線と最下部の縦脚・跳ね先が切り残されて上下に浮遊しており、「月」全体の構造が分断されている。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "縦長で下に抜ける「月」の造形に対し、上下の端画を切り落とす形で開いた本を中段に当てはめており、字形の特徴との必然的な結びつきがない。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じく右側「月」を扱う phase-prism が3D光学循環器であるのに対し、本案は開いた本の見開き面を充てる別手法である。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

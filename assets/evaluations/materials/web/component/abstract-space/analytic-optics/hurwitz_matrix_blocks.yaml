@@ -1,0 +1,29 @@
+unit: "hurwitz-matrix-blocks"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/hurwitz-matrix-blocks/index.html", sha256: "7e252678e773101555d27cea81f7c7c046ff3773940bcdd112ec3aad2c0f65d7"}
+    - {path: "production/web/hurwitz-matrix-blocks/main.js", sha256: "1d776b59704b3e7b6aab736ccc86ac245cffed5cb81773b0e10593edfa715fef"}
+    - {path: "production/web/hurwitz-matrix-blocks/provenance.json", sha256: "5fb6da5c9fdb60f3b3ad95806f8749ec3381aaa8bd0b7cb6ca2bbc1a3ded958a"}
+  spec:
+    - {path: "production/web/hurwitz-matrix-blocks/record.yaml", sha256: "5f4c71b8fd27f876876f368e6ed9be69fe664bcd913d17fe22526fc811bead44"}
+  previews:
+    - {path: "assets/previews/materials/hurwitz-matrix-blocks/still.png", sha256: "cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca"}
+    - {path: "assets/previews/materials/hurwitz-matrix-blocks/motion.mp4", sha256: "459dfb5700aea54cb39b9fecc4358c566758ad68fc087002b8e9d7a798bca81c"}
+axes:
+  form: {verdict: 成立, method: still, observation: "上から下へ段階的に幅が短くなる3段の濃灰スレート水平板と、各段下辺の金色真鍮象嵌帯およびミントグリーン円形マーカーが破綻なく整然と構成されている。", evidence: [{path: "assets/previews/materials/hurwitz-matrix-blocks/still.png", sha256: "cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca"}]}
+  composition: {verdict: 成立, method: still, observation: "3本の水平ブロックが等間隔で縦方向に積層され、下に向かって段階的に縮小する幅比が安定した視覚重心を作っている。", evidence: [{path: "assets/previews/materials/hurwitz-matrix-blocks/still.png", sha256: "cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番でスレート板自体の昇降や伸縮は行われず板位置は固定されているものの、各段上の3つのミントグリーン安定マーカーが段ごとに異なる位相・周期で左右に独立スライドしており、3段間の位相差運動が明瞭に確認できる。", evidence: [{path: "assets/previews/materials/hurwitz-matrix-blocks/motion.mp4", sha256: "459dfb5700aea54cb39b9fecc4358c566758ad68fc087002b8e9d7a798bca81c"}]}
+  design: {verdict: 成立, method: still, observation: "ダークグレーの石材調色面、真鍮ゴールドの水平帯、ミントグリーンの丸マーカーの3色階層が明快で、暗色背景との分離も良好。", evidence: [{path: "assets/previews/materials/hurwitz-matrix-blocks/still.png", sha256: "cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "段階幅を持つ3段構成と各段を独立位相で移動する安定域マーカーの組み合わせにより、多段条件・安定判別の構造を文字なしで示唆している。", evidence: [{path: "assets/previews/materials/hurwitz-matrix-blocks/still.png", sha256: "cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca"}, {path: "assets/previews/materials/hurwitz-matrix-blocks/motion.mp4", sha256: "459dfb5700aea54cb39b9fecc4358c566758ad68fc087002b8e9d7a798bca81c"}]}
+  independence: {verdict: 成立, method: still, observation: "3段の段階的スライドゲージ構造として、字形や文脈なしでも独立して成立している。", evidence: [{path: "assets/previews/materials/hurwitz-matrix-blocks/still.png", sha256: "cca6396a0ad0a2ce717e787e3b754efad7aa95ae5b7e76c9825ed279466fd0ca"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/hurwitz-matrix-blocks/handoff.log", sha256: "19ad27dcfc104c5b46dcdc68674988cc74a0dda32d66f6d888a1b4e2f48a3fcb"}

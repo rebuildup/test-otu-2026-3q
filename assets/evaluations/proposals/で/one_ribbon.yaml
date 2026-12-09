@@ -1,38 +1,38 @@
 unit: "proposal-で-one-ribbon"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36c
+evaluator: agent:eval-36d-p3
 produced_by: "agent:main"
 evaluated_at: 2026-12-09
 subject:
   spec:
-    - {path: assets/proposals/で/one_ribbon.yaml, sha256: "4af435182bec695cd8411ff3be3ff774f359ffde09eb628991122c78686261b7"}
+    - {path: assets/proposals/で/one_ribbon.yaml, sha256: "023eab14db3ae41a3278b81f54f0c00d87f7f048b77b0456a7032ab6223fc3cd"}
   previews:
     - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   materials:
-    - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+    - {id: "ribbon-sweep", sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
-    - {proposal: proposal-で-curve-gyre, sha256: "c294724eb4ee62aa2be4fa54ae3a6a651d04c0bb006c5f35c383672a5eb3c203"}
-    - {proposal: proposal-で-top-layers, sha256: "dd12efa3f29a81b7a56a94a8bf59742c04397bb1cf272a3eb7f59002bcbe1e18"}
+    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
+    - {proposal: "proposal-で-curve-gyre", sha256: "8a6a0223ec4d8e0cc29189bb99012d79038e35521e2951a7a28992cc063dc24b"}
+    - {proposal: "proposal-で-letterpress-bridge", sha256: "464a1c26d98e3c4c18c9fda684387a818db9f9126683d80c29f6bc3fa827028f"}
+    - {proposal: "proposal-で-top-layers", sha256: "25a9b37c7493eaafa0b80101b16a5cac70f6b79b4ca0dcff5b5b2b9b2a41e5fe"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "54c55f650f699568c5969d03aace43dec387ff979bd80f58519033fe63ceb2cf"}
 axes:
   correspondence:
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      再構成面には、位相の流れる発光する帯が「で」の上の横から下降する曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。3面と同じ発光の階調が保たれている。
+    observation: "Panel 3では滑らかな単一の弧として示されているが、再構成図（Panel 4）では上部が太く滲んだピンク・シアンの塊となり、下部の湾曲部は角張って折れ曲がった青い中空ポリゴン状のループへと形状が破綻している。一筆の湾曲としての連続性が保たれず「で」の字形対応が崩れている。"
     evidence:
       - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   "glyph-fit":
-    verdict: 成立
+    verdict: 不成立
     method: still
-    observation: >-
-      帯が実測した「で」の上の横と曲線に沿っている。字に無い構造の持ち込みはない。
+    observation: "再構成図で膨張した上部筆致と鋭角に折れ返る多角形輪郭の経路は、Panel 2/3が意図する滑らかな発光帯とも「て」本来のC字湾曲とも一致しておらず、幾何学的に破綻した置換になっている。"
     evidence:
       - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
   distinctness:
     verdict: 成立
     method: still
-    observation: >-
-      同じ字の top-layers（層構造）・dakuten-book（開いた本）とは、素材も抽象図も別。
+    observation: "同じ一筆全体を対象とするcurve-gyre（閉じた3重楕円軌道）や他の部分置換4案に対し、本案は一筆の掃引軌跡を位相の流れる発光帯（ribbon-sweep）で辿る手法を採っており、他5案と表現手法は異なる。"
     evidence:
       - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
 handoff:

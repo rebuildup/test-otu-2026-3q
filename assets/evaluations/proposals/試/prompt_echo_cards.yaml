@@ -1,0 +1,28 @@
+unit: "proposal-試-prompt-echo-cards"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/試/prompt_echo_cards.yaml, sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+  previews:
+    - {path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}
+  materials:
+    - {id: "prompt-echo-cards", sha256: "182e96080b553188c9ae0b7ba04741692c9a8899d9192eb2ce1983b531262ab5"}
+  compared_with:
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-mouth-book", sha256: "9c7cdf10984c6d616ced1f1aabbf7570479d4b15847b600b25d76d250fc15cb4"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "bbeea4c0aa57a8da115c5996b7908a7327df824414bea9e66166a7e5f224a52c"}
+    - {proposal: "proposal-試-speech-layers", sha256: "2d08d4c0f775b909f5ee0cdcf726bb845fba8947598926102b1d772f836107c3"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル4で言偏上部の4本の横画それぞれの長さ（短・長・中・中）に合わせて4枚の修正カード片が段状に配置され、下部の「口」および右側の「式」も欠損なく残り、「試」全体が明快に成立している。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "反復する水平画群としての言偏上部に、紙片カード束の段重ねスライスが視覚的リズムと長さの差を保ったまま自然に結合している。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じく言偏横画群を扱う speech-layers が「口」上辺まで含む5層の水平面構造であるのに対し、本案は「口」を残した上部4画のみをカード束スライスで置換しており手法が明確に異なる。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,0 +1,61 @@
+unit: "prompt-echo-cards"
+unit_kind: material
+evaluator: agent:eval-36d-m3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/prompt-echo-cards/index.html", sha256: "f69815440e763bdd9801dc4f5e2fc1337472a1ec4006c99724989b957f4b3b14"}
+    - {path: "production/web/prompt-echo-cards/main.js", sha256: "d3e321f5eb1dc722c36b5d86f6cafa373858780878b430d950fab19a6cf8e22c"}
+    - {path: "production/web/prompt-echo-cards/provenance.json", sha256: "c9673ffaf3bbebfa0f34e2386250ee58c8147c1f421838621601ea70d021bc63"}
+    - {path: "production/web/prompt-echo-cards/generated.jpg", sha256: "d09f3892245269e33c184c7b633585ac1de54aee734dd984b76241cf26eba680"}
+    - {path: "production/web/prompt-echo-cards/cutout.png", sha256: "ea9a9f56c3b7edc9eef99e3ba03977722fde9677516af8d8077e6487f28f8d98"}
+  spec:
+    - {path: "production/web/prompt-echo-cards/record.yaml", sha256: "182e96080b553188c9ae0b7ba04741692c9a8899d9192eb2ce1983b531262ab5"}
+  previews:
+    - {path: "assets/previews/materials/prompt-echo-cards/still.png", sha256: "7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f"}
+    - {path: "assets/previews/materials/prompt-echo-cards/motion.mp4", sha256: "bbf53e2f1ea11cd099f01548453889323387722256e1840d242c264ccdfe28f4"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "左端の丸パンチ穴、紙地の微細な繊維質感、黄土・藍・朱・深緑・墨の色帯と細い基準線が4枚の厚紙カードごとに段階的に描き分けられており、重ね影も自然で造形破綻はない。"
+    evidence:
+      - {path: "assets/previews/materials/prompt-echo-cards/still.png", sha256: "7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f"}
+  composition:
+    verdict: 成立
+    method: still
+    observation: "暗い背景の中央に4枚のカードがわずかに角度を変えて扇状に重ねられ、カード間の落ち影によって奥行きとまとまりが明快に読める。"
+    evidence:
+      - {path: "assets/previews/materials/prompt-echo-cards/still.png", sha256: "7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f"}
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "「4枚のカードが順次前後にスライドし、色帯と修正基準線の対応関係が反復更新される」と宣言されているが、5フレーム列では4枚束の単一静止切り抜き画像全体がわずかに左右・上下へ剛体移動しているのみで、カード個別の前後スライドや重なり順・色帯・基準線の更新変化は一切発生していない。"
+    evidence:
+      - {path: "assets/previews/materials/prompt-echo-cards/motion.mp4", sha256: "bbf53e2f1ea11cd099f01548453889323387722256e1840d242c264ccdfe28f4"}
+  design:
+    verdict: 成立
+    method: still
+    observation: "生成りの紙面に対する黄土・藍・朱・深緑の落ち着いた色帯と極細の見当・鉛筆線の組み合わせが洗練されており、階層の統一感が高い。"
+    evidence:
+      - {path: "assets/previews/materials/prompt-echo-cards/still.png", sha256: "7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "左から右のカードへ進むにつれて色帯の分割や基準線の交差が段階的に組み替わっていく構成により、質問・再質問・反復修正のプロセスがカードの構造差として埋め込まれている。"
+    evidence:
+      - {path: "assets/previews/materials/prompt-echo-cards/still.png", sha256: "7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f"}
+  independence:
+    verdict: 成立
+    method: still
+    observation: "文字テキストを使わずとも、編集記録インデックスカードの束をモチーフとしたグラフィック作品として独立成立している。"
+    evidence:
+      - {path: "assets/previews/materials/prompt-echo-cards/still.png", sha256: "7f5d690d9f165e7bf1a6594b86a4099ab43b5f7186e4d51f47219ce73f5cb68f"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m3
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/prompt-echo-cards/handoff.log", sha256: "4bdf90b07ea81f3272414a8c959fb4ccc9831887036e479fbac8dee1f4e53de6"}

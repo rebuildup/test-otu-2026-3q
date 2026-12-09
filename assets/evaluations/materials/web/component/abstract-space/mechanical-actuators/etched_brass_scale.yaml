@@ -1,0 +1,29 @@
+unit: "etched-brass-scale"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/etched-brass-scale/index.html", sha256: "30e831b872b64b6818060387190a50b24ecc7475c835e68d72a8a2dba658ceac"}
+    - {path: "production/web/etched-brass-scale/main.js", sha256: "61af18429a1d41f973d6411cd12445adf63a04ab2346f062abb3aef2293b55cd"}
+    - {path: "production/web/etched-brass-scale/provenance.json", sha256: "a310cb1cfc7d7f0a3b49c34d00ae62ab000fd48e17284af6821457d9f373cbe1"}
+  spec:
+    - {path: "production/web/etched-brass-scale/record.yaml", sha256: "101df4e1839107cc0e18e4504e5eaac480ed7ffacdc3f8c1a0136e18e15e932e"}
+  previews:
+    - {path: "assets/previews/materials/etched-brass-scale/still.png", sha256: "bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7"}
+    - {path: "assets/previews/materials/etched-brass-scale/motion.mp4", sha256: "38bac30b5092bb4896be5c5907d65676072edad9dd530e9afbd75c1b8faffb41"}
+axes:
+  form: {verdict: 成立, method: still, observation: "円筒光沢グラデーションを持つ垂直の真鍮柱左縁に長短2種類の水平目盛りが規則正しく刻まれ、柱を横断する水平シアンカーソル線とともに幾何学的破綻なく構成されている。", evidence: [{path: "assets/previews/materials/etched-brass-scale/still.png", sha256: "bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7"}]}
+  composition: {verdict: 成立, method: still, observation: "垂直真鍮柱が画面中央に据えられ、左右に張り出すシアンカーソルが上下位置の明確な焦点を作っている。", evidence: [{path: "assets/previews/materials/etched-brass-scale/still.png", sha256: "bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で真鍮柱と目盛りは完全に固定されたまま、水平シアンカーソルが下部→最下部→中央→上部オーバーシュート→収束位置へと独立に上下滑走する減衰応答が確認できる。", evidence: [{path: "assets/previews/materials/etched-brass-scale/motion.mp4", sha256: "38bac30b5092bb4896be5c5907d65676072edad9dd530e9afbd75c1b8faffb41"}]}
+  design: {verdict: 成立, method: still, observation: "暗色背景に対し暖色の真鍮金属グラデーションと寒色の高輝度シアンカーソルが明快に対比し、細線目盛りの視認性も確保されている。", evidence: [{path: "assets/previews/materials/etched-brass-scale/still.png", sha256: "bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "等間隔の計測目盛りとオーバーシュートを伴って目標位置へ減衰収束するカーソル運動により、フィードバック制御の基準追従を文字なしで表現している。", evidence: [{path: "assets/previews/materials/etched-brass-scale/still.png", sha256: "bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7"}, {path: "assets/previews/materials/etched-brass-scale/motion.mp4", sha256: "38bac30b5092bb4896be5c5907d65676072edad9dd530e9afbd75c1b8faffb41"}]}
+  independence: {verdict: 成立, method: still, observation: "精密な真鍮ゲージと可動光学カーソルという計測機構単体で視覚的意味と完成度が成立している。", evidence: [{path: "assets/previews/materials/etched-brass-scale/still.png", sha256: "bab2e64205b146675e1b1d2039e99d752fa1150bf7d9c2bba479e28624229df7"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/etched-brass-scale/handoff.log", sha256: "ab076c97a40c8eeb3e0de07fb82e0c1389e503e22381780f685e70ffd319c45c"}

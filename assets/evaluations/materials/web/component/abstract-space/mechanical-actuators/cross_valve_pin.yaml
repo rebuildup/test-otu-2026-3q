@@ -1,0 +1,29 @@
+unit: "cross-valve-pin"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/cross-valve-pin/index.html", sha256: "444c97828cf03cfe539c60794ead971c54db7bc6d0543d79b385958d95a28de1"}
+    - {path: "production/web/cross-valve-pin/main.js", sha256: "07c62d1bef1aea0971f2e5a8baedafa7bdd0901f49baba67d0c7cd553dcb0c78"}
+    - {path: "production/web/cross-valve-pin/provenance.json", sha256: "de61f90077edfe4c23b35b5c77276bb5e6020c8e2c914fbfb7aabac12c8d0d6f"}
+  spec:
+    - {path: "production/web/cross-valve-pin/record.yaml", sha256: "98c73b882c5f9fc584fe187e32be3429bdbe353848f3ab7c75056c93fb826435"}
+  previews:
+    - {path: "assets/previews/materials/cross-valve-pin/still.png", sha256: "b2fedb0b7c5309e70b6f769cc22396c9959173c8dc94ea35e2e36490b0d61cfc"}
+    - {path: "assets/previews/materials/cross-valve-pin/motion.mp4", sha256: "e3de422a00af466ff86e633d784a67ad7e15927697e4c069b07118b1c4a26c80"}
+axes:
+  form: {verdict: 成立, method: still, observation: "丸端を持つ縦横直交の円筒シェーディング管路、中央の角丸四角形カラー、その上の赤橙円形ロックピンが破綻なく直交構成されており、簡易的な2Dグラデーション造形として輪郭・対称性に崩れはない。", evidence: [{path: "assets/previews/materials/cross-valve-pin/still.png", sha256: "b2fedb0b7c5309e70b6f769cc22396c9959173c8dc94ea35e2e36490b0d61cfc"}]}
+  composition: {verdict: 成立, method: still, observation: "十字交差が画面中央に安定配置され、中央の黄色カラーと朱色ピンへ視線が集約する均衡の取れた構図。", evidence: [{path: "assets/previews/materials/cross-valve-pin/still.png", sha256: "b2fedb0b7c5309e70b6f769cc22396c9959173c8dc94ea35e2e36490b0d61cfc"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で直交管路と中央カラーは静止したまま、朱色のロックピンがカラー内部を右→中央→左→中央へと独立に水平往復スライドしており、筐体と可動ピンの相対運動が確認できる（垂直方向スライドや透過光切替は簡略化されている）。", evidence: [{path: "assets/previews/materials/cross-valve-pin/motion.mp4", sha256: "e3de422a00af466ff86e633d784a67ad7e15927697e4c069b07118b1c4a26c80"}]}
+  design: {verdict: 成立, method: still, observation: "黒背景に銀灰色の直交管路、黄土色の真鍮カラー、赤橙色のインジケータピンの3色階層が明快で視認性が高い。", evidence: [{path: "assets/previews/materials/cross-valve-pin/still.png", sha256: "b2fedb0b7c5309e70b6f769cc22396c9959173c8dc94ea35e2e36490b0d61cfc"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "直交する管路の交点カラー内でピンが位置を変えてロック状態を切り替える構造により、境界インターフェースとアクセス制御をラベルなしで示唆している。", evidence: [{path: "assets/previews/materials/cross-valve-pin/still.png", sha256: "b2fedb0b7c5309e70b6f769cc22396c9959173c8dc94ea35e2e36490b0d61cfc"}, {path: "assets/previews/materials/cross-valve-pin/motion.mp4", sha256: "e3de422a00af466ff86e633d784a67ad7e15927697e4c069b07118b1c4a26c80"}]}
+  independence: {verdict: 成立, method: still, observation: "字形や外部文脈に依存せず、交点ロックピンを備えたシンプルな十字弁機構グラフィックとして単独で読める。", evidence: [{path: "assets/previews/materials/cross-valve-pin/still.png", sha256: "b2fedb0b7c5309e70b6f769cc22396c9959173c8dc94ea35e2e36490b0d61cfc"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/cross-valve-pin/handoff.log", sha256: "7c1ad3a2cda6f07b549dd73c46e2b96555f853f29bee63c2f59dbd1b12c719e0"}

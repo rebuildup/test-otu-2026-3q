@@ -1,0 +1,29 @@
+unit: "moire-damping-screen"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/moire-damping-screen/index.html", sha256: "4377398dc564238aa60a4db9d76b0a13f847c3f220bdd25191acf3c3104e845b"}
+    - {path: "production/web/moire-damping-screen/main.js", sha256: "67e969d15456f5977957c89237cb9b08115a5c4915b1e5f8f84ccbd20780e387"}
+    - {path: "production/web/moire-damping-screen/provenance.json", sha256: "2b0ba1f9ade325b94f6465cee14fa8ce53ac52b29755471b3ea31d58d1f04d7b"}
+  spec:
+    - {path: "production/web/moire-damping-screen/record.yaml", sha256: "10756cac4aecd8700b091adf35d5f9bba9c317bc868848653d8a3c3e62fc5ef2"}
+  previews:
+    - {path: "assets/previews/materials/moire-damping-screen/still.png", sha256: "409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52"}
+    - {path: "assets/previews/materials/moire-damping-screen/motion.mp4", sha256: "e8186c2246c0147eed95cf501b590a3d7ec9b0540203b82f9f8278779dcf3052"}
+axes:
+  form: {verdict: 成立, method: still, observation: "異なる傾斜角を持つ青緑系と青系の2群の等間隔平行格子線が画面全面にわたって均一な線幅で重ね合わされ、規則正しい菱形メッシュとモアレ干渉条痕を形成している。", evidence: [{path: "assets/previews/materials/moire-damping-screen/still.png", sha256: "409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52"}]}
+  composition: {verdict: 成立, method: still, observation: "画面全体を満たす均質フィールド構成であり、どこで切り抜いても格子周期と干渉構造の連続性が維持される意図通りの全面配置。", evidence: [{path: "assets/previews/materials/moire-damping-screen/still.png", sha256: "409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で2群の斜交格子同士の位相・角度関係が変化し、重なりによって生じる垂直方向のモアレ干渉縞帯の位置と粗密がフレームごとに移動・変調する様子が確認できる。", evidence: [{path: "assets/previews/materials/moire-damping-screen/motion.mp4", sha256: "e8186c2246c0147eed95cf501b590a3d7ec9b0540203b82f9f8278779dcf3052"}]}
+  design: {verdict: 成立, method: still, observation: "暗色地に青緑とコバルトブルーの近似寒色2色を半透明重ねで配置し、交差部の明度増加とモアレ縞の視覚的律動が統一されている。", evidence: [{path: "assets/previews/materials/moire-damping-screen/still.png", sha256: "409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "2つの周期格子の角度・位相差から立ち上がるうなり（モアレ干渉縞）そのものによって、周波数応答と減衰振動の概念を数理光学的に表している。", evidence: [{path: "assets/previews/materials/moire-damping-screen/still.png", sha256: "409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52"}, {path: "assets/previews/materials/moire-damping-screen/motion.mp4", sha256: "e8186c2246c0147eed95cf501b590a3d7ec9b0540203b82f9f8278779dcf3052"}]}
+  independence: {verdict: 成立, method: still, observation: "光学干渉モアレを扱う抽象的数理フィールド素材として単独で成立している。", evidence: [{path: "assets/previews/materials/moire-damping-screen/still.png", sha256: "409ba94982ea4c0d785733c0ff2aa6e42c41b619c919131865c1ec29c2e1bd52"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/moire-damping-screen/handoff.log", sha256: "0824dab4ab2396b153296f84fab3fb3ec9589134f2b343b13d7ac6d8a1da2b91"}

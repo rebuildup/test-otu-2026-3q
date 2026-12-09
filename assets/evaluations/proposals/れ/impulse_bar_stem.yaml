@@ -1,0 +1,28 @@
+unit: "proposal-れ-impulse-bar-stem"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/れ/impulse_bar_stem.yaml, sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
+  previews:
+    - {path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "d3a02c8cab2a443cba95902e89927df1e8e51eb481e516f1252431945e038fb5"}
+  materials:
+    - {id: "etched-brass-scale", sha256: "101df4e1839107cc0e18e4504e5eaac480ed7ffacdc3f8c1a0136e18e15e932e"}
+  compared_with:
+    - {proposal: "proposal-れ-bend-facet", sha256: "121b63b99ee4b050b3a09ce47d483b1155903f848a515477d29007c0dc4597cb"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-right-book", sha256: "e14a766988462051a4a3f1666aa646c44fb373ef0455343f0f4bd437973262b3"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "a535e1f6d5fa59210ed35276ee5812437fb1428d4b365a25b8a68f5eb97ce7c0"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 4で「れ」左側の縦軸が真鍮バーニア計測柱（etched-brass-scale）に置き換わり、横切る斜画および右側の跳ね曲線と位置・比率が一致して「れ」全体の構造を明瞭に保持している。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "d3a02c8cab2a443cba95902e89927df1e8e51eb481e516f1252431945e038fb5"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "真っ直ぐに立つ垂直基準軸という字形特徴に対し、細長い目盛り付き金属柱の形状が自然かつ必然的に対応している（交差部背後に微細な切り抜き線残渣は残るが、置換の整合性は高い）。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "d3a02c8cab2a443cba95902e89927df1e8e51eb481e516f1252431945e038fb5"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他5案（中央ファセット・青写真Z帯・開いた本・ベジェ曲線・格子紐）に対し、左縦軸のみを3D真鍮計測尺に置換する立体計測表現として明確に差別化されている。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "d3a02c8cab2a443cba95902e89927df1e8e51eb481e516f1252431945e038fb5"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

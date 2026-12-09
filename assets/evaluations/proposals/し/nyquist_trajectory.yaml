@@ -1,0 +1,43 @@
+unit: "proposal-し-nyquist-trajectory"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36d-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  spec:
+    - {path: assets/proposals/し/nyquist_trajectory.yaml, sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+  previews:
+    - {path: assets/previews/proposals/し/nyquist_trajectory.png, sha256: "fbe16ab331fff7875f18585ef5e890903347bf5351ec8cc27c37b1efcb22660e"}
+  materials:
+    - {id: "nyquist-glow-curve", sha256: "2f8bb36b3d9b7a941087148650916dc7ce6e23a06cdf3f1fffdd8a97fc11323f"}
+  compared_with:
+    - {proposal: "proposal-し-column-plate", sha256: "98290b90a23413ee1bfbc8063b47d265211d9cfce0da5f50048ca54180f435d4"}
+    - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "b5708d190db9e3e9276c93a4771c424d72ab6175b8e0d081550ae5847847b691"}
+    - {proposal: "proposal-し-silk-thread-tension", sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+    - {proposal: "proposal-し-turn-facet", sha256: "d83337963b7b387ba753b448a3537c42b53fd07cf53b085a1e43c876c2c09fa3"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: "「し」の一筆全体を極座標同心円・安定限界点(×)・発光シアン曲線からなるナイキスト線図（nyquist-glow-curve）で置き換えている。背景にごく淡い灰色点線の残滓が見られるが、発光J字曲線そのものが「し」の下降・底湾曲・立ち上がりを正確に描き出しており、文字全体が明瞭に成立している。"
+    evidence:
+      - {path: assets/previews/proposals/し/nyquist_trajectory.png, sha256: "fbe16ab331fff7875f18585ef5e890903347bf5351ec8cc27c37b1efcb22660e"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: "制御工学のナイキスト線図が原点付近の限界点を左に避けて底を回り立ち上がる軌跡そのものが「し」のJ字骨格と一致しており、単なるなぞりではなく数理図表として必然的に結びついている。"
+    evidence:
+      - {path: assets/previews/proposals/し/nyquist_trajectory.png, sha256: "fbe16ab331fff7875f18585ef5e890903347bf5351ec8cc27c37b1efcb22660e"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: "同じ全画置換のone-ribbonが発光グラデーション帯を用いるのに対し、本案は極座標グリッドと臨界点×を伴う制御工学の周波数応答軌跡（nyquist-glow-curve）であり、他の部分置換4案とも手法が明確に異なる。"
+    evidence:
+      - {path: assets/previews/proposals/し/nyquist_trajectory.png, sha256: "fbe16ab331fff7875f18585ef5e890903347bf5351ec8cc27c37b1efcb22660e"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

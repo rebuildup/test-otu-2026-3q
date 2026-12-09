@@ -1,0 +1,55 @@
+unit: "ceramic-spine-joint"
+unit_kind: material
+evaluator: agent:eval-36d-m1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/ceramic-spine-joint/index.html", sha256: "5b9684c78bc77f7d0bc55c2183a2894965ec1a861a2ccd8e122d36e0a9b06bdb"}
+    - {path: "production/web/ceramic-spine-joint/main.js", sha256: "8127b69bf00e100755f061674c6ac4cb3f79ed3c85d01c308dc579b90bce1c1c"}
+    - {path: "production/web/ceramic-spine-joint/provenance.json", sha256: "6b07eabf3028bc9a73beb0e2cc837a74459d620d26666354c64f77cbf0091ab3"}
+    - {path: "production/web/ceramic-spine-joint/generated.jpg", sha256: "604f95d1417fa57e568390e341964627c62d8272e3d8198552787084a004a46f"}
+    - {path: "production/web/ceramic-spine-joint/cutout.png", sha256: "c6deb245704e517658e51f7e3e1ea30d3ef39136d92a75f7e35d488e208d085a"}
+  spec:
+    - {path: "production/web/ceramic-spine-joint/record.yaml", sha256: "04e406c846d5a02e58c83cafa3bd4c400eaeee7dfe59cb405cdfeb6f81b5a0c7"}
+  previews:
+    - {path: "assets/previews/materials/ceramic-spine-joint/still.png", sha256: "ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406"}
+    - {path: "assets/previews/materials/ceramic-spine-joint/motion.mp4", sha256: "a0d8d90d19a32e5608090f0417f88b712427354bd454f5de19208acbf8968cee"}
+axes:
+  form:
+    verdict: 成立
+    method: still
+    observation: "黒背景の中央に、マットな白磁の節片と黒い黒鉛スリップリング、放射状の金接点ピンが交互に積層した脊椎状の垂直軸オブジェクトが明瞭に造形されている。"
+    evidence: [{path: "assets/previews/materials/ceramic-spine-joint/still.png", sha256: "ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406"}]
+  composition:
+    verdict: 成立
+    method: still
+    observation: "垂直軸に沿った3/4正面図で画面中央に据えられ、左右の広い黒余白の中で白磁の輪郭が際立っている。"
+    evidence: [{path: "assets/previews/materials/ceramic-spine-joint/still.png", sha256: "ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406"}]
+  motion:
+    verdict: 不成立
+    method: video
+    observation: "record.yamlでは『全段の黒鉛リングと金接点ピンが共通クロックエッジに同期して一斉に微小回転・金閃光パルスを放つ』と宣言されているが、5コマを通じて静止画像（cutout.png）内の黒鉛リングも金接点ピンも一切回転・可動せず完全に固定されており、2コマ目のみ全節の上へ平坦な半透明茶色の2D楕円が一斉点滅するだけである。"
+    evidence: [{path: "assets/previews/materials/ceramic-spine-joint/motion.mp4", sha256: "a0d8d90d19a32e5608090f0417f88b712427354bd454f5de19208acbf8968cee"}]
+  design:
+    verdict: 不成立
+    method: still
+    observation: "立体的な陰影を持つ写実的白磁・黒鉛・金の造形の上に、輪郭がくっきりした平坦な半透明茶色の2D楕円8枚が節から左右にはみ出して重ねられており、質感・照明・奥行きの一貫性を大きく損なっている。"
+    evidence: [{path: "assets/previews/materials/ceramic-spine-joint/still.png", sha256: "ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406"}]
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: "論理回路Aの共通クロック分配における多段同期の概念を、白磁の節ごとに黒鉛リングと金接点ピンが規則的に反復する垂直軸構造として形態化している。"
+    evidence: [{path: "assets/previews/materials/ceramic-spine-joint/still.png", sha256: "ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406"}]
+  independence:
+    verdict: 成立
+    method: still
+    observation: "説明なしで白磁と黒鉛・金接点からなる彫刻的な垂直機械脊椎オブジェクトとして単独で読み取れる。"
+    evidence: [{path: "assets/previews/materials/ceramic-spine-joint/still.png", sha256: "ac23faf02fd5ba331b052857e773e47fa9b6f9c3ee520dc64c08eed93b2bc406"}]
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m1
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/ceramic-spine-joint/handoff.log", sha256: "540febc3bef7202b4013858cdf32b7e4386eb91a181f1c58649e4311b753361b"}

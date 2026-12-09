@@ -1,0 +1,29 @@
+unit: "cutpaper-spiral-coil"
+unit_kind: material
+evaluator: agent:eval-36d-m2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-09
+subject:
+  sources:
+    - {path: "production/web/cutpaper-spiral-coil/index.html", sha256: "2ee7f267430aa0b7be8d382473397599e8db83379418480a9ec1c451446c79a3"}
+    - {path: "production/web/cutpaper-spiral-coil/main.js", sha256: "3a05255f350257504d57c5b61bf04f745a1ccd981aa29d983d7477e94d8800e8"}
+    - {path: "production/web/cutpaper-spiral-coil/provenance.json", sha256: "47ba8dd083c1cd9c6b9a333fee3ee9f638555448eed50458a2e55c77e9c7e4d5"}
+  spec:
+    - {path: "production/web/cutpaper-spiral-coil/record.yaml", sha256: "7e54832969b36cc79e0b24581b2d83d2dcec467ae4a17c0d5501869cb79ac584"}
+  previews:
+    - {path: "assets/previews/materials/cutpaper-spiral-coil/still.png", sha256: "1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d"}
+    - {path: "assets/previews/materials/cutpaper-spiral-coil/motion.mp4", sha256: "47d048003e0617bc195d4e3a8c80b9725d3d6c81d9c95ea00ca76098707b18c3"}
+axes:
+  form: {verdict: 成立, method: still, observation: "朱・黄土・藍・生成・深緋の5層の同心円弧帯がそれぞれ異なる開口角と重なり順で構成され、各帯の縁に落とされたソフトシャドウが紙片の段差厚みを破綻なく再現している。", evidence: [{path: "assets/previews/materials/cutpaper-spiral-coil/still.png", sha256: "1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d"}]}
+  composition: {verdict: 成立, method: still, observation: "5層の円弧彫刻が黒背景の中央に安定した余白を保って配置され、右側に設けられた段階的な開口の切れ目が全体の回転リズムを生んでいる。", evidence: [{path: "assets/previews/materials/cutpaper-spiral-coil/still.png", sha256: "1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d"}]}
+  motion: {verdict: 成立, method: video, observation: "5フレーム連番で5層の各色円弧が互いに異なる速度・位相で回転および伸縮しており、各層の開口位置のズレと重なり影の重畳関係が滑らかに変化している。", evidence: [{path: "assets/previews/materials/cutpaper-spiral-coil/motion.mp4", sha256: "47d048003e0617bc195d4e3a8c80b9725d3d6c81d9c95ea00ca76098707b18c3"}]}
+  design: {verdict: 成立, method: still, observation: "和洋折衷の落ち着いた5色パレット（朱・黄土・藍・生成・深緋）と、ドロップシャドウによる明瞭な前後層の階層分離が一貫している。", evidence: [{path: "assets/previews/materials/cutpaper-spiral-coil/still.png", sha256: "1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "試行錯誤と段階的修正の積み重ねを、位相差を持って重なり回り合う多層切り紙螺旋という物理的・運動的構造で表現できている。", evidence: [{path: "assets/previews/materials/cutpaper-spiral-coil/still.png", sha256: "1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d"}, {path: "assets/previews/materials/cutpaper-spiral-coil/motion.mp4", sha256: "47d048003e0617bc195d4e3a8c80b9725d3d6c81d9c95ea00ca76098707b18c3"}]}
+  independence: {verdict: 成立, method: still, observation: "特定の文字や文脈なしで、立体感あるペーパークラフト的螺旋彫刻のモーションとして単独成立している。", evidence: [{path: "assets/previews/materials/cutpaper-spiral-coil/still.png", sha256: "1d1cc85aff5c2b1ad622f17681c235c74fa5e775bf632dceeeef72513eff806d"}]}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36d-m2
+  checked_at: 2026-12-09
+  evidence:
+    - {path: "production/web/cutpaper-spiral-coil/handoff.log", sha256: "6429ede44c6edc6f262437234841a8d465003c96d5fae30bd10f7e239eff7933"}
