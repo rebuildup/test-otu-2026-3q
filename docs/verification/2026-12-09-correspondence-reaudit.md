@@ -314,3 +314,34 @@ media は 2d / 3d / architecture / math / print になった。印刷世界・�
 なお `locusend`（ナイキスト線図の軌跡群）と `guidesend`（波導の束）はどちらも
 「曲線をつたう字」という類似した読み方に見えたが、再構成の一方は点：他方は
 導波路の束で、要素の形と抽象図が別だった。境界線上の例として記録する。
+
+### 8.4 反復手法の監査
+
+9素材を33案に配分しただけでは多様性は証明されない。同じ素材が**同じ部位**に
+別の字で使われるのが反復である。`production/web/tools/audit-repetition.ts` は
+(素材, 部位) の組ごとに、どの字で使われているかを出す。
+
+```
+repeated (material, unit) pairs: 1
+  dot-field | 字形全体
+```
+
+一組だけ重複していて、それは `docs/policies/expression-principles.md` が
+「一文字全体 → 背景付きドットグラフィック」として挙げている場合そのもの。
+他のすべての素材・部位の組は、一字につき一度的出現である。
+
+素材ごとに:
+
+| 素材 | 答える部位の数 | 出現する字 |
+|---|---|---|
+| layer-architecture | 6 | 6 |
+| open-book | 5 | 5 |
+| gyre-ellipse | 4 | 4 |
+| fold-plane / ribbon-sweep / strand-weave / type-ligature | 3 | 3 |
+| bit-counter | 2 | 2 |
+| dot-field | 1 | 3 |
+| mesh-void | 1 | 1 |
+
+索引 (`docs/preview-index/contact-sheet.json`) も現行に作り直した
+(素材36・案33・世界4 = 73件)。旧案の78件相当の索引のままだった。
+

@@ -29,6 +29,13 @@
       "still": "assets/previews/materials/allocator-slots/still.png"
     },
     {
+      "id": "bit-counter",
+      "name": "4ビットカウンタ — 直列に繋いだ非同期式の4段",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/bit-counter/still.png"
+    },
+    {
       "id": "book-spread",
       "name": "開いた本 — 見開きの頁が捩れ、表紙が開閉する書物の造形",
       "kind": "material",
@@ -71,6 +78,13 @@
       "still": "assets/previews/materials/decay-bar-stack/still.png"
     },
     {
+      "id": "dot-field",
+      "name": "背景付きドットグラフィック — 点の面がシルエットになる",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/dot-field/still.png"
+    },
+    {
       "id": "dot-matrix-glyph",
       "name": "ドットマトリクス・フィールド — 位相のずれた点滅が斜めの帯を運ぶ",
       "kind": "material",
@@ -92,6 +106,27 @@
       "still": "assets/previews/materials/flipflop-tower/still.png"
     },
     {
+      "id": "flow-lines",
+      "name": "フローライン — 渦格子の流線場",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/flow-lines/still.png"
+    },
+    {
+      "id": "fold-plane",
+      "name": "折り畳まれた三角の色面 — 一枚の紙が折り畳まれる",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/fold-plane/still.png"
+    },
+    {
+      "id": "gyre-ellipse",
+      "name": "楕円の数理造形 — 三つの環を持つ陀螺儀",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/gyre-ellipse/still.png"
+    },
+    {
       "id": "heap-fragment",
       "name": "ヒープ断片化 — 割り当てと解放が繰り返されるページスラブ",
       "kind": "material",
@@ -104,6 +139,13 @@
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/inheritance-fork/still.png"
+    },
+    {
+      "id": "layer-architecture",
+      "name": "積層する水平面 — 層と層の間に光が落ちる",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/layer-architecture/still.png"
     },
     {
       "id": "layer-plane-stack",
@@ -120,11 +162,25 @@
       "still": "assets/previews/materials/light-shaft-field/still.png"
     },
     {
+      "id": "mesh-void",
+      "name": "網目の空白 — 場が引いた線、抜けている輪郭",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/mesh-void/still.png"
+    },
+    {
       "id": "nyquist-locus",
       "name": "ナイキスト線図 — 周波数掃引が実軸を横切る点をレベルの棒に落とす",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/nyquist-locus/still.png"
+    },
+    {
+      "id": "open-book",
+      "name": "開いた本 — 頁が捩れる一冊",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/open-book/still.png"
     },
     {
       "id": "orthographic-grid",
@@ -141,368 +197,235 @@
       "still": "assets/previews/materials/plate-field/still.png"
     },
     {
-      "id": "proposal-お-ortho",
-      "name": "消費される格子としての「お」",
+      "id": "proposal-お-corner-facet",
+      "name": "角を色面にした「お」",
       "kind": "proposal",
       "glyph": "お",
-      "still": "assets/previews/proposals/お/ortho.png"
+      "still": "assets/previews/proposals/お/corner_facet.png"
     },
     {
-      "id": "proposal-お-rooted",
-      "name": "根から伸びるかなとしての「お」",
+      "id": "proposal-お-curve-ellipse",
+      "name": "曲線を楕円に集約した「お」",
       "kind": "proposal",
       "glyph": "お",
-      "still": "assets/previews/proposals/お/rooted.png"
+      "still": "assets/previews/proposals/お/curve_ellipse.png"
     },
     {
-      "id": "proposal-お-shaftloop",
-      "name": "光の筋としての「お」",
+      "id": "proposal-お-dot-ground",
+      "name": "背景付きドットグラフィックとして「お」",
       "kind": "proposal",
       "glyph": "お",
-      "still": "assets/previews/proposals/お/shaftloop.png"
+      "still": "assets/previews/proposals/お/dot_ground.png"
     },
     {
-      "id": "proposal-お-slabs",
-      "name": "確保と解放の輪としての「お」",
-      "kind": "proposal",
-      "glyph": "お",
-      "still": "assets/previews/proposals/お/slabs.png"
-    },
-    {
-      "id": "proposal-し-rootfork",
-      "name": "分岐する二股としての「し」",
+      "id": "proposal-し-column-plate",
+      "name": "縦を層にした「し」",
       "kind": "proposal",
       "glyph": "し",
-      "still": "assets/previews/proposals/し/rootfork.png"
+      "still": "assets/previews/proposals/し/column_plate.png"
     },
     {
-      "id": "proposal-し-stagetwin",
-      "name": "二段カウンタとしての「し」",
+      "id": "proposal-し-one-ribbon",
+      "name": "一筆の位相を運ぶ帯としての「し」",
       "kind": "proposal",
       "glyph": "し",
-      "still": "assets/previews/proposals/し/stagetwin.png"
+      "still": "assets/previews/proposals/し/one_ribbon.png"
     },
     {
-      "id": "proposal-し-twovalues",
-      "name": "二画の値対比としての「し」",
+      "id": "proposal-し-turn-facet",
+      "name": "折れ曲がりを色面にした「し」",
       "kind": "proposal",
       "glyph": "し",
-      "still": "assets/previews/proposals/し/twovalues.png"
+      "still": "assets/previews/proposals/し/turn_facet.png"
     },
     {
-      "id": "proposal-し-typeunits",
-      "name": "離れた二単位としての「し」",
-      "kind": "proposal",
-      "glyph": "し",
-      "still": "assets/previews/proposals/し/typeunits.png"
-    },
-    {
-      "id": "proposal-た-levelstack",
-      "name": "積層する横画としての「た」",
+      "id": "proposal-た-band-architecture",
+      "name": "横画の連なりを層構造にした「た」",
       "kind": "proposal",
       "glyph": "た",
-      "still": "assets/previews/proposals/た/levelstack.png"
+      "still": "assets/previews/proposals/た/band_architecture.png"
     },
     {
-      "id": "proposal-た-twovalues",
-      "name": "上部と下部の二領域としての「た」",
+      "id": "proposal-た-ligature-type",
+      "name": "二画を活字の連字にした「た」",
       "kind": "proposal",
       "glyph": "た",
-      "still": "assets/previews/proposals/た/twovalues.png"
+      "still": "assets/previews/proposals/た/ligature_type.png"
     },
     {
-      "id": "proposal-た-typeunits",
-      "name": "横画の単位列としての「た」",
+      "id": "proposal-た-sweep-ellipse",
+      "name": "払いを楕円にした「た」",
       "kind": "proposal",
       "glyph": "た",
-      "still": "assets/previews/proposals/た/typeunits.png"
+      "still": "assets/previews/proposals/た/sweep_ellipse.png"
     },
     {
-      "id": "proposal-で-rootbranch",
-      "name": "根から伸びる枝としての「で」",
+      "id": "proposal-で-curve-gyre",
+      "name": "一筆の曲線を数理的造形にした「で」",
       "kind": "proposal",
       "glyph": "で",
-      "still": "assets/previews/proposals/で/rootbranch.png"
+      "still": "assets/previews/proposals/で/curve_gyre.png"
     },
     {
-      "id": "proposal-で-sweepfront",
-      "name": "掃引する値の前線としての「で」",
+      "id": "proposal-で-one-ribbon",
+      "name": "一筆の曲線を帯にした「で」",
       "kind": "proposal",
       "glyph": "で",
-      "still": "assets/previews/proposals/で/sweepfront.png"
+      "still": "assets/previews/proposals/で/one_ribbon.png"
     },
     {
-      "id": "proposal-で-typeunits",
-      "name": "組版の単位としての「で」",
+      "id": "proposal-で-top-layers",
+      "name": "上の横を層にした「で」",
       "kind": "proposal",
       "glyph": "で",
-      "still": "assets/previews/proposals/で/typeunits.png"
+      "still": "assets/previews/proposals/で/top_layers.png"
     },
     {
-      "id": "proposal-れ-conformal",
-      "name": "写像で歪む輪郭としての「れ」",
+      "id": "proposal-れ-bend-facet",
+      "name": "折れ曲がりを三角の色面にした「れ」",
       "kind": "proposal",
       "glyph": "れ",
-      "still": "assets/previews/proposals/れ/conformal.png"
+      "still": "assets/previews/proposals/れ/bend_facet.png"
     },
     {
-      "id": "proposal-れ-refine",
-      "name": "問いを深める螺旋としての「れ」",
+      "id": "proposal-れ-right-book",
+      "name": "右の囲みを本にした「れ」",
       "kind": "proposal",
       "glyph": "れ",
-      "still": "assets/previews/proposals/れ/refine.png"
+      "still": "assets/previews/proposals/れ/right_book.png"
     },
     {
-      "id": "proposal-れ-rootedbranch",
-      "name": "根から伸びる一筆としての「れ」",
+      "id": "proposal-れ-vertical-weave",
+      "name": "縦の交差を紐にした「れ」",
       "kind": "proposal",
       "glyph": "れ",
-      "still": "assets/previews/proposals/れ/rootedbranch.png"
+      "still": "assets/previews/proposals/れ/vertical_weave.png"
     },
     {
-      "id": "proposal-期-allocslots",
-      "name": "確保スロットとしての「期」",
+      "id": "proposal-期-layer-stacks",
+      "name": "其の横棒群を層構造にした「期」",
       "kind": "proposal",
       "glyph": "期",
-      "still": "assets/previews/proposals/期/allocslots.png"
+      "still": "assets/previews/proposals/期/layer_stacks.png"
     },
     {
-      "id": "proposal-期-inheritfork",
-      "name": "相続の分岐としての「期」",
+      "id": "proposal-期-month-book",
+      "name": "月の矩形を開いた本にした「期」",
       "kind": "proposal",
       "glyph": "期",
-      "still": "assets/previews/proposals/期/inheritfork.png"
+      "still": "assets/previews/proposals/期/month_book.png"
     },
     {
-      "id": "proposal-期-layerstack",
-      "name": "重なる水平面の階層としての「期」",
+      "id": "proposal-期-radical-ligature",
+      "name": "二つの偏を活字の連字にした「期」",
       "kind": "proposal",
       "glyph": "期",
-      "still": "assets/previews/proposals/期/layerstack.png"
+      "still": "assets/previews/proposals/期/radical_ligature.png"
     },
     {
-      "id": "proposal-期-locusfield",
-      "name": "筆の軌跡群としての「期」",
-      "kind": "proposal",
-      "glyph": "期",
-      "still": "assets/previews/proposals/期/locusfield.png"
-    },
-    {
-      "id": "proposal-期-memmesh",
-      "name": "領域確保としての「期」",
-      "kind": "proposal",
-      "glyph": "期",
-      "still": "assets/previews/proposals/期/memmesh.png"
-    },
-    {
-      "id": "proposal-期-stagecounter",
-      "name": "積層カウンタとしての「期」",
-      "kind": "proposal",
-      "glyph": "期",
-      "still": "assets/previews/proposals/期/stagecounter.png"
-    },
-    {
-      "id": "proposal-末-conjugate",
-      "name": "共役点対としての「末」",
+      "id": "proposal-末-cross-ligature",
+      "name": "上下の横を活字にした「末」",
       "kind": "proposal",
       "glyph": "末",
-      "still": "assets/previews/proposals/末/conjugate.png"
+      "still": "assets/previews/proposals/末/cross_ligature.png"
     },
     {
-      "id": "proposal-末-counterstages",
-      "name": "4段カウンタとしての「末」",
+      "id": "proposal-末-dot-ground",
+      "name": "背景付きドットグラフィックとして「末」",
       "kind": "proposal",
       "glyph": "末",
-      "still": "assets/previews/proposals/末/counterstages.png"
+      "still": "assets/previews/proposals/末/dot_ground.png"
     },
     {
-      "id": "proposal-末-dotmatrix",
-      "name": "背景付きドットグラフィックとしての「末」",
+      "id": "proposal-末-leg-ellipse",
+      "name": "左右の払いを楕円にした「末」",
       "kind": "proposal",
       "glyph": "末",
-      "still": "assets/previews/proposals/末/dotmatrix.png"
+      "still": "assets/previews/proposals/末/leg_ellipse.png"
     },
     {
-      "id": "proposal-末-guidesend",
-      "name": "波導の束としての「末」",
-      "kind": "proposal",
-      "glyph": "末",
-      "still": "assets/previews/proposals/末/guidesend.png"
-    },
-    {
-      "id": "proposal-末-locusend",
-      "name": "筆の軌跡群としての「末」",
-      "kind": "proposal",
-      "glyph": "末",
-      "still": "assets/previews/proposals/末/locusend.png"
-    },
-    {
-      "id": "proposal-様-nestinglevels",
-      "name": "分類の入れ子としての「様」",
+      "id": "proposal-様-sheep-bands",
+      "name": "羊の三段を層構造にした「様」",
       "kind": "proposal",
       "glyph": "様",
-      "still": "assets/previews/proposals/様/nestinglevels.png"
+      "still": "assets/previews/proposals/様/sheep_bands.png"
     },
     {
-      "id": "proposal-様-shaftwhole",
-      "name": "光の筋としての「様」",
+      "id": "proposal-様-water-counter",
+      "name": "水の部分をカウンタにした「様」",
       "kind": "proposal",
       "glyph": "様",
-      "still": "assets/previews/proposals/様/shaftwhole.png"
+      "still": "assets/previews/proposals/様/water_counter.png"
     },
     {
-      "id": "proposal-様-swellunit",
-      "name": "ベースライン上の単位としての「様」",
+      "id": "proposal-様-wood-weave",
+      "name": "木偏を交差する紐にした「様」",
       "kind": "proposal",
       "glyph": "様",
-      "still": "assets/previews/proposals/様/swellunit.png"
+      "still": "assets/previews/proposals/様/wood_weave.png"
     },
     {
-      "id": "proposal-様-taxwhole",
-      "name": "根からの分類としての「様」",
-      "kind": "proposal",
-      "glyph": "様",
-      "still": "assets/previews/proposals/様/taxwhole.png"
-    },
-    {
-      "id": "proposal-様-twovalues",
-      "name": "二要素の値遷移としての「様」",
-      "kind": "proposal",
-      "glyph": "様",
-      "still": "assets/previews/proposals/様/twovalues.png"
-    },
-    {
-      "id": "proposal-様-wavewhole",
-      "name": "波導の束としての「様」",
-      "kind": "proposal",
-      "glyph": "様",
-      "still": "assets/previews/proposals/様/wavewhole.png"
-    },
-    {
-      "id": "proposal-疲-decayload",
-      "name": "疲労の減衰としての「疲」",
+      "id": "proposal-疲-dot-ground",
+      "name": "背景付きドットグラフィックとして「疲」",
       "kind": "proposal",
       "glyph": "疲",
-      "still": "assets/previews/proposals/疲/decayload.png"
+      "still": "assets/previews/proposals/疲/dot_ground.png"
     },
     {
-      "id": "proposal-疲-fliptower",
-      "name": "分周する疲労としての「疲」",
+      "id": "proposal-疲-illness-void",
+      "name": "疒の点を抜けた場にした「疲」",
       "kind": "proposal",
       "glyph": "疲",
-      "still": "assets/previews/proposals/疲/fliptower.png"
+      "still": "assets/previews/proposals/疲/illness_void.png"
     },
     {
-      "id": "proposal-疲-heapfrag",
-      "name": "断片化する疲労としての「疲」",
+      "id": "proposal-疲-skin-book",
+      "name": "皮の構文を開いた本にした「疲」",
       "kind": "proposal",
       "glyph": "疲",
-      "still": "assets/previews/proposals/疲/heapfrag.png"
+      "still": "assets/previews/proposals/疲/skin_book.png"
     },
     {
-      "id": "proposal-疲-heapload",
-      "name": "断片化した割当としての「疲」",
-      "kind": "proposal",
-      "glyph": "疲",
-      "still": "assets/previews/proposals/疲/heapload.png"
-    },
-    {
-      "id": "proposal-疲-refine",
-      "name": "問いを深める消耗としての「疲」",
-      "kind": "proposal",
-      "glyph": "疲",
-      "still": "assets/previews/proposals/疲/refine.png"
-    },
-    {
-      "id": "proposal-疲-refineload",
-      "name": "覚醒と疲労の対比としての「疲」",
-      "kind": "proposal",
-      "glyph": "疲",
-      "still": "assets/previews/proposals/疲/refineload.png"
-    },
-    {
-      "id": "proposal-試-bookspread",
-      "name": "開いた本としての「試」",
+      "id": "proposal-試-mouth-book",
+      "name": "言偏下の口を開いた本にした「試」",
       "kind": "proposal",
       "glyph": "試",
-      "still": "assets/previews/proposals/試/bookspread.png"
+      "still": "assets/previews/proposals/試/mouth_book.png"
     },
     {
-      "id": "proposal-試-decaybars",
-      "name": "過渡応答の減衰としての「試」",
+      "id": "proposal-試-rite-ribbon",
+      "name": "式の構文を位相の帯にした「試」",
       "kind": "proposal",
       "glyph": "試",
-      "still": "assets/previews/proposals/試/decaybars.png"
+      "still": "assets/previews/proposals/試/rite_ribbon.png"
     },
     {
-      "id": "proposal-試-nyquist",
-      "name": "ナイキスト線図の軌跡群としての「試」",
+      "id": "proposal-試-speech-layers",
+      "name": "言偏の横棒群を層構造にした「試」",
       "kind": "proposal",
       "glyph": "試",
-      "still": "assets/previews/proposals/試/nyquist.png"
+      "still": "assets/previews/proposals/試/speech_layers.png"
     },
     {
-      "id": "proposal-試-rootglyph",
-      "name": "筆順の樹形としての「試」",
-      "kind": "proposal",
-      "glyph": "試",
-      "still": "assets/previews/proposals/試/rootglyph.png"
-    },
-    {
-      "id": "proposal-試-typefield",
-      "name": "字形単位の集合としての「試」",
-      "kind": "proposal",
-      "glyph": "試",
-      "still": "assets/previews/proposals/試/typefield.png"
-    },
-    {
-      "id": "proposal-試-valuesplit",
-      "name": "二要素の値対比としての「試」",
-      "kind": "proposal",
-      "glyph": "試",
-      "still": "assets/previews/proposals/試/valuesplit.png"
-    },
-    {
-      "id": "proposal-験-fliptower",
-      "name": "4段の分周塔としての「験」",
+      "id": "proposal-験-crowd-strands",
+      "name": "僉の横画群を交差する紐にした「験」",
       "kind": "proposal",
       "glyph": "験",
-      "still": "assets/previews/proposals/験/fliptower.png"
+      "still": "assets/previews/proposals/験/crowd_strands.png"
     },
     {
-      "id": "proposal-験-flipverify",
-      "name": "段積み機構としての「験」",
+      "id": "proposal-験-four-bits",
+      "name": "馬下部の四点を4ビットカウンタにした「験」",
       "kind": "proposal",
       "glyph": "験",
-      "still": "assets/previews/proposals/験/flipverify.png"
+      "still": "assets/previews/proposals/験/four_bits.png"
     },
     {
-      "id": "proposal-験-mapweb",
-      "name": "写像で歪む構造としての「験」",
+      "id": "proposal-験-right-book",
+      "name": "右側の矩形を開いた本にした「験」",
       "kind": "proposal",
       "glyph": "験",
-      "still": "assets/previews/proposals/験/mapweb.png"
-    },
-    {
-      "id": "proposal-験-orthoverify",
-      "name": "方眼トラベラーとしての「験」",
-      "kind": "proposal",
-      "glyph": "験",
-      "still": "assets/previews/proposals/験/orthoverify.png"
-    },
-    {
-      "id": "proposal-験-slabs",
-      "name": "スロットの積層としての「験」",
-      "kind": "proposal",
-      "glyph": "験",
-      "still": "assets/previews/proposals/験/slabs.png"
-    },
-    {
-      "id": "proposal-験-slabverify",
-      "name": "積層面としての「験」",
-      "kind": "proposal",
-      "glyph": "験",
-      "still": "assets/previews/proposals/験/slabverify.png"
+      "still": "assets/previews/proposals/験/right_book.png"
     },
     {
       "id": "question-refine",
@@ -512,11 +435,25 @@
       "still": "assets/previews/materials/question-refine/still.png"
     },
     {
+      "id": "ribbon-sweep",
+      "name": "位相の流れる発光リボン — 一本の帯が掃引する",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/ribbon-sweep/still.png"
+    },
+    {
       "id": "rooted-hierarchy",
       "name": "根分岐の成長 — 幅が配分を担う樹形構造",
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/rooted-hierarchy/still.png"
+    },
+    {
+      "id": "strand-weave",
+      "name": "交差する紐 — 上の紐が下の紐を潜る網",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/strand-weave/still.png"
     },
     {
       "id": "taxonomy-levels",
@@ -531,6 +468,13 @@
       "kind": "material",
       "glyph": null,
       "still": "assets/previews/materials/two-value-transition/still.png"
+    },
+    {
+      "id": "type-ligature",
+      "name": "活字の連字 — 二つの字形を一つの baselines に組む",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/type-ligature/still.png"
     },
     {
       "id": "waveguide-bundle",
@@ -552,6 +496,20 @@
       "kind": "world",
       "glyph": null,
       "still": "assets/previews/worlds/world-plate-field/still.png"
+    },
+    {
+      "id": "world-slab-city",
+      "name": "積層の光廊 — 面のあいだを落ちる吊り灯の光",
+      "kind": "world",
+      "glyph": null,
+      "still": "assets/previews/worlds/world-slab-city/still.png"
+    },
+    {
+      "id": "world-turing-field",
+      "name": "数式が形を生む面 — 反応拡散の丘",
+      "kind": "world",
+      "glyph": null,
+      "still": "assets/previews/worlds/world-turing-field/still.png"
     }
   ]
 }
