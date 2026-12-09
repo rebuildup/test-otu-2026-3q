@@ -209,10 +209,10 @@ const PROPOSALS: Proposal[] = [
         shape: "plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 0.22, y1: 0.62 }],
+        regions: [{ x0: 0.0000, y0: 0.0000, x1: 0.1296, y1: 0.6317 }],
         substitution: {
           unit: "上端の縦",
-          region: { x0: 0.0, y0: 0.0, x1: 0.22, y1: 0.62 },
+          region: { x0: 0.0000, y0: 0.0000, x1: 0.1296, y1: 0.6317 },
           mode: "group",
           count: 6,
           shape: "plane-stack",
@@ -232,10 +232,10 @@ const PROPOSALS: Proposal[] = [
         shape: "plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.0, y0: 0.18, x1: 0.64, y1: 0.36 }],
+        regions: [{ x0: 0.0000, y0: 0.0000, x1: 0.6720, y1: 0.4441 }],
         substitution: {
           unit: "横画の連なり",
-          region: { x0: 0.0, y0: 0.18, x1: 0.64, y1: 0.36 },
+          region: { x0: 0.0000, y0: 0.0000, x1: 0.6720, y1: 0.4441 },
           mode: "group",
           count: 3,
           shape: "plane-stack",
@@ -301,10 +301,10 @@ const PROPOSALS: Proposal[] = [
         shape: "plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 0.95, y1: 0.2 }],
+        regions: [{ x0: 0.0000, y0: 0.0000, x1: 0.9240, y1: 0.2149 }],
         substitution: {
           unit: "上の横",
-          region: { x0: 0.0, y0: 0.0, x1: 0.95, y1: 0.2 },
+          region: { x0: 0.0000, y0: 0.0000, x1: 0.9240, y1: 0.2149 },
           mode: "group",
           count: 4,
           shape: "plane-stack",
@@ -347,10 +347,10 @@ const PROPOSALS: Proposal[] = [
         shape: "book-spread",
         asset: "open-book",
         assetPage: "production/web/open-book/index.html",
-        regions: [{ x0: 0.5, y0: 0.05, x1: 0.92, y1: 0.28 }],
+        regions: [{ x0: 0.4880, y0: 0.0000, x1: 0.9520, y1: 0.3163 }],
         substitution: {
           unit: "濁点の二つ",
-          region: { x0: 0.5, y0: 0.05, x1: 0.92, y1: 0.28 },
+          region: { x0: 0.4880, y0: 0.0000, x1: 0.9520, y1: 0.3163 },
           mode: "group",
           count: 2,
           shape: "book-spread",
@@ -439,10 +439,10 @@ const PROPOSALS: Proposal[] = [
         shape: "plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.16, y0: 0.02, x1: 0.56, y1: 0.34 }],
+        regions: [{ x0: 0.1480, y0: 0.0000, x1: 0.5720, y1: 0.3804 }],
         substitution: {
           unit: "其の上部の横棒群",
-          region: { x0: 0.16, y0: 0.02, x1: 0.56, y1: 0.34 },
+          region: { x0: 0.1480, y0: 0.0000, x1: 0.5720, y1: 0.3804 },
           mode: "group",
           count: 4,
           shape: "plane-stack",
@@ -474,24 +474,24 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
-    id: "proposal-期-leg-void",
+    id: "proposal-期-radical-ligature",
     glyph: "期",
-    title: "其の八字を抜けた場にした「期」",
+    title: "二つの偏を活字の連字にした「期」",
     abstraction:
-      "「期」の其の下の八字を、規則的な格子から抜けた穴として置く。八の開いた形が、場の欠落の輪郭になる。",
+      "「期」の「其」と「月」という二つの偏を、活字の二形を一つに組み込んだ連字として置く。左右に並ぶ二つの字が、書字の単位で一つになる。字が組まれるときの並びを、.liveな線ではなく活字で示す。",
     parts: [
       {
-        label: "其の下の八字",
-        shape: "ellipse",
-        asset: "mesh-void",
-        assetPage: "production/web/mesh-void/index.html",
-        regions: [{ x0: 0.0, y0: 0.68, x1: 0.6, y1: 1.0 }],
+        label: "其と月の二つの偏",
+        shape: "type-units",
+        asset: "type-ligature",
+        assetPage: "production/web/type-ligature/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
         substitution: {
-          unit: "其の下の八字",
-          region: { x0: 0.0, y0: 0.68, x1: 0.6, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "ellipse",
+          unit: "其と月の二つの偏",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "group",
+          count: 2,
+          shape: "type-units",
         },
       },
     ],
@@ -508,10 +508,10 @@ const PROPOSALS: Proposal[] = [
         shape: "type-units",
         asset: "type-ligature",
         assetPage: "production/web/type-ligature/index.html",
-        regions: [{ x0: 0.0, y0: 0.16, x1: 1.0, y1: 0.56 }],
+        regions: [{ x0: 0.0387, y0: 0.1324, x1: 0.9613, y1: 0.5898 }],
         substitution: {
           unit: "上下の横画",
-          region: { x0: 0.0, y0: 0.16, x1: 1.0, y1: 0.56 },
+          region: { x0: 0.0387, y0: 0.1324, x1: 0.9613, y1: 0.5898 },
           mode: "group",
           count: 2,
           shape: "type-units",
@@ -577,10 +577,10 @@ const PROPOSALS: Proposal[] = [
         shape: "plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.5, y0: 0.1, x1: 0.98, y1: 0.36 }],
+        regions: [{ x0: 0.4880, y0: 0.0000, x1: 0.9398, y1: 0.4246 }],
         substitution: {
           unit: "羊の三段の横画",
-          region: { x0: 0.5, y0: 0.1, x1: 0.98, y1: 0.36 },
+          region: { x0: 0.4880, y0: 0.0000, x1: 0.9398, y1: 0.4246 },
           mode: "group",
           count: 3,
           shape: "plane-stack",
@@ -623,10 +623,10 @@ const PROPOSALS: Proposal[] = [
         shape: "counter-stages",
         asset: "bit-counter",
         assetPage: "production/web/bit-counter/index.html",
-        regions: [{ x0: 0.44, y0: 0.46, x1: 1.0, y1: 1.0 }],
+        regions: [{ x0: 0.4280, y0: 0.4229, x1: 1.0000, y1: 1.0000 }],
         substitution: {
           unit: "右の水の部分",
-          region: { x0: 0.44, y0: 0.46, x1: 1.0, y1: 1.0 },
+          region: { x0: 0.4280, y0: 0.4229, x1: 1.0000, y1: 1.0000 },
           mode: "group",
           count: 4,
           shape: "counter-stages",
@@ -646,10 +646,10 @@ const PROPOSALS: Proposal[] = [
         shape: "ellipse",
         asset: "mesh-void",
         assetPage: "production/web/mesh-void/index.html",
-        regions: [{ x0: 0.48, y0: 0.0, x1: 0.68, y1: 0.14 }],
+        regions: [{ x0: 0.4280, y0: 0.0000, x1: 0.7120, y1: 0.1744 }],
         substitution: {
           unit: "疒の点",
-          region: { x0: 0.48, y0: 0.0, x1: 0.68, y1: 0.14 },
+          region: { x0: 0.4280, y0: 0.0000, x1: 0.7120, y1: 0.1744 },
           mode: "whole",
           count: 1,
           shape: "ellipse",
@@ -715,10 +715,10 @@ const PROPOSALS: Proposal[] = [
         shape: "plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.36, y1: 0.46 }],
+        regions: [{ x0: 0.0080, y0: 0.0475, x1: 0.3520, y1: 0.7146 }],
         substitution: {
           unit: "言偏の横棒群",
-          region: { x0: 0.02, y0: 0.02, x1: 0.36, y1: 0.46 },
+          region: { x0: 0.0080, y0: 0.0475, x1: 0.3520, y1: 0.7146 },
           mode: "group",
           count: 5,
           shape: "plane-stack",
@@ -784,10 +784,10 @@ const PROPOSALS: Proposal[] = [
         shape: "counter-stages",
         asset: "bit-counter",
         assetPage: "production/web/bit-counter/index.html",
-        regions: [{ x0: 0.02, y0: 0.74, x1: 0.3, y1: 0.98 }],
+        regions: [{ x0: 0.0080, y0: 0.6954, x1: 0.3320, y1: 1.0000 }],
         substitution: {
           unit: "馬下部の四点",
-          region: { x0: 0.02, y0: 0.74, x1: 0.3, y1: 0.98 },
+          region: { x0: 0.0080, y0: 0.6954, x1: 0.3320, y1: 1.0000 },
           mode: "group",
           count: 4,
           shape: "counter-stages",
@@ -830,10 +830,10 @@ const PROPOSALS: Proposal[] = [
         shape: "grid-lines",
         asset: "strand-weave",
         assetPage: "production/web/strand-weave/index.html",
-        regions: [{ x0: 0.5, y0: 0.02, x1: 1.0, y1: 0.66 }],
+        regions: [{ x0: 0.4880, y0: 0.0000, x1: 1.0000, y1: 0.7157 }],
         substitution: {
           unit: "僉の横画群",
-          region: { x0: 0.5, y0: 0.02, x1: 1.0, y1: 0.66 },
+          region: { x0: 0.4880, y0: 0.0000, x1: 1.0000, y1: 0.7157 },
           mode: "whole",
           count: 1,
           shape: "grid-lines",
@@ -1610,9 +1610,10 @@ const PAGE = (p: Proposal): string => `<!doctype html>
 
   // The substitution spec in panel pixels. The material receives the region it
   // has to answer and draws its own form there.
-  function substitutionSpec(sub) {
+  function substitutionSpec(sub, part) {
     var r = sub.region;
     return {
+      boxes: part ? strokeBoxes(part) : [],
       unit: sub.unit,
       mode: sub.mode,
       count: sub.count || 1,
@@ -1654,7 +1655,7 @@ const PAGE = (p: Proposal): string => `<!doctype html>
           // form, at its own scale. The character is drawn faintly underneath so
           // the substitution can be read against it.
           drawCharacterReference();
-          mat.substitute(ctx, substitutionSpec(sub), phase);
+          mat.substitute(ctx, substitutionSpec(sub, PARTS[p]), phase);
           drew = true;
         } else if (legacy) {
           var boxes = strokeBoxes(PARTS[p]);
