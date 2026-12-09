@@ -1,0 +1,47 @@
+id: open-book
+kind: material
+name: 開いた本 — 頁が捩れる一冊
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:main
+intent: >-
+  一冊の開いた本。左右の頁、背、前の頁の縁が持ち上がる捩れ、
+  手前の頁が奥の頁へ落とす影。読む人はいないのに頁が自ら捩れる。
+  矩形という字形の部位を「本の構造」で置き換えるための素材。
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/open-book/index.html}
+  - {env: web, path: production/web/open-book/main.js}
+  - {env: web, path: production/web/open-book/capture.ts}
+preview:
+  still: assets/previews/materials/open-book/still.png
+  video: assets/previews/materials/open-book/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/open-book
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/open-book/capture.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/open-book/capture.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/open-book/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない

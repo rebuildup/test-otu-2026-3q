@@ -34,17 +34,41 @@ import { strokesIn, orderAsWritten, type Stroke } from "./glyph-strokes";
 /** A region of the character, in fractions of the glyph's ink box. */
 type Region = { x0: number; y0: number; x1: number; y1: number };
 
+/**
+ * What the proposal abstracts, and how the material substitutes for it.
+ *
+ * The unit is free: the whole character, a radical, a set of strokes, a
+ * curve, a hole, a count, a silhouette. What matters is that the MATERIAL
+ * answers the unit with its own form — an open book standing in for a
+ * rectangular region, four counter modules for four points, an ellipse for a
+ * curved region. Filling the strokes with fragments of the material is NOT a
+ * substitution, and the correspondence diagram refuses to call it one.
+ */
+interface Substitution {
+  /** the thing being abstracted, in words */
+  unit: string;
+  /** where it sits, in fractions of the character's ink box */
+  region: Region;
+  /** how the material answers it */
+  mode: "whole" | "group" | "field" | "silhouette";
+  /** how many of the material's own parts answer the unit */
+  count?: number;
+  /** the reduced geometry the unit becomes */
+  shape?: "rect" | "ellipse" | "triangle" | "silhouette" | "dots" | "curve" | "cross";
+}
+
 interface Part {
   label: string;
   shape: string;
   asset: string;
   assetPage: string;
   regions: Region[];
+  substitution?: Substitution;
   /**
    * Where this material's elements go when the character is rebuilt from it.
    * These are NOT written by hand: they are derived from the committed
    * measurement of the character (glyph-strokes.ts), so the reconstruction is
-   * placed on the character's real strokes rather than on a hand-drawn guess.
+   * 置かれた on the character's real strokes rather than on a hand-drawn guess.
    */
   strokes?: Stroke[];
 }
@@ -59,978 +83,764 @@ interface Proposal {
 
 const PROPOSALS: Proposal[] = [
   {
-    id: "proposal-期-layerstack",
-    glyph: "期",
-    title: "重なる水平面の階層としての「期」",
+    id: "proposal-お-curve-ellipse",
+    glyph: "お",
+    title: "曲線を楕円に集約した「お」",
     abstraction:
-      "「其」の上部の横棒群を、重なる水平面の階層に抽象する。面は等角投影で積層し、面の厚みが固有モードで減衰振動する。",
+      "「お」の下部の弧を、扁平な三つの環を持つ一つの数理的造形に置き換える。弧の据わりではなく、閉じた曲線そのものが持ちうる運動をそのまま使う。",
+    parts: [
+      {
+        label: "下部の弧の領域",
+        shape: "ellipse",
+        asset: "gyre-ellipse",
+        assetPage: "production/web/gyre-ellipse/index.html",
+        regions: [{ x0: 0.3, y0: 0.42, x1: 0.92, y1: 0.96 }],
+        substitution: {
+          unit: "下部の弧の領域",
+          region: { x0: 0.3, y0: 0.42, x1: 0.92, y1: 0.96 },
+          mode: "whole",
+          count: 1,
+          shape: "ellipse",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-お-corner-facet",
+    glyph: "お",
+    title: "角を色面にした「お」",
+    abstraction:
+      "「お」の折れ曲がった部分を、三つの三角の色面に置き換える。曲線のなめらかさを捨てて、面の切り替わりとして字的を作る。",
+    parts: [
+      {
+        label: "三画の折れ曲がった部分",
+        shape: "triangle",
+        asset: "fold-plane",
+        assetPage: "production/web/fold-plane/index.html",
+        regions: [{ x0: 0.16, y0: 0.08, x1: 0.92, y1: 0.94 }],
+        substitution: {
+          unit: "三画の折れ曲がった部分",
+          region: { x0: 0.16, y0: 0.08, x1: 0.92, y1: 0.94 },
+          mode: "whole",
+          count: 1,
+          shape: "triangle",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-お-dot-ground",
+    glyph: "お",
+    title: "背景付きドットグラフィックとして「お」",
+    abstraction:
+      "「お」全体を、点的面がシルエットになるドットグラフィックとして扱う。字形の輪郭を点の密度で-drive する。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "dots",
+        asset: "dot-field",
+        assetPage: "production/web/dot-field/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "字形全体",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "silhouette",
+          count: 1,
+          shape: "dots",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-し-one-ribbon",
+    glyph: "し",
+    title: "一筆の位相を運ぶ帯としての「し」",
+    abstraction:
+      "「し」の一筆を、位相を運びながら一本をなす発光する帯に置き換える。帯の形が筆の経路そのものになる。",
+    parts: [
+      {
+        label: "一筆の全体",
+        shape: "ribbon-traversal",
+        asset: "ribbon-sweep",
+        assetPage: "production/web/ribbon-sweep/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "一筆の全体",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "ribbon-traversal",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-し-turn-facet",
+    glyph: "し",
+    title: "折れ曲がりを色面にした「し」",
+    abstraction:
+      "「し」の底で折れ曲がる部分を、折り畳まれた三角の色面に置き換える。なめらかな掃引を、面の切り替えとして読む。",
+    parts: [
+      {
+        label: "底で折れ曲がる部分",
+        shape: "triangle",
+        asset: "fold-plane",
+        assetPage: "production/web/fold-plane/index.html",
+        regions: [{ x0: 0.02, y0: 0.68, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "底で折れ曲がる部分",
+          region: { x0: 0.02, y0: 0.68, x1: 1.0, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "triangle",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-し-column-plate",
+    glyph: "し",
+    title: "縦を層にした「し」",
+    abstraction:
+      "「し」の上端の縦を、板が層をなす積層した構造に置き換える。縦の画が「何段かの上階」になる。",
+    parts: [
+      {
+        label: "上端の縦",
+        shape: "plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 0.22, y1: 0.62 }],
+        substitution: {
+          unit: "上端の縦",
+          region: { x0: 0.0, y0: 0.0, x1: 0.22, y1: 0.62 },
+          mode: "group",
+          count: 6,
+          shape: "plane-stack",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-た-band-architecture",
+    glyph: "た",
+    title: "横画の連なりを層構造にした「た」",
+    abstraction:
+      "「た」の横画の連なりを、層をなす水平面の構造に置き換える。横画が層になり、層と層の間に光が入る。",
+    parts: [
+      {
+        label: "横画の連なり",
+        shape: "plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+        regions: [{ x0: 0.0, y0: 0.18, x1: 0.64, y1: 0.36 }],
+        substitution: {
+          unit: "横画の連なり",
+          region: { x0: 0.0, y0: 0.18, x1: 0.64, y1: 0.36 },
+          mode: "group",
+          count: 3,
+          shape: "plane-stack",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-た-sweep-ellipse",
+    glyph: "た",
+    title: "払いを楕円にした「た」",
+    abstraction:
+      "「た」の払いの部分を、扁平な三つの環を持つ数理的造形に置き換える。払いの曲率ではなく、閉じた運動が持ちうる形を使う。",
+    parts: [
+      {
+        label: "払いの部分",
+        shape: "ellipse",
+        asset: "gyre-ellipse",
+        assetPage: "production/web/gyre-ellipse/index.html",
+        regions: [{ x0: 0.0, y0: 0.52, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "払いの部分",
+          region: { x0: 0.0, y0: 0.52, x1: 1.0, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "ellipse",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-た-ligature-type",
+    glyph: "た",
+    title: "二画を活字の連字にした「た」",
+    abstraction:
+      "「た」の二つの主な画を、活字の字形を一つに組み込んだ連字として置く。字が書かれる時の並みを、生きた stroke ではなく活字で示す。",
+    parts: [
+      {
+        label: "縦と払いの二つの部分",
+        shape: "type-units",
+        asset: "type-ligature",
+        assetPage: "production/web/type-ligature/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "縦と払いの二つの部分",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "group",
+          count: 2,
+          shape: "type-units",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-で-top-layers",
+    glyph: "で",
+    title: "上の横を層にした「で」",
+    abstraction:
+      "「で」の上の横を、層をなす水平面にして置く。一本の横が層の束になる。",
+    parts: [
+      {
+        label: "上の横",
+        shape: "plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 0.95, y1: 0.2 }],
+        substitution: {
+          unit: "上の横",
+          region: { x0: 0.0, y0: 0.0, x1: 0.95, y1: 0.2 },
+          mode: "group",
+          count: 4,
+          shape: "plane-stack",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-で-one-ribbon",
+    glyph: "で",
+    title: "一筆の曲線を帯にした「で」",
+    abstraction:
+      "「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。",
+    parts: [
+      {
+        label: "一筆の曲線",
+        shape: "ribbon-traversal",
+        asset: "ribbon-sweep",
+        assetPage: "production/web/ribbon-sweep/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 }],
+        substitution: {
+          unit: "一筆の曲線",
+          region: { x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "ribbon-traversal",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-で-dakuten-book",
+    glyph: "で",
+    title: "濁点を本の二葉にした「で」",
+    abstraction:
+      "「で」の濁点の二つを、開き合った本の左右の葉に置き換える。並んだ二つの小さな形が、紙の二つの面になる。",
+    parts: [
+      {
+        label: "濁点の二つ",
+        shape: "book-spread",
+        asset: "open-book",
+        assetPage: "production/web/open-book/index.html",
+        regions: [{ x0: 0.5, y0: 0.05, x1: 0.92, y1: 0.28 }],
+        substitution: {
+          unit: "濁点の二つ",
+          region: { x0: 0.5, y0: 0.05, x1: 0.92, y1: 0.28 },
+          mode: "group",
+          count: 2,
+          shape: "book-spread",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-れ-bend-facet",
+    glyph: "れ",
+    title: "折れ曲がりを三角の色面にした「れ」",
+    abstraction:
+      "「れ」の折れ曲がった部分を、三角の色面に置き換える。れの一筆の折れを、面の切り替えとして読む。",
+    parts: [
+      {
+        label: "折れ曲がった部分",
+        shape: "triangle",
+        asset: "fold-plane",
+        assetPage: "production/web/fold-plane/index.html",
+        regions: [{ x0: 0.0, y0: 0.35, x1: 0.72, y1: 0.9 }],
+        substitution: {
+          unit: "折れ曲がった部分",
+          region: { x0: 0.0, y0: 0.35, x1: 0.72, y1: 0.9 },
+          mode: "whole",
+          count: 1,
+          shape: "triangle",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-れ-right-book",
+    glyph: "れ",
+    title: "右の囲みを本にした「れ」",
+    abstraction:
+      "「れ」の右側の囲みを、開いた本に置き換える。矩形の代用ではなく、頁と背を持つ本の構造をその部分放进う。",
+    parts: [
+      {
+        label: "右側の囲み",
+        shape: "book-spread",
+        asset: "open-book",
+        assetPage: "production/web/open-book/index.html",
+        regions: [{ x0: 0.62, y0: 0.14, x1: 1.0, y1: 0.92 }],
+        substitution: {
+          unit: "右側の囲み",
+          region: { x0: 0.62, y0: 0.14, x1: 1.0, y1: 0.92 },
+          mode: "whole",
+          count: 1,
+          shape: "book-spread",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-れ-vertical-weave",
+    glyph: "れ",
+    title: "縦の交差を紐にした「れ」",
+    abstraction:
+      "「れ」の縦のRuns とそれ intersects を、上下の順序のある交差する紐に置き換える。交差そのものが絵になる。",
+    parts: [
+      {
+        label: "縦と横の交差",
+        shape: "grid-lines",
+        asset: "strand-weave",
+        assetPage: "production/web/strand-weave/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "縦と横の交差",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "grid-lines",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-期-layer-stacks",
+    glyph: "期",
+    title: "其の横棒群を層構造にした「期」",
+    abstraction:
+      "「期」の其の上部の横棒群を、層をなす水平面構造に置き換える。横棒が層になり、層どうしの間に光が落ちる。",
     parts: [
       {
         label: "其の上部の横棒群",
         shape: "plane-stack",
-        asset: "layer-plane-stack",
-        assetPage: "production/web/layer-plane-stack/index.html",
-        regions: [{ x0: 0.18, y0: 0.25, x1: 0.54, y1: 0.65 }],
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+        regions: [{ x0: 0.16, y0: 0.02, x1: 0.56, y1: 0.34 }],
+        substitution: {
+          unit: "其の上部の横棒群",
+          region: { x0: 0.16, y0: 0.02, x1: 0.56, y1: 0.34 },
+          mode: "group",
+          count: 4,
+          shape: "plane-stack",
+        },
       },
     ],
   },
   {
-    id: "proposal-期-waveguide",
+    id: "proposal-期-month-book",
     glyph: "期",
-    title: "並走する導波路としての「期」",
+    title: "月の矩形を開いた本にした「期」",
     abstraction:
-      "「期」は二つの偏が並走する構造である。左の「其」は縦二本と横の連なりが結ばれた骨格、右の「月」は縦二本と横二本で囲まれた枠である。この並走を、二本の導波路の束に抽象する。横画は縦波路を横切る分岐として現れ、節と腹が交点に生まれる。",
+      "「期」の月の矩形領域を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。",
     parts: [
       {
-        label: "期全体の導波路の束",
-        shape: "waveguide-bundle",
-        asset: "waveguide-bundle",
-        assetPage: "production/web/waveguide-bundle/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        label: "月の矩形領域",
+        shape: "book-spread",
+        asset: "open-book",
+        assetPage: "production/web/open-book/index.html",
+        regions: [{ x0: 0.6, y0: 0.06, x1: 1.0, y1: 0.72 }],
+        substitution: {
+          unit: "月の矩形領域",
+          region: { x0: 0.6, y0: 0.06, x1: 1.0, y1: 0.72 },
+          mode: "whole",
+          count: 1,
+          shape: "book-spread",
+        },
       },
     ],
   },
   {
-    id: "proposal-期-allocslots",
+    id: "proposal-期-leg-void",
     glyph: "期",
-    title: "確保スロットとしての「期」",
+    title: "其の八字を抜けた場にした「期」",
     abstraction:
-      "「月」の内部の横2本を、上から確保・解放されるスロットに抽象する。解放された跡は穴として残り、断片化として残る。",
+      "「期」の其の下の八字を、規則的な格子から抜けた穴として置く。八の開いた形が、場の欠落の輪郭になる。",
     parts: [
       {
-        label: "月の内部の横2本",
-        shape: "slot-column",
-        asset: "allocator-slots",
-        assetPage: "production/web/allocator-slots/index.html",
-        regions: [{ x0: 0.54, y0: 0.33, x1: 0.78, y1: 0.60 }],
+        label: "其の下の八字",
+        shape: "ellipse",
+        asset: "mesh-void",
+        assetPage: "production/web/mesh-void/index.html",
+        regions: [{ x0: 0.0, y0: 0.68, x1: 0.6, y1: 1.0 }],
+        substitution: {
+          unit: "其の下の八字",
+          region: { x0: 0.0, y0: 0.68, x1: 0.6, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "ellipse",
+        },
       },
     ],
   },
   {
-    id: "proposal-期-inheritfork",
-    glyph: "期",
-    title: "相続の分岐としての「期」",
-    abstraction:
-      "「其」の下部の八字を、条件分岐する相続の枝に抽象する。枝長が相続分の配分を表す。",
-    parts: [
-      {
-        label: "其の下部の八字",
-        shape: "inheritance-fork",
-        asset: "inheritance-fork",
-        assetPage: "production/web/inheritance-fork/index.html",
-        regions: [{ x0: 0.17, y0: 0.61, x1: 0.53, y1: 0.80 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-末-counterstages",
+    id: "proposal-末-cross-ligature",
     glyph: "末",
-    title: "4段カウンタとしての「末」",
+    title: "上下の横を活字にした「末」",
     abstraction:
-      "「末」の縦の幹と横棒を、4段のカウンタに抽象する。各段は独立周期 1,2,4,8 で反転する。反転間隔と出力波形の周期（その2倍）は別の量として扱う。",
+      "「末」の上下の横画を、一対の活字の連字に置き換える。並んだ二つの横が、書字の単位として並ぶ。",
     parts: [
       {
-        label: "縦の幹と横棒",
+        label: "上下の横画",
+        shape: "type-units",
+        asset: "type-ligature",
+        assetPage: "production/web/type-ligature/index.html",
+        regions: [{ x0: 0.0, y0: 0.16, x1: 1.0, y1: 0.56 }],
+        substitution: {
+          unit: "上下の横画",
+          region: { x0: 0.0, y0: 0.16, x1: 1.0, y1: 0.56 },
+          mode: "group",
+          count: 2,
+          shape: "type-units",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-末-leg-ellipse",
+    glyph: "末",
+    title: "左右の払いを楕円にした「末」",
+    abstraction:
+      "「末」の左右の払いを、扁平な環を持つ一つの数理的造形に置き換える。二つの払いが一つの運動体になる。",
+    parts: [
+      {
+        label: "左右の払い",
+        shape: "ellipse",
+        asset: "gyre-ellipse",
+        assetPage: "production/web/gyre-ellipse/index.html",
+        regions: [{ x0: 0.0, y0: 0.5, x1: 1.0, y1: 0.96 }],
+        substitution: {
+          unit: "左右の払い",
+          region: { x0: 0.0, y0: 0.5, x1: 1.0, y1: 0.96 },
+          mode: "whole",
+          count: 1,
+          shape: "ellipse",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-末-dot-ground",
+    glyph: "末",
+    title: "背景付きドットグラフィックとして「末」",
+    abstraction:
+      "「末」全体を、点面がシルエットになるドットグラフィックとして扱う。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "dots",
+        asset: "dot-field",
+        assetPage: "production/web/dot-field/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "字形全体",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "silhouette",
+          count: 1,
+          shape: "dots",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-様-sheep-bands",
+    glyph: "様",
+    title: "羊の三段を層構造にした「様」",
+    abstraction:
+      "「様」の羊の三段の横画を、層をなす水平面に置き換える。三本の横が層になって積み上がる。",
+    parts: [
+      {
+        label: "羊の三段の横画",
+        shape: "plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+        regions: [{ x0: 0.5, y0: 0.1, x1: 0.98, y1: 0.36 }],
+        substitution: {
+          unit: "羊の三段の横画",
+          region: { x0: 0.5, y0: 0.1, x1: 0.98, y1: 0.36 },
+          mode: "group",
+          count: 3,
+          shape: "plane-stack",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-様-wood-weave",
+    glyph: "様",
+    title: "木偏を交差する紐にした「様」",
+    abstraction:
+      "「様」の木偏を、上下の順序のある交差する紐に置き換える。縦の画と払いが交差し、網になる。",
+    parts: [
+      {
+        label: "木偏の縦と払い",
+        shape: "grid-lines",
+        asset: "strand-weave",
+        assetPage: "production/web/strand-weave/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 0.36, y1: 1.0 }],
+        substitution: {
+          unit: "木偏の縦と払い",
+          region: { x0: 0.0, y0: 0.0, x1: 0.36, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "grid-lines",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-様-water-counter",
+    glyph: "様",
+    title: "水の部分をカウンタにした「様」",
+    abstraction:
+      "「様」の右の水の部分を、4段のカウンタに置き換える。散る水的下部が、四つの段階を持つ機械になる。",
+    parts: [
+      {
+        label: "右の水の部分",
         shape: "counter-stages",
-        asset: "counter-stages",
-        assetPage: "production/web/counter-stages/index.html",
-        regions: [
-          { x0: 0.18, y0: 0.28, x1: 0.88, y1: 0.52 },
-          { x0: 0.40, y0: 0.16, x1: 0.52, y1: 0.80 },
-        ],
+        asset: "bit-counter",
+        assetPage: "production/web/bit-counter/index.html",
+        regions: [{ x0: 0.44, y0: 0.46, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "右の水の部分",
+          region: { x0: 0.44, y0: 0.46, x1: 1.0, y1: 1.0 },
+          mode: "group",
+          count: 4,
+          shape: "counter-stages",
+        },
       },
     ],
   },
   {
-    id: "proposal-末-conjugate",
-    glyph: "末",
-    title: "共役点対としての「末」",
+    id: "proposal-疲-illness-void",
+    glyph: "疲",
+    title: "疒の点を抜けた場にした「疲」",
     abstraction:
-      "「末」の左右の払を、複素平面の共役点対 z と z-bar に抽象する。z->z^2 の写像で対称運動し、軌跡を残す。",
+      "「疲」の疒の点を、規則的な格子から抜けた穴として置く。一点の空白が、場の欠落になる。",
     parts: [
       {
-        label: "左右の払",
-        shape: "mirror-points",
-        asset: "complex-conjugate-pair",
-        assetPage: "production/web/complex-conjugate-pair/index.html",
-        regions: [{ x0: 0.14, y0: 0.48, x1: 0.90, y1: 0.80 }],
+        label: "疒の点",
+        shape: "ellipse",
+        asset: "mesh-void",
+        assetPage: "production/web/mesh-void/index.html",
+        regions: [{ x0: 0.48, y0: 0.0, x1: 0.68, y1: 0.14 }],
+        substitution: {
+          unit: "疒の点",
+          region: { x0: 0.48, y0: 0.0, x1: 0.68, y1: 0.14 },
+          mode: "whole",
+          count: 1,
+          shape: "ellipse",
+        },
       },
     ],
   },
   {
-    id: "proposal-末-dotmatrix",
-    glyph: "末",
-    title: "背景付きドットグラフィックとしての「末」",
+    id: "proposal-疲-skin-book",
+    glyph: "疲",
+    title: "皮の構文を開いた本にした「疲」",
     abstraction:
-      "「末」全体を、背景付きのドットグラフィックに抽象する。各ドットが状態を持ち、列ごとに位相がずれて点滅する。",
+      "「疲」の皮の構文を、開いた本の頁の重なりにする。方形になった構文が、紙の層になる。",
     parts: [
       {
-        label: "文字全体",
-        shape: "dot-matrix",
-        asset: "dot-matrix-glyph",
-        assetPage: "production/web/dot-matrix-glyph/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
+        label: "皮の構文",
+        shape: "book-spread",
+        asset: "open-book",
+        assetPage: "production/web/open-book/index.html",
+        regions: [{ x0: 0.3, y0: 0.26, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "皮の構文",
+          region: { x0: 0.3, y0: 0.26, x1: 1.0, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "book-spread",
+        },
       },
     ],
   },
   {
-    id: "proposal-試-nyquist",
+    id: "proposal-疲-dot-ground",
+    glyph: "疲",
+    title: "背景付きドットグラフィックとして「疲」",
+    abstraction:
+      "「疲」全体を、点面がシルエットになるドットグラフィックとして扱う。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "dots",
+        asset: "dot-field",
+        assetPage: "production/web/dot-field/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "字形全体",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "silhouette",
+          count: 1,
+          shape: "dots",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-試-speech-layers",
     glyph: "試",
-    title: "ナイキスト線図の軌跡群としての「試」",
+    title: "言偏の横棒群を層構造にした「試」",
     abstraction:
-      "「試」の言偏の横棒群を、ナイキスト線図の軌跡群に抽象する。軌跡が実軸を横切る点を level として縦の棒に落とす。",
+      "「試」の言偏の横棒群を、層をなす水平面構造に置き換える。言偏の横の連なりが、階層の束になる。",
     parts: [
       {
         label: "言偏の横棒群",
-        shape: "nyquist-locus",
-        asset: "nyquist-locus",
-        assetPage: "production/web/nyquist-locus/index.html",
-        regions: [{ x0: 0.19, y0: 0.21, x1: 0.45, y1: 0.64 }],
+        shape: "plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+        regions: [{ x0: 0.02, y0: 0.02, x1: 0.36, y1: 0.46 }],
+        substitution: {
+          unit: "言偏の横棒群",
+          region: { x0: 0.02, y0: 0.02, x1: 0.36, y1: 0.46 },
+          mode: "group",
+          count: 5,
+          shape: "plane-stack",
+        },
       },
     ],
   },
   {
-    id: "proposal-試-bookspread",
+    id: "proposal-試-mouth-book",
     glyph: "試",
-    title: "開いた本としての「試」",
+    title: "言偏下の口を開いた本にした「試」",
     abstraction:
-      "「試」の言偏下の口を、開いた本に抽象する。表紙が開閉し、頁が捩れて舞う。矩形の代用ではなく本そのものを造形する。",
+      "「試」の言偏下の口を、開いた本に置き換える。四角い口が、頁を持つ本の形に変わる。",
     parts: [
       {
         label: "言偏下の口",
         shape: "book-spread",
-        asset: "book-spread",
-        assetPage: "production/web/book-spread/index.html",
-        regions: [{ x0: 0.20, y0: 0.60, x1: 0.42, y1: 0.79 }],
+        asset: "open-book",
+        assetPage: "production/web/open-book/index.html",
+        regions: [{ x0: 0.04, y0: 0.7, x1: 0.34, y1: 0.98 }],
+        substitution: {
+          unit: "言偏下の口",
+          region: { x0: 0.04, y0: 0.7, x1: 0.34, y1: 0.98 },
+          mode: "whole",
+          count: 1,
+          shape: "book-spread",
+        },
       },
     ],
   },
   {
-    id: "proposal-試-decaybars",
+    id: "proposal-試-rite-ribbon",
     glyph: "試",
-    title: "過渡応答の減衰としての「試」",
+    title: "式の構文を位相の帯にした「試」",
     abstraction:
-      "「試」の式の横棒を、2次系の過渡応答の減衰に抽象する。棒長が変化し、オーバーシュートする。",
+      "「試」の式の構文を、位相を運びながら流れる発光する帯に置き換える。弋の払いと鉤が一筆の経路になる。",
     parts: [
       {
-        label: "式の横棒",
-        shape: "decay-bars",
-        asset: "decay-bar-stack",
-        assetPage: "production/web/decay-bar-stack/index.html",
-        regions: [{ x0: 0.42, y0: 0.28, x1: 0.82, y1: 0.70 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-様-nestinglevels",
-    glyph: "様",
-    title: "分類の入れ子としての「様」",
-    abstraction:
-      "「羊」の三段の横画を、深さが分類レベル・高さが頻度の入れ子の箱に抽象する。横画の積層がそのまま包含の階層になる。",
-    parts: [
-      {
-        label: "羊の三段の横画",
-        shape: "taxonomy-nesting",
-        asset: "taxonomy-levels",
-        assetPage: "production/web/taxonomy-levels/index.html",
-        regions: [{ x0: 0.5, y0: 0.12, x1: 1.0, y1: 0.6 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-様-swellunit",
-    glyph: "様",
-    title: "ベースライン上の単位としての「様」",
-    abstraction:
-      "「羊」を構成する反復する横画の連なりを、ベースラインに揃った等間隔の字形単位に抽象する。一つの単位だけがキャップラインを越えて膨張する。",
-    parts: [
-      {
-        label: "羊の横画の連なり",
-        shape: "type-units",
-        asset: "experimental-type-field",
-        assetPage: "production/web/experimental-type-field/index.html",
-        regions: [{ x0: 0.5, y0: 0.1, x1: 1.0, y1: 0.62 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-様-twovalues",
-    glyph: "様",
-    title: "二要素の値遷移としての「様」",
-    abstraction:
-      "「木偏（きへん）」と右側の「羊・氺」という二つの構成要素を、二値を取るセルの集合に抽象する。掃引波が渡るたびに両者の値が反転し、構成要素の対比が状態遷移になる。",
-    parts: [
-      {
-        label: "木偏と羊・氺の二要素",
-        shape: "two-value-field",
-        asset: "two-value-transition",
-        assetPage: "production/web/two-value-transition/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-で-sweepfront",
-    glyph: "で",
-    title: "掃引する値の前線としての「で」",
-    abstraction:
-      "「で」（ての一筆と濁点）を、二値フィールドを横切る掃引前線に抽象する。ての一筆の進行方向がそのまま値の伝播方向になり、濁点は前線の先に置かれる二つの値として扱う。",
-    parts: [
-      {
-        label: "での一筆の曲線",
-        shape: "two-value-field",
-        asset: "two-value-transition",
-        assetPage: "production/web/two-value-transition/index.html",
-        regions: [
-          { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
-          { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
-          { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-で-typeunits",
-    glyph: "で",
-    title: "組版の単位としての「で」",
-    abstraction:
-      "「で」（ての一筆と濁点）を、ベースライン上の抽象化された字形単位に抽象する。ての一筆はステム・ボウル・肩の三要素に還元され、濁点の二画も独立した単位として並び、スキャンが通ると一つだけが膨張する。",
-    parts: [
-      {
-        label: "での一画",
-        shape: "type-units",
-        asset: "experimental-type-field",
-        assetPage: "production/web/experimental-type-field/index.html",
-        regions: [
-          { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
-          { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
-          { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-で-rootbranch",
-    glyph: "で",
-    title: "根から伸びる枝としての「で」",
-    abstraction:
-      "「で」（ての一筆と濁点）を、根元から分岐して伸びる樹形に抽象する。ての一筆の流れが主幹に、濁点の二画は根元の短い二股に対応し、枝の太さが配分を担う。",
-    parts: [
-      {
-        label: "での払い出し",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [
-          { x0: 0.0, y0: 0.0, x1: 0.66, y1: 0.26 },
-          { x0: 0.22, y0: 0.14, x1: 0.76, y1: 1.0 },
-          { x0: 0.55, y0: 0.0, x1: 0.95, y1: 0.17 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-し-twovalues",
-    glyph: "し",
-    title: "一筆二区間の値対比としての「し」",
-    abstraction:
-      "「し」は一筆の文字だが、見た目上は上部から下へ下る縦の区間と、下端から右へ掃ってはねる区間の二つに分かれる。その二つの区間を、値の異なる二つのセル群に抽象する。掃引が渡るたびに二区間の値が入れ替わる。",
-    parts: [
-      {
-        label: "しの一筆の二区間",
-        shape: "two-value-field",
-        asset: "two-value-transition",
-        assetPage: "production/web/two-value-transition/index.html",
-        regions: [
-          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
-          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-し-typeunits",
-    glyph: "し",
-    title: "一筆の二区間の単位としての「し」",
-    abstraction:
-      "「し」は一筆の文字だが、縦に下る区間とはねる区間が離れて見える。その二つの区間を、ベースライン上でピッチを保つ二つの字形単位に抽象する。単位は読める文字ではなく輪郭と接続関係だけを残す。",
-    parts: [
-      {
-        label: "しの一筆の二区間",
-        shape: "type-units",
-        asset: "experimental-type-field",
-        assetPage: "production/web/experimental-type-field/index.html",
-        regions: [
-          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
-          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-し-rootfork",
-    glyph: "し",
-    title: "分岐する二股としての「し」",
-    abstraction:
-      "「し」の一筆が下端で横への払いとはねに分かれる流れを、根から二股に分岐する樹形に抽象する。分岐点の節が残り、枝の太さが配分を担う。",
-    parts: [
-      {
-        label: "しの一筆の流れ",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [
-          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
-          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-た-levelstack",
-    glyph: "た",
-    title: "積層する横画としての「た」",
-    abstraction:
-      "「た」の横画の連なりを、深さが分類レベル・高さが頻度の入れ子の箱に抽象する。横画が積み重なる構造がそのまま包含の階層になる。",
-    parts: [
-      {
-        label: "たの横画の連なり",
-        shape: "taxonomy-nesting",
-        asset: "taxonomy-levels",
-        assetPage: "production/web/taxonomy-levels/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-た-typeunits",
-    glyph: "た",
-    title: "横画の単位列としての「た」",
-    abstraction:
-      "「た」を構成する横画と縦画を、ベースラインに揃った等間隔の字形単位に抽象する。スキャンが列を走り、一つの単位だけが規格を破って膨張する。",
-    parts: [
-      {
-        label: "たの画の構成",
-        shape: "type-units",
-        asset: "experimental-type-field",
-        assetPage: "production/web/experimental-type-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-た-twovalues",
-    glyph: "た",
-    title: "上部と下部の二領域としての「た」",
-    abstraction:
-      "「た」を上部の横画群と下部の縦画と横画の二領域に分け、二値を取るセルの集合に抽象する。掃引が上下の領域の値を順に反転させる。",
-    parts: [
-      {
-        label: "たの上下二領域",
-        shape: "two-value-field",
-        asset: "two-value-transition",
-        assetPage: "production/web/two-value-transition/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-た-waveguide",
-    glyph: "た",
-    title: "交差が節になる導波路としての「た」",
-    abstraction:
-      "「た」の構造は、一本の縦画が三本の横画を順に横切る交差の集まりである。この交差を、定在波を保つ導波路の束に抽象する。縦画が太い主導波路、三本の横画がそれを横切る分岐導波路になり、交点が節と腹を持つ。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "waveguide-bundle",
-        asset: "waveguide-bundle",
-        assetPage: "production/web/waveguide-bundle/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-験-fliptower",
-    glyph: "験",
-    title: "4段の分周塔としての「験」",
-    abstraction:
-      "「馬」の下部の四つの点を、4段のフリップフロップタワーに抽象する。各段の反転間隔が2^kで階層化し、キャリーの点滅が塔を駆け上がる。四つの等しい印がそのまま四段の計器になる。",
-    parts: [
-      {
-        label: "馬下部の四点",
-        shape: "flipflop-stages",
-        asset: "flipflop-tower",
-        assetPage: "production/web/asset-previews/flipflop-tower.html",
-        regions: [{ x0: 0.02, y0: 0.55, x1: 0.45, y1: 0.95 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-験-slabs",
-    glyph: "験",
-    title: "スロットの積層としての「験」",
-    abstraction:
-      "「僉」の積み重なる横画群を、ページを確保・解放するスラブの柱に抽象する。横画の各段が独立したリズムで光り・消え、同期しない共有空間の構造になる。",
-    parts: [
-      {
-        label: "僉の横画群",
-        shape: "slab-stack",
-        asset: "address-slabs",
-        assetPage: "production/web/asset-previews/address-slabs.html",
-        regions: [{ x0: 0.44, y0: 0.18, x1: 0.98, y1: 0.80 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-験-mapweb",
-    glyph: "験",
-    title: "写像で歪む構造としての「験」",
-    abstraction:
-      "「験」全体の複雑な構成を、極座標の網が累乗写像で歪む複素平面に抽象する。字形の対称性と密度が写像の次数で読み替えられ、構造の複雑さが幾何学的運動になる。",
-    parts: [
-      {
-        label: "験の字形全体",
-        shape: "warped-polar",
-        asset: "complex-map",
-        assetPage: "production/web/complex-map/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-験-waveguide",
-    glyph: "験",
-    title: "木に分岐する導波路としての「験」",
-    abstraction:
-      "「験」の右側「僉」は下部に「木」の分岐構造を含み、左側「馬」は密な横画と四点のかたまりである。この字形全体を、分岐する導波路の束に抽象する。僉の木に相当する画が枝分かれする導波路に、馬の画群が太い幹の導波路に対応し、各導波路が節と腹の定在波を保つ。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "waveguide-bundle",
-        asset: "waveguide-bundle",
-        assetPage: "production/web/waveguide-bundle/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-お-slabs",
-    glyph: "お",
-    title: "確保と解放の輪としての「お」",
-    abstraction:
-      "「お」の三画の構成を、ページがスロットへ収まり抜けるスラブの運動に抽象する。輪の内外が確保・解放の二状態に対応し、独立したリズムが輪の呼吸になる。",
-    parts: [
-      {
-        label: "おの三画の輪郭",
-        shape: "slab-stack",
-        asset: "address-slabs",
-        assetPage: "production/web/asset-previews/address-slabs.html",
-        regions: [{ x0: 0.0, y0: 0.05, x1: 1.0, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-お-ortho",
-    glyph: "お",
-    title: "消費される格子としての「お」",
-    abstraction:
-      "「お」の三画の流れを、直交する二つの線族の干渉に抽象する。かなの滑らかな運動が、格子を横切る旅人線のシアー運動として再解釈される。",
-    parts: [
-      {
-        label: "おの三画",
-        shape: "traveller-grid",
-        asset: "orthographic-grid",
-        assetPage: "production/web/orthographic-grid/index.html",
-        regions: [{ x0: 0.0, y0: 0.05, x1: 1.0, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-お-rooted",
-    glyph: "お",
-    title: "根から伸びるかなとしての「お」",
-    abstraction:
-      "「お」の丸みを帯びた三画の運筆を、根元から伸びて分岐する樹形に抽象する。運筆の連続したカーブが枝の成長曲線になり、太さの強弱が配分を担う。",
-    parts: [
-      {
-        label: "おの三画の運筆",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.0, y0: 0.05, x1: 1.0, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-疲-fliptower",
-    glyph: "疲",
-    title: "分周する疲労としての「疲」",
-    abstraction:
-      "「疲」の疒の点と横画を、位相のずれた4段のフリップフロップに抽象する。各段が独立した周期で反転し、キャリーが塔を駆け上がるさまが消耗の階層構造になる。",
-    parts: [
-      {
-        label: "疒の点と横画",
-        shape: "flipflop-stages",
-        asset: "flipflop-tower",
-        assetPage: "production/web/asset-previews/flipflop-tower.html",
-        regions: [
-          { x0: 0.14, y0: 0.10, x1: 0.95, y1: 0.26 },
-          { x0: 0.0, y0: 0.46, x1: 0.38, y1: 0.88 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-疲-heapfrag",
-    glyph: "疲",
-    title: "断片化する疲労としての「疲」",
-    abstraction:
-      "「疲」の複雑な下部構成を、持ち上がり・沈下・穴の結合を繰り返すメモリ断片化に抽象する。字形の密な部分が連続空間を失い、穴が散らばって繋がる運動が構造の摩耗を示す。",
-    parts: [
-      {
-        label: "疲の下部構成",
-        shape: "heap-fragments",
-        asset: "heap-fragment",
-        assetPage: "production/web/heap-fragment/index.html",
-        regions: [{ x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-疲-refine",
-    glyph: "疲",
-    title: "問いを深める消耗としての「疲」",
-    abstraction:
-      "「疲」の反復する画の構成を、深さへ降りる螺旋の問いに抽象する。表層の粗い形が内側へ収束するほど正確になり、消耗が精緻化の階梯として読める。",
-    parts: [
-      {
-        label: "疲の画の構成",
-        shape: "refine-spiral",
-        asset: "question-refine",
-        assetPage: "production/web/question-refine/index.html",
-        regions: [
-          { x0: 0.02, y0: 0.02, x1: 0.60, y1: 0.90 },
-          { x0: 0.05, y0: 0.15, x1: 0.98, y1: 0.98 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-れ-rootedbranch",
-    glyph: "れ",
-    title: "根から伸びる一筆としての「れ」",
-    abstraction:
-      "「れ」は二画の文字で、左の縦画とそれを横切って流れる曲線からなる。縦画を根元の幹に、流れる曲線を枝に抽象する。筆の運びの連続性がそのまま成長の連続性になり、枝の太さが運筆の強弱を担う。",
-    parts: [
-      {
-        label: "れの筆の流れ",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [
-          { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
-          { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
-          { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-れ-conformal",
-    glyph: "れ",
-    title: "写像で歪む輪郭としての「れ」",
-    abstraction:
-      "「れ」の輪郭を複素平面上の開いた曲線に抽象し、累乗写像 w=z^n を通す。れの輪状の屈曲は実際には閉じておらず（囲みの穴を持たない）、その開いた輪郭が次数に応じて畳まれ・圧縮され、写像の位相が筆順の往復に対応する。",
-    parts: [
-      {
-        label: "れの輪郭",
-        shape: "warped-polar",
-        asset: "complex-map",
-        assetPage: "production/web/complex-map/index.html",
-        regions: [
-          { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
-          { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
-          { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-れ-refine",
-    glyph: "れ",
-    title: "問いを深める螺旋としての「れ」",
-    abstraction:
-      "「れ」の丸みを帯びた反復する運動を、深さへ降りる螺旋の問いに抽象する。外側の荒い走り書きが内側へ収束するほど形が正確になり、運動の反復が精緻化の階梯になる。",
-    parts: [
-      {
-        label: "れの反復する曲線",
-        shape: "refine-spiral",
-        asset: "question-refine",
-        assetPage: "production/web/question-refine/index.html",
-        regions: [
-          { x0: 0.22, y0: 0.0, x1: 0.36, y1: 0.95 },
-          { x0: 0.25, y0: 0.10, x1: 0.82, y1: 0.62 },
-          { x0: 0.04, y0: 0.55, x1: 0.80, y1: 1.0 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "proposal-期-stagecounter",
-    glyph: "期",
-    title: "積層カウンタとしての「期」",
-    abstraction:
-      "「期」全体の横画の連なりと縦構造を、周期の異なる4段のカウンタに抽象する。其の横画群が下位段に、月の外枠が上位の出力段に対応する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "counter-stages",
-        asset: "counter-stages",
-        assetPage: "production/web/counter-stages/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-期-locusfield",
-    glyph: "期",
-    title: "筆の軌跡群としての「期」",
-    abstraction:
-      "「期」の全画の流れをナイキスト線図の軌跡群に抽象する。其の屈曲と月の囲いが実軸との交差として現れる。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "nyquist-locus",
-        asset: "nyquist-locus",
-        assetPage: "production/web/nyquist-locus/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-期-memmesh",
-    glyph: "期",
-    title: "領域確保としての「期」",
-    abstraction:
-      "「期」の画の分布を、再帰分割された領域格子の確保・解放に抽象する。其と月の二要素が異なる充填周期を持つ領域になる。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "mesh-allocation",
-        asset: "allocation-mesh",
-        assetPage: "production/web/allocation-mesh/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-typefield",
-    glyph: "試",
-    title: "字形単位の集合としての「試」",
-    abstraction:
-      "「試」全体をベースライン上の等間隔の字形単位に抽象する。言偏の点と式の画が単位の連なりになり、スキャンが通ると一つだけが規格を破って膨張する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "type-units",
-        asset: "experimental-type-field",
-        assetPage: "production/web/experimental-type-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-valuesplit",
-    glyph: "試",
-    title: "二要素の値対比としての「試」",
-    abstraction:
-      "「試」を言偏と式の二領域に分け、二値を取るセル集合に抽象する。掃引が通るたびに二領域の値が反転し、偏旁の対比が状態遷移になる。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "two-value-field",
-        asset: "two-value-transition",
-        assetPage: "production/web/two-value-transition/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-試-rootglyph",
-    glyph: "試",
-    title: "筆順の樹形としての「試」",
-    abstraction:
-      "「試」の書き順の流れを、根から分岐して伸びる樹形に抽象する。言偏の点と横画・口の連なりが短い枝に、式の横画が主幹に対応する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-験-orthoverify",
-    glyph: "験",
-    title: "方眼トラベラーとしての「験」",
-    abstraction:
-      "「験」全体を走査するトラベラーの方眼として抽象する。僉の複雑な画構成が交差する経路群に、馬の四画が大きなトラベラー帯に対応する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "traveller-grid",
-        asset: "orthographic-grid",
-        assetPage: "production/web/orthographic-grid/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-験-slabverify",
-    glyph: "験",
-    title: "積層面としての「験」",
-    abstraction:
-      "「験」の画の水平構造を、等角投影で積層する水平面の集合に抽象する。僉の横画群が薄い面に、馬の縦長構造が厚い面に対応し、面の厚みが固有モードで減衰振動する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "plane-stack",
-        asset: "layer-plane-stack",
-        assetPage: "production/web/layer-plane-stack/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-験-flipverify",
-    glyph: "験",
-    title: "段積み機構としての「験」",
-    abstraction:
-      "「験」全体を4段の非同期カウンタに抽象する。僉の画の層が下位段に、馬の四画が上位段の出力に対応し、段ごとに独立した周期で反転する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "counter-stages",
-        asset: "counter-stages",
-        assetPage: "production/web/counter-stages/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-疲-decayload",
-    glyph: "疲",
-    title: "疲労の減衰としての「疲」",
-    abstraction:
-      "「疲」全体の画密度を2次系の過渡応答に抽象する。疒の垂れが立ち上がりに、皮の複雑な画がオーバーシュートと減衰尾に対応する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "decay-bars",
-        asset: "decay-bar-stack",
-        assetPage: "production/web/decay-bar-stack/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-疲-heapload",
-    glyph: "疲",
-    title: "断片化した割当としての「疲」",
-    abstraction:
-      "「疲」の画をメモリアロケータのスロット列に抽象する。疒の点々が小さなスロットに、皮の密な画が大きなスロットに対応し、上から順に確保・解放されて穴が残る。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "slot-column",
-        asset: "allocator-slots",
-        assetPage: "production/web/allocator-slots/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-疲-refineload",
-    glyph: "疲",
-    title: "覚醒と疲労の対比としての「疲」",
-    abstraction:
-      "「疲」を覚醒側と疲労側の二領域に分け、二値を取るセル集合に抽象する。疒の重なりが疲労側に、皮の引き締まった画が覚醒側に対応し、掃引が通るたびに値が反転する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "two-value-field",
-        asset: "two-value-transition",
-        assetPage: "production/web/two-value-transition/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-様-taxwhole",
-    glyph: "様",
-    title: "根からの分類としての「様」",
-    abstraction:
-      "「様」全体を根から分岐する樹形に抽象する。木偏の縦画が根元の幹に、羊と氺の画が枝分かれする分類経路に対応し、成長・保持・溶解の周期で記録される。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "rooted-branch",
-        asset: "rooted-hierarchy",
-        assetPage: "production/web/rooted-hierarchy/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-様-shaftwhole",
-    glyph: "様",
-    title: "光の筋としての「様」",
-    abstraction:
-      "「様」の画の流れを光の筋の場に抽象する。木偏の縦画が主な光源に、羊と氺の反復する画が平行に走る副次的な筋に対応する。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "light-shafts",
-        asset: "light-shaft-field",
-        assetPage: "production/web/light-shaft-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-様-wavewhole",
-    glyph: "様",
-    title: "波導の束としての「様」",
-    abstraction:
-      "「様」全体を分岐する波導の束に抽象する。木偏の根元が分岐点に、羊と氺の画が枝分かれする導波路に対応し、節と腹で定在波を保つ。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "waveguide-bundle",
-        asset: "waveguide-bundle",
-        assetPage: "production/web/waveguide-bundle/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-末-locusend",
-    glyph: "末",
-    title: "筆の軌跡群としての「末」",
-    abstraction:
-      "「末」全体の画の流れをナイキスト線図の軌跡群に抽象する。上部の横画群が密な交差として、下部の木の形が実軸を大きく横切る軌跡として現れる。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "nyquist-locus",
-        asset: "nyquist-locus",
-        assetPage: "production/web/nyquist-locus/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-末-guidesend",
-    glyph: "末",
-    title: "波導の束としての「末」",
-    abstraction:
-      "「末」全体を分岐する波導の束に抽象する。上部の画が細い導波路に、下部の大きな画が太い導波路に対応し、節と腹で定在波を保つ。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "waveguide-bundle",
-        asset: "waveguide-bundle",
-        assetPage: "production/web/waveguide-bundle/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-お-shaftloop",
-    glyph: "お",
-    title: "光の筋としての「お」",
-    abstraction:
-      "「お」の三画の輪郭を光の筋の場に抽象する。輪の内側へ入る光と外側へ抜ける光が、閉曲線の内外という二つの領域を作る。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "light-shafts",
-        asset: "light-shaft-field",
-        assetPage: "production/web/light-shaft-field/index.html",
-        regions: [{ x0: 0.02, y0: 0.02, x1: 0.98, y1: 0.98 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-し-ribbon",
-    glyph: "し",
-    title: "一筆の連続としての「し」",
-    abstraction:
-      "「し」は離れた二画ではない。上端の縦から下降し、底で一度折れてから右へ掃引し、右端で持ち上がって先に尖る一筆の連続曲線である。その連続を、位相が流れながら一本をなす発光する帯に抽象する。帯の長さに沿った位相のずれが掃引の進行を示す。",
-    parts: [
-      {
-        label: "一筆の帯",
+        label: "式の構文",
         shape: "ribbon-traversal",
         asset: "ribbon-sweep",
         assetPage: "production/web/ribbon-sweep/index.html",
-        regions: [{ x0: 0, y0: 0, x1: 1, y1: 1 }],
+        regions: [{ x0: 0.62, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "式の構文",
+          region: { x0: 0.62, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "whole",
+          count: 1,
+          shape: "ribbon-traversal",
+        },
       },
     ],
   },
   {
-    id: "proposal-し-litdots",
-    glyph: "し",
-    title: "点灯する閾値の軌跡としての「し」",
+    id: "proposal-験-four-bits",
+    glyph: "験",
+    title: "馬下部の四点を4ビットカウンタにした「験」",
     abstraction:
-      "「し」は、面の一点一点が「立つか / 立たないか」の二値を持つ格子の上で、値が臨界を超えた点だけが灯る軌跡に抽象する。字形は点ではなく、点のうちどの点が立つかという所在として読まれる。点列は縦に連なり、底で右へ掃き上がり、右端で持ち上がるまでが一続きで光る。",
+      "「験」の馬偏下部の四点を、4段のカウンタに置き換える。四点が四ビットになり、反転の順序が性格になる。",
     parts: [
       {
-        label: "临界点を越えた点列",
-        shape: "dot-matrix",
-        asset: "dot-matrix-glyph",
-        assetPage: "production/web/dot-matrix-glyph/index.html",
-        regions: [{ x0: 0, y0: 0, x1: 1, y1: 1 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-し-fracture",
-    glyph: "し",
-    title: "破断の亀裂としての「し」",
-    abstraction:
-      "「し」は、連続する面が破断して開いた亀裂に抽象する。曲線は破断の境界そのものであり、境界の左右では別の領域が成立する。上端から下降し、底で折れ、右へ掃き上がって先で持ち上がるのは、破断が最深部から横へ走って持ち上がる形である。",
-    parts: [
-      {
-        label: "割れた面の境界",
-        shape: "heap-fragments",
-        asset: "heap-fragment",
-        assetPage: "production/web/heap-fragment/index.html",
-        regions: [{ x0: 0, y0: 0, x1: 1, y1: 1 }],
-      },
-    ],
-  },
-  {
-    id: "proposal-し-stagetwin",
-    glyph: "し",
-    title: "二段カウンタとしての「し」",
-    abstraction:
-      "「し」は一筆の文字だが、縦に下る区間とはねる区間が離れて見える。その二つの区間を周期の異なる二段のカウンタに抽象する。縦に下る区間が下位段に、下端の払い・はねが上位段に対応し、段ごとに独立した周期で反転する。",
-    parts: [
-      {
-        label: "字形全体",
+        label: "馬下部の四点",
         shape: "counter-stages",
-        asset: "counter-stages",
-        assetPage: "production/web/counter-stages/index.html",
-        regions: [
-          { x0: 0.0, y0: 0.0, x1: 0.14, y1: 0.93 },
-          { x0: 0.05, y0: 0.64, x1: 1.0, y1: 1.0 },
-        ],
+        asset: "bit-counter",
+        assetPage: "production/web/bit-counter/index.html",
+        regions: [{ x0: 0.02, y0: 0.74, x1: 0.3, y1: 0.98 }],
+        substitution: {
+          unit: "馬下部の四点",
+          region: { x0: 0.02, y0: 0.74, x1: 0.3, y1: 0.98 },
+          mode: "group",
+          count: 4,
+          shape: "counter-stages",
+        },
       },
     ],
-  }
+  },
+  {
+    id: "proposal-験-right-book",
+    glyph: "験",
+    title: "右側の矩形を開いた本にした「験」",
+    abstraction:
+      "「験」の右側の矩形領域を、開いた本に置き換える。矩形の代用ではなく、本の構造・頁・運動がその部分になる。",
+    parts: [
+      {
+        label: "右側の矩形領域",
+        shape: "book-spread",
+        asset: "open-book",
+        assetPage: "production/web/open-book/index.html",
+        regions: [{ x0: 0.5, y0: 0.0, x1: 1.0, y1: 0.98 }],
+        substitution: {
+          unit: "右側の矩形領域",
+          region: { x0: 0.5, y0: 0.0, x1: 1.0, y1: 0.98 },
+          mode: "whole",
+          count: 1,
+          shape: "book-spread",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-験-crowd-strands",
+    glyph: "験",
+    title: "僉の横画群を交差する紐にした「験」",
+    abstraction:
+      "「験」の僉の横画群を、上下の順序のある交差する紐に置き換える。横の群が網の交差になる。",
+    parts: [
+      {
+        label: "僉の横画群",
+        shape: "grid-lines",
+        asset: "strand-weave",
+        assetPage: "production/web/strand-weave/index.html",
+        regions: [{ x0: 0.5, y0: 0.02, x1: 1.0, y1: 0.66 }],
+        substitution: {
+          unit: "僉の横画群",
+          region: { x0: 0.5, y0: 0.02, x1: 1.0, y1: 0.66 },
+          mode: "whole",
+          count: 1,
+          shape: "grid-lines",
+        },
+      },
+    ],
+  },
 ];
 
 /** The abstract shape each region is reduced to, drawn as line art. */
@@ -1514,6 +1324,74 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.globalAlpha = 1;
       break;
     }
+    case "ellipse": {
+      // three flattened rings on different axes: the gyroscope's own form
+      for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.rotate(-0.45 + i * 0.45);
+        ctx.scale(1, 0.34 + i * 0.16);
+        ctx.globalAlpha = 0.9 - i * 0.12;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 72, 72, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "triangle": {
+      // three triangular facets meeting at a point
+      const pts = [[-58, -42], [62, -50], [8, 58]];
+      for (let i = 0; i < 3; i++) {
+        const a = pts[i], b = pts[(i + 1) % 3];
+        ctx.globalAlpha = 0.92 - i * 0.14;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "dots": {
+      // a field of dots, dense where the silhouette is
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 15; c++) {
+          const dx = (c - 7) / 7, dy = (r - 3) / 3.4;
+          const on = dx * dx + dy * dy < 0.3;
+          ctx.globalAlpha = on ? 0.92 : 0.28;
+          ctx.beginPath();
+          ctx.arc(-70 + c * 10, -42 + r * 14, on ? 3.4 : 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "grid-lines": {
+      // strands crossing with a definite over-under order
+      for (let i = 0; i < 6; i++) {
+        const x = -66 + i * 26;
+        ctx.beginPath();
+        ctx.moveTo(x, -58);
+        ctx.quadraticCurveTo(x + 14, 0, x, 58);
+        ctx.stroke();
+      }
+      for (let j = 0; j < 4; j++) {
+        const y = -46 + j * 31;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.moveTo(-84, y);
+        ctx.lineTo(84, y + (j % 2 === 0 ? 8 : -8));
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
     case "ribbon-traversal": {
       // one unbroken band: down the left, then a long sweep to the right,
       // with the colour phase shifting along its length
@@ -1567,7 +1445,7 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
 
-  var PARTS = ${JSON.stringify(p.parts.map((part) => ({ label: part.label, shape: part.shape, regions: part.regions, strokes: part.strokes ?? [] })))};
+  var PARTS = ${JSON.stringify(p.parts.map((part) => ({ label: part.label, shape: part.shape, regions: part.regions, strokes: part.strokes ?? [], substitution: part.substitution ?? null })))};
   var SOURCES = ${JSON.stringify(p.parts.map((part) => "../../" + part.assetPage.replace("production/web/", "")))};
   var GLYPH = ${JSON.stringify(p.glyph)};
 
@@ -1720,6 +1598,32 @@ const PAGE = (p: Proposal): string => `<!doctype html>
 
   var reconstructed = false;
 
+
+  // The character's own outline, drawn faintly in the collage panel so the
+  // substitution can be read against what it replaces.
+  function drawCharacterReference() {
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+    ctx.restore();
+  }
+
+  // The substitution spec in panel pixels. The material receives the region it
+  // has to answer and draws its own form there.
+  function substitutionSpec(sub) {
+    var r = sub.region;
+    return {
+      unit: sub.unit,
+      mode: sub.mode,
+      count: sub.count || 1,
+      shape: sub.shape || "rect",
+      x: REC_GLYPH_X + (inkBox.x + r.x0 * inkBox.w) * REC_SCALE,
+      y: REC_GLYPH_Y + (inkBox.y + r.y0 * inkBox.h) * REC_SCALE,
+      w: (r.x1 - r.x0) * inkBox.w * REC_SCALE,
+      h: (r.y1 - r.y0) * inkBox.h * REC_SCALE,
+    };
+  }
+
   function drawReconstruction(phase) {
     // panel ground
     ctx.save();
@@ -1735,16 +1639,30 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     var failure = null;
     for (var p = 0; p < partFrames.length; p++) {
       var mat = partFrames[p].contentWindow && partFrames[p].contentWindow.MATERIAL;
-      if (!mat || typeof mat.reconstruct !== "function") continue;
-      var boxes = strokeBoxes(PARTS[p]);
-      if (!boxes.length) continue;
+      var sub = PARTS[p].substitution;
+      var legacy = false;
+      if (!mat) continue;
+      if (!sub && typeof mat.reconstruct !== "function") continue;
+      if (!sub) legacy = true;
       ctx.save();
       ctx.beginPath();
       ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
       ctx.clip();
       try {
-        mat.reconstruct(ctx, boxes, phase);
-        drew = true;
+        if (sub && typeof mat.substitute === "function") {
+          // the collage: the material answers the abstracted unit with its own
+          // form, at its own scale. The character is drawn faintly underneath so
+          // the substitution can be read against it.
+          drawCharacterReference();
+          mat.substitute(ctx, substitutionSpec(sub), phase);
+          drew = true;
+        } else if (legacy) {
+          var boxes = strokeBoxes(PARTS[p]);
+          if (boxes.length) {
+            mat.reconstruct(ctx, boxes, phase);
+            drew = true;
+          }
+        }
       } catch (e) {
         // A swallowed exception used to print "no reconstruct", which is a
         // different failure and hides the real one. Report it.

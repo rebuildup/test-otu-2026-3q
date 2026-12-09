@@ -1,0 +1,48 @@
+id: bit-counter
+kind: material
+name: 4ビットカウンタ — 直列に繋いだ非同期式の4段
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:main
+intent: >-
+  フリップフロップを直列に繋いだ非同期式の4段カウンタ。各段は
+  2^k クロックごとに反転し、出力波形の周期はその2倍。4段が同時に
+  同じように反転することはない。4つの点という部位を「カウンタの4モジュール」で
+  置き換えるための素材。
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/bit-counter/index.html}
+  - {env: web, path: production/web/bit-counter/main.js}
+  - {env: web, path: production/web/bit-counter/capture.ts}
+preview:
+  still: assets/previews/materials/bit-counter/still.png
+  video: assets/previews/materials/bit-counter/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/bit-counter
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/bit-counter/capture.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/bit-counter/capture.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/bit-counter/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない

@@ -1,0 +1,27 @@
+id: proposal-試-speech-layers
+kind: glyph-proposal
+name: 言偏の横棒群を層構造にした「試」
+target_glyph: 試
+glyph_scope: whole
+abstraction: >-
+  「試」の言偏の横棒群を、層をなす水平面構造に置き換える。言偏の横の連なりが、階層の束になる。
+parts:
+  - asset: layer-architecture
+    region: "言偏の横棒群"
+    contribution: >-
+      「試」の言偏の横棒群を、層をなす水平面構造に置き換える。言偏の横の連なりが、階層の束になる。
+    role: primary
+approach_key: 試-speech-layers
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/試/speech-layers.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「言偏の横棒群」。layer-architecture がその単位に自然に応えて
+  置換される。plane-stack として抽象し、言偏の横棒群 を layer-architecture で置き換える。

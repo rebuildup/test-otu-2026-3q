@@ -1,0 +1,27 @@
+id: proposal-期-month-book
+kind: glyph-proposal
+name: 月の矩形を開いた本にした「期」
+target_glyph: 期
+glyph_scope: whole
+abstraction: >-
+  「期」の月の矩形領域を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。
+parts:
+  - asset: open-book
+    region: "月の矩形領域"
+    contribution: >-
+      「期」の月の矩形領域を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。
+    role: primary
+approach_key: 期-month-book
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/期/month-book.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「月の矩形領域」。open-book がその単位に自然に応えて
+  置換される。book-spread として抽象し、月の矩形領域 を open-book で置き換える。

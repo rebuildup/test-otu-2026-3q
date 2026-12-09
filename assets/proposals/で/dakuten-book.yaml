@@ -1,0 +1,27 @@
+id: proposal-で-dakuten-book
+kind: glyph-proposal
+name: 濁点を本の二葉にした「で」
+target_glyph: で
+glyph_scope: whole
+abstraction: >-
+  「で」の濁点の二つを、開き合った本の左右の葉に置き換える。並んだ二つの小さな形が、紙の二つの面になる。
+parts:
+  - asset: open-book
+    region: "濁点の二つ"
+    contribution: >-
+      「で」の濁点の二つを、開き合った本の左右の葉に置き換える。並んだ二つの小さな形が、紙の二つの面になる。
+    role: primary
+approach_key: で-dakuten-book
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/で/dakuten-book.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「濁点の二つ」。open-book がその単位に自然に応えて
+  置換される。book-spread として抽象し、濁点の二つ を open-book で置き換える。

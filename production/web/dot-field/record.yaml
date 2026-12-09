@@ -1,0 +1,47 @@
+id: dot-field
+kind: material
+name: 背景付きのドットグラフィック — 点の面がシルエットになる
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:main
+intent: >-
+  暗い地に格子状の点。シルエットの内側の点が灯り、外側の点は暗い。
+  点の面が文字の輪郭を���る。文字全体をドットグラフィックとして扱う
+  一案のための素材で、他の部位には流用しない。
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/dot-field/index.html}
+  - {env: web, path: production/web/dot-field/main.js}
+  - {env: web, path: production/web/dot-field/capture.ts}
+preview:
+  still: assets/previews/materials/dot-field/still.png
+  video: assets/previews/materials/dot-field/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/dot-field
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/dot-field/capture.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/dot-field/capture.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/dot-field/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない

@@ -1,0 +1,47 @@
+id: layer-architecture
+kind: material
+name: 積層する水平面 — 層と層の間に光が落ちる
+created: 2026-12-09
+updated: 2026-12-09
+status: prototyped
+produced_by: agent:main
+intent: >-
+  水平な板が層をなし、層と層の間に光が落ちる建築の断面。板は層ごとに
+  別の速さで流れるので、積層全体が剛体で動かない。水平な帯という部位を
+  「層構造」で置き換えるための素材。
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/layer-architecture/index.html}
+  - {env: web, path: production/web/layer-architecture/main.js}
+  - {env: web, path: production/web/layer-architecture/capture.ts}
+preview:
+  still: assets/previews/materials/layer-architecture/still.png
+  video: assets/previews/materials/layer-architecture/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/layer-architecture
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/layer-architecture/capture.ts"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/layer-architecture/capture.ts"
+  verified: false
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/layer-architecture/index.html
+  ae_notes: Web 制作。連番 PNG はそのまま AE の footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない
