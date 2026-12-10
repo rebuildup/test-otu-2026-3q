@@ -2,7 +2,7 @@ unit: "proposal-で-top-layers"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36e-p3
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
     - {path: assets/proposals/で/top_layers.yaml, sha256: "977cf50c0d0fd5ea6b8efd16d88985feeb6a17dc325ab6827ad8bcf0111d0963"}
@@ -13,9 +13,9 @@ subject:
   compared_with:
     - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
     - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
-    - {proposal: "proposal-で-letterpress-bridge", sha256: "464a1c26d98e3c4c18c9fda684387a818db9f9126683d80c29f6bc3fa827028f"}
+    - {proposal: "proposal-で-letterpress-bridge", sha256: "3661e42d2f4a51552fdf10bebadca656fc7bc2adcc6d151878937fbd22096dbb"}
     - {proposal: "proposal-で-one-ribbon", sha256: "24909e64f4653949fbe1b5797d3c31bbf42cf84024aa50d3fd1091e44760b20b"}
-    - {proposal: "proposal-で-twin-register-beacons", sha256: "54c55f650f699568c5969d03aace43dec387ff979bd80f58519033fe63ceb2cf"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "a6c596b7e188a509799ad51b89a0183b7d763d209318c116e21391a94060c30a"}
 axes:
   correspondence:
     verdict: 成立

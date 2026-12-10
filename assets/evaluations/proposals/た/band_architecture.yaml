@@ -2,7 +2,7 @@ unit: "proposal-た-band-architecture"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36e-p3
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
     - {path: assets/proposals/た/band_architecture.yaml, sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
@@ -11,7 +11,7 @@ subject:
   materials:
     - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
   compared_with:
-    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "09bb931e51c3d5eecedfbd26f37bfcaec6f8e1c82331009e9b6b3c9c9a77168a"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "118c056bda1f51e31f7df90d46d1f0a52f8e7913158e6e7ea042b8dae97ba4dd"}
     - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
     - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
     - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}

@@ -2,7 +2,7 @@ unit: "proposal-れ-right-book"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36f-p2
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
     - {path: assets/proposals/れ/right_book.yaml, sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
@@ -12,10 +12,10 @@ subject:
     - {id: "open-book", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
   compared_with:
     - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
-    - {proposal: "proposal-れ-glazed-right-hook", sha256: "f4dfd46f5035731242280085a92dc7821a679c77b65abe3a5ed0e01622039d82"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "fc36c54da5450fa3c5f32dc21540e340d274ba102b2b9480be2470cc7c2b2176"}
     - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
-    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "bbf8e2c26e8518c8bd30c2e8953f03136206730e5ae42d5a41881c0afcc14dc9"}
-    - {proposal: "proposal-れ-ribbon-left-wing", sha256: "bcdb98f480560bb62a56a1f92a75db44e4ea3d19a7ff58b8a06b073b51ae1cb9"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
+    - {proposal: "proposal-れ-ribbon-left-wing", sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
     - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
     - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
 axes:

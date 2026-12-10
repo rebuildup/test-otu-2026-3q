@@ -1,0 +1,30 @@
+unit: "proposal-れ-glazed-right-hook"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36g-p2
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/れ/glazed_right_hook.yaml, sha256: "fc36c54da5450fa3c5f32dc21540e340d274ba102b2b9480be2470cc7c2b2176"}
+  previews:
+    - {path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "f07c3e3f3209b7ff6c3212077845987f930fc4f05d62c165a861af0cf586f548"}
+  materials:
+    - {id: "glazed-hook-pendulum", sha256: "dbbdbfef32b6007364762a01b705c8159f22f9b3d234c187e040c5b387703822"}
+  compared_with:
+    - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
+    - {proposal: "proposal-れ-ribbon-left-wing", sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
+    - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 4およびreconstructions/glazed_right_hook.pngで旧破線跡は除去されているものの、残存黒活字の上昇アーチ右端と磁器鉤振子上端の真鍮軸との間に約25〜30pxの空白断絶があり連結していない。さらに下端の銅線巻き鉤先が「れ」本来の右向き跳ね上げとは逆の左向き（J字反転方向）に曲がっており、右側一筆の骨格と流向を保持できていない。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "f07c3e3f3209b7ff6c3212077845987f930fc4f05d62c165a861af0cf586f548"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "Panel 1の右半分の下降から右へ回って右上へ跳ね上がる開放曲線に対し、上端で分離浮遊しつつ下端が左側へ内巻きに戻る逆向きJ字振子を配置しており、字形の特徴と素材の向き・連続性が噛み合っていない。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "f07c3e3f3209b7ff6c3212077845987f930fc4f05d62c165a861af0cf586f548"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「れ」の他7案（中央三角ファセット・青写真Zステップ帯・左真鍮計測柱・左発光リボン・見開き本・ベジェ張力弧・交差紐織り）と比べ、釉薬磁器と銅線の3D鉤振子による右側表現は他案と重複しない。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "f07c3e3f3209b7ff6c3212077845987f930fc4f05d62c165a861af0cf586f548"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

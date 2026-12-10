@@ -1,0 +1,30 @@
+unit: "proposal-疲-collage-torn-vellum"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36g-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/疲/collage_torn_vellum.yaml, sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+  previews:
+    - {path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "856bfa37c81044a7da6d3cc50c3dabfab3c173faf6cb024fd7267110618cde99"}
+  materials:
+    - {id: "torn-vellum-swatch", sha256: "52206e3ac234c1e6e0d17af0d7e8ab131bf34058695fa623d0130e3d8a846fb6"}
+  compared_with:
+    - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
+    - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
+    - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
+    - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
+    - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "Panel 4およびreconstructions/collage_torn_vellum.pngでは、「皮」の左縦払い（ノ）が中ほどで切断されて下端の黒い先端片のみが左下空中に孤立浮遊しているうえ、ちぎり和紙左上腕の半透明層の下に「又」斜画の途中切れ黒筆画が透けて残存し、右上腕端も「皮」横画右端と白隙を挟んで離断しており、文字全体の骨格保持と境界整合が破綻している。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "856bfa37c81044a7da6d3cc50c3dabfab3c173faf6cb024fd7267110618cde99"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "「皮」横画右端から大きく湾曲・伸長して交叉する「又」の非対称二払いに対し、均等幅の対称X字和紙パッチを右下に小さく配置したため横桁との連続流向が繋がらず、隣接する左縦払いまで切り欠いており必然的な造形対応になっていない。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "856bfa37c81044a7da6d3cc50c3dabfab3c173faf6cb024fd7267110618cde99"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「疲」の他7案（左壁真鍮柱・片持ち庇・全面ドット格子・頂点欠落格子・最上段活版金属桁・開いた本・二層モアレ干渉網）のいずれとも、対象部位（「皮」右下の交叉払い）と半透明ちぎり和紙二片の重ね表現は重複していない。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "856bfa37c81044a7da6d3cc50c3dabfab3c173faf6cb024fd7267110618cde99"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

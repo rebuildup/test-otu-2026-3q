@@ -1,0 +1,30 @@
+unit: "proposal-期-phase-prism"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36g-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/期/phase_prism.yaml, sha256: "00c0b7fe161cf985cf0940ee8c7aff42bf12cdf3a0bc8e3414e02f170d303aa0"}
+  previews:
+    - {path: assets/previews/proposals/期/phase_prism.png, sha256: "edb6bffdd11d1b36b66612a65a5794743e2cf95f3723f0b3f797fec2d470cea2"}
+  materials:
+    - {id: "phase-prism-loop", sha256: "abf254c81fa553847cf8b7e76713d7c85098d70bfa417924dc91225db75daf22"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "0a7c15c9433cf511d7c50ea1727524c1dc68c60bdd2f2f4fc00518f1640ddda0"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
+    - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "パネル4および再構成図において、「其」の右脚（丶）のさらに右下方、3段プリズム装置の左下脇に、置換対象であるはずの「月」の左払い下部（黒筆画の弧の先端）が垂直境界で途切れたまま明確に残留している。また3段プリズムの上下高が元の「月」の上辺から下端鉤までを満たさず上下方向に短い。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "edb6bffdd11d1b36b66612a65a5794743e2cf95f3723f0b3f797fec2d470cea2"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "残存した「月」の左払い断片が「其」と3Dプリズム装置の間の境界に余分な黒画片として混入しており、プリズム装置の上端・下端も活字「期」の天地と揃わず、「月」全体の垂直構造としての置換境界が破綻している。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "edb6bffdd11d1b36b66612a65a5794743e2cf95f3723f0b3f797fec2d470cea2"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じく「月」を置換する month-book（2Dの開いた本）や「其」側・全体を扱う他6案と異なり、3D光学プリズムと銅パイプ帰還路による垂直位相差循環器を用いる表現手法自体は独自である。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "edb6bffdd11d1b36b66612a65a5794743e2cf95f3723f0b3f797fec2d470cea2"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

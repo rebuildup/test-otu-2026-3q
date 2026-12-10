@@ -2,7 +2,7 @@ unit: "proposal-期-risograph-register"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36f-p1
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
     - {path: assets/proposals/期/risograph_register.yaml, sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
@@ -12,10 +12,10 @@ subject:
     - {id: "riso-register-grid", sha256: "b291642d04f076fcdf558805fe865886151b54b88b2e334d804e1e9e7d5f545f"}
   compared_with:
     - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
-    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "58f323ad803fd68f60106148bdb9bfa77d93f2649ae8b32ca5d51f939353164b"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "0a7c15c9433cf511d7c50ea1727524c1dc68c60bdd2f2f4fc00518f1640ddda0"}
     - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
     - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
-    - {proposal: "proposal-期-phase-prism", sha256: "a87185d95f1cc21925df4f667bafcca0166b66bc322985c36cad3a963ab365b3"}
+    - {proposal: "proposal-期-phase-prism", sha256: "00c0b7fe161cf985cf0940ee8c7aff42bf12cdf3a0bc8e3414e02f170d303aa0"}
     - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
     - {proposal: "proposal-期-two-value-pillars", sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
 axes:
