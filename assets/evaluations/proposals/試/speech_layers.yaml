@@ -1,0 +1,29 @@
+unit: "proposal-試-speech-layers"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36h-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/試/speech_layers.yaml, sha256: "30c754ce1d47b7c59a03f366f097791e2cb46fe1b234fd7a3dda814925b310ea"}
+  previews:
+    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "8e4f18374db03a69fd2e53101943808c00df13f01041196d0aa8a8d7bca1c3e8"}
+  materials:
+    - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
+  compared_with:
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-halftone-work", sha256: "6bd4b8b83ee3302e793f9f5c3c391e5f4bdaa7ae25329983e08f09a8545294ce"}
+    - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、言偏下部の「口」の上辺横画が完全に保持されて閉じた矩形の「口」として成立し（凵状の欠落なし）、その上方の4横画領域に5層の水平面構造（layer-architecture）が旧横画の残墨や右側の「式」との干渉なく整然と配置されており、「試」全体が明瞭に読める。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "8e4f18374db03a69fd2e53101943808c00df13f01041196d0aa8a8d7bca1c3e8"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "言偏上部で反復する水平画群の積層構造と、青灰・薄茶の金属調グラデーションを持つ5段の透視平面スタックの造形が自然に結びついている。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "8e4f18374db03a69fd2e53101943808c00df13f01041196d0aa8a8d7bca1c3e8"}]}
+  distinctness: {verdict: 成立, method: still, observation: "言偏上部の4横画を対象とする他案 prompt-echo-cards が長短に合わせた4枚の記録カード片（縦帯・綴じ穴付き）を階段状に並べるのに対し、本案は等幅の5層金属調平面帯で置換している。また口を対象とする aperture-chamber / mouth-book や式を対象とする halftone-work / ceramic-hook-pendulum / rite-ribbon とも対象・造形規則ともに明確に異なる。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "8e4f18374db03a69fd2e53101943808c00df13f01041196d0aa8a8d7bca1c3e8"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
