@@ -1,0 +1,29 @@
+unit: "proposal-試-speech-layers"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36g-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/試/speech_layers.yaml, sha256: "47a8d716be6a6ad72422d9f98d2663cb6911dd433eb37e2b500727ad78e02585"}
+  previews:
+    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "7cb51a8043a7f8aa97d17ae067b0f6fe3cd051f6c3b3a46568d8c1b1b548c26c"}
+  materials:
+    - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
+  compared_with:
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-halftone-work", sha256: "6bd4b8b83ee3302e793f9f5c3c391e5f4bdaa7ae25329983e08f09a8545294ce"}
+    - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "パネル4および再構成図において、言偏上部の4本の横画だけでなく本来残存すべき「口」の上横画まで除去された結果、左下の「口」が上辺を欠いた「凵」状の開いた枠として残っている。一方、置換素材の5層平面（layer-architecture）は上部4横画の範囲（上寄り）に収まっており、「口」の上辺位置まで届かず大きな空白ギャップが生じている。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "7cb51a8043a7f8aa97d17ae067b0f6fe3cd051f6c3b3a46568d8c1b1b548c26c"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "上辺を失った「口」（凵）の両縦線の上端と最下段の層プレートとの間に不自然な縦の空白が開いており、構造的連結が断たれて文字「試」としての言偏の一体感が損なわれている。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "7cb51a8043a7f8aa97d17ae067b0f6fe3cd051f6c3b3a46568d8c1b1b548c26c"}]}
+  distinctness: {verdict: 成立, method: still, observation: "言偏横画群を扱う prompt-echo-cards（階段状記録カード束）や他部位置換案と異なり、水平面層の積層（layer-architecture）を用いる表現手法自体は独自である。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "7cb51a8043a7f8aa97d17ae067b0f6fe3cd051f6c3b3a46568d8c1b1b548c26c"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

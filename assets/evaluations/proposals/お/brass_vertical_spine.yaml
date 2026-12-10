@@ -2,7 +2,7 @@ unit: "proposal-お-brass-vertical-spine"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36f-p2
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
     - {path: assets/proposals/お/brass_vertical_spine.yaml, sha256: "9672f1e91e52a6c12e768eae91bb291fbc8588e63395ba08bf419bed81ec1fb4"}
@@ -12,7 +12,7 @@ subject:
     - {id: "etched-brass-scale", sha256: "101df4e1839107cc0e18e4504e5eaac480ed7ffacdc3f8c1a0136e18e15e932e"}
   compared_with:
     - {proposal: "proposal-お-corner-facet", sha256: "56ce1e18e0723894155960e0d59acb56cd67cc749e6dc06a4d9d7a083d2b5e75"}
-    - {proposal: "proposal-お-cross-junction-valve", sha256: "192c2c1740ede692e5e6142d1f93ef9f3461a6659db11eb59daa50083b7117c5"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "459a83542f2de6e30bfd77d2c88755035c62cda8cdd81fbaea3a17b737e54ad8"}
     - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
     - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
     - {proposal: "proposal-お-letterpress-top-bar", sha256: "5c90322fa3c4f0139b0d31b61d5d502e56b54b3b59e2639e7020923efa8c9adb"}

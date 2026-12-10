@@ -1,0 +1,29 @@
+unit: "proposal-試-mouth-book"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36g-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/試/mouth_book.yaml, sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
+  previews:
+    - {path: assets/previews/proposals/試/mouth_book.png, sha256: "4ad9e433084fbfeef706725679e93e51725a28971f2ec6fa695c54ab409a5116"}
+  materials:
+    - {id: "open-book", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
+  compared_with:
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-halftone-work", sha256: "6bd4b8b83ee3302e793f9f5c3c391e5f4bdaa7ae25329983e08f09a8545294ce"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
+    - {proposal: "proposal-試-speech-layers", sha256: "47a8d716be6a6ad72422d9f98d2663cb6911dd433eb37e2b500727ad78e02585"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、言偏上部の四横画と右側の「式」が完全な黒活字として保持され、言偏下部の「口」が開いた本（open-book）に置換されている。旧「口」の黒筆画片や角の残骸は一切残留せず、隣接する「式」や第4横画への干渉・切り欠きもない。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "4ad9e433084fbfeef706725679e93e51725a28971f2ec6fa695c54ab409a5116"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「口」の矩形領域と比率に対して開いた本の見開きプロポーションが過不足なく収まり、言偏の横画群の下端で安定した土台として自然に成立している。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "4ad9e433084fbfeef706725679e93e51725a28971f2ec6fa695c54ab409a5116"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じく言偏下部の「口」を置換する aperture-chamber（光学絞り窓）や、言偏横画群・工・弋を置換する他5案と視覚構造・表現手法ともに明確に区別できる。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "4ad9e433084fbfeef706725679e93e51725a28971f2ec6fa695c54ab409a5116"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

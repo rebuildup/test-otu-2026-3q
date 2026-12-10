@@ -2,7 +2,7 @@ unit: "proposal-疲-skin-book"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36f-p2
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
     - {path: assets/proposals/疲/skin_book.yaml, sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
@@ -13,7 +13,7 @@ subject:
   compared_with:
     - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
-    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ac103158a3ca3d974325b83b056c2899127497752f24f621fe56a8555ba7cbd6"}
+    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
     - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}

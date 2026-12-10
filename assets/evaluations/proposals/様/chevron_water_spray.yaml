@@ -1,0 +1,30 @@
+unit: "proposal-様-chevron-water-spray"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36g-p3
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/様/chevron_water_spray.yaml, sha256: "2f88c6211a1729d3c62e28ef7bd620694a3f3c9c777a7a2d5853be5c94dc02fb"}
+  previews:
+    - {path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}
+  materials:
+    - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
+  compared_with:
+    - {proposal: "proposal-様-brass-center-spine", sha256: "d6f3b9e6c057e39e86b243281eb3aa89dd4b56cfc223e7ab31b2779606d3c302"}
+    - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
+    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
+    - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
+    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "d8c5643e390fe105b609ca659e46c746f264c9b047ebf79a2d214f4f101c1870"}
+    - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
+    - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図（chevron_water_spray.png）および再構成単体図（reconstructions/chevron_water_spray.png）にて、「木」偏・上部「羊」三段横画と頂点二点・中央縦芯（下端鉤まで）が黒活字として明瞭に保持され、下部「氺」左右払いが左右対称の山型プリーツ折板（pleated-chevron-fold）に置換されている。左下孤立点および折板頂点右上の小髭残骸は完全に除去されており、縦芯は折板頂点背後を途切れず貫通している。3段目横画直下の縦芯右脇および折板左翼内側の縦芯左脇に数ピクセルの微小な黒縁突起は残るが、可読性や結合を損なわず「様」として自然に成立している。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "中央縦軸を挟んで左右八の字に開く「氺」の下部四払いの広がりに対し、濃灰と淡灰の面が交互に折れ返り金縁で輪郭付けられた山型プリーツ折板が左右対称の張力と角度で噛み合い、縦芯との視覚的整合も高い。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「様」の他7案（brass-center-spineは右半縦軸、hurwitz-strata-bars・sheep-bandsは羊三横画、tree-inheritance-graft・wood-weaveは木偏、water-counterは水部4ビットカウンタ、pixel-mosaic-splashは氺のアクリル断片散乱）と異なり、中央縦軸を黒活字のまま残しつつ「氺」左右払いのみを連続折り畳み山形プリーツ折板へ置換する手法が独自である。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

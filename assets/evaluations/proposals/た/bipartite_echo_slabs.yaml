@@ -1,0 +1,29 @@
+unit: "proposal-た-bipartite-echo-slabs"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36g-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/た/bipartite_echo_slabs.yaml, sha256: "118c056bda1f51e31f7df90d46d1f0a52f8e7913158e6e7ea042b8dae97ba4dd"}
+  previews:
+    - {path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "99892447e8bd7beff0a838012df47ec7f7230e0bed49969addd0b9a746c4bf94"}
+  materials:
+    - {id: "halftone-echo-plates", sha256: "8bd95dc5fa0da98059a4e9f2e5bf0bbef5562d9e3fe780a6f04fc0bb15e0002e"}
+  compared_with:
+    - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
+    - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図（bipartite_echo_slabs.png）および再構成単体図（reconstructions/bipartite_echo_slabs.png）にて、左側「ナ」二画が鮮明な黒活字として干渉なく保持され、右側「こ」の上下二画が濃紺矩形プレート上に朱橙ドット列（上版）と青ドット列（下版）を配した網点スリット版ちょうど2枚で置換されている。4帯への分裂や旧「こ」の黒インク残骸は認められず、上下配置により「た」として明瞭に読める。", evidence: [{path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "99892447e8bd7beff0a838012df47ec7f7230e0bed49969addd0b9a746c4bf94"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "上下に向き合う二画からなる「こ」の対構造に対し、問い（朱橙）と応答（青）の濃淡網点ドットが両端から中央へ減衰する対向スリット版2枚の組が上下関係・幅感とも自然に適合している。", evidence: [{path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "99892447e8bd7beff0a838012df47ec7f7230e0bed49969addd0b9a746c4bf94"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「た」の他6案（上部横画を層板化するband-architecture、連字カード化するligature-type、左横棒を活版組版化するletterpress-crossbar、左「十」交差を直交治具化するorthogonal-divider-cross、右下払いのみ液体金属弧にするdamped-sweep-tail、下部払いを3重楕円にするsweep-ellipse）に対し、右側「こ」上下二画全体を2枚の対向網点印刷版へ1対1対応で置換する点が独自である。", evidence: [{path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "99892447e8bd7beff0a838012df47ec7f7230e0bed49969addd0b9a746c4bf94"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
