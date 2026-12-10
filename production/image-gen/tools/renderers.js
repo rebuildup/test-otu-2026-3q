@@ -148,6 +148,35 @@
         ctx.restore();
       },
       sub(ctx, spec, phase, imgs) {
+        const cleanBeam = (img) => {
+          if (!img || !img.width) return img;
+          if (img.__lightCleaned) return img.__lightCleaned;
+          const cv = document.createElement("canvas");
+          cv.width = img.width;
+          cv.height = img.height;
+          const c = cv.getContext("2d");
+          c.drawImage(img, 0, 0);
+          const id = c.getImageData(0, 0, cv.width, cv.height);
+          const d = id.data;
+          // On light paper backgrounds, suppress dark halo matte around glowing cyan/magenta reticles.
+          for (let i = 0; i < d.length; i += 4) {
+            const a = d[i + 3];
+            if (!a) continue;
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            const mx = Math.max(r, g, b);
+            const mn = Math.min(r, g, b);
+            const sat = mx - mn;
+            if (mx < 92 && sat < 65) {
+              d[i + 3] = 0;
+            } else if (mx < 115 && sat < 80) {
+              const t = Math.max(0, (mx - 92) / 23);
+              d[i + 3] = Math.round(a * t);
+            }
+          }
+          c.putImageData(id, 0, 0);
+          img.__lightCleaned = cv;
+          return cv;
+        };
         const gs = spec.groups || [];
         const s = Math.sin(phase * Math.PI * 2);
         if (gs.length >= 2 && imgs.upper && imgs.lower) {
@@ -155,16 +184,16 @@
           ctx.save();
           ctx.translate(g0.x + g0.w * 0.5, g0.y + g0.h * 0.5);
           ctx.rotate(s * 0.02);
-          drawContain(ctx, imgs.upper, -g0.w * 0.56, -Math.max(g0.h * 2.2, 20), g0.w * 1.12, Math.max(g0.h * 4.4, 40), 0.0);
+          drawContain(ctx, cleanBeam(imgs.upper), -g0.w * 0.56, -Math.max(g0.h * 2.2, 20), g0.w * 1.12, Math.max(g0.h * 4.4, 40), 0.0);
           ctx.restore();
           const g1 = gs[1];
           ctx.save();
           ctx.translate(g1.x + g1.w * 0.5, g1.y + g1.h * 0.5);
           ctx.rotate(-s * 0.03);
-          drawContain(ctx, imgs.lower, -g1.w * 0.62, -Math.max(g1.h * 2.2, 18), g1.w * 1.24, Math.max(g1.h * 4.4, 36), 0.0);
+          drawContain(ctx, cleanBeam(imgs.lower), -g1.w * 0.62, -Math.max(g1.h * 2.2, 18), g1.w * 1.24, Math.max(g1.h * 4.4, 36), 0.0);
           ctx.restore();
         } else {
-          drawContain(ctx, imgs.cut, spec.x, spec.y, spec.w, spec.h, 0.02);
+          drawContain(ctx, cleanBeam(imgs.cut), spec.x, spec.y, spec.w, spec.h, 0.02);
         }
       },
     },
