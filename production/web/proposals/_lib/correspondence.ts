@@ -715,10 +715,10 @@ const PROPOSALS: Proposal[] = [
         shape: "plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: -0.005, y0: 0.0475, x1: 0.365, y1: 0.7146 }],
+        regions: [{ x0: -0.005, y0: 0.0475, x1: 0.365, y1: 0.595 }],
         substitution: {
           unit: "言偏の横棒群",
-          region: { x0: -0.005, y0: 0.0475, x1: 0.365, y1: 0.7146 },
+          region: { x0: -0.005, y0: 0.0475, x1: 0.365, y1: 0.595 },
           mode: "group",
           count: 5,
           shape: "plane-stack",
