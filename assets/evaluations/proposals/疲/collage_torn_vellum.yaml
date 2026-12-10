@@ -1,0 +1,30 @@
+unit: "proposal-疲-collage-torn-vellum"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36h-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/疲/collage_torn_vellum.yaml, sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+  previews:
+    - {path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "c3463ff144f722fe663cbd7876bb97bffc83f144688691b680995e2650710673"}
+  materials:
+    - {id: "torn-vellum-swatch", sha256: "52206e3ac234c1e6e0d17af0d7e8ab131bf34058695fa623d0130e3d8a846fb6"}
+  compared_with:
+    - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
+    - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
+    - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
+    - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
+    - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "Panel 1で「皮」右下の「又」が作る交叉二払いが強調され、Panel 3のX字ちぎり和紙（torn-vellum-swatch）を経て、Panel 4およびreconstructions/collage_torn_vellum.pngでは「疒」全体と「皮」の上部・横桁・左垂直ノ払いが欠損や途中切断・孤立先端なしに連続した黒活字で残存している。「又」置換領域の背後にあった黒活字の上端残滓は完全に除去されており、和紙下から旧筆画が透けたり飛び出したりすることなく「疲」全体の字形対応と可読性が成立している。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "c3463ff144f722fe663cbd7876bb97bffc83f144688691b680995e2650710673"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "Panel 4およびreconstructions/collage_torn_vellum.pngにおいて、半透明トレーシング和紙の2本のちぎり帯がX字に重なり、中央を朱色の斜め縫い線で留めた形状が「又」の二払いの交差角と脚の開きに対応している。左上・右上の上端角が「皮」の横桁下縁および右端へ歯抜けや浮き・断絶なく滑らかに接しており、左縦曲線とも干渉せず自然に収まっている。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "c3463ff144f722fe663cbd7876bb97bffc83f144688691b680995e2650710673"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（真鍮縦壁・片持ち庇・全面ドット・点欠落・活版横桁・開いた本・モアレ網）と比較し、「皮」下部「又」の交叉二払いのみを対象に、重なり合う半透明ちぎり和紙二片と朱線ステッチというコラージュ平面素材へ置換する手法が造形的にも対象部位的にも明確に独立している。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "c3463ff144f722fe663cbd7876bb97bffc83f144688691b680995e2650710673"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

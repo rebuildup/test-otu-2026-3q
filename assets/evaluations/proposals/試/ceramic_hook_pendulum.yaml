@@ -16,7 +16,7 @@ subject:
     - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
     - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
-    - {proposal: "proposal-試-speech-layers", sha256: "47a8d716be6a6ad72422d9f98d2663cb6911dd433eb37e2b500727ad78e02585"}
+    - {proposal: "proposal-試-speech-layers", sha256: "30c754ce1d47b7c59a03f366f097791e2cb46fe1b234fd7a3dda814925b310ea"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「式」の「弋」画のうち横画より上へ突き抜ける縦頭部が完全に欠落（ごく薄い線跡のみ）しているうえ、J字振子も横画の下に小さく離れて配置され、旧跳ね画に沿った点線跡も残っており、「試」の右側骨格が破断している。", evidence: [{path: assets/previews/proposals/試/ceramic_hook_pendulum.png, sha256: "ea6361dc466400b09dd8cd684567e2b6783c84c7d033b6e7079c9d529bd9b041"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "J字振子単体の湾曲は「弋」の跳ねと親和性があるものの、再構成では横画を貫く上端部が失われて下方に小さく垂れ下がった配置となり、字形構造と自然に連結していない。", evidence: [{path: assets/previews/proposals/試/ceramic_hook_pendulum.png, sha256: "ea6361dc466400b09dd8cd684567e2b6783c84c7d033b6e7079c9d529bd9b041"}]}

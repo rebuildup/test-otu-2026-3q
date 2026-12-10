@@ -16,7 +16,7 @@ subject:
     - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
     - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
-    - {proposal: "proposal-試-speech-layers", sha256: "47a8d716be6a6ad72422d9f98d2663cb6911dd433eb37e2b500727ad78e02585"}
+    - {proposal: "proposal-試-speech-layers", sha256: "30c754ce1d47b7c59a03f366f097791e2cb46fe1b234fd7a3dda814925b310ea"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル1で「工」の上下二横画を赤く示し、パネル4では左側の「言」・外側の「戈」および「工」の中心縦柱を黒活字のまま残して、上下二横画帯だけを橙・青の網点位相差プレート（halftone-echo-plates）で置換しており、残留線や欠損なく「試」全体が明瞭に成立している。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "58b6400efd3cecb5ba5d95730cc22d7ad9d1d34c3094a8d286d561e7c04fca6d"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "パネル3の上下二段に分かれた橙・青網点帯の対構造が、「工」の中心縦柱を挟む上下二水平画の骨格と自然に結びついており、水平方向の網点径グラデーションも横帯の輪郭に無理なく収まっている。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "58b6400efd3cecb5ba5d95730cc22d7ad9d1d34c3094a8d286d561e7c04fca6d"}]}

@@ -1,0 +1,30 @@
+unit: "proposal-期-phase-prism"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36h-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/期/phase_prism.yaml, sha256: "00c0b7fe161cf985cf0940ee8c7aff42bf12cdf3a0bc8e3414e02f170d303aa0"}
+  previews:
+    - {path: assets/previews/proposals/期/phase_prism.png, sha256: "3b1bd1424f74b73ec4a3d5266a65b106edb7692e4de2d9e6edf25f28365319c4"}
+  materials:
+    - {id: "phase-prism-loop", sha256: "abf254c81fa553847cf8b7e76713d7c85098d70bfa417924dc91225db75daf22"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "0a7c15c9433cf511d7c50ea1727524c1dc68c60bdd2f2f4fc00518f1640ddda0"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
+    - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で左側の「其」が上端の縦画・三横画・底横画・下部左右の「八」二脚まで欠損なく黒活字で保持され、右側の「月」空間に3段の光学プリズム循環器（phase-prism-loop）が「其」の主部高さ（上横画付近から下脚付近）に揃って垂直配置されている。以前残留していた「月」左払いの切り欠き黒片や境界の残骸は完全に消滅しており、「期」全体が明瞭に成立している。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "3b1bd1424f74b73ec4a3d5266a65b106edb7692e4de2d9e6edf25f28365319c4"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「月」が持つ縦長の矩形枠と内部の水平分割リズムに、銅パイプ帰還路を備えた3段積層プリズム柱の縦横比と段構造が自然に適合しており、「其」との間隔も適切である。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "3b1bd1424f74b73ec4a3d5266a65b106edb7692e4de2d9e6edf25f28365319c4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ右側の「月」を置換する month-book（開いた本）や、「其」の一部を扱う他案（estate-partition、hurwitz-crossbars、two-value-pillars、layer-stacks、risograph-register）、字形全体の radical-ligature とは異なり、3D積層光学プリズム循環計器で「月」全体を置換する独自の手法である。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "3b1bd1424f74b73ec4a3d5266a65b106edb7692e4de2d9e6edf25f28365319c4"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

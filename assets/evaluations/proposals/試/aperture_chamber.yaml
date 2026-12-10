@@ -16,7 +16,7 @@ subject:
     - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
     - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
-    - {proposal: "proposal-試-speech-layers", sha256: "47a8d716be6a6ad72422d9f98d2663cb6911dd433eb37e2b500727ad78e02585"}
+    - {proposal: "proposal-試-speech-layers", sha256: "30c754ce1d47b7c59a03f366f097791e2cb46fe1b234fd7a3dda814925b310ea"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で言偏下部の「口」を正方形の光学絞り框で過不足なく置き換え、言偏上部の4横画および右側の「式」の活字と明瞭に調和して「試」全体が成立している。", evidence: [{path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "四角い閉囲みである「口」の幾何構造と、正方形筐体・中心開口を持つ光学絞り機構の造形が自然に適合している。", evidence: [{path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}]}
