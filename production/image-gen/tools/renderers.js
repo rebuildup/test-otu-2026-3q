@@ -55,7 +55,7 @@
         studioBg(ctx, x, y, w, h, "#141a24", "#06080c", opts.transparent);
         const bob = Math.sin(phase * Math.PI * 2) * h * 0.012;
         ctx.save();
-        drawContain(ctx, imgs.cut, x, y + bob, w, h, 0.06);
+        drawContain(ctx, cleanBeam(imgs.cut), x, y + bob, w, h, 0.06);
         // Animated phase light rays refracting through the 3 prism stages
         ctx.globalCompositeOperation = "screen";
         for (let k = 0; k < 3; k++) {
@@ -156,20 +156,60 @@
         // as a smudge on the character. Laying the beam's own silhouette down
         // first gives the glow something to sit on, and it keeps the shape of
         // the character around it, which a rectangle of ground would not.
-        const beamGround = (img, x, y, w, h) => {
-          if (!img || !img.width) return;
-          ctx.save();
-          ctx.filter = "brightness(0)";
-          drawContain(ctx, img, x, y, w, h, 0.0);
-          ctx.restore();
+        // The ground a beam stands on.
+        //
+        // The beams were made on a dark studio ground: the frosted glass is
+        // pale and the reticles glow. On the correspondence page's light
+        // ground both of them disappear, and the substitution reads as a
+        // smudge on the character. The band is the studio ground the beam was
+        // made on, under the beam's own extent, so the glass has something to
+        // read against and the beam's own dark wisps blend into it instead of
+        // showing as blots.
+        // The ground a beam stands on.
+        //
+        // The beams were made on a dark studio ground: the frosted glass is
+        // pale and the reticles glow. On the correspondence page's light ground
+        // both of them disappear and the substitution reads as a smudge on the
+        // character. The ground is the beam's own solid, darkened, so the pale
+        // glass and the glow have something to read against.
+        //
+        // It is the beam's SOLID and not its whole silhouette: the soft glow
+        // around each reticle is not ground, and painted dark it becomes a
+        // blot behind every reticle.
+        // The ground a beam stands on.
+        //
+        // The beams were made on a dark studio ground: the frosted glass is
+        // pale, the reticles glow and the glow carries a dark wisp around it.
+        // On the correspondence page's light ground all three of those
+        // disappear, and the substitution reads as a smudge on the character.
+        //
+        // The ground is therefore the beam's own silhouette in the studio's
+        // colour. It is that colour and not black: the beam's own wisps are
+        // drawn over it, and against black they stand out as blots instead of
+        // belonging to the ground.
+        // The ground a beam stands on.
+        //
+        // The beams were made on a dark studio ground: the frosted glass is
+        // pale and the reticles glow. On the correspondence page's light ground
+        // both of them disappear, and the substitution reads as a smudge on the
+        // character.
+        //
+        // The ground is the studio ground the beam was made on, at the size the
+        // beam is actually drawn at. It is a plain band and not the beam's
+        // silhouette: the glow carries a dark wisp around it, and a ground
+        // shaped like that wisp is a blot behind every reticle.
+        const beamGround = (x, y, w, h) => {
+          const g = ctx.createLinearGradient(x, y, x + w * 0.4, y + h);
+          g.addColorStop(0, "#0b111c");
+          g.addColorStop(1, "#030509");
+          ctx.fillStyle = g;
+          ctx.fillRect(x, y, w, h);
         };
+
+
         const cleanBeam = (img) => {
           if (!img || !img.width) return img;
           if (img.__lightCleaned) return img.__lightCleaned;
-          // The beam keeps its own body. The cleaning that made this shape
-          // readable on a light ground also took the solid away, and a glow
-          // with nothing under it disappears: the material stops being there.
-          return img;
           const cv = document.createElement("canvas");
           cv.width = img.width;
           cv.height = img.height;
@@ -203,19 +243,19 @@
           ctx.save();
           ctx.translate(g0.x + g0.w * 0.5, g0.y + g0.h * 0.5);
           ctx.rotate(s * 0.02);
-          beamGround(imgs.upper, -g0.w * 0.56, -Math.max(g0.h * 2.2, 20), g0.w * 1.12, Math.max(g0.h * 4.4, 40));
+          beamGround(-g0.w / 2, -g0.h / 2, g0.w, g0.h);
           drawContain(ctx, cleanBeam(imgs.upper), -g0.w * 0.56, -Math.max(g0.h * 2.2, 20), g0.w * 1.12, Math.max(g0.h * 4.4, 40), 0.0);
           ctx.restore();
           const g1 = gs[1];
           ctx.save();
           ctx.translate(g1.x + g1.w * 0.5, g1.y + g1.h * 0.5);
           ctx.rotate(-s * 0.03);
-          beamGround(imgs.lower, -g1.w * 0.62, -Math.max(g1.h * 2.2, 18), g1.w * 1.24, Math.max(g1.h * 3.6, 36));
+          beamGround(-g1.w / 2, -g1.h / 2, g1.w, g1.h);
           drawContain(ctx, cleanBeam(imgs.lower), -g1.w * 0.62, -Math.max(g1.h * 2.2, 18), g1.w * 1.24, Math.max(g1.h * 4.4, 36), 0.0);
           ctx.restore();
         } else {
-          beamGround(imgs.cut, spec.x, spec.y, spec.w, spec.h);
-          drawContain(ctx, cleanBeam(imgs.cut), spec.x, spec.y, spec.w, spec.h, 0.02);
+          beamGround(spec.x, spec.y, spec.w, spec.h);
+          drawContain(ctx, imgs.cut, spec.x, spec.y, spec.w, spec.h, 0.02);
         }
       },
     },
