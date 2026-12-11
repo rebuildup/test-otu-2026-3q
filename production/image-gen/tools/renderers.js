@@ -1246,6 +1246,309 @@
     },
   };
 
+  const PROC_SUB = {
+    "proc-conformal-arc"(ctx, spec, phase) {
+      // Bold high-contrast sweeping conformal grid designed to trace curved strokes cleanly at pulled-back distance
+      const { x, y, w, h } = spec;
+      const cx = x + w * 0.62;
+      const cy = y + h * 0.54;
+      const maxR = Math.min(w, h) * 0.56;
+      const minR = maxR * 0.34;
+      const a0 = Math.PI * 0.58;
+      const a1 = Math.PI * 1.44;
+      const shift = Math.sin(phase * Math.PI * 2) * 0.04;
+      ctx.save();
+      // Top horizontal sweep bridge leading into the curve
+      const topY = y + h * 0.14;
+      ctx.lineCap = "round";
+      for (let i = 0; i < 4; i++) {
+        const ty = topY + i * (h * 0.036);
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(96,216,255,0.92)" : "rgba(244,192,94,0.88)";
+        ctx.lineWidth = Math.max(2.6, h * 0.015);
+        ctx.beginPath();
+        ctx.moveTo(x + w * 0.04, ty + Math.sin(phase * 6.28 + i) * 2);
+        ctx.lineTo(x + w * 0.78, ty - h * 0.025);
+        ctx.stroke();
+      }
+      // Concentric sweeping conformal arcs forming the belly of て
+      for (let r = 0; r < 6; r++) {
+        const rr = lerp(minR, maxR, r / 5);
+        ctx.strokeStyle = r % 2 === 0 ? "rgba(96,216,255,0.95)" : "rgba(245,194,96,0.92)";
+        ctx.lineWidth = r === 2 || r === 3 ? Math.max(3.6, h * 0.022) : Math.max(2.2, h * 0.013);
+        ctx.beginPath();
+        ctx.arc(cx, cy, rr, a0 + shift, a1 + shift);
+        ctx.stroke();
+      }
+      // Orthogonal radial tick lines tying the conformal bundle together
+      ctx.strokeStyle = "rgba(245,212,135,0.68)";
+      ctx.lineWidth = Math.max(1.6, h * 0.008);
+      for (let k = 0; k <= 8; k++) {
+        const ang = lerp(a0 + shift, a1 + shift, k / 8);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * minR, cy + Math.sin(ang) * minR);
+        ctx.lineTo(cx + Math.cos(ang) * maxR, cy + Math.sin(ang) * maxR);
+        ctx.stroke();
+      }
+      ctx.restore();
+    },
+    "proc-letterpress-bridge"(ctx, spec, phase) {
+      // Heavy monolithic lead-type horizontal blocks with continuous brass register bar (no sparse floating dots)
+      const { x, y, w, h } = spec;
+      const n = 5;
+      const gap = Math.max(2.5, w * 0.014);
+      const bw = (w - gap * (n - 1)) / n;
+      const bh = Math.max(h * 0.88, w * 0.11);
+      const by = y + (h - bh) * 0.5;
+      const jitter = Math.sin(phase * Math.PI * 2);
+      ctx.save();
+      for (let i = 0; i < n; i++) {
+        const bx = x + i * (bw + gap);
+        const dy = Math.sin(phase * Math.PI * 2 + i * 0.9) * bh * 0.04;
+        const grad = ctx.createLinearGradient(bx, by + dy, bx, by + dy + bh);
+        grad.addColorStop(0, "#474f5c");
+        grad.addColorStop(0.28, "#2a303a");
+        grad.addColorStop(0.85, "#191d24");
+        grad.addColorStop(1, "#3b424f");
+        ctx.fillStyle = grad;
+        ctx.fillRect(bx, by + dy, bw, bh);
+        ctx.strokeStyle = "rgba(232,190,104,0.85)";
+        ctx.lineWidth = Math.max(1.2, bh * 0.06);
+        ctx.strokeRect(bx + 0.5, by + dy + 0.5, bw - 1, bh - 1);
+      }
+      // Continuous brass register bar threading all lead blocks
+      const barH = Math.max(3.5, bh * 0.22);
+      ctx.fillStyle = "#e6b858";
+      ctx.fillRect(x - w * 0.01, y + h * 0.5 - barH * 0.5 + jitter * 0.8, w * 1.02, barH);
+      ctx.restore();
+    },
+    "proc-mosaic-splinter"(ctx, spec, phase) {
+      // Bold high-contrast geometric shard clusters anchored at 4 splash zones around central stem
+      const { x, y, w, h } = spec;
+      const colors = ["#e85942", "#3e8ef0", "#f2be4c", "#3cc4b6", "#f4ede0"];
+      const clusters = [
+        { cx: x + w * 0.16, cy: y + h * 0.22 },
+        { cx: x + w * 0.12, cy: y + h * 0.72 },
+        { cx: x + w * 0.84, cy: y + h * 0.22 },
+        { cx: x + w * 0.88, cy: y + h * 0.72 },
+      ];
+      const base = Math.min(w, h) * 0.195;
+      ctx.save();
+      clusters.forEach((cl, ci) => {
+        for (let k = 0; k < 5; k++) {
+          const ang = (k / 5) * Math.PI * 2 + ci * 0.7 + Math.sin(phase * 6.28 + ci) * 0.2;
+          const dist = k === 0 ? 0 : base * (0.55 + (k % 2) * 0.35);
+          const sx = cl.cx + Math.cos(ang) * dist;
+          const sy = cl.cy + Math.sin(ang) * dist;
+          const sw = base * (0.72 + ((ci + k) % 3) * 0.16);
+          const sh = base * (0.54 + ((ci * 2 + k) % 3) * 0.14);
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(ang * 0.6);
+          ctx.fillStyle = colors[(ci * 2 + k) % colors.length];
+          ctx.fillRect(-sw * 0.5, -sh * 0.5, sw, sh);
+          ctx.strokeStyle = "rgba(12,16,24,0.65)";
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(-sw * 0.5, -sh * 0.5, sw, sh);
+          ctx.restore();
+        }
+      });
+      ctx.restore();
+    },
+    "proc-moire-screen"(ctx, spec, phase) {
+      // High-contrast crisp moire interference architectural screen filling 皮 cleanly on dark ground
+      const { x, y, w, h } = spec;
+      ctx.save();
+      ctx.fillStyle = "rgba(18,38,62,0.78)";
+      ctx.fillRect(x, y, w, h);
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+      const step = Math.max(5.5, w / 28);
+      const off = (phase * step) % step;
+      ctx.strokeStyle = "rgba(96,214,255,0.88)";
+      ctx.lineWidth = Math.max(1.8, step * 0.28);
+      for (let px = x - h; px < x + w + h; px += step) {
+        ctx.beginPath();
+        ctx.moveTo(px + off, y);
+        ctx.lineTo(px + off + h * 0.48, y + h);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(244,236,220,0.65)";
+      ctx.lineWidth = Math.max(1.4, step * 0.22);
+      for (let px = x - h; px < x + w + h; px += step * 1.12) {
+        ctx.beginPath();
+        ctx.moveTo(px - off, y);
+        ctx.lineTo(px - off + h * 0.62, y + h);
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.save();
+      ctx.strokeStyle = "rgba(116,220,255,0.92)";
+      ctx.lineWidth = Math.max(2.4, w * 0.014);
+      ctx.strokeRect(x, y, w, h);
+      ctx.restore();
+    },
+    "proc-silk-tension"(ctx, spec, phase) {
+      // Vivid crimson-vermilion & ivory hyperbolic string-art L-curve forming the entire し trajectory
+      const { x, y, w, h } = spec;
+      const n = 22;
+      const breathe = Math.sin(phase * Math.PI * 2) * 0.03;
+      const xL = x + w * 0.14;
+      const yT = y + h * 0.04;
+      const yB = y + h * 0.92;
+      const xR = x + w * 0.96;
+      ctx.save();
+      // Subtle dark anchor rails
+      ctx.strokeStyle = "rgba(245,232,216,0.92)";
+      ctx.lineWidth = Math.max(3.2, w * 0.022);
+      ctx.lineCap = "round";
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const px1 = xL + Math.sin(t * Math.PI) * w * 0.02;
+        const py1 = lerp(yT, yB, t);
+        const px2 = lerp(xL, xR, t);
+        const py2 = yB - Math.pow(t, 2.2) * h * (0.28 + breathe);
+        ctx.strokeStyle = i % 3 === 0 ? "rgba(255,240,224,0.88)" : "rgba(232,74,58,0.86)";
+        ctx.lineWidth = i % 3 === 0 ? Math.max(2.2, w * 0.013) : Math.max(1.8, w * 0.01);
+        ctx.beginPath();
+        ctx.moveTo(px1, py1);
+        ctx.lineTo(px2, py2);
+        ctx.stroke();
+      }
+      // Highlight the caustic envelope curve itself so the し silhouette is unmistakable at distance
+      ctx.strokeStyle = "#ff5b42";
+      ctx.lineWidth = Math.max(7, w * 0.055);
+      ctx.beginPath();
+      ctx.moveTo(xL, yT);
+      ctx.bezierCurveTo(xL - w * 0.02, yB * 0.92, xL + w * 0.06, yB + h * 0.04, xR, yB - h * (0.28 + breathe));
+      ctx.stroke();
+      ctx.strokeStyle = "#fff1e4";
+      ctx.lineWidth = Math.max(2.4, w * 0.016);
+      ctx.stroke();
+      ctx.restore();
+    },
+    "proc-inkstamp-halo"(ctx, spec, phase) {
+      // Bold high-contrast vermilion letterpress ink seal & concentric pulse rings
+      const { x, y, w, h } = spec;
+      const cx = x + w * 0.5;
+      const cy = y + h * 0.5;
+      const r = Math.min(w, h) * 0.44;
+      const pulse = 1 + Math.sin(phase * Math.PI * 2) * 0.06;
+      ctx.save();
+      ctx.fillStyle = "#cf3626";
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.52 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#221b18";
+      ctx.lineWidth = Math.max(2.5, r * 0.09);
+      ctx.stroke();
+      for (let i = 1; i <= 3; i++) {
+        const rr = r * (0.64 + i * 0.16) * (0.96 + 0.06 * ((phase + i * 0.25) % 1));
+        ctx.strokeStyle = i === 1 ? "rgba(207,54,38,0.88)" : i === 2 ? "rgba(207,54,38,0.58)" : "rgba(34,27,24,0.42)";
+        ctx.lineWidth = Math.max(2.2, r * (0.11 - i * 0.022));
+        ctx.beginPath();
+        ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    },
+    "proc-cyanotype-zig"(ctx, spec, phase) {
+      // Crisp Prussian blueprint plate with bright white architectural Z-zigzag matching れ's left folded wing
+      const { x, y, w, h } = spec;
+      ctx.save();
+      ctx.fillStyle = "#143c70";
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = "rgba(180,218,255,0.28)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(x + (w * i) / 4, y);
+        ctx.lineTo(x + (w * i) / 4, y + h);
+        ctx.stroke();
+      }
+      const dx = Math.sin(phase * Math.PI * 2) * w * 0.03;
+      ctx.strokeStyle = "#f4f8ff";
+      ctx.lineWidth = Math.max(5.5, w * 0.085);
+      ctx.lineCap = "square";
+      ctx.lineJoin = "miter";
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.14, y + h * 0.18);
+      ctx.lineTo(x + w * 0.86 + dx, y + h * 0.14);
+      ctx.lineTo(x + w * 0.12 - dx, y + h * 0.84);
+      ctx.lineTo(x + w * 0.88, y + h * 0.78);
+      ctx.stroke();
+      ctx.strokeStyle = "#8dc4ff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+      ctx.restore();
+    },
+    "proc-twin-beacons"(ctx, spec, phase) {
+      // Larger vivid Nixie/JK-FF glowing beacons on dark studio for unmistakable dakuten at distance
+      const { x, y, w, h } = spec;
+      const bw = w * 0.38;
+      const gap = w * 0.24;
+      const onLeft = Math.sin(phase * Math.PI * 2) >= -0.35;
+      ctx.save();
+      for (let i = 0; i < 2; i++) {
+        const bx = x + i * (bw + gap);
+        const lit = i === 0 ? onLeft : !onLeft;
+        const glow = i === 0 ? "#ff9234" : "#56dcff";
+        // Outer glass tube
+        ctx.fillStyle = "rgba(28,38,54,0.88)";
+        ctx.strokeStyle = lit ? glow : "rgba(140,165,195,0.65)";
+        ctx.lineWidth = Math.max(2, bw * 0.09);
+        ctx.beginPath();
+        ctx.roundRect(bx, y, bw, h * 0.82, bw * 0.45);
+        ctx.fill();
+        ctx.stroke();
+        // Glowing inner filament core
+        ctx.fillStyle = lit ? glow : "rgba(120,175,210,0.45)";
+        ctx.shadowColor = glow;
+        ctx.shadowBlur = lit ? 16 : 5;
+        ctx.beginPath();
+        ctx.roundRect(bx + bw * 0.24, y + h * 0.12, bw * 0.52, h * 0.58, bw * 0.22);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        // Brass base socket
+        ctx.fillStyle = "#d9a74a";
+        ctx.fillRect(bx - bw * 0.06, y + h * 0.82, bw * 1.12, h * 0.18);
+      }
+      ctx.restore();
+    },
+    "proc-chevron-fold"(ctx, spec, phase) {
+      // High-contrast silver-slate & anodized-gold pleated architectural gable for dark studio
+      const { x, y, w, h } = spec;
+      const cx = x + w * 0.5;
+      const topY = y + h * 0.10;
+      const botY = y + h * 0.88;
+      const spread = w * (0.46 + Math.sin(phase * Math.PI * 2) * 0.015);
+      const pleats = 7;
+      ctx.save();
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < pleats; i++) {
+          const t0 = i / pleats;
+          const t1 = (i + 1) / pleats;
+          const x0 = cx + side * spread * t0;
+          const x1 = cx + side * spread * t1;
+          const y0 = lerp(topY, botY, t0) + (i % 2 === 0 ? 0 : h * 0.045);
+          const y1 = lerp(topY, botY, t1) + ((i + 1) % 2 === 0 ? 0 : h * 0.045);
+          ctx.fillStyle = i % 2 === 0 ? "#dde3ec" : "#7e8a9c";
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(x1 - side * w * 0.02, y1 + h * 0.16);
+          ctx.lineTo(x0 - side * w * 0.02, y0 + h * 0.16);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#f2c66d";
+          ctx.lineWidth = Math.max(1.8, w * 0.008);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    },
+  };
+
   window.IG_RUNTIME = {
     async createMaterial(id, rendererKey) {
       const spec = IMG_RENDERERS[rendererKey] || SPECIAL[rendererKey];
@@ -1274,6 +1577,7 @@
         },
         substitute(ctx, subSpec, phase) {
           if (spec && spec.sub) return spec.sub(ctx, subSpec, phase, imgs);
+          if (PROC_SUB[rendererKey]) return PROC_SUB[rendererKey](ctx, subSpec, phase);
           if (proc) return genericSub(proc, ctx, subSpec, phase);
         },
       };

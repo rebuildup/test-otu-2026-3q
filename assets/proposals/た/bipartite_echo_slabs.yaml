@@ -1,33 +1,50 @@
 id: proposal-た-bipartite-echo-slabs
 kind: glyph-proposal
-name: "「こ」二画を対向網点印刷版に置換した「た」"
+name: 右側「こ」の上下二画を対向網点印刷板に置換した「た」
 target_glyph: た
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「た」右側「こ」の上下対をなす二画全体を、問いと応答が転写される橙・青一対（計2枚）の網点スリット版（halftone-echo-plates）へ一括置換する。"
+abstraction: 重厚な太字「ナ」と釣り合わせ、右側「こ」の上下二画を朱と藍の対向網点印刷板（halftone-echo-plates）2枚へ置換する。
 parts:
   - asset: halftone-echo-plates
-    region: "右側「こ」の上下二画"
-    contribution: "「た」右側「こ」の上下対をなす二画全体を、問いと応答が転写される橙・青一対（計2枚）の網点スリット版（halftone-echo-plates）へ一括置換する。"
+    region: 右側「こ」の上下二画
+    contribution: 重厚な太字「ナ」と釣り合わせ、右側「こ」の上下二画を朱と藍の対向網点印刷板（halftone-echo-plates）2枚へ置換する。
     role: primary
 approach_key: た-bipartite-echo-slabs
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/た/bipartite_echo_slabs.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "print/diagrammatic / AI活用 / 2画が4帯に分裂していた問題を解消し、こ上画・下画と橙・青の2版が1対1対応。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: print/diagrammatic / AI活用 / 2画が4帯に分裂していた問題を解消し、こ上画・下画と橙・青の2版が1対1対応。
 substitution:
-  unit: "右側「こ」の上下二画"
-  strokes: [8, 9, 10, 11, 13, 15]
+  unit: 右側「こ」の上下二画
+  strokes:
+    - 8
+    - 9
+    - 10
+    - 11
+    - 13
+    - 15
   mode: whole
   material: halftone-echo-plates
-  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 12, 14, 16]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 12
+    - 14
+    - 16
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/た/reconstructions/bipartite_echo_slabs.png

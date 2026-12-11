@@ -1,37 +1,35 @@
 id: proposal-末-leg-ellipse
 kind: glyph-proposal
-name: 左右の払いを楕円にした「末」
+name: 左右下払いを傾く数理楕円軌道へ抽象化した「末」
 target_glyph: 末
 glyph_scope: whole
-abstraction: >-
-  「末」の左右の払いを、扁平な環を持つ一つの数理的造形に置き換える。二つの払いが一つの運動体になる。
+abstraction: 暗空間の太明朝の上二横画と縦芯を支軸に、左右へ大きく開く二払いを回転する数理楕円軌道（gyre-ellipse）へ抽象置換する。
 parts:
   - asset: gyre-ellipse
-    region: "左右の払い"
-    contribution: >-
-      「末」の左右の払いを、扁平な環を持つ一つの数理的造形に置き換える。二つの払いが一つの運動体になる。
+    region: 左右に開く下部二払い
+    contribution: 暗空間の太明朝の上二横画と縦芯を支軸に、左右へ大きく開く二払いを回転する数理楕円軌道（gyre-ellipse）へ抽象置換する。
     role: primary
 approach_key: 末-leg-ellipse
 status: prototyped
 produced_by: agent:main
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/末/leg_ellipse.png
 standalone_criteria:
   - 字形を見なくても素材単体として運動・構造が成立する
   - 対応図で抽象部位と素材の対応が1枚で読める
   - 再構成面で素材のスケール・構造・運動が失われていない
-notes: >-
-  抽象化の単位は「左右の払い」。gyre-ellipse がその単位に自然に応えて
-  置換される。ellipse として抽象し、左右の払い を gyre-ellipse で置き換える。
-
+notes: 抽象化の単位は「左右の払い」。gyre-ellipse がその単位に自然に応えて 置換される。ellipse として抽象し、左右の払い を gyre-ellipse で置き換える。
 substitution:
-  unit: "左右の払い"
-  region: {x0: 0.0, y0: 0.5, x1: 1.0, y1: 0.96}
+  unit: 左右に開く下部二払い
+  region:
+    x0: 0
+    y0: 0.5
+    x1: 1
+    y1: 0.96
   material: gyre-ellipse
   mode: per-part
-  type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  type_region: この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/末/reconstructions/leg_ellipse.png

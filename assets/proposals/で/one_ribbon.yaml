@@ -1,37 +1,35 @@
 id: proposal-で-one-ribbon
 kind: glyph-proposal
-name: 一筆の曲線を帯にした「で」
+name: 「て」本体一筆を発光位相リボンへ置換した「で」
 target_glyph: で
 glyph_scope: whole
-abstraction: >-
-  「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。
+abstraction: 漆黒空間の太字濁点に対し、横引きから左へ折れ深く弧を描く「て」全体を発光位相リボン（ribbon-sweep）の一筆で置換する。
 parts:
   - asset: ribbon-sweep
-    region: "一筆の曲線"
-    contribution: >-
-      「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。
+    region: 「て」の連続一筆軌道
+    contribution: 漆黒空間の太字濁点に対し、横引きから左へ折れ深く弧を描く「て」全体を発光位相リボン（ribbon-sweep）の一筆で置換する。
     role: primary
 approach_key: で-one-ribbon
 status: prototyped
 produced_by: agent:main
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/で/one_ribbon.png
 standalone_criteria:
   - 字形を見なくても素材単体として運動・構造が成立する
   - 対応図で抽象部位と素材の対応が1枚で読める
   - 再構成面で素材のスケール・構造・運動が失われていない
-notes: >-
-  抽象化の単位は「一筆の曲線」。ribbon-sweep がその単位に自然に応えて
-  置換される。ribbon-traversal として抽象し、一筆の曲線 を ribbon-sweep で置き換える。
-
+notes: 抽象化の単位は「一筆の曲線」。ribbon-sweep がその単位に自然に応えて 置換される。ribbon-traversal として抽象し、一筆の曲線 を ribbon-sweep で置き換える。
 substitution:
-  unit: "一筆の曲線"
-  region: {x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0}
+  unit: 「て」の連続一筆軌道
+  region:
+    x0: 0
+    y0: 0
+    x1: 0.85
+    y1: 1
   material: ribbon-sweep
   mode: whole
-  type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  type_region: この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/で/reconstructions/one_ribbon.png

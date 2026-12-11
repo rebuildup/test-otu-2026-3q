@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>proposal-様-pixel-mosaic-splash</title>
 <style>
-  html, body { margin: 0; padding: 0; overflow: hidden; background: #f7f4ee; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #f5f1e9; }
   canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
-  iframe.mat { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; border: 1px solid rgba(40,36,30,0.2); background: #0b0e14; }
+  iframe.mat { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; border: 1px solid rgba(40,36,30,0.22); background: #0b0e14; }
 </style>
 </head>
 <body>
@@ -16,11 +16,7 @@
 (function () {
   "use strict";
   const W = 1280, H = 720;
-  const GLYPH = "様";
-  const PART = {"label":"右下「氺」の四要素","shape":"acrylic-shards","asset":"mosaic-heap-splinter","assetPage":"../../mosaic-heap-splinter/index.html","unit":{"name":"右下「氺」の四要素","mode":"group","footprint":{"x0":0.2996,"y0":0.539,"x1":0.9964,"y1":0.9963},"ink":[{"x0":0.6426,"y0":0.539,"x1":0.6751,"y1":0.5576},{"x0":0.6498,"y0":0.5613,"x1":0.6823,"y1":0.5762},{"x0":0.657,"y0":0.5799,"x1":0.6931,"y1":0.5985},{"x0":0.6679,"y0":0.6022,"x1":0.704,"y1":0.6208},{"x0":0.6787,"y0":0.6245,"x1":0.7148,"y1":0.6394},{"x0":0.6895,"y0":0.6431,"x1":0.7292,"y1":0.6617},{"x0":0.7004,"y0":0.6654,"x1":0.7437,"y1":0.6803},{"x0":0.8628,"y0":0.5799,"x1":0.9134,"y1":0.5985},{"x0":0.8412,"y0":0.6022,"x1":0.9134,"y1":0.6208},{"x0":0.8231,"y0":0.6245,"x1":0.8845,"y1":0.6394},{"x0":0.8014,"y0":0.6431,"x1":0.8664,"y1":0.6617},{"x0":0.7798,"y0":0.6654,"x1":0.8412,"y1":0.6803},{"x0":0.7545,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7545,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7545,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844},{"x0":0.7906,"y0":0.7881,"x1":0.8592,"y1":0.8067},{"x0":0.8159,"y0":0.8104,"x1":0.8881,"y1":0.829},{"x0":0.8375,"y0":0.8327,"x1":0.9134,"y1":0.8476},{"x0":0.8592,"y0":0.8513,"x1":0.9495,"y1":0.8699},{"x0":0.8881,"y0":0.8736,"x1":0.9783,"y1":0.8885},{"x0":0.7112,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7256,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7401,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.8327,"x1":0.6426,"y1":0.8476},{"x0":0.6101,"y0":0.8513,"x1":0.6426,"y1":0.8699},{"x0":0.6101,"y0":0.8736,"x1":0.6426,"y1":0.8885},{"x0":0.6101,"y0":0.8922,"x1":0.6426,"y1":0.9108},{"x0":0.6029,"y0":0.9145,"x1":0.639,"y1":0.9331},{"x0":0.3538,"y0":0.8327,"x1":0.4477,"y1":0.8476},{"x0":0.2996,"y0":0.8513,"x1":0.4188,"y1":0.8699},{"x0":0.3032,"y0":0.8736,"x1":0.3791,"y1":0.8885},{"x0":0.3141,"y0":0.8922,"x1":0.3502,"y1":0.9108},{"x0":0.9134,"y0":0.8922,"x1":0.9964,"y1":0.9108},{"x0":0.9458,"y0":0.9145,"x1":0.9783,"y1":0.9331},{"x0":0.4874,"y0":0.9368,"x1":0.6354,"y1":0.9517},{"x0":0.491,"y0":0.9554,"x1":0.6282,"y1":0.974},{"x0":0.5018,"y0":0.9777,"x1":0.5884,"y1":0.9963}],"cut":[{"x0":0.6426,"y0":0.539,"x1":0.6751,"y1":0.5576},{"x0":0.6498,"y0":0.5613,"x1":0.6823,"y1":0.5762},{"x0":0.657,"y0":0.5799,"x1":0.6931,"y1":0.5985},{"x0":0.6679,"y0":0.6022,"x1":0.704,"y1":0.6208},{"x0":0.6787,"y0":0.6245,"x1":0.7148,"y1":0.6394},{"x0":0.6895,"y0":0.6431,"x1":0.7292,"y1":0.6617},{"x0":0.7004,"y0":0.6654,"x1":0.7437,"y1":0.6803},{"x0":0.8628,"y0":0.5799,"x1":0.9134,"y1":0.5985},{"x0":0.8412,"y0":0.6022,"x1":0.9134,"y1":0.6208},{"x0":0.8231,"y0":0.6245,"x1":0.8845,"y1":0.6394},{"x0":0.8014,"y0":0.6431,"x1":0.8664,"y1":0.6617},{"x0":0.7798,"y0":0.6654,"x1":0.8412,"y1":0.6803},{"x0":0.7545,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7545,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7545,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844},{"x0":0.7906,"y0":0.7881,"x1":0.8592,"y1":0.8067},{"x0":0.8159,"y0":0.8104,"x1":0.8881,"y1":0.829},{"x0":0.8375,"y0":0.8327,"x1":0.9134,"y1":0.8476},{"x0":0.8592,"y0":0.8513,"x1":0.9495,"y1":0.8699},{"x0":0.8881,"y0":0.8736,"x1":0.9783,"y1":0.8885},{"x0":0.7112,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7256,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7401,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.8327,"x1":0.6426,"y1":0.8476},{"x0":0.6101,"y0":0.8513,"x1":0.6426,"y1":0.8699},{"x0":0.6101,"y0":0.8736,"x1":0.6426,"y1":0.8885},{"x0":0.6101,"y0":0.8922,"x1":0.6426,"y1":0.9108},{"x0":0.6029,"y0":0.9145,"x1":0.639,"y1":0.9331},{"x0":0.3538,"y0":0.8327,"x1":0.4477,"y1":0.8476},{"x0":0.2996,"y0":0.8513,"x1":0.4188,"y1":0.8699},{"x0":0.3032,"y0":0.8736,"x1":0.3791,"y1":0.8885},{"x0":0.3141,"y0":0.8922,"x1":0.3502,"y1":0.9108},{"x0":0.9134,"y0":0.8922,"x1":0.9964,"y1":0.9108},{"x0":0.9458,"y0":0.9145,"x1":0.9783,"y1":0.9331},{"x0":0.4874,"y0":0.9368,"x1":0.6354,"y1":0.9517},{"x0":0.491,"y0":0.9554,"x1":0.6282,"y1":0.974},{"x0":0.5018,"y0":0.9777,"x1":0.5884,"y1":0.9963}],"others":[{"x0":0.1697,"y0":0,"x1":0.2202,"y1":0.0149},{"x0":0.1733,"y0":0.0186,"x1":0.2202,"y1":0.0372},{"x0":0.1733,"y0":0.0409,"x1":0.213,"y1":0.0558},{"x0":0.1769,"y0":0.0595,"x1":0.2094,"y1":0.0781},{"x0":0.1769,"y0":0.0818,"x1":0.2094,"y1":0.1004},{"x0":0.1769,"y0":0.1041,"x1":0.2094,"y1":0.119},{"x0":0.1769,"y0":0.1227,"x1":0.2094,"y1":0.1413},{"x0":0.1769,"y0":0.145,"x1":0.2094,"y1":0.1599},{"x0":0.1769,"y0":0.1636,"x1":0.2094,"y1":0.1822},{"x0":0.1769,"y0":0.1859,"x1":0.2094,"y1":0.2045},{"x0":0.1769,"y0":0.2082,"x1":0.2094,"y1":0.223},{"x0":0.1516,"y0":0.2268,"x1":0.2274,"y1":0.2454},{"x0":0.1516,"y0":0.2491,"x1":0.2274,"y1":0.2639},{"x0":0.1516,"y0":0.2677,"x1":0.2274,"y1":0.2862},{"x0":0.1625,"y0":0.29,"x1":0.2238,"y1":0.3086},{"x0":0.1588,"y0":0.3123,"x1":0.2274,"y1":0.3271},{"x0":0.1516,"y0":0.3309,"x1":0.2058,"y1":0.3494},{"x0":0.213,"y0":0.3309,"x1":0.2274,"y1":0.3494},{"x0":0.769,"y0":0,"x1":0.7978,"y1":0.0149},{"x0":0.7617,"y0":0.0186,"x1":0.8087,"y1":0.0372},{"x0":0.7545,"y0":0.0409,"x1":0.7978,"y1":0.0558},{"x0":0.7437,"y0":0.0595,"x1":0.787,"y1":0.0781},{"x0":0.7329,"y0":0.0818,"x1":0.7762,"y1":0.1004},{"x0":0.722,"y0":0.1041,"x1":0.7617,"y1":0.119},{"x0":0.7076,"y0":0.1227,"x1":0.7509,"y1":0.1413},{"x0":0.6968,"y0":0.145,"x1":0.7365,"y1":0.1599},{"x0":0.444,"y0":0.0186,"x1":0.4838,"y1":0.0372},{"x0":0.4513,"y0":0.0409,"x1":0.4982,"y1":0.0558},{"x0":0.4657,"y0":0.0595,"x1":0.5162,"y1":0.0781},{"x0":0.4838,"y0":0.0818,"x1":0.5271,"y1":0.1004},{"x0":0.4982,"y0":0.1041,"x1":0.5379,"y1":0.119},{"x0":0.5054,"y0":0.1227,"x1":0.5415,"y1":0.1413},{"x0":0.3718,"y0":0.1636,"x1":0.9278,"y1":0.1822},{"x0":0.3718,"y0":0.1859,"x1":0.9278,"y1":0.2045},{"x0":0.3755,"y0":0.2082,"x1":0.9242,"y1":0.223},{"x0":0.0289,"y0":0.2268,"x1":0.3321,"y1":0.2454},{"x0":0.0289,"y0":0.2491,"x1":0.3321,"y1":0.2639},{"x0":0.0325,"y0":0.2677,"x1":0.3321,"y1":0.2862},{"x0":0.6101,"y0":0.2268,"x1":0.639,"y1":0.2454},{"x0":0.6101,"y0":0.2491,"x1":0.639,"y1":0.2639},{"x0":0.6101,"y0":0.2677,"x1":0.639,"y1":0.2862},{"x0":0.6101,"y0":0.29,"x1":0.639,"y1":0.3086},{"x0":0.0289,"y0":0.2491,"x1":0.3321,"y1":0.2639},{"x0":0.3971,"y0":0.3123,"x1":0.8845,"y1":0.3271},{"x0":0.213,"y0":0.3309,"x1":0.2347,"y1":0.3494},{"x0":0.2166,"y0":0.3532,"x1":0.2419,"y1":0.368},{"x0":0.2238,"y0":0.3717,"x1":0.2527,"y1":0.3903},{"x0":0.231,"y0":0.3941,"x1":0.2599,"y1":0.4126},{"x0":0.2383,"y0":0.4164,"x1":0.2671,"y1":0.4312},{"x0":0.2455,"y0":0.4349,"x1":0.278,"y1":0.4535},{"x0":0.2527,"y0":0.4572,"x1":0.2888,"y1":0.4721},{"x0":0.2599,"y0":0.4758,"x1":0.2996,"y1":0.4944},{"x0":0.2671,"y0":0.4981,"x1":0.3141,"y1":0.5167},{"x0":0.278,"y0":0.5204,"x1":0.3249,"y1":0.5353},{"x0":0.3935,"y0":0.3309,"x1":0.8845,"y1":0.3494},{"x0":0.148,"y0":0.3532,"x1":0.1733,"y1":0.368},{"x0":0.1408,"y0":0.3717,"x1":0.1697,"y1":0.3903},{"x0":0.1336,"y0":0.3941,"x1":0.1625,"y1":0.4126},{"x0":0.13,"y0":0.4164,"x1":0.1588,"y1":0.4312},{"x0":0.1227,"y0":0.4349,"x1":0.1552,"y1":0.4535},{"x0":0.1155,"y0":0.4572,"x1":0.148,"y1":0.4721},{"x0":0.1083,"y0":0.4758,"x1":0.1408,"y1":0.4944},{"x0":0.0975,"y0":0.4981,"x1":0.1336,"y1":0.5167},{"x0":0.0903,"y0":0.5204,"x1":0.1264,"y1":0.5353},{"x0":0.0794,"y0":0.539,"x1":0.1191,"y1":0.5576},{"x0":0.0722,"y0":0.5613,"x1":0.1119,"y1":0.5762},{"x0":0.0578,"y0":0.5799,"x1":0.1047,"y1":0.5985},{"x0":0.1805,"y0":0.3532,"x1":0.2058,"y1":0.368},{"x0":0.1805,"y0":0.3717,"x1":0.2058,"y1":0.3903},{"x0":0.1805,"y0":0.3941,"x1":0.2058,"y1":0.4126},{"x0":0.1805,"y0":0.4164,"x1":0.2058,"y1":0.4312},{"x0":0.1805,"y0":0.4349,"x1":0.2058,"y1":0.4535},{"x0":0.1805,"y0":0.4572,"x1":0.2058,"y1":0.4721},{"x0":0.1805,"y0":0.4758,"x1":0.2058,"y1":0.4944},{"x0":0.3935,"y0":0.3532,"x1":0.8845,"y1":0.368},{"x0":0.6101,"y0":0.3717,"x1":0.639,"y1":0.3903},{"x0":0.6101,"y0":0.3941,"x1":0.639,"y1":0.4126},{"x0":0.6101,"y0":0.4164,"x1":0.639,"y1":0.4312},{"x0":0.6101,"y0":0.4349,"x1":0.639,"y1":0.4535},{"x0":0.6101,"y0":0.4572,"x1":0.639,"y1":0.4721},{"x0":0.3899,"y0":0.4758,"x1":0.6643,"y1":0.4944},{"x0":0.3899,"y0":0.4981,"x1":0.6643,"y1":0.5167},{"x0":0.6101,"y0":0.5204,"x1":0.6643,"y1":0.5353},{"x0":0.6101,"y0":0.539,"x1":0.6354,"y1":0.5576},{"x0":0.6426,"y0":0.539,"x1":0.6643,"y1":0.5576},{"x0":0.3899,"y0":0.5613,"x1":0.4079,"y1":0.5762},{"x0":0.6101,"y0":0.5613,"x1":0.6354,"y1":0.5762},{"x0":0.6498,"y0":0.5613,"x1":0.6643,"y1":0.5762},{"x0":0.3899,"y0":0.5799,"x1":0.4332,"y1":0.5985},{"x0":0.6101,"y0":0.5799,"x1":0.6354,"y1":0.5985},{"x0":0.657,"y0":0.5799,"x1":0.6643,"y1":0.5985},{"x0":0.3971,"y0":0.6022,"x1":0.4513,"y1":0.6208},{"x0":0.6101,"y0":0.6022,"x1":0.6354,"y1":0.6208},{"x0":0.4152,"y0":0.6245,"x1":0.4693,"y1":0.6394},{"x0":0.6101,"y0":0.6245,"x1":0.639,"y1":0.6394},{"x0":0.4332,"y0":0.6431,"x1":0.4874,"y1":0.6617},{"x0":0.6101,"y0":0.6431,"x1":0.639,"y1":0.6617},{"x0":0.4477,"y0":0.6654,"x1":0.4946,"y1":0.6803},{"x0":0.6101,"y0":0.6654,"x1":0.639,"y1":0.6803},{"x0":0.4621,"y0":0.684,"x1":0.491,"y1":0.7026},{"x0":0.6029,"y0":0.684,"x1":0.639,"y1":0.7026},{"x0":0.5668,"y0":0.7063,"x1":0.639,"y1":0.7249},{"x0":0.5379,"y0":0.7286,"x1":0.639,"y1":0.7435},{"x0":0.5018,"y0":0.7472,"x1":0.5848,"y1":0.7658},{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.4693,"y0":0.7695,"x1":0.5487,"y1":0.7844},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.4332,"y0":0.7881,"x1":0.5199,"y1":0.8067},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.3899,"y0":0.8104,"x1":0.4874,"y1":0.829},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.3357,"y0":0.4758,"x1":0.9639,"y1":0.4944},{"x0":0.1805,"y0":0.4981,"x1":0.2058,"y1":0.5167},{"x0":0.1805,"y0":0.5204,"x1":0.2058,"y1":0.5353},{"x0":0.1805,"y0":0.539,"x1":0.2058,"y1":0.5576},{"x0":0.1805,"y0":0.5613,"x1":0.2058,"y1":0.5762},{"x0":0.1805,"y0":0.5799,"x1":0.2058,"y1":0.5985},{"x0":0.1805,"y0":0.6022,"x1":0.2058,"y1":0.6208},{"x0":0.1769,"y0":0.6245,"x1":0.2058,"y1":0.6394},{"x0":0.1769,"y0":0.6431,"x1":0.2058,"y1":0.6617},{"x0":0.3357,"y0":0.4981,"x1":0.9639,"y1":0.5167},{"x0":0.2852,"y0":0.539,"x1":0.3213,"y1":0.5576},{"x0":0.3791,"y0":0.5613,"x1":0.4079,"y1":0.5762},{"x0":0.3755,"y0":0.5799,"x1":0.4332,"y1":0.5985},{"x0":0.3971,"y0":0.6022,"x1":0.4513,"y1":0.6208},{"x0":0.4152,"y0":0.6245,"x1":0.4693,"y1":0.6394},{"x0":0.4332,"y0":0.6431,"x1":0.4874,"y1":0.6617},{"x0":0.4477,"y0":0.6654,"x1":0.4946,"y1":0.6803},{"x0":0.0469,"y0":0.6022,"x1":0.0939,"y1":0.6208},{"x0":0.0361,"y0":0.6245,"x1":0.083,"y1":0.6394},{"x0":0.0253,"y0":0.6431,"x1":0.0758,"y1":0.6617},{"x0":0.0108,"y0":0.6654,"x1":0.0614,"y1":0.6803},{"x0":0,"y0":0.684,"x1":0.0505,"y1":0.7026},{"x0":0.1769,"y0":0.6654,"x1":0.2058,"y1":0.6803},{"x0":0.1769,"y0":0.684,"x1":0.2058,"y1":0.7026},{"x0":0.1769,"y0":0.7063,"x1":0.2058,"y1":0.7249},{"x0":0.1769,"y0":0.7286,"x1":0.2058,"y1":0.7435},{"x0":0.1769,"y0":0.7472,"x1":0.2094,"y1":0.7658},{"x0":0.1769,"y0":0.7695,"x1":0.2094,"y1":0.7844},{"x0":0.1769,"y0":0.7881,"x1":0.2094,"y1":0.8067},{"x0":0.1769,"y0":0.8104,"x1":0.2094,"y1":0.829},{"x0":0.1769,"y0":0.8327,"x1":0.2094,"y1":0.8476},{"x0":0.4621,"y0":0.684,"x1":0.491,"y1":0.7026},{"x0":0.0036,"y0":0.7063,"x1":0.0397,"y1":0.7249},{"x0":0.1769,"y0":0.8513,"x1":0.2094,"y1":0.8699},{"x0":0.1769,"y0":0.8736,"x1":0.2094,"y1":0.8885},{"x0":0.1769,"y0":0.8922,"x1":0.2094,"y1":0.9108},{"x0":0.1733,"y0":0.9145,"x1":0.2094,"y1":0.9331},{"x0":0.1733,"y0":0.9368,"x1":0.2094,"y1":0.9517},{"x0":0.1733,"y0":0.9554,"x1":0.213,"y1":0.974},{"x0":0.1733,"y0":0.9777,"x1":0.213,"y1":0.9963}],"weight":28.91154239999998,"strokeInk":[[{"x0":0.6426,"y0":0.539,"x1":0.6751,"y1":0.5576},{"x0":0.6498,"y0":0.5613,"x1":0.6823,"y1":0.5762},{"x0":0.657,"y0":0.5799,"x1":0.6931,"y1":0.5985},{"x0":0.6679,"y0":0.6022,"x1":0.704,"y1":0.6208},{"x0":0.6787,"y0":0.6245,"x1":0.7148,"y1":0.6394},{"x0":0.6895,"y0":0.6431,"x1":0.7292,"y1":0.6617},{"x0":0.7004,"y0":0.6654,"x1":0.7437,"y1":0.6803}],[{"x0":0.8628,"y0":0.5799,"x1":0.9134,"y1":0.5985},{"x0":0.8412,"y0":0.6022,"x1":0.9134,"y1":0.6208},{"x0":0.8231,"y0":0.6245,"x1":0.8845,"y1":0.6394},{"x0":0.8014,"y0":0.6431,"x1":0.8664,"y1":0.6617},{"x0":0.7798,"y0":0.6654,"x1":0.8412,"y1":0.6803},{"x0":0.7545,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7545,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7545,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844},{"x0":0.7906,"y0":0.7881,"x1":0.8592,"y1":0.8067},{"x0":0.8159,"y0":0.8104,"x1":0.8881,"y1":0.829},{"x0":0.8375,"y0":0.8327,"x1":0.9134,"y1":0.8476},{"x0":0.8592,"y0":0.8513,"x1":0.9495,"y1":0.8699},{"x0":0.8881,"y0":0.8736,"x1":0.9783,"y1":0.8885}],[{"x0":0.7112,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7256,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7401,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844}],[{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.8327,"x1":0.6426,"y1":0.8476},{"x0":0.6101,"y0":0.8513,"x1":0.6426,"y1":0.8699},{"x0":0.6101,"y0":0.8736,"x1":0.6426,"y1":0.8885},{"x0":0.6101,"y0":0.8922,"x1":0.6426,"y1":0.9108},{"x0":0.6029,"y0":0.9145,"x1":0.639,"y1":0.9331}],[{"x0":0.3538,"y0":0.8327,"x1":0.4477,"y1":0.8476},{"x0":0.2996,"y0":0.8513,"x1":0.4188,"y1":0.8699},{"x0":0.3032,"y0":0.8736,"x1":0.3791,"y1":0.8885}],[{"x0":0.3141,"y0":0.8922,"x1":0.3502,"y1":0.9108}],[{"x0":0.9134,"y0":0.8922,"x1":0.9964,"y1":0.9108}],[{"x0":0.9458,"y0":0.9145,"x1":0.9783,"y1":0.9331}],[{"x0":0.4874,"y0":0.9368,"x1":0.6354,"y1":0.9517},{"x0":0.491,"y0":0.9554,"x1":0.6282,"y1":0.974},{"x0":0.5018,"y0":0.9777,"x1":0.5884,"y1":0.9963}]],"strokes":[{"region":{"x0":0.6426,"y0":0.539,"x1":0.7437,"y1":0.6803},"along":"y","count":2,"note":""},{"region":{"x0":0.7112,"y0":0.684,"x1":0.8339,"y1":0.7844},"along":"y","count":2,"note":""},{"region":{"x0":0.6029,"y0":0.7472,"x1":0.6426,"y1":0.9331},"along":"y","count":2,"note":""},{"region":{"x0":0.4874,"y0":0.9368,"x1":0.6354,"y1":0.9963},"along":"x","count":2,"note":""},{"region":{"x0":0.9134,"y0":0.8922,"x1":0.9964,"y1":0.9108},"along":"x","count":2,"note":""},{"region":{"x0":0.9458,"y0":0.9145,"x1":0.9783,"y1":0.9331},"along":"x","count":2,"note":""},{"region":{"x0":0.7545,"y0":0.5799,"x1":0.9783,"y1":0.8885},"along":"y","count":3,"note":""},{"region":{"x0":0.3141,"y0":0.8922,"x1":0.3502,"y1":0.9108},"along":"x","count":2,"note":""},{"region":{"x0":0.2996,"y0":0.8327,"x1":0.4477,"y1":0.8885},"along":"x","count":2,"note":""}],"groups":[{"cells":[{"x0":0.6426,"y0":0.539,"x1":0.6751,"y1":0.5576},{"x0":0.6498,"y0":0.5613,"x1":0.6823,"y1":0.5762},{"x0":0.657,"y0":0.5799,"x1":0.6931,"y1":0.5985},{"x0":0.6679,"y0":0.6022,"x1":0.704,"y1":0.6208},{"x0":0.6787,"y0":0.6245,"x1":0.7148,"y1":0.6394},{"x0":0.6895,"y0":0.6431,"x1":0.7292,"y1":0.6617},{"x0":0.7004,"y0":0.6654,"x1":0.7437,"y1":0.6803},{"x0":0.3538,"y0":0.8327,"x1":0.4477,"y1":0.8476},{"x0":0.2996,"y0":0.8513,"x1":0.4188,"y1":0.8699},{"x0":0.3032,"y0":0.8736,"x1":0.3791,"y1":0.8885},{"x0":0.3141,"y0":0.8922,"x1":0.3502,"y1":0.9108}],"footprint":{"x0":0.2996,"y0":0.539,"x1":0.7437,"y1":0.9108}},{"cells":[{"x0":0.8628,"y0":0.5799,"x1":0.9134,"y1":0.5985},{"x0":0.8412,"y0":0.6022,"x1":0.9134,"y1":0.6208},{"x0":0.8231,"y0":0.6245,"x1":0.8845,"y1":0.6394},{"x0":0.8014,"y0":0.6431,"x1":0.8664,"y1":0.6617},{"x0":0.7798,"y0":0.6654,"x1":0.8412,"y1":0.6803},{"x0":0.7545,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7545,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7545,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844},{"x0":0.7906,"y0":0.7881,"x1":0.8592,"y1":0.8067},{"x0":0.8159,"y0":0.8104,"x1":0.8881,"y1":0.829},{"x0":0.8375,"y0":0.8327,"x1":0.9134,"y1":0.8476},{"x0":0.8592,"y0":0.8513,"x1":0.9495,"y1":0.8699},{"x0":0.8881,"y0":0.8736,"x1":0.9783,"y1":0.8885},{"x0":0.4874,"y0":0.9368,"x1":0.6354,"y1":0.9517},{"x0":0.491,"y0":0.9554,"x1":0.6282,"y1":0.974},{"x0":0.5018,"y0":0.9777,"x1":0.5884,"y1":0.9963}],"footprint":{"x0":0.4874,"y0":0.5799,"x1":0.9783,"y1":0.9963}},{"cells":[{"x0":0.7112,"y0":0.684,"x1":0.8231,"y1":0.7026},{"x0":0.7256,"y0":0.7063,"x1":0.7942,"y1":0.7249},{"x0":0.7401,"y0":0.7286,"x1":0.7942,"y1":0.7435},{"x0":0.7545,"y0":0.7472,"x1":0.8159,"y1":0.7658},{"x0":0.7762,"y0":0.7695,"x1":0.8339,"y1":0.7844}],"footprint":{"x0":0.7112,"y0":0.684,"x1":0.8339,"y1":0.7844}},{"cells":[{"x0":0.6101,"y0":0.7472,"x1":0.639,"y1":0.7658},{"x0":0.6101,"y0":0.7695,"x1":0.639,"y1":0.7844},{"x0":0.6101,"y0":0.7881,"x1":0.639,"y1":0.8067},{"x0":0.6101,"y0":0.8104,"x1":0.6426,"y1":0.829},{"x0":0.6101,"y0":0.8327,"x1":0.6426,"y1":0.8476},{"x0":0.6101,"y0":0.8513,"x1":0.6426,"y1":0.8699},{"x0":0.6101,"y0":0.8736,"x1":0.6426,"y1":0.8885},{"x0":0.6101,"y0":0.8922,"x1":0.6426,"y1":0.9108},{"x0":0.6029,"y0":0.9145,"x1":0.639,"y1":0.9331},{"x0":0.9134,"y0":0.8922,"x1":0.9964,"y1":0.9108},{"x0":0.9458,"y0":0.9145,"x1":0.9783,"y1":0.9331}],"footprint":{"x0":0.6029,"y0":0.7472,"x1":0.9964,"y1":0.9331}}]}};
-  const TITLE = "「氺」を解放メモリ・アクリル断片に置換した「様」";
-  const ABSTRACTION = "「様」右下の「水（氺）」4画を、メモリ解放時に散乱する半透明カラーアクリル片（mosaic-heap-splinter）に置き換える。";
-  const FOOTER = "proposal-様-pixel-mosaic-splash  /  mosaic-heap-splinter (2d,diagrammatic / SA II)";
+  const CFG = {"glyph":"様","material":"mosaic-heap-splinter","label":"「氺」下部の四飛沫","title":"「氺」四点の飛沫を鮮烈モザイク断片群に置換した「様」","abstraction":"暗空間の太字「木」「羊」「縦芯」を保持し、下部左右へ跳ねる「氺」の四飛沫を多色幾何モザイク断片（mosaic-heap-splinter）で置換する。","footer":"proposal-様-pixel-mosaic-splash  /  mosaic-heap-splinter (2d,geometric / SA II)","font":"700 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif","bg":"#121620","ink":"#f3eee4","isDark":true,"mode":"whole","count":1,"footprint":{"x0":0.31,"y0":0.56,"x1":1.01,"y1":0.96},"groups":null,"cut":[{"x0":0.3,"y0":0.56,"x1":0.57,"y1":0.95},{"x0":0.7,"y0":0.56,"x1":1.02,"y1":0.96}],"others":[{"x0":0,"y0":0,"x1":0.285,"y1":1},{"x0":0,"y0":0,"x1":1,"y1":0.558},{"x0":0.575,"y0":0.55,"x1":0.695,"y1":1},{"x0":0.47,"y0":0.9,"x1":0.695,"y1":1}],"pad":{"x":0,"y":0,"w":0,"h":0},"flipX":false,"drawGlassCrossbar":false,"bookFrame":false,"ellipseBoost":false,"ribbonPts":null,"abstractShape":"dots"};
   const ONLY = new URLSearchParams(location.search).get("only");
 
   const canvas = document.getElementById("stage");
@@ -28,18 +24,25 @@
   const matFrame = document.getElementById("matFrame");
   if (ONLY === "reconstruction") matFrame.style.display = "none";
 
-  const FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
   const glyphCv = document.createElement("canvas");
   glyphCv.width = 520; glyphCv.height = 520;
   const gCtx = glyphCv.getContext("2d");
-  gCtx.fillStyle = "#181512";
-  gCtx.font = FONT;
+  gCtx.fillStyle = CFG.ink;
+  gCtx.font = CFG.font;
   gCtx.textAlign = "center";
   gCtx.textBaseline = "middle";
-  gCtx.fillText(GLYPH, 260, 260);
+  gCtx.fillText(CFG.glyph, 260, 260);
 
-  // Measure actual glyph ink box at 520x520
-  const imgData = gCtx.getImageData(0, 0, 520, 520).data;
+  const maskCv = document.createElement("canvas");
+  maskCv.width = 520; maskCv.height = 520;
+  const mCtx0 = maskCv.getContext("2d");
+  mCtx0.fillStyle = "#181512";
+  mCtx0.font = CFG.font;
+  mCtx0.textAlign = "center";
+  mCtx0.textBaseline = "middle";
+  mCtx0.fillText(CFG.glyph, 260, 260);
+
+  const imgData = mCtx0.getImageData(0, 0, 520, 520).data;
   let minX = 520, minY = 520, maxX = 0, maxY = 0;
   for (let y = 0; y < 520; y++) {
     for (let x = 0; x < 520; x++) {
@@ -58,12 +61,12 @@
   const SHAPE_CX = CELL.x + CELL.w * 1.25, SHAPE_CY = CELL.y + CELL.h * 0.5;
   const MAT = { x: 60, y: 416, w: 576, h: 244 };
   const REC = { x: 670, y: 416, w: 550, h: 244 };
-  const FIT = 212;
+  const FIT = 210;
   const INK_SCALE = FIT / Math.max(inkBox.w, inkBox.h);
   const INK_CX = inkBox.x + inkBox.w * 0.5;
   const INK_CY = inkBox.y + inkBox.h * 0.5;
 
-  const REC_FIT = ONLY === "reconstruction" ? 420 : 212;
+  const REC_FIT = ONLY === "reconstruction" ? 480 : 210;
   const REC_SCALE = REC_FIT / Math.max(inkBox.w, inkBox.h);
   const REC_CX = ONLY === "reconstruction" ? W * 0.5 : REC.x + REC.w * 0.5;
   const REC_CY = ONLY === "reconstruction" ? H * 0.5 : REC.y + REC.h * 0.5;
@@ -80,7 +83,12 @@
       cx.globalCompositeOperation = "destination-out";
       cx.fillStyle = "#000";
       for (const r of cut) {
-        cx.fillRect(inkBox.x + r.x0 * inkBox.w - 1, inkBox.y + r.y0 * inkBox.h - 1, (r.x1 - r.x0) * inkBox.w + 2, (r.y1 - r.y0) * inkBox.h + 2);
+        cx.fillRect(
+          inkBox.x + r.x0 * inkBox.w - 3,
+          inkBox.y + r.y0 * inkBox.h - 3,
+          (r.x1 - r.x0) * inkBox.w + 6,
+          (r.y1 - r.y0) * inkBox.h + 6
+        );
       }
       cx.restore();
       if (others && others.length) {
@@ -93,7 +101,12 @@
         const mx = mask.getContext("2d");
         mx.fillStyle = "#000";
         for (const r of others) {
-          mx.fillRect(inkBox.x + r.x0 * inkBox.w, inkBox.y + r.y0 * inkBox.h, (r.x1 - r.x0) * inkBox.w, (r.y1 - r.y0) * inkBox.h);
+          mx.fillRect(
+            inkBox.x + r.x0 * inkBox.w - 0.5,
+            inkBox.y + r.y0 * inkBox.h - 0.5,
+            (r.x1 - r.x0) * inkBox.w + 1,
+            (r.y1 - r.y0) * inkBox.h + 1
+          );
         }
         kx.globalCompositeOperation = "destination-in";
         kx.drawImage(mask, 0, 0);
@@ -112,124 +125,306 @@
     };
   }
 
+  function inkPt(pt) {
+    return [
+      REC_GLYPH_X + (inkBox.x + pt[0] * inkBox.w) * REC_SCALE,
+      REC_GLYPH_Y + (inkBox.y + pt[1] * inkBox.h) * REC_SCALE,
+    ];
+  }
+
   function buildSpec() {
-    const u = PART.unit;
-    const f = u.footprint;
+    const f = CFG.footprint;
+    const base = inkRect(f);
+    const bw = inkBox.w * REC_SCALE;
+    const bh = inkBox.h * REC_SCALE;
+    base.x += CFG.pad.x * bw;
+    base.y += CFG.pad.y * bh;
+    base.w += CFG.pad.w * bw;
+    base.h += CFG.pad.h * bh;
+    const groups = CFG.groups ? CFG.groups.map(inkRect) : [base];
+    const boxes = groups.map((g) => ({ ...g, along: g.w >= g.h ? "x" : "y", count: 4 }));
     return {
-      unit: u.name,
-      mode: u.mode,
-      unitWeight: (u.weight || 0) * REC_SCALE,
-      unitInk: (u.ink || []).map(inkRect),
-      strokeInk: (u.strokeInk || []).map((cells) => cells.map(inkRect)),
-      groups: (u.groups || []).map((g) => ({
-        x: REC_GLYPH_X + (inkBox.x + g.footprint.x0 * inkBox.w) * REC_SCALE,
-        y: REC_GLYPH_Y + (inkBox.y + g.footprint.y0 * inkBox.h) * REC_SCALE,
-        w: (g.footprint.x1 - g.footprint.x0) * inkBox.w * REC_SCALE,
-        h: (g.footprint.y1 - g.footprint.y0) * inkBox.h * REC_SCALE,
-      })),
-      x: REC_GLYPH_X + (inkBox.x + f.x0 * inkBox.w) * REC_SCALE,
-      y: REC_GLYPH_Y + (inkBox.y + f.y0 * inkBox.h) * REC_SCALE,
-      w: (f.x1 - f.x0) * inkBox.w * REC_SCALE,
-      h: (f.y1 - f.y0) * inkBox.h * REC_SCALE,
+      unit: CFG.label,
+      mode: CFG.mode === "ribbon-curve" ? "whole" : CFG.mode,
+      count: CFG.count,
+      mask: maskCv,
+      maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
+      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
+      glyphScale: REC_SCALE,
+      groups,
+      boxes,
+      ...base,
     };
   }
 
   function drawAbstractUnit(cx, cy) {
-    // Draw the exact geometric footprints of the abstracted strokes/groups in Panel 2
-    const u = PART.unit;
-    const s = FIT / Math.max(inkBox.w, inkBox.h);
-    const gx = cx - INK_CX * s;
-    const gy = cy - INK_CY * s;
     ctx.save();
-    ctx.strokeStyle = "rgba(42,38,32,0.75)";
-    ctx.fillStyle = "rgba(184,75,47,0.16)";
-    ctx.lineWidth = 1.6;
-    const gs = u.groups && u.groups.length ? u.groups : [{ footprint: u.footprint }];
-    for (const g of gs) {
-      const f = g.footprint;
-      const rx = gx + (inkBox.x + f.x0 * inkBox.w) * s;
-      const ry = gy + (inkBox.y + f.y0 * inkBox.h) * s;
-      const rw = Math.max(4, (f.x1 - f.x0) * inkBox.w * s);
-      const rh = Math.max(4, (f.y1 - f.y0) * inkBox.h * s);
-      ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeRect(rx, ry, rw, rh);
+    ctx.strokeStyle = "rgba(38,34,29,0.82)";
+    ctx.fillStyle = "rgba(184,75,47,0.18)";
+    ctx.lineWidth = 2.2;
+    const sh = CFG.abstractShape;
+    if (sh === "bars") {
+      for (let i = -1; i <= 1; i++) {
+        ctx.fillRect(cx - 72, cy + i * 32 - 9, 144, 18);
+        ctx.strokeRect(cx - 72, cy + i * 32 - 9, 144, 18);
+      }
+    } else if (sh === "triangle") {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 68);
+      ctx.lineTo(cx + 76, cy + 56);
+      ctx.lineTo(cx - 76, cy + 56);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else if (sh === "ellipse") {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 78, 48, -0.22, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 50, 28, -0.22, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (sh === "arc") {
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(184,75,47,0.86)";
+      ctx.beginPath();
+      ctx.moveTo(cx - 50, cy - 64);
+      ctx.quadraticCurveTo(cx - 54, cy + 68, cx + 64, cy + 36);
+      ctx.stroke();
+    } else if (sh === "cross") {
+      ctx.fillRect(cx - 12, cy - 68, 24, 136);
+      ctx.strokeRect(cx - 12, cy - 68, 24, 136);
+      ctx.fillRect(cx - 68, cy - 12, 136, 24);
+      ctx.strokeRect(cx - 68, cy - 12, 136, 24);
+    } else if (sh === "dots") {
+      ctx.fillStyle = "rgba(184,75,47,0.85)";
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          ctx.beginPath();
+          ctx.arc(cx + c * 22, cy + r * 22, 5.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else if (sh === "pair") {
+      ctx.fillRect(cx - 64, cy - 56, 48, 112);
+      ctx.strokeRect(cx - 64, cy - 56, 48, 112);
+      ctx.fillRect(cx + 16, cy - 56, 48, 112);
+      ctx.strokeRect(cx + 16, cy - 56, 48, 112);
+    } else if (sh === "book") {
+      ctx.fillRect(cx - 72, cy - 56, 72, 112);
+      ctx.strokeRect(cx - 72, cy - 56, 72, 112);
+      ctx.fillRect(cx, cy - 56, 72, 112);
+      ctx.strokeRect(cx, cy - 56, 72, 112);
+      ctx.beginPath(); ctx.moveTo(cx, cy - 56); ctx.lineTo(cx, cy + 56); ctx.stroke();
+    } else {
+      ctx.fillRect(cx - 58, cy - 62, 116, 124);
+      ctx.strokeRect(cx - 58, cy - 62, 116, 124);
+    }
+    ctx.restore();
+  }
+
+  function renderMaterial(mat, phase) {
+    const spec = buildSpec();
+    ctx.save();
+    if (CFG.flipX) {
+      const cx = spec.x + spec.w * 0.5;
+      ctx.translate(cx, 0);
+      ctx.scale(-1, 1);
+      ctx.translate(-cx, 0);
+    }
+    if (CFG.mode === "bit-counter") {
+      const off = document.createElement("canvas");
+      off.width = 1280; off.height = 720;
+      const octx = off.getContext("2d");
+      mat.draw(octx, phase);
+      ctx.filter = "brightness(1.48) contrast(1.22)";
+      ctx.drawImage(off, 140, 140, 1000, 440, spec.x, spec.y, spec.w, spec.h);
+      ctx.filter = "none";
+      ctx.strokeStyle = "rgba(104,232,188,0.88)";
+      ctx.lineWidth = Math.max(2, spec.w * 0.011);
+      ctx.strokeRect(spec.x, spec.y, spec.w, spec.h);
+    } else if (CFG.mode === "ribbon-curve" && CFG.ribbonPts && CFG.ribbonPts.length >= 2) {
+      const pts = CFG.ribbonPts.map(inkPt);
+      const pal = mat.palette || { cyan: "#5ae6ff", magenta: "#f072d8" };
+      const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
+      g.addColorStop(0, pal.cyan || "#5ae6ff");
+      g.addColorStop(0.55, pal.magenta || "#f072d8");
+      g.addColorStop(1, "#ff9f58");
+      const traceSmooth = () => {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
+          const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
+          ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+        }
+        ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+      };
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = g;
+      ctx.lineWidth = Math.max(15, REC_SCALE * 30);
+      ctx.shadowColor = "rgba(90,230,255,0.58)";
+      ctx.shadowBlur = 18;
+      traceSmooth();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(255,255,255,0.82)";
+      ctx.lineWidth = Math.max(4.5, REC_SCALE * 8);
+      traceSmooth();
+      ctx.stroke();
+    } else if (typeof mat.substitute === "function") {
+      if (CFG.bookFrame) {
+        const pad = Math.max(6, spec.w * 0.035);
+        ctx.fillStyle = "#591d1c";
+        ctx.beginPath();
+        ctx.roundRect(spec.x - pad, spec.y - pad * 0.8, spec.w + pad * 2, spec.h + pad * 1.6, 6);
+        ctx.fill();
+        ctx.strokeStyle = "#d9a95b";
+        ctx.lineWidth = Math.max(2, spec.w * 0.012);
+        ctx.stroke();
+      }
+      mat.substitute(ctx, spec, phase);
+      if (CFG.ellipseBoost) {
+        // Reinforce gyre-ellipse's fine orbital rings so pulled-back weight matches bold 700 typography
+        const ecx = spec.x + spec.w * 0.5;
+        const ecy = spec.y + spec.h * 0.5;
+        const rx = spec.w * 0.44;
+        const ry = spec.h * 0.36;
+        const a = Math.sin(phase * Math.PI * 2) * 0.14;
+        ctx.save();
+        ctx.translate(ecx, ecy);
+        ctx.strokeStyle = "rgba(232,244,255,0.92)";
+        ctx.lineWidth = Math.max(5.5, REC_SCALE * 10);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, -0.22 + a, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(244,192,98,0.88)";
+        ctx.lineWidth = Math.max(4, REC_SCALE * 7.5);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * 0.72, ry * 0.86, 0.34 - a, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#ffd37a";
+        ctx.beginPath();
+        ctx.arc(Math.cos(-0.22 + a) * rx, Math.sin(-0.22 + a) * ry, Math.max(5, REC_SCALE * 9), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      if (CFG.bookFrame) {
+        const midX = spec.x + spec.w * 0.5;
+        const gShade = ctx.createLinearGradient(midX - spec.w * 0.08, 0, midX + spec.w * 0.08, 0);
+        gShade.addColorStop(0, "rgba(25,20,16,0)");
+        gShade.addColorStop(0.5, "rgba(25,20,16,0.48)");
+        gShade.addColorStop(1, "rgba(25,20,16,0)");
+        ctx.fillStyle = gShade;
+        ctx.fillRect(midX - spec.w * 0.08, spec.y, spec.w * 0.16, spec.h);
+        ctx.strokeStyle = "rgba(38,32,26,0.42)";
+        ctx.lineWidth = Math.max(1.5, spec.w * 0.008);
+        for (let row = 0; row < 6; row++) {
+          const ly = spec.y + spec.h * (0.16 + row * 0.125);
+          ctx.beginPath();
+          ctx.moveTo(spec.x + spec.w * 0.08, ly);
+          ctx.lineTo(midX - spec.w * 0.07, ly);
+          ctx.moveTo(midX + spec.w * 0.07, ly);
+          ctx.lineTo(spec.x + spec.w * 0.92, ly);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#b8322a";
+        ctx.fillRect(midX - spec.w * 0.014, spec.y + spec.h * 0.72, spec.w * 0.028, spec.h * 0.34);
+      }
+    } else if (typeof mat.draw === "function") {
+      mat.draw(ctx, phase);
+    }
+
+    if (CFG.drawGlassCrossbar) {
+      const r = inkRect({ x0: 0.01, y0: 0.255, x1: 0.34, y1: 0.255 });
+      const cy = r.y;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(116,216,252,0.92)";
+      ctx.lineWidth = Math.max(11, spec.h * 0.068);
+      ctx.beginPath(); ctx.moveTo(r.x, cy); ctx.lineTo(r.x + r.w, cy); ctx.stroke();
+      ctx.strokeStyle = "#f9b84a";
+      ctx.lineWidth = Math.max(4.5, spec.h * 0.028);
+      ctx.beginPath(); ctx.moveTo(r.x + r.w * 0.06, cy); ctx.lineTo(r.x + r.w * 0.94, cy); ctx.stroke();
     }
     ctx.restore();
   }
 
   function draw(phase) {
+    const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
+    const ready = mat && (mat.ready !== false);
+
     if (ONLY === "reconstruction") {
-      ctx.fillStyle = "#f7f4ee";
+      ctx.fillStyle = CFG.bg;
       ctx.fillRect(0, 0, W, H);
-      const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
-      if (mat && mat.ready) {
-        if (PART.unit.mode === "field") {
-          ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-        } else {
-          ctx.drawImage(glyphWithout(PART.unit.cut, PART.unit.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+      if (ready) {
+        if (CFG.mode !== "field") {
+          ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
         }
-        mat.substitute(ctx, buildSpec(), phase);
+        renderMaterial(mat, phase);
       }
       return;
     }
 
-    ctx.fillStyle = "#f7f4ee";
+    ctx.fillStyle = "#f5f1e9";
     ctx.fillRect(0, 0, W, H);
 
-    // Panel 1: Original character outline + highlighted abstracted strokes
     ctx.save();
     ctx.translate(GLYPH_CX - INK_CX * INK_SCALE, GLYPH_CY - INK_CY * INK_SCALE);
     ctx.scale(INK_SCALE, INK_SCALE);
-    ctx.lineWidth = 2.4 / INK_SCALE;
-    ctx.strokeStyle = "rgba(38,34,29,0.34)";
-    ctx.font = FONT;
+    ctx.lineWidth = 2.6 / INK_SCALE;
+    ctx.strokeStyle = "rgba(38,34,29,0.42)";
+    ctx.font = CFG.font;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.strokeText(GLYPH, 260, 260);
-
-    const mCv = document.createElement("canvas");
-    mCv.width = 520; mCv.height = 520;
-    const mCtx = mCv.getContext("2d");
-    mCtx.drawImage(glyphCv, 0, 0);
-    const rCv = document.createElement("canvas");
-    rCv.width = 520; rCv.height = 520;
-    const rCtx = rCv.getContext("2d");
-    rCtx.fillStyle = "#000";
-    for (const c of PART.unit.cut) {
-      rCtx.fillRect(inkBox.x + c.x0 * inkBox.w, inkBox.y + c.y0 * inkBox.h, (c.x1 - c.x0) * inkBox.w, (c.y1 - c.y0) * inkBox.h);
+    ctx.strokeText(CFG.glyph, 260, 260);
+    if (CFG.mode === "field") {
+      ctx.fillStyle = "rgba(184,75,47,0.88)";
+      ctx.fillText(CFG.glyph, 260, 260);
+    } else if (CFG.cut.length) {
+      const mCv = document.createElement("canvas");
+      mCv.width = 520; mCv.height = 520;
+      const mc = mCv.getContext("2d");
+      mc.drawImage(maskCv, 0, 0);
+      const rCv = document.createElement("canvas");
+      rCv.width = 520; rCv.height = 520;
+      const rc = rCv.getContext("2d");
+      rc.fillStyle = "#000";
+      for (const c of CFG.cut) {
+        rc.fillRect(inkBox.x + c.x0 * inkBox.w, inkBox.y + c.y0 * inkBox.h, (c.x1 - c.x0) * inkBox.w, (c.y1 - c.y0) * inkBox.h);
+      }
+      if (CFG.others && CFG.others.length) {
+        rc.globalCompositeOperation = "destination-out";
+        for (const o of CFG.others) {
+          rc.fillRect(inkBox.x + o.x0 * inkBox.w, inkBox.y + o.y0 * inkBox.h, (o.x1 - o.x0) * inkBox.w, (o.y1 - o.y0) * inkBox.h);
+        }
+      }
+      mc.globalCompositeOperation = "source-in";
+      mc.drawImage(rCv, 0, 0);
+      mc.fillStyle = "rgba(184,75,47,0.92)";
+      mc.fillRect(0, 0, 520, 520);
+      ctx.drawImage(mCv, 0, 0);
     }
-    mCtx.globalCompositeOperation = "source-in";
-    mCtx.drawImage(rCv, 0, 0);
-    mCtx.fillStyle = "rgba(184,75,47,0.92)";
-    mCtx.fillRect(0, 0, 520, 520);
-    ctx.drawImage(mCv, 0, 0);
     ctx.restore();
 
-    // Panel 2: Abstracted shape unit
     drawAbstractUnit(SHAPE_CX, SHAPE_CY);
 
-    // Panel 4: Reconstruction
     ctx.save();
-    ctx.fillStyle = "#fbf9f5";
+    ctx.fillStyle = CFG.bg;
     ctx.fillRect(REC.x, REC.y, REC.w, REC.h);
-    ctx.strokeStyle = "rgba(40,36,30,0.18)";
+    ctx.strokeStyle = "rgba(40,36,30,0.25)";
     ctx.strokeRect(REC.x, REC.y, REC.w, REC.h);
     ctx.beginPath();
     ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
     ctx.clip();
-    const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
-    if (mat && mat.ready) {
-      if (PART.unit.mode === "field") {
-        ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-      } else {
-        ctx.drawImage(glyphWithout(PART.unit.cut, PART.unit.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+    if (ready) {
+      if (CFG.mode !== "field") {
+        ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
       }
-      mat.substitute(ctx, buildSpec(), phase);
+      renderMaterial(mat, phase);
     }
     ctx.restore();
 
-    // Headings & Typography
-    ctx.fillStyle = "rgba(85,78,68,1)";
+    ctx.fillStyle = "rgba(75,68,58,1)";
     ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 12);
@@ -237,27 +432,32 @@
     ctx.fillText("3 素材単体", MAT.x + MAT.w / 2, MAT.y - 12);
     ctx.fillText("4 再構成（下絵なし・実素材を字形へ置換）", REC.x + REC.w / 2, REC.y - 12);
 
-    ctx.fillStyle = "rgba(38,34,29,0.88)";
+    ctx.fillStyle = "rgba(38,34,29,0.9)";
     ctx.font = "600 17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText(PART.label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 24);
+    ctx.fillText(CFG.label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 24);
 
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(38,34,29,0.95)";
-    ctx.font = "600 24px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText(TITLE, 60, 48);
-    ctx.fillStyle = "rgba(85,78,68,1)";
+    ctx.fillStyle = "rgba(32,28,24,0.96)";
+    ctx.font = "700 24px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText(CFG.title, 60, 48);
+    ctx.fillStyle = "rgba(78,70,60,1)";
     ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText(ABSTRACTION.slice(0, 74) + (ABSTRACTION.length > 74 ? "…" : ""), 60, 76);
+    ctx.fillText(CFG.abstraction.slice(0, 74) + (CFG.abstraction.length > 74 ? "…" : ""), 60, 76);
 
-    ctx.fillStyle = "rgba(95,88,78,0.82)";
+    ctx.fillStyle = "rgba(92,84,74,0.85)";
     ctx.font = "12px ui-monospace, Menlo, Consolas, monospace";
-    ctx.fillText(FOOTER, 60, 702);
+    ctx.fillText(CFG.footer, 60, 702);
   }
 
   async function boot() {
-    while (!(matFrame.contentWindow && matFrame.contentWindow.MATERIAL && matFrame.contentWindow.MATERIAL.ready)) {
+    const dl = Date.now() + 9000;
+    while (Date.now() < dl) {
+      const cw = matFrame.contentWindow;
+      const m = cw && cw.MATERIAL;
+      if (m && (m.ready === true || (m.ready === undefined && (typeof m.substitute === "function" || typeof m.draw === "function")))) break;
       await new Promise((r) => setTimeout(r, 40));
     }
+    await new Promise((r) => setTimeout(r, 150));
     window.__ready = true;
     draw(0.25);
     window.renderPhase = draw;
