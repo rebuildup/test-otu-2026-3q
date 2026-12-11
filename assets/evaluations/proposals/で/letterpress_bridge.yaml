@@ -1,8 +1,8 @@
 unit: "proposal-で-letterpress-bridge"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p3
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/で/letterpress_bridge.yaml, sha256: "3661e42d2f4a51552fdf10bebadca656fc7bc2adcc6d151878937fbd22096dbb"}
@@ -11,15 +11,15 @@ subject:
   materials:
     - {id: "letterpress-lead-type", sha256: "57101b5525a011da2725b074c199fa4c5be37fe571ee206251117726118ae509"}
   compared_with:
-    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
+    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "a6731a7215445da623b3fc79cdd2a70fa0ce3c7485d8cb5d8891046c36f48cd8"}
     - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
-    - {proposal: "proposal-で-one-ribbon", sha256: "24909e64f4653949fbe1b5797d3c31bbf42cf84024aa50d3fd1091e44760b20b"}
-    - {proposal: "proposal-で-top-layers", sha256: "977cf50c0d0fd5ea6b8efd16d88985feeb6a17dc325ab6827ad8bcf0111d0963"}
-    - {proposal: "proposal-で-twin-register-beacons", sha256: "a6c596b7e188a509799ad51b89a0183b7d763d209318c116e21391a94060c30a"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "71fbd264be3996e0aeeae007936eac4a9e268afe4caeb2a56de09c7c27df04aa"}
+    - {proposal: "proposal-で-top-layers", sha256: "b9dba2edaf32d01e235dbe61f3deccde736101b0f7ca47fb7b5c26aa2e62260a"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "2206c9acfcfed8fc77243f55b95a92d655f9aa987c81c34ea0930f5909e0a65a"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "4パネル図（letterpress_bridge.png）および再構成単体図（reconstructions/letterpress_bridge.png）にて、「て」の上部横画が1本の真鍮罫線で貫かれた6個の鉛インテル矩形ブロック列に置換されている。下方の黒活字「て」湾曲弧の上端は右から2番目（左から5番目）の鉛ブロック下面背後へ隙間なく直接接続しており、横画下の空白帯や右端の細線残骸は見られない。濁点二画も鮮明で干渉がなく、「で」として明瞭に読める。", evidence: [{path: assets/previews/proposals/で/letterpress_bridge.png, sha256: "18349f48516dbda370502e263652cf7e61b71db2810ba7a7ea0b5284107abda6"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「で」の最上部を水平に渡り下弧を吊り下げる上横画の役割に対し、真鍮罫線によって一列に連結された活版鉛インテル橋の水平桁構造が位置・幅・接点の自然さともに噛み合っている。", evidence: [{path: assets/previews/proposals/で/letterpress_bridge.png, sha256: "18349f48516dbda370502e263652cf7e61b71db2810ba7a7ea0b5284107abda6"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「で」の他5案のうち同じく上横画を対象とするtop-layers（連続した5段の水平斜面層板）および他部位を置換するconformal-arc-sweep（C字弧等角格子）・twin-register-beacons（濁点2放電管）・curve-gyre（三環楕円）・one-ribbon（発光帯）に対し、離散的な鉛活字ブロック列と貫通真鍮罫線という活版組版構造で上横橋を成す点が明確に独自である。", evidence: [{path: assets/previews/proposals/で/letterpress_bridge.png, sha256: "18349f48516dbda370502e263652cf7e61b71db2810ba7a7ea0b5284107abda6"}]}
+  correspondence: {verdict: 成立, method: still, observation: "実寸再構成（reconstructions/letterpress_bridge.png）では「て」上横画が6個の鉛インテル矩形ブロックと貫通真鍮罫線に置き換わり下弧とも接しているが、引き一覧（legacy_15_small.png）では極細の貫通罫線が消失して上横画が6個の分離した灰色の破線片へ分断され、細身の300ウェイト活字と相まって脆弱に見える。", evidence: [{path: assets/previews/proposals/で/letterpress_bridge.png, sha256: "18349f48516dbda370502e263652cf7e61b71db2810ba7a7ea0b5284107abda6"}, {path: assets/previews/proposals/で/reconstructions/letterpress_bridge.png, sha256: "b56e65edac310bf41266640fc280e033ebb428b0100bd51944014d9ff7f99405"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "改訂evaluation.md §1の引き視認性・視覚的重量釣合・抽象化の基準に照らすと、細身の300ウェイト黒活字（線幅約20px）の上端へ高さ約36pxの金属小ブロック6個を不揃いな高さのまま直線貼付しており、下部細線に対して上部が頭重・分断的である。さらに引き縮尺（legacy_15_small.png）では1px幅の真鍮罫線が視認できず一続きの上横画としての連続性が失われるため不成立とする。", evidence: [{path: assets/previews/proposals/で/letterpress_bridge.png, sha256: "18349f48516dbda370502e263652cf7e61b71db2810ba7a7ea0b5284107abda6"}, {path: assets/previews/proposals/で/reconstructions/letterpress_bridge.png, sha256: "b56e65edac310bf41266640fc280e033ebb428b0100bd51944014d9ff7f99405"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「で」の他5案に対し、離散的な鉛活字ブロック列と真鍮罫線という活版組版素材を上横画へ割り当てる着眼自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/で/letterpress_bridge.png, sha256: "18349f48516dbda370502e263652cf7e61b71db2810ba7a7ea0b5284107abda6"}, {path: assets/previews/proposals/で/reconstructions/letterpress_bridge.png, sha256: "b56e65edac310bf41266640fc280e033ebb428b0100bd51944014d9ff7f99405"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

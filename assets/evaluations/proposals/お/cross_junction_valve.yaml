@@ -1,0 +1,30 @@
+unit: "proposal-お-cross-junction-valve"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/お/cross_junction_valve.yaml, sha256: "2f409dbe30cf78f8069a80b4b79b5239fe98959ce36931274f0c42df5175568d"}
+  previews:
+    - {path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}
+  materials:
+    - {id: "cross-valve-pin", sha256: "98c73b882c5f9fc584fe187e32be3429bdbe353848f3ab7c75056c93fb826435"}
+  compared_with:
+    - {proposal: "proposal-お-brass-vertical-spine", sha256: "9672f1e91e52a6c12e768eae91bb291fbc8588e63395ba08bf419bed81ec1fb4"}
+    - {proposal: "proposal-お-corner-facet", sha256: "56ce1e18e0723894155960e0d59acb56cd67cc749e6dc06a4d9d7a083d2b5e75"}
+    - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
+    - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
+    - {proposal: "proposal-お-letterpress-top-bar", sha256: "5c90322fa3c4f0139b0d31b61d5d502e56b54b3b59e2639e7020923efa8c9adb"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "338348875e3e223cc9328301247a5ab89dd533035e237ea701dad9e46de65ae9"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "cb3982fdd3301e1e891c383ebc5c93e8ba1c44a9cfbffdb9f5f058f870be9922"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「お」左上の十字交差部を赤く抽出し、パネル2の十字図形、パネル3のアルミ管路と真鍮弁（cross-valve-pin）を経て、パネル4および実寸再構成では旧筆画の残骸なく下弧の肩へ縦管下端を連続接続させている。暗紺背景上の太白下部円弧・右上打点と合わせて、引き（small/tiny一覧）でも「お」全体が即座に判読できる。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}, {path: assets/previews/proposals/お/reconstructions/cross_junction_valve.png, sha256: "63bd7c4be7baad7c5f24d9baec551850a6371e2a00bd0cc2b4b1a6104e798b44"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "横画と縦軸が直交する「お」左上の骨格構造に、立体陰影のある銀灰管路と中央の真鍮弁体・朱ピンの十字機構が必然的に合致している。管の太さと明度が太白活字と釣り合い、引き（tiny一覧）でも背景から明瞭に分離して視覚的破綻がない。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}, {path: assets/previews/proposals/お/reconstructions/cross_junction_valve.png, sha256: "63bd7c4be7baad7c5f24d9baec551850a6371e2a00bd0cc2b4b1a6104e798b44"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（下部色紙スパイラルの paper-spiral-scroll、右上印影の stamp-droplet、縦幹単体の brass-vertical-spine、横画単体の letterpress-top-bar 等）と異なり、縦横2画の交点全体を一体の立体管路弁機構へ置換する構成が独自である。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}, {path: assets/previews/proposals/お/reconstructions/cross_junction_valve.png, sha256: "63bd7c4be7baad7c5f24d9baec551850a6371e2a00bd0cc2b4b1a6104e798b44"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

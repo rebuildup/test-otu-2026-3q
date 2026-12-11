@@ -1,0 +1,30 @@
+unit: "proposal-れ-glazed-right-hook"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p3
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/れ/glazed_right_hook.yaml, sha256: "3d8f83d05d05f105d52302426f14b591fc99e729c9883c7b7b51ce8cae0d234e"}
+  previews:
+    - {path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "de5508c8e39552d03f39d8bf42f912a94246587936f3ce5181155078f3fa743f"}
+  materials:
+    - {id: "glazed-hook-pendulum", sha256: "dbbdbfef32b6007364762a01b705c8159f22f9b3d234c187e040c5b387703822"}
+  compared_with:
+    - {proposal: "proposal-れ-bend-facet", sha256: "84caa4157a72f04d17938fc545b390e3fcc5ee4323584e1924a0a3488cfe4ff9"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "a44ea3f361b9da3d94fcef61b48eb4959222c149158dac0d3e392c70e9e7e417"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
+    - {proposal: "proposal-れ-ribbon-left-wing", sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
+    - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/glazed_right_hook.png）および引き一覧（small/tiny）で、濃紺暗空間上に太字オフホワイトの左縦柱・Z翼・上昇アーチが明瞭に保たれ、右側下降〜底湾曲〜右跳ねが旧破線残渣ゼロの青磁鉤振子（glazed-hook-pendulum）へ置換されている。極小引きで下外側の濃青釉面は暗背景にやや近づくものの、青磁幹・真鍮支点・銅巻線・右上跳ね先が明瞭で「れ」全体が確実に認識できる。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "de5508c8e39552d03f39d8bf42f912a94246587936f3ce5181155078f3fa743f"}, {path: assets/previews/proposals/れ/reconstructions/glazed_right_hook.png, sha256: "efaada82578c086170532e699eb42ec3c9d3a5bdcc2a3ddcfd9696ab90d36760"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "右側アーチ頂点から垂下し底部を回って右上へ跳ね返る「れ」固有の終筆曲線に対し、真鍮支点からS字気味に降りて銅線コイルを巻く底部で大きく反転跳ね上げする磁器鉤振子の造形・太さ・質量感が極めて自然に適合している。暗空間との親和性が高く、太字白活字と3D磁器物体の視覚的重量バランスも良好である。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "de5508c8e39552d03f39d8bf42f912a94246587936f3ce5181155078f3fa743f"}, {path: assets/previews/proposals/れ/reconstructions/glazed_right_hook.png, sha256: "efaada82578c086170532e699eb42ec3c9d3a5bdcc2a3ddcfd9696ab90d36760"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「れ」の他7案（左Z翼の折紙三角・青写真Z版・発光帯、左縦柱の真鍮尺、右見開き本・ベジェ弧・全体紐織り）に対し、暗空間に太字白活字と3D立体青磁・銅線コイルの鉤振子を組み合わせ右側終筆曲線のみを物理立体化する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/れ/glazed_right_hook.png, sha256: "de5508c8e39552d03f39d8bf42f912a94246587936f3ce5181155078f3fa743f"}, {path: assets/previews/proposals/れ/reconstructions/glazed_right_hook.png, sha256: "efaada82578c086170532e699eb42ec3c9d3a5bdcc2a3ddcfd9696ab90d36760"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

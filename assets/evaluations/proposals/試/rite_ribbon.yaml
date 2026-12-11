@@ -1,0 +1,29 @@
+unit: "proposal-試-rite-ribbon"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/試/rite_ribbon.yaml, sha256: "4c37a1c7cc06acd47dbca7fd8382c009fd5c8286d8e9c5a30bbf7187ec88e0e5"}
+  previews:
+    - {path: assets/previews/proposals/試/rite_ribbon.png, sha256: "bd0d56e1c1a262fbbc8666b9375b00c86ad3254c5972dc1c241f3a0f3abc60a4"}
+  materials:
+    - {id: "ribbon-sweep", sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+  compared_with:
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-halftone-work", sha256: "93ae2a1a66e14538bd347bb883609ccd33b1c3cb0ad0b41f2dd9ea7d479708d9"}
+    - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-speech-layers", sha256: "e0edcf3ff37ad68d9112f7e27c6ff7d28234aa103908984967a8a09ca42b209b"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "暗紺背景上に太字生成り白の「言」「工」および「弋」横画・右肩点を明瞭に残し、縦から右下に反り跳ねる主斜画一筆を発光位相リボン（ribbon-sweep）で正確に置換している。横画交差部の直下左縁に僅かな白角の切り欠きはあるが、上端の突き抜けから下端の跳ね先まで破綻なく連なり、実寸・引き縮小一覧（small/tiny）ともに鮮明に「試」と読める。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "bd0d56e1c1a262fbbc8666b9375b00c86ad3254c5972dc1c241f3a0f3abc60a4"}, {path: assets/previews/proposals/試/reconstructions/rite_ribbon.png, sha256: "fb4e5c3be02c2a4c61da1d9baee8c5b4c39aa7e4f1779764865a93e91effaa20"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「弋」を貫く大きく反り跳ねる単一曲線ストロークの動勢と、シアンからマゼンタ・橙へ連続変化する発光リボンの線幅・曲率が自然に一致している。暗背景との高コントラストにより太字活字との視覚的重量もよく釣り合い、引き極小（tiny）でも発光軌跡の張りが失われない。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "bd0d56e1c1a262fbbc8666b9375b00c86ad3254c5972dc1c241f3a0f3abc60a4"}, {path: assets/previews/proposals/試/reconstructions/rite_ribbon.png, sha256: "fb4e5c3be02c2a4c61da1d9baee8c5b4c39aa7e4f1779764865a93e91effaa20"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（言偏横画の speech-layers / prompt-echo-cards、「工」横画の halftone-work、「口」の aperture-chamber / mouth-book、陶製J字振子の ceramic-hook-pendulum）と異なり、暗空間の連続発光位相リボンで「弋」の主反り画を一筆置換する動的・発光系手法である。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "bd0d56e1c1a262fbbc8666b9375b00c86ad3254c5972dc1c241f3a0f3abc60a4"}, {path: assets/previews/proposals/試/reconstructions/rite_ribbon.png, sha256: "fb4e5c3be02c2a4c61da1d9baee8c5b4c39aa7e4f1779764865a93e91effaa20"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

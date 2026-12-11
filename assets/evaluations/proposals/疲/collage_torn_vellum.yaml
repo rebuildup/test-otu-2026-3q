@@ -1,0 +1,30 @@
+unit: "proposal-疲-collage-torn-vellum"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/疲/collage_torn_vellum.yaml, sha256: "c6c78f10b6b8c50d93784c7563e29a0a3f460f3730fa1b4409cbbae4a291991e"}
+  previews:
+    - {path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "d483ce92b1e31f863a77826ad43e23f2a5dc412127506bc4c9c2dd8074bd60e6"}
+  materials:
+    - {id: "torn-vellum-swatch", sha256: "52206e3ac234c1e6e0d17af0d7e8ab131bf34058695fa623d0130e3d8a846fb6"}
+  compared_with:
+    - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
+    - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
+    - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
+    - {proposal: "proposal-疲-letterpress-eave", sha256: "54b13714ece624658e7f73e405e12eda2294d31868bf7e47057c639b7f81cac6"}
+    - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "8829daa14f0dc114c7ba256a6c952b7cc8195e5396615e8f991dc6c8d6b45d26"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「皮」右下の交叉二払い「又」を赤く抽出し、パネル2の交差構造とパネル3のX字ちぎり和紙（torn-vellum-swatch）を経て、パネル4および実寸再構成では旧筆画を消去した位置へちぎり和紙X片を配置している。濃紺台紙上の太明朝「疒」と「皮」上部に対し、「又」の位置・広がり・可読性が実寸・引き（small/tiny一覧）ともに明瞭に成立している。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "d483ce92b1e31f863a77826ad43e23f2a5dc412127506bc4c9c2dd8074bd60e6"}, {path: assets/previews/proposals/疲/reconstructions/collage_torn_vellum.png, sha256: "e77214a4f7303c6a76425fb0852533d6cb1938a167e0bae3133677e090aa8f3d"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "左右に交差して開く「又」の二払い構造に、2枚のちぎり和紙帯を中央で朱糸止めしたX字コラージュが必然的に対応している。明灰・温灰の和紙面と朱糸が暗紺背景上で太白明朝と釣り合う視覚重量・コントラストを保ち、引き（tiny一覧）でも交差形状が明快に読める。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "d483ce92b1e31f863a77826ad43e23f2a5dc412127506bc4c9c2dd8074bd60e6"}, {path: assets/previews/proposals/疲/reconstructions/collage_torn_vellum.png, sha256: "e77214a4f7303c6a76425fb0852533d6cb1938a167e0bae3133677e090aa8f3d"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（「皮」内部空間全体の wave-interference-mesh / skin-book、「疒」上庇・左壁・頂点・外郭の letterpress-eave / brass-vertical-wall / illness-void / cantilever-canopy、全面ドットの dot-ground）と異なり、右下「又」の交差二払いのみをちぎり和紙と朱糸の紙工コラージュへ置換する手法が独自である。", evidence: [{path: assets/previews/proposals/疲/collage_torn_vellum.png, sha256: "d483ce92b1e31f863a77826ad43e23f2a5dc412127506bc4c9c2dd8074bd60e6"}, {path: assets/previews/proposals/疲/reconstructions/collage_torn_vellum.png, sha256: "e77214a4f7303c6a76425fb0852533d6cb1938a167e0bae3133677e090aa8f3d"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

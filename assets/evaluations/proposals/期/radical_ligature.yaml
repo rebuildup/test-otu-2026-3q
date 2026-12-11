@@ -1,0 +1,30 @@
+unit: "proposal-期-radical-ligature"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/期/radical_ligature.yaml, sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
+  previews:
+    - {path: assets/previews/proposals/期/radical_ligature.png, sha256: "ebed1f4d7ce740f8730a44df442ffd5da1b2dc125461d4c8bab26dd8f47c1aea"}
+  materials:
+    - {id: "type-ligature", sha256: "f4f68f38b18d9f63302fd71e483b49e68ea222d58f28f71f89604c10db8e7295"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "3a5e6bc6a99f857920725f2a9d8144dee2fd26104b55d28ca7359b2bdcdc2a4b"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
+    - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
+    - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "3つの明確な破綻がある。(1) 仕様（glyph_scope: whole / region 0..1）およびパネル2の2本縦矩形は偏と旁の双方を対象としているのに、パネル1とパネル4では右側「月」のみを置換し左側「其」は黒活字のまま残っている。(2) パネル3（素材単体）は大幅に拡大ズレしており、枠の約85%が空白で右下隅に黒塊の角が僅かに見えるだけで素材との対応が読めない。(3) 再構成図では右側「月」の周囲に下端が灰色に濁る矩形の切り抜き箱（グレーグラデーション枠）がクリーム地へそのまま貼り付いており、引き縮小（small/tiny）でも貼り付け枠の破綻が露呈している。", evidence: [{path: assets/previews/proposals/期/radical_ligature.png, sha256: "ebed1f4d7ce740f8730a44df442ffd5da1b2dc125461d4c8bab26dd8f47c1aea"}, {path: assets/previews/proposals/期/reconstructions/radical_ligature.png, sha256: "c0e2473fa36b7d2593fd542459391b77d2cb053b994b1fd38c6bde0b633d819f"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "右側置換部がベースライン上に並ぶ欧文「nD」状のアーチと半円弧に見え、「月」の二段横画や左払いの特徴を失っているうえ、上端が「其」より低く灰色の矩形背景ボックスを背負って浮いている。引き縮小（small/tiny）でも「期」ではなく「其」＋欧文記号の貼り付けに見え、字形との自然な適合が成立していない。", evidence: [{path: assets/previews/proposals/期/radical_ligature.png, sha256: "ebed1f4d7ce740f8730a44df442ffd5da1b2dc125461d4c8bab26dd8f47c1aea"}, {path: assets/previews/proposals/期/reconstructions/radical_ligature.png, sha256: "c0e2473fa36b7d2593fd542459391b77d2cb053b994b1fd38c6bde0b633d819f"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（3段ブロックの hurwitz-crossbars、3Dプリズムの phase-prism、見開き本の month-book 等）とは異なり、連結活字輪郭（type-ligature）で旁を置換する実験的タイポグラフィ手法をとっている。", evidence: [{path: assets/previews/proposals/期/radical_ligature.png, sha256: "ebed1f4d7ce740f8730a44df442ffd5da1b2dc125461d4c8bab26dd8f47c1aea"}, {path: assets/previews/proposals/期/reconstructions/radical_ligature.png, sha256: "c0e2473fa36b7d2593fd542459391b77d2cb053b994b1fd38c6bde0b633d819f"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,0 +1,29 @@
+unit: "proposal-た-bipartite-echo-slabs"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p4
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/た/bipartite_echo_slabs.yaml, sha256: "6878533f0d0f5aa26775b568ceddb6ea365f9bd858b35e5aa5cafe433256b281"}
+  previews:
+    - {path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "f7b3cde4c7d8861ac02f6bf8f3e8cbb37480c36dc624b4cb1a0675d0a509a650"}
+  materials:
+    - {id: "halftone-echo-plates", sha256: "8bd95dc5fa0da98059a4e9f2e5bf0bbef5562d9e3fe780a6f04fc0bb15e0002e"}
+  compared_with:
+    - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "85523111382a1e051f2335f9eee2d02594fc96c7850349eacaad7adbe58b6103"}
+    - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
+    - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "生成り紙面上で左側の重厚な黒太字「ナ」を活字のまま残し、右側「こ」の上下二画を暗紺版上の朱橙・群青の対向網点印刷板（halftone-echo-plates）2枚へ1対1で置換している。旧筆画の残滓は一切なく、左の太字「ナ」と右の2段暗紺網点板の視覚的重量・背景分離が良く釣り合い、実寸再構成図および引き一覧（small・tiny）のいずれでも「た」全体が鮮明に読める。なおPanel 2の抽象模式図のみ横帯が3本描かれているが、Panel 1・3・4の対応自体は上下2画と2版の1対1関係で一貫している。", evidence: [{path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "f7b3cde4c7d8861ac02f6bf8f3e8cbb37480c36dc624b4cb1a0675d0a509a650"}, {path: assets/previews/proposals/た/reconstructions/bipartite_echo_slabs.png, sha256: "9d2204fdb2eb97ff7aac937aeb768b3431977e15fd8ec49a61359f84dd7452d4"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "上下に平行対向して呼応する右側「こ」の2画構造と、中央で細まり両端で膨らむ朱・青の2枚網点エコー版の対称的レイアウトが幅・高さ・余白間隔とも的確に噛み合い、自然な置換として成立している。", evidence: [{path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "f7b3cde4c7d8861ac02f6bf8f3e8cbb37480c36dc624b4cb1a0675d0a509a650"}, {path: assets/previews/proposals/た/reconstructions/bipartite_echo_slabs.png, sha256: "9d2204fdb2eb97ff7aac937aeb768b3431977e15fd8ec49a61359f84dd7452d4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（左上水平層 band-architecture、右下液体金属弧 damped-sweep-tail、左横活版インテル letterpress-crossbar、欧文連字 ligature-type、左十字治具 orthogonal-divider-cross、右側楕円軌道 sweep-ellipse）と異なり、右側「こ」の上下2画を2色の網点印刷エコー版へ1対1で置換する印刷グラフィック手法が独自である。", evidence: [{path: assets/previews/proposals/た/bipartite_echo_slabs.png, sha256: "f7b3cde4c7d8861ac02f6bf8f3e8cbb37480c36dc624b4cb1a0675d0a509a650"}, {path: assets/previews/proposals/た/reconstructions/bipartite_echo_slabs.png, sha256: "9d2204fdb2eb97ff7aac937aeb768b3431977e15fd8ec49a61359f84dd7452d4"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

@@ -1,0 +1,29 @@
+unit: "proposal-末-chevron-root-canopy"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/末/chevron_root_canopy.yaml, sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
+  previews:
+    - {path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "e496dc6af5e809d22023b465f14b767edf07f063346fdbdcd41e959e2aa6a2ee"}
+  materials:
+    - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
+  compared_with:
+    - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
+    - {proposal: "proposal-末-dot-ground", sha256: "1820889f6451e2601a0d34f6bee0e7600f9f8aceef8ce55064fa4050621bf35a"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "6872f0b36912d4fa3cc15f348909622821fd677dc47e4bf52ccd2a11317c5b72"}
+    - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "暗紺背景上に太字生成り白の上長下短二横画と貫通縦芯を明瞭に保持し、旧払いの破線跡や交点下の楔状残骸を完全に除去した位置へ、銀白・藍灰の交互面と金肋線で構成された山形プリーツ折板（pleated-chevron-fold）を配置している。実寸および引き縮小（fix6_small / fix6_tiny）の双方で左右八の字の開脚幅と上長下短の比率が明快に保たれ、「末」と即座に判読できる。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "e496dc6af5e809d22023b465f14b767edf07f063346fdbdcd41e959e2aa6a2ee"}, {path: assets/previews/proposals/末/reconstructions/chevron_root_canopy.png, sha256: "eab15f69e9e10c51bda6b9451ab0f9418417d57e40c0f68a4ba0cd5729573b99"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "暗背景への転換と太字化により、銀白・灰の明暗折板と金縁の立体リズムが白飛びせず高い図地分離を獲得した。折板の頂点が第2横画直下の中心軸上でしっかり接合して左右下方へ開いており、引き極小（fix6_tiny）でも視覚的重量の釣合と八の字構造が崩れない。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "e496dc6af5e809d22023b465f14b767edf07f063346fdbdcd41e959e2aa6a2ee"}, {path: assets/previews/proposals/末/reconstructions/chevron_root_canopy.png, sha256: "eab15f69e9e10c51bda6b9451ab0f9418417d57e40c0f68a4ba0cd5729573b99"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（全体LEDドット場の dot-ground、上下二横画の石英天秤 pole-zero-balance・連字 cross-ligature、縦芯の ceramic-spine、下部二払いの木版根系 woodcut-canopy・数理楕円軌道 leg-ellipse）と異なり、下部二払いを暗空間の建築的山形プリーツ折板へ置換する独立手法である。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "e496dc6af5e809d22023b465f14b767edf07f063346fdbdcd41e959e2aa6a2ee"}, {path: assets/previews/proposals/末/reconstructions/chevron_root_canopy.png, sha256: "eab15f69e9e10c51bda6b9451ab0f9418417d57e40c0f68a4ba0cd5729573b99"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

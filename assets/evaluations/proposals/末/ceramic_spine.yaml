@@ -1,8 +1,8 @@
 unit: "proposal-末-ceramic-spine"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p1
+evaluator: agent:eval-36v2-p1
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/末/ceramic_spine.yaml, sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
@@ -11,16 +11,16 @@ subject:
   materials:
     - {id: "ceramic-spine-joint", sha256: "04e406c846d5a02e58c83cafa3bd4c400eaeee7dfe59cb405cdfeb6f81b5a0c7"}
   compared_with:
-    - {proposal: "proposal-末-chevron-root-canopy", sha256: "bd74ca295190bbcf9913deb565b1769bdb41df6170009fc0672846dcc99d555b"}
+    - {proposal: "proposal-末-chevron-root-canopy", sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
-    - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
-    - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
-    - {proposal: "proposal-末-pole-zero-balance", sha256: "f6149f941b0c14c2846094612a5b25e1a266413311e168ebb9e05160136a518a"}
+    - {proposal: "proposal-末-dot-ground", sha256: "1820889f6451e2601a0d34f6bee0e7600f9f8aceef8ce55064fa4050621bf35a"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "6872f0b36912d4fa3cc15f348909622821fd677dc47e4bf52ccd2a11317c5b72"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル4で上長下短の二横画と左右の払いを活字のまま保持しつつ、中央の垂直軸を白磁と黒鉛スリップリングの同期軸で置換し、「末」としての文字全体構造が明瞭に成立している（最上端の突き抜けは極微細な線のみだが全体の判読性を損なわない）。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "すべての横画と払いの交点を通る中央垂直主幹の役割と、節構造を持つ垂直磁器軸の造形が自然に結びついている。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他案（上下横画の石英ビーム・連字、左右払いの木版根・折板・楕円群、全体のドット場）と異なり、中央の垂直軸のみを3D彫刻的同期軸に置換する手法である。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
+  correspondence: {verdict: 不成立, method: still, observation: "実寸再構成図で磁器脊椎（ceramic-spine-joint）が第1横画の下で止まっており、上端の突き抜け縦画と下端の縦足が欠損した位置に旧縦画の極細黒線残骸（ヘアライン片）だけが上下へ残っている。引き縮小一覧（legacy_15_small）では最上部の縦突き出しが完全に消え、「末」ではなく「天」の中央に小片を貼った字形に見える。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}, {path: assets/previews/proposals/末/reconstructions/ceramic_spine.png, sha256: "10549d2e9f57f59e6cd8cbd644d64365e95a498c1359c7d4c90414832582f5a0"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "極細針状の黒活字（300 300px）の横画と払いの間に、白磁脊椎の切り抜きが上下寸足らずのまま貼り付けられており、旧筆画残骸と白磁の低コントラスト境界により視覚的重量・統合感ともに不成立である。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}, {path: assets/previews/proposals/末/reconstructions/ceramic_spine.png, sha256: "10549d2e9f57f59e6cd8cbd644d64365e95a498c1359c7d4c90414832582f5a0"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他案（上下横画の石英ビーム・連字、左右払いの木版根・折板・楕円軌道、全体のドット場）と異なり、中央垂直軸のみを立体磁器関節軸に置換する着想自体は別手法である。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}, {path: assets/previews/proposals/末/reconstructions/ceramic_spine.png, sha256: "10549d2e9f57f59e6cd8cbd644d64365e95a498c1359c7d4c90414832582f5a0"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

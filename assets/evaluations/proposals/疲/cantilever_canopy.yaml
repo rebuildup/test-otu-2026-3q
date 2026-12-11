@@ -12,12 +12,12 @@ subject:
     - {id: "cantilever-beam-eave", sha256: "bb3a1449a49e8c8a890dbaf418c73170692cd4761eb4df58ae61b3f3ee70978b"}
   compared_with:
     - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
-    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "c6c78f10b6b8c50d93784c7563e29a0a3f460f3730fa1b4409cbbae4a291991e"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
-    - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
+    - {proposal: "proposal-疲-letterpress-eave", sha256: "54b13714ece624658e7f73e405e12eda2294d31868bf7e47057c639b7f81cac6"}
     - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
-    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "8829daa14f0dc114c7ba256a6c952b7cc8195e5396615e8f991dc6c8d6b45d26"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で「疒」の左側の二点（冫）が完全に消失して「广」状の構成になっており、上部点の位置にも切り残しの細片が浮いているため、「疲」の部首特徴を文字全体として保持できていない。", evidence: [{path: assets/previews/proposals/疲/cantilever_canopy.png, sha256: "416830875851905ab827dec8b81a768f83d5bfd35f146d2094354be3f82978ce"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "片持ち梁と単柱の形状は「广」には対応しても「疒」固有の頂点と左二点を表現できておらず、部首の構造的特徴との結びつきが欠けている。", evidence: [{path: assets/previews/proposals/疲/cantilever_canopy.png, sha256: "416830875851905ab827dec8b81a768f83d5bfd35f146d2094354be3f82978ce"}]}
