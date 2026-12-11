@@ -156,56 +156,32 @@
         // as a smudge on the character. Laying the beam's own silhouette down
         // first gives the glow something to sit on, and it keeps the shape of
         // the character around it, which a rectangle of ground would not.
-        // The ground a beam stands on.
-        //
-        // The beams were made on a dark studio ground: the frosted glass is
-        // pale and the reticles glow. On the correspondence page's light
-        // ground both of them disappear, and the substitution reads as a
-        // smudge on the character. The band is the studio ground the beam was
-        // made on, under the beam's own extent, so the glass has something to
-        // read against and the beam's own dark wisps blend into it instead of
-        // showing as blots.
-        // The ground a beam stands on.
-        //
-        // The beams were made on a dark studio ground: the frosted glass is
-        // pale and the reticles glow. On the correspondence page's light ground
-        // both of them disappear and the substitution reads as a smudge on the
-        // character. The ground is the beam's own solid, darkened, so the pale
-        // glass and the glow have something to read against.
-        //
-        // It is the beam's SOLID and not its whole silhouette: the soft glow
-        // around each reticle is not ground, and painted dark it becomes a
-        // blot behind every reticle.
-        // The ground a beam stands on.
-        //
-        // The beams were made on a dark studio ground: the frosted glass is
-        // pale, the reticles glow and the glow carries a dark wisp around it.
-        // On the correspondence page's light ground all three of those
-        // disappear, and the substitution reads as a smudge on the character.
-        //
-        // The ground is therefore the beam's own silhouette in the studio's
-        // colour. It is that colour and not black: the beam's own wisps are
-        // drawn over it, and against black they stand out as blots instead of
-        // belonging to the ground.
-        // The ground a beam stands on.
-        //
-        // The beams were made on a dark studio ground: the frosted glass is
-        // pale and the reticles glow. On the correspondence page's light ground
-        // both of them disappear, and the substitution reads as a smudge on the
-        // character.
-        //
-        // The ground is the studio ground the beam was made on, at the size the
-        // beam is actually drawn at. It is a plain band and not the beam's
-        // silhouette: the glow carries a dark wisp around it, and a ground
-        // shaped like that wisp is a blot behind every reticle.
-        const beamGround = (x, y, w, h) => {
-          const g = ctx.createLinearGradient(x, y, x + w * 0.4, y + h);
-          g.addColorStop(0, "#0b111c");
-          g.addColorStop(1, "#030509");
-          ctx.fillStyle = g;
-          ctx.fillRect(x, y, w, h);
-        };
 
+
+        // The ground a beam stands on: its own silhouette, solid, in the
+        // studio's colour. The beams were made on a dark ground, and on the
+        // correspondence page's light ground the frosted glass and the glow
+        // disappear. The ground is the beam's own shape, not a rectangle, so
+        // the beam and its ground are one figure.
+        const beamGround = (img, x, y, w, h) => {
+          if (!img || !img.width) return;
+          const cv = document.createElement("canvas");
+          cv.width = img.width;
+          cv.height = img.height;
+          const c = cv.getContext("2d");
+          c.drawImage(cleanBeam(img), 0, 0);
+          const id = c.getImageData(0, 0, cv.width, cv.height);
+          const d = id.data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (!d[i + 3]) continue;
+            d[i + 3] = 255;
+            d[i] = 11;
+            d[i + 1] = 17;
+            d[i + 2] = 28;
+          }
+          c.putImageData(id, 0, 0);
+          drawCover(ctx, cv, x, y, w, h);
+        };
 
         const cleanBeam = (img) => {
           if (!img || !img.width) return img;
@@ -243,19 +219,18 @@
           ctx.save();
           ctx.translate(g0.x + g0.w * 0.5, g0.y + g0.h * 0.5);
           ctx.rotate(s * 0.02);
-          beamGround(-g0.w / 2, -g0.h / 2, g0.w, g0.h);
-          drawContain(ctx, cleanBeam(imgs.upper), -g0.w * 0.56, -Math.max(g0.h * 2.2, 20), g0.w * 1.12, Math.max(g0.h * 4.4, 40), 0.0);
+          beamGround(imgs.upper, -g0.w / 2, -g0.h / 2, g0.w, g0.h);
+          drawCover(ctx, cleanBeam(imgs.upper), -g0.w / 2, -g0.h / 2, g0.w, g0.h);
           ctx.restore();
           const g1 = gs[1];
           ctx.save();
           ctx.translate(g1.x + g1.w * 0.5, g1.y + g1.h * 0.5);
           ctx.rotate(-s * 0.03);
-          beamGround(-g1.w / 2, -g1.h / 2, g1.w, g1.h);
-          drawContain(ctx, cleanBeam(imgs.lower), -g1.w * 0.62, -Math.max(g1.h * 2.2, 18), g1.w * 1.24, Math.max(g1.h * 4.4, 36), 0.0);
+          beamGround(imgs.lower, -g1.w / 2, -g1.h / 2, g1.w, g1.h);
+          drawCover(ctx, cleanBeam(imgs.lower), -g1.w / 2, -g1.h / 2, g1.w, g1.h);
           ctx.restore();
         } else {
-          beamGround(spec.x, spec.y, spec.w, spec.h);
-          drawContain(ctx, imgs.cut, spec.x, spec.y, spec.w, spec.h, 0.02);
+          drawCover(ctx, cleanBeam(imgs.cut), spec.x, spec.y, spec.w, spec.h);
         }
       },
     },
@@ -683,13 +658,13 @@
     },
     "proc-brass-scale": {
       draw(ctx, x, y, w, h, phase) {
-        const pw = Math.min(w * 0.28, h * 0.16);
+        const pw = w;
         const cx = x + w * 0.5;
         ctx.save();
         const g = ctx.createLinearGradient(cx - pw, y, cx + pw, y);
         g.addColorStop(0, "#8f6f32"); g.addColorStop(0.5, "#ebd089"); g.addColorStop(1, "#6b5526");
         ctx.fillStyle = g;
-        ctx.fillRect(cx - pw * 0.5, y + h * 0.08, pw, h * 0.84);
+        ctx.fillRect(cx - pw * 0.5, y, pw, h);
         ctx.strokeStyle = "#3a2e14";
         ctx.lineWidth = 1;
         for (let i = 0; i <= 20; i++) {
@@ -782,14 +757,14 @@
         const cx = x + w * 0.5;
         ctx.save();
         const limbs = [
-          [cx, y + h * 0.88, cx, y + h * 0.14],
-          [cx, y + h * 0.56, x + w * 0.2, y + h * 0.34],
-          [cx, y + h * 0.44, x + w * 0.8, y + h * 0.24],
-          [cx, y + h * 0.68, x + w * 0.24, y + h * 0.82],
+          [cx, y + h, cx, y],
+          [cx, y + h * 0.62, x + w * 0.08, y + h * 0.3],
+          [cx, y + h * 0.44, x + w * 0.92, y + h * 0.2],
+          [cx, y + h * 0.74, x + w * 0.1, y + h],
         ];
         // Outer borosilicate glass walls
         ctx.strokeStyle = "rgba(155,226,245,0.55)";
-        ctx.lineWidth = Math.max(5, Math.min(w, h) * 0.06);
+        ctx.lineWidth = Math.max(4, w * 0.34);
         ctx.lineCap = "round";
         for (const [x0, y0, x1, y1] of limbs) {
           ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
@@ -855,12 +830,12 @@
         ctx.save();
         for (let i = 0; i < 2; i++) {
           const tx = x + w * (0.32 + i * 0.36);
-          const tw = Math.min(w * 0.14, h * 0.14);
-          const th = h * 0.62;
-          const ty = y + h * 0.18;
+          const tw = Math.min(w * 0.34, h * 0.14);
+          const th = h;
+          const ty = y;
           const active = i === 0 ? flip : !flip;
           const col = i === 0 ? "#ff9f38" : "#3de2ff";
-          ctx.fillStyle = "rgba(180,210,235,0.12)";
+          ctx.fillStyle = "rgba(120,160,190,0.42)";
           ctx.beginPath();
           ctx.roundRect(tx - tw * 0.5, ty, tw, th, tw * 0.5);
           ctx.fill();
