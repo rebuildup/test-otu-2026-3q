@@ -1,33 +1,39 @@
 id: proposal-し-mercury-bowl-sweep
 kind: glyph-proposal
-name: "下底の湾曲掃引を流体金属弧で連続置換した「し」"
+name: 下部湾曲一筆を暗空間の液体金属メニスカス弧で置換した「し」
 target_glyph: し
 glyph_scope: parts
 coverage_complete: true
-abstraction: "上端から降りる縦幹を黒活字のまま残し、底を丸く回って右上へ抜ける「し」の下部連続湾曲掃引部を、縦幹下端に途切れなく接合する液体金属弧（liquid-mercury-arc）で置換する。"
+abstraction: 暗空間の太字上部縦柱から、底部で大きく右へ曲がり上がる湾曲弧を輝く液体金属メニスカス（liquid-mercury-arc）へ連続置換する。
 parts:
   - asset: liquid-mercury-arc
-    region: "し下底から右上へ抜ける湾曲掃引"
-    contribution: "上端から降りる縦幹を黒活字のまま残し、底を丸く回って右上へ抜ける「し」の下部連続湾曲掃引部を、縦幹下端に途切れなく接合する液体金属弧（liquid-mercury-arc）で置換する。"
+    region: し下部から右上へ抜ける湾曲掃引
+    contribution: 暗空間の太字上部縦柱から、底部で大きく右へ曲がり上がる湾曲弧を輝く液体金属メニスカス（liquid-mercury-arc）へ連続置換する。
     role: primary
 approach_key: し-mercury-bowl-sweep
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/し/mercury_bowl_sweep.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "web/abstract-space / 制御工学B / 縦幹下端と液体金属弧の左端が段差なく接続し右上方へ連続掃引。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: web/abstract-space / 制御工学B / 縦幹下端と液体金属弧の左端が段差なく接続し右上方へ連続掃引。
 substitution:
-  unit: "し下底から右上へ抜ける湾曲掃引"
-  strokes: [2, 3, 4, 5]
+  unit: し下部から右上へ抜ける湾曲掃引
+  strokes:
+    - 2
+    - 3
+    - 4
+    - 5
   mode: whole
   material: liquid-mercury-arc
-  live_type: [0, 1]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 0
+    - 1
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/し/reconstructions/mercury_bowl_sweep.png

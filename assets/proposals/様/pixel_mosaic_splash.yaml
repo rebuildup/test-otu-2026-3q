@@ -1,34 +1,78 @@
 id: proposal-様-pixel-mosaic-splash
 kind: glyph-proposal
-name: "「氺」を解放メモリ・アクリル断片に置換した「様」"
+name: 「氺」四点の飛沫を鮮烈モザイク断片群に置換した「様」
 target_glyph: 様
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「様」右下の「水（氺）」4画を、メモリ解放時に散乱する半透明カラーアクリル片（mosaic-heap-splinter）に置き換える。"
+abstraction: 暗空間の太字「木」「羊」「縦芯」を保持し、下部左右へ跳ねる「氺」の四飛沫を多色幾何モザイク断片（mosaic-heap-splinter）で置換する。
 parts:
   - asset: mosaic-heap-splinter
-    region: "右下「氺」の四要素"
-    contribution: "「様」右下の「水（氺）」4画を、メモリ解放時に散乱する半透明カラーアクリル片（mosaic-heap-splinter）に置き換える。"
+    region: 「氺」下部の四飛沫
+    contribution: 暗空間の太字「木」「羊」「縦芯」を保持し、下部左右へ跳ねる「氺」の四飛沫を多色幾何モザイク断片（mosaic-heap-splinter）で置換する。
     role: primary
 approach_key: 様-pixel-mosaic-splash
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/様/pixel_mosaic_splash.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "2d/diagrammatic / SA II / 水しぶきの飛沫をメモリ断片のアクリル片の散開・再収束へ見立てた軽快な置換。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: 2d/diagrammatic / SA II / 水しぶきの飛沫をメモリ断片のアクリル片の散開・再収束へ見立てた軽快な置換。
 substitution:
-  unit: "右下「氺」の四要素"
-  strokes: [20, 22, 26, 28, 29, 31, 32, 33, 34]
-  groups: [[20, 29, 31], [22, 34], [26], [28, 32, 33]]
+  unit: 「氺」下部の四飛沫
+  strokes:
+    - 20
+    - 22
+    - 26
+    - 28
+    - 29
+    - 31
+    - 32
+    - 33
+    - 34
+  groups:
+    - - 20
+      - 29
+      - 31
+    - - 22
+      - 34
+    - - 26
+    - - 28
+      - 32
+      - 33
   mode: group
   material: mosaic-heap-splinter
-  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 23, 24, 25, 27, 30]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 21
+    - 23
+    - 24
+    - 25
+    - 27
+    - 30
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/様/reconstructions/pixel_mosaic_splash.png

@@ -1,37 +1,35 @@
 id: proposal-し-turn-facet
 kind: glyph-proposal
-name: 折れ曲がりを色面にした「し」
+name: 縦から横への屈曲部を折紙三角面へ抽象化した「し」
 target_glyph: し
 glyph_scope: whole
-abstraction: >-
-  「し」の底で折れ曲がる部分を、折り畳まれた三角の色面に置き換える。なめらかな掃引を、面の切り替えとして読む。
+abstraction: 太字の垂直降下と右掃引が出会う底部の屈曲領域を、朱褐と黄土の立体折紙三角面（fold-plane）へ抽象置換する。
 parts:
   - asset: fold-plane
-    region: "底で折れ曲がる部分"
-    contribution: >-
-      「し」の底で折れ曲がる部分を、折り畳まれた三角の色面に置き換える。なめらかな掃引を、面の切り替えとして読む。
+    region: 底部の屈曲領域
+    contribution: 太字の垂直降下と右掃引が出会う底部の屈曲領域を、朱褐と黄土の立体折紙三角面（fold-plane）へ抽象置換する。
     role: primary
 approach_key: し-turn-facet
 status: prototyped
 produced_by: agent:main
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/し/turn_facet.png
 standalone_criteria:
   - 字形を見なくても素材単体として運動・構造が成立する
   - 対応図で抽象部位と素材の対応が1枚で読める
   - 再構成面で素材のスケール・構造・運動が失われていない
-notes: >-
-  抽象化の単位は「底で折れ曲がる部分」。fold-plane がその単位に自然に応えて
-  置換される。triangle として抽象し、底で折れ曲がる部分 を fold-plane で置き換える。
-
+notes: 抽象化の単位は「底で折れ曲がる部分」。fold-plane がその単位に自然に応えて 置換される。triangle として抽象し、底で折れ曲がる部分 を fold-plane で置き換える。
 substitution:
-  unit: "底で折れ曲がる部分"
-  region: {x0: 0.02, y0: 0.68, x1: 1.0, y1: 1.0}
+  unit: 底部の屈曲領域
+  region:
+    x0: 0.02
+    y0: 0.68
+    x1: 1
+    y1: 1
   material: fold-plane
   mode: whole
-  type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  type_region: この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/し/reconstructions/turn_facet.png

@@ -1,34 +1,58 @@
 id: proposal-末-pole-zero-balance
 kind: glyph-proposal
-name: "上下二横画を不等長石英極零点天秤に置換した「末」"
+name: 上下二横画を暗空間の不等長石英極零点天秤へ置換した「末」
 target_glyph: 末
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「末」の特徴である上長下短の二本の横画を、極・零点レティクルが発光する不等長石英ビーム（pole-zero-scales）の対に置き換える。"
+abstraction: 暗空間の太字縦芯・下払いに交差する上長下短の二横画を、極・零点レティクルが発光する石英天秤（pole-zero-scales）へ置換する。
 parts:
   - asset: pole-zero-scales
-    region: "上下の長短二横画"
-    contribution: "「末」の特徴である上長下短の二本の横画を、極・零点レティクルが発光する不等長石英ビーム（pole-zero-scales）の対に置き換える。"
+    region: 上下の長短二横画
+    contribution: 暗空間の太字縦芯・下払いに交差する上長下短の二横画を、極・零点レティクルが発光する石英天秤（pole-zero-scales）へ置換する。
     role: primary
 approach_key: 末-pole-zero-balance
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/末/pole_zero_balance.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "math/abstract-space / 制御工学B / 旧横画の縁点群を完全に消去し極・零点石英ビームの明瞭な対比を保持。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: math/abstract-space / 制御工学B / 旧横画の縁点群を完全に消去し極・零点石英ビームの明瞭な対比を保持。
 substitution:
-  unit: "上下の長短二横画"
-  strokes: [1, 2, 5, 6, 7]
-  groups: [[1, 2], [5, 6, 7]]
+  unit: 上下の長短二横画
+  strokes:
+    - 1
+    - 2
+    - 5
+    - 6
+    - 7
+  groups:
+    - - 1
+      - 2
+    - - 5
+      - 6
+      - 7
   mode: group
   material: pole-zero-scales
-  live_type: [0, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 0
+    - 3
+    - 4
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/末/reconstructions/pole_zero_balance.png

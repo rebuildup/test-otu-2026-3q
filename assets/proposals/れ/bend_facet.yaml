@@ -1,37 +1,35 @@
 id: proposal-れ-bend-facet
 kind: glyph-proposal
-name: 折れ曲がりを三角の色面にした「れ」
+name: 左側のZ字屈曲翼を折紙三角面へ抽象化した「れ」
 target_glyph: れ
 glyph_scope: whole
-abstraction: >-
-  「れ」の折れ曲がった部分を、三角の色面に置き換える。れの一筆の折れを、面の切り替えとして読む。
+abstraction: 太字の縦柱と右側大弧を保持し、左側の折れ曲がるZ字筆画群を一枚の立体折紙三角形（fold-plane）へ大胆に抽象置換する。
 parts:
   - asset: fold-plane
-    region: "折れ曲がった部分"
-    contribution: >-
-      「れ」の折れ曲がった部分を、三角の色面に置き換える。れの一筆の折れを、面の切り替えとして読む。
+    region: 左側のZ字屈曲領域
+    contribution: 太字の縦柱と右側大弧を保持し、左側の折れ曲がるZ字筆画群を一枚の立体折紙三角形（fold-plane）へ大胆に抽象置換する。
     role: primary
 approach_key: れ-bend-facet
 status: prototyped
 produced_by: agent:main
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/れ/bend_facet.png
 standalone_criteria:
   - 字形を見なくても素材単体として運動・構造が成立する
   - 対応図で抽象部位と素材の対応が1枚で読める
   - 再構成面で素材のスケール・構造・運動が失われていない
-notes: >-
-  抽象化の単位は「折れ曲がった部分」。fold-plane がその単位に自然に応えて
-  置換される。triangle として抽象し、折れ曲がった部分 を fold-plane で置き換える。
-
+notes: 抽象化の単位は「折れ曲がった部分」。fold-plane がその単位に自然に応えて 置換される。triangle として抽象し、折れ曲がった部分 を fold-plane で置き換える。
 substitution:
-  unit: "折れ曲がった部分"
-  region: {x0: 0.0, y0: 0.35, x1: 0.72, y1: 0.9}
+  unit: 左側のZ字屈曲領域
+  region:
+    x0: 0
+    y0: 0.35
+    x1: 0.72
+    y1: 0.9
   material: fold-plane
   mode: whole
-  type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  type_region: この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/れ/reconstructions/bend_facet.png
