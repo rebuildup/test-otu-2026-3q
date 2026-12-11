@@ -1,13 +1,13 @@
 unit: "proposal-で-twin-register-beacons"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p3
-produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+produced_by: "agent:main"
+evaluator: "agent:eval-36g-p3"
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/で/twin_register_beacons.yaml, sha256: "a6c596b7e188a509799ad51b89a0183b7d763d209318c116e21391a94060c30a"}
   previews:
-    - {path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}
+    - {path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8597050ff9487d76d57f8fcb0ad475c2f461c02ab41cf353bf3ea418543e04aa"}
   materials:
     - {id: "twin-register-beacons", sha256: "52a933873e5e2dfd6a581ffaf9a107213236146104853465b7d56cb41909e69f"}
   compared_with:
@@ -17,9 +17,9 @@ subject:
     - {proposal: "proposal-で-one-ribbon", sha256: "24909e64f4653949fbe1b5797d3c31bbf42cf84024aa50d3fd1091e44760b20b"}
     - {proposal: "proposal-で-top-layers", sha256: "977cf50c0d0fd5ea6b8efd16d88985feeb6a17dc325ab6827ad8bcf0111d0963"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "4パネル図（twin_register_beacons.png）および再構成単体図（reconstructions/twin_register_beacons.png）にて、黒活字「て」全体が欠損・干渉なく保持され、右上の濁点2画（strokes [9, 12]）のみが真鍮台座付きの縦型真空放電管ビーコン厳密に2本（左＝橙色点灯管、右＝青灰・非点灯対向管）で置換されている。以前の4本重複や旧濁点インク残骸は一切なく、位置・大きさとも「で」として即座に判読できる。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「て」を「で」へ反転させる濁点という二点対の記号要素に対し、相補状態（点灯Q／消灯Q̄）を対で示す二連JK-FF真空放電管の並列配置が数的にも機能的にも自然に一致している。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「で」の他5案（上横を置換するletterpress-bridge・top-layers、主湾曲弧を置換するconformal-arc-sweep、「て」一筆全体を置換するcurve-gyre・one-ribbon）がいずれも「て」本体の画を扱うのに対し、本案のみが右上の濁点二画だけを独立2本の相補放電管ビーコンで置換しており明確に異なる。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}]}
+  correspondence: {verdict: 成立, method: still, observation: "新再構成図（reconstructions/twin_register_beacons.png、1280x720）で、黒活字の「て」は旧像と一切変わらず残っており（ink bbox x=431-812 / y=187-532、面 14569px で旧像と一致）、濁点 2 画の旧インク残骸も重複も無い。右上の濁点 2 画は真鍮台座つきの縦型真空放電管ビーコン 2 本に置き換えられ、左の点灯管は硝子体 x=761-778 / y=239-363 の内部に橙の放電芯（y=254-344）があり、右の非点灯管は同じ x=811-828 / y=239-363 の硝子体（面 2194px）が灰の消灯芯を包む。旧像では両管とも硝子体が輪郭だけの 167px / 166px で、右管は透明な空の輪郭しか見えず「管」に読めなかったが、新像は両方が実体として立ち、真鍮台座（y=365-374）に接地している。縮小一覧でも「て」の右に淡い二本の縦の柱と橙の芯が並んで「で」として読める。対応は説明でき、素材の集合がでの特徴を保持していると判断する。", evidence: [{path: assets/previews/proposals/で/reconstructions/twin_register_beacons.png, sha256: "6e516a7daea046544800379ee077ee12ec25a5ac410ac1238a8bdb7b1d3659a1"}, {path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8597050ff9487d76d57f8fcb0ad475c2f461c02ab41cf353bf3ea418543e04aa"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「て」を「で」へ反転させる濁点という二点対の記号要素に対し、相補状態（点灯 Q と消灯 Q バー）を対で示す二連の JK-FF 真空放電管の並列配置が、数的にも機能的にも自然に一致する。作り替えで両管が実体（淡い硝子の管体）として立つようになり、旧像の「消灯管がただの輪郭で管として読めない」という前評価の指摘は解消している。残る点は、(1) 管体贴が y=239-363 と 125px に伸び、濁点 2 画の元の短い斜めの位置からは下へ大きく降りており、濁点の位置感より「台座つきの二本の柱」の方が前に出る、(2) 二本の管の足元（y=365-374）が活字の「て」の右下（y=532）より遥かに上で、地面に立たず宙に浮いて見えること、がいずれも二点対という記号の成立を壊すものではないため、成立とする。", evidence: [{path: assets/previews/proposals/で/reconstructions/twin_register_beacons.png, sha256: "6e516a7daea046544800379ee077ee12ec25a5ac410ac1238a8bdb7b1d3659a1"}, {path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8597050ff9487d76d57f8fcb0ad475c2f461c02ab41cf353bf3ea418543e04aa"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他の 5 案（上横を置換する letterpress-bridge と top-layers、主湾曲弧を置換する conformal-arc-sweep、「て」一筆全体を置換する curve-gyre と one-ribbon）はいずれも「て」本体の画を扱うのに対し、本案のみが右上の濁点二画だけを独立 2 本の相補放電管ビーコンで置換している。今回は管の寸法と硝子体の表現（輪郭から実体へ）のみが変わって、置換部位と表現様式は変わらないため、差異も変わらない。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8597050ff9487d76d57f8fcb0ad475c2f461c02ab41cf353bf3ea418543e04aa"}, {path: assets/previews/proposals/で/reconstructions/conformal_arc_sweep.png, sha256: "e796019fd5a70b349c9deb393fcd330325e019b74c2558faa44979fd7e3cac39"}, {path: assets/previews/proposals/で/reconstructions/curve_gyre.png, sha256: "d56de290cce765dac637a3f52274eb13ba2a89675ab16d6bcb636733e6770be1"}, {path: assets/previews/proposals/で/reconstructions/letterpress_bridge.png, sha256: "b56e65edac310bf41266640fc280e033ebb428b0100bd51944014d9ff7f99405"}, {path: assets/previews/proposals/で/reconstructions/one_ribbon.png, sha256: "cda67c8e133227bdf5705e0950b36cbf0078275432a732590fb8b467acc4f5f5"}, {path: assets/previews/proposals/で/reconstructions/top_layers.png, sha256: "8885340103bbf43f861c6a68d6e7975f94542b1a4712b0654854f8eae02406c7"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

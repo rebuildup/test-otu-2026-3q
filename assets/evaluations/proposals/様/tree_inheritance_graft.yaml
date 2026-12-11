@@ -1,13 +1,13 @@
 unit: "proposal-様-tree-inheritance-graft"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p3
-produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+produced_by: "agent:main"
+evaluator: "agent:eval-36g-p3"
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/様/tree_inheritance_graft.yaml, sha256: "d8c5643e390fe105b609ca659e46c746f264c9b047ebf79a2d214f4f101c1870"}
   previews:
-    - {path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}
+    - {path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "03fde39812e7311dbddd34784abfc6a040381e56f287de3bfc8d6a228afa008e"}
   materials:
     - {id: "glass-botanical-graft", sha256: "e3e7a992646e1b02cc496e9d9ef2ea13887494e4b7c52a8bb1671c1f7abe37fa"}
   compared_with:
@@ -19,9 +19,9 @@ subject:
     - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
     - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "4パネル図（tree_inheritance_graft.png）および再構成単体図（reconstructions/tree_inheritance_graft.png）にて、左側の旧「木」偏黒インク輪郭・細線は完全に除去されており、右半「羕」の黒活字は欠損や干渉なく鮮明に保たれている。再構成図の木偏領域では、淡青色ガラス管と琥珀色毛細管芯からなる垂直幹の上部に水平横梁が明瞭に架橋されて「十」字構造を形成し、下端左斜め枝と中腹分岐枝と合わせて「様」として無理なく読める（なおPanel 3単体図では水平梁がなく3斜枝構成で、Panel 4再構成で木偏用水平梁を付加し中腹枝が上向きに分岐する構成になっている）。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「木」偏という樹木・分岐骨格に対し、垂直主幹と水平ガラス横梁・分岐管内を琥珀色の流光が通う硼珪酸ガラス接ぎ木樹の造形が意味・構造の両面で適合しており、右端の横梁も「羊」最上段横画に干渉せず収まっている。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「様」の他7案のうち同じ「木」偏を扱うwood-weave（木偏輪郭マスクで切り抜いた交差織り紐格子）および右半「羕」各部を置換する他6案と異なり、旧活字輪郭を完全に排した独立の透明ガラス管＋琥珀流動芯による水平梁付き分岐樹体で木偏全体を再構成しており明確に差別化されている。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}]}
+  correspondence: {verdict: 成立, method: still, observation: "新再構成図（reconstructions/tree_inheritance_graft.png、1280x720）で、左の木偏の旧活字は黒として 1 画素も残っていない。ガラス壁は淡青で x=421-594 / y=123-594（面 35643px）、琥珀の毛細管芯は x=460-560 / y=257-571。水平の硝子梁（琥珀芯 x=464-560 / y=257-263）が垂直の厚幹を貫いて十字を作り、下端の左下へ分岐する枝と中腹の右上へ伸びる枝が木の骨格（十と左右の払い）を形作っている。右半の羕は活字のまま（ink bbox x=573-847 / y=162-556）で、旧像の細い硝子線（面 5789px）に対しては格子の太さで木偏の筆圧と一致し、縮小一覧でも青の太い木偏と黒の羕が並んで様として読める。ただし新像では硝子の上端が y=123、羕の活字の上端 y=162 より 39px 上へ、下端が y=594 で羕の下端 y=556 より 38px 下へ出ており、文字の活字箱の外へはみ出している。対応は説明でき、素材の集合が様の特徴を保持していると判断する。", evidence: [{path: assets/previews/proposals/様/reconstructions/tree_inheritance_graft.png, sha256: "742581082be4a4605a7420bd453e5395641843fd63cd07a4b4d95e0afa214bc2"}, {path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "03fde39812e7311dbddd34784abfc6a040381e56f287de3bfc8d6a228afa008e"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "木という樹木・分岐の骨格に対し、垂直主幹と水平ガラス梁、分岐管内を琥珀の流光が通る硼珪酸ガラスの接ぎ木樹という造形が意味と構造の両面でぴったり合う。作り替えで硝子壁が太くなって木偏の重量をまかなうようになったので、前評価で指摘した「旧像は硝子が細く、木偏の比重が黒の羕に負けていた」状態は解消している。残る点は、(1) 硝子の壁が文字の活字箱を上下にはみ出して 39px / 38px 出ていること、(2) 右上の枝が羕の最上段横画の左端に届き、その終端を 8px 覆っている（y=231 の黒が x=587 から x=595 へ退いた）こと、(3) 対応図のパネル3（素材単体）は水平梁の無い 3 斜枝構成で、パネル4の再構成が木偏用の水平梁を足している構成になっていること、がいずれも対応や文字の読みを壊す欠陥ではないため、成立とする。", evidence: [{path: assets/previews/proposals/様/reconstructions/tree_inheritance_graft.png, sha256: "742581082be4a4605a7420bd453e5395641843fd63cd07a4b4d95e0afa214bc2"}, {path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "03fde39812e7311dbddd34784abfc6a040381e56f287de3bfc8d6a228afa008e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ木偏を扱う wood-weave（木偏輪郭マスクで切り抜いた交差織り紐格子）は織物の平面格子で字の内側を埋めるのに対し、本案は旧活字輪郭を排し独立した硝子管と琥珀流動芯による枝体で木偏全体を再構成している。残りの 6 案は右半の羕の各部を別の素材に置換するもので、置換部位も表現様式も別物である。今回は硝子壁の太さと枝の張り方の変更だけで案の造形規則（枝分かれする接ぎ木樹として字を造る）は変わらないため、差異も変わらない。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "03fde39812e7311dbddd34784abfc6a040381e56f287de3bfc8d6a228afa008e"}, {path: assets/previews/proposals/様/reconstructions/wood_weave.png, sha256: "db4fced0effd7a42d8a1232a2588be3c89c54a62e5061e9d7e443535e01083b0"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified
