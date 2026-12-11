@@ -1,20 +1,20 @@
 id: proposal-様-tree-inheritance-graft
 kind: glyph-proposal
-name: 「木」偏を濃紺空間の琥珀ガラス接ぎ木樹に置換した「様」
+name: 「木」偏を太字量感の琥珀硼珪酸ガラス接ぎ木樹に置換した「様」
 target_glyph: 様
 glyph_scope: parts
 coverage_complete: true
-abstraction: 濃紺空間の太字「羕」に対し、左側「木」偏全体をコバルトガラスと琥珀毛細管の接ぎ木樹（glass-botanical-graft）へ置換する。
+abstraction: 濃紺空間の太字「羕」と対等に釣り合う線幅・量感で、左側「木」偏全体をコバルトガラスと琥珀毛細管の接ぎ木樹（glass-botanical-graft）へ置換する。
 parts:
   - asset: glass-botanical-graft
     region: 左側の「木」偏全体
-    contribution: 濃紺空間の太字「羕」に対し、左側「木」偏全体をコバルトガラスと琥珀毛細管の接ぎ木樹（glass-botanical-graft）へ置換する。
+    contribution: 濃紺空間の太字「羕」と対等に釣り合う線幅・量感で、左側「木」偏全体をコバルトガラスと琥珀毛細管の接ぎ木樹（glass-botanical-graft）へ置換する。
     role: primary
 approach_key: 様-tree-inheritance-graft
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/様/tree_inheritance_graft.png
 standalone_criteria:

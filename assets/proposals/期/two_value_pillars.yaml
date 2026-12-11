@@ -4,17 +4,17 @@ name: 「其」を貫く二本縦柱を暗空間の二値遷移セル列で置�
 target_glyph: 期
 glyph_scope: parts
 coverage_complete: true
-abstraction: 暗空間の太字「其」横桁・八脚・「月」を保持し、上から底桁まで貫く左右二本の垂直柱を環と琥珀円盤が反転伝播する二値遷移セル列（two-value-transition）へ置換する。
+abstraction: 暗空間の太字「其」横桁・八脚・「月」に対し、左右二本の縦柱を途切れず前面に立つ二値遷移セル列（two-value-transition）へ置換し、全セルの状態遷移を遮蔽なく可視化する。
 parts:
   - asset: two-value-transition
     region: 其を貫く二本縦柱
-    contribution: 暗空間の太字「其」横桁・八脚・「月」を保持し、上から底桁まで貫く左右二本の垂直柱を環と琥珀円盤が反転伝播する二値遷移セル列（two-value-transition）へ置換する。
+    contribution: 暗空間の太字「其」横桁・八脚・「月」に対し、左右二本の縦柱を途切れず前面に立つ二値遷移セル列（two-value-transition）へ置換し、全セルの状態遷移を遮蔽なく可視化する。
     role: primary
 approach_key: 期-two-value-pillars
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/期/two_value_pillars.png
 standalone_criteria:

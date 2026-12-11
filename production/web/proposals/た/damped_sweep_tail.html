@@ -6,23 +6,25 @@
 <style>
   html, body { margin: 0; padding: 0; overflow: hidden; background: #f5f1e9; }
   canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
-  iframe.mat { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; border: 1px solid rgba(40,36,30,0.22); background: #0b0e14; }
+  .matWrap { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; overflow: hidden; border: 1px solid rgba(40,36,30,0.22); background: #0b0e14; }
+  iframe.mat { position: absolute; left: 71px; top: 0; width: 1280px; height: 720px; border: 0; transform: scale(0.338889); transform-origin: top left; }
 </style>
 </head>
 <body>
 <canvas id="stage" width="1280" height="720"></canvas>
-<iframe id="matFrame" class="mat" src="../../liquid-mercury-arc/index.html?phase=0.25"></iframe>
+<div id="matWrap" class="matWrap"><iframe id="matFrame" class="mat" src="../../liquid-mercury-arc/index.html?phase=0.25"></iframe></div>
 <script>
 (function () {
   "use strict";
   const W = 1280, H = 720;
-  const CFG = {"glyph":"た","material":"liquid-mercury-arc","label":"右下の最終払い弧","title":"右下の最終払いを暗空間の液体金属メニスカス弧に置換した「た」","abstraction":"暗空間の太字「ナ」と「こ」上画に対し、右下で大きく払う最終画を輝く液体金属メニスカス弧（liquid-mercury-arc）へ置換する。","footer":"proposal-た-damped-sweep-tail  /  liquid-mercury-arc (3d,fluid / 制御工学B)","font":"700 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif","bg":"#0e131b","ink":"#f3eee4","isDark":true,"mode":"whole","count":1,"footprint":{"x0":0.43,"y0":0.68,"x1":1,"y1":1},"groups":null,"cut":[{"x0":0.43,"y0":0.67,"x1":1.04,"y1":1.04}],"others":[{"x0":0,"y0":0,"x1":0.425,"y1":1},{"x0":0,"y0":0,"x1":1,"y1":0.665}],"pad":{"x":-0.05,"y":-0.06,"w":0.12,"h":0.12},"flipX":false,"drawGlassCrossbar":false,"bookFrame":false,"ellipseBoost":false,"ribbonPts":null,"abstractShape":"arc"};
+  const CFG = {"glyph":"た","material":"liquid-mercury-arc","label":"右下の最終払い弧","title":"右下の最終払いを太字量感の液体金属メニスカス弧に置換した「た」","abstraction":"暗空間の太字「ナ」と「こ」上画と線幅を揃え、右下で大きく払う最終画を輝く液体金属メニスカス弧（liquid-mercury-arc）へ置換する。","footer":"proposal-た-damped-sweep-tail  /  liquid-mercury-arc (3d,fluid / 制御工学B)","font":"700 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif","bg":"#0e131b","ink":"#f3eee4","isDark":true,"mode":"whole","count":1,"footprint":{"x0":0.42,"y0":0.67,"x1":1.01,"y1":1},"groups":null,"cut":[{"x0":0.43,"y0":0.67,"x1":1.04,"y1":1.04}],"others":[{"x0":0,"y0":0,"x1":0.425,"y1":1},{"x0":0,"y0":0,"x1":1,"y1":0.665}],"pad":{"x":-0.06,"y":-0.06,"w":0.14,"h":0.14},"flipX":false,"filter":null,"matOnTop":false,"abstractShape":"arc"};
   const ONLY = new URLSearchParams(location.search).get("only");
 
   const canvas = document.getElementById("stage");
   const ctx = canvas.getContext("2d");
+  const matWrap = document.getElementById("matWrap");
   const matFrame = document.getElementById("matFrame");
-  if (ONLY === "reconstruction") matFrame.style.display = "none";
+  if (ONLY === "reconstruction") matWrap.style.display = "none";
 
   const glyphCv = document.createElement("canvas");
   glyphCv.width = 520; glyphCv.height = 520;
@@ -125,13 +127,6 @@
     };
   }
 
-  function inkPt(pt) {
-    return [
-      REC_GLYPH_X + (inkBox.x + pt[0] * inkBox.w) * REC_SCALE,
-      REC_GLYPH_Y + (inkBox.y + pt[1] * inkBox.h) * REC_SCALE,
-    ];
-  }
-
   function buildSpec() {
     const f = CFG.footprint;
     const base = inkRect(f);
@@ -142,10 +137,10 @@
     base.w += CFG.pad.w * bw;
     base.h += CFG.pad.h * bh;
     const groups = CFG.groups ? CFG.groups.map(inkRect) : [base];
-    const boxes = groups.map((g) => ({ ...g, along: g.w >= g.h ? "x" : "y", count: 4 }));
+    const boxes = groups.map((g) => ({ ...g, along: g.w >= g.h ? "x" : "y", count: CFG.count || 6 }));
     return {
       unit: CFG.label,
-      mode: CFG.mode === "ribbon-curve" ? "whole" : CFG.mode,
+      mode: CFG.mode === "reconstruct" ? "group" : CFG.mode,
       count: CFG.count,
       mask: maskCv,
       maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
@@ -159,29 +154,39 @@
 
   function drawAbstractUnit(cx, cy) {
     ctx.save();
-    ctx.strokeStyle = "rgba(38,34,29,0.82)";
-    ctx.fillStyle = "rgba(184,75,47,0.18)";
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "rgba(38,34,29,0.85)";
+    ctx.fillStyle = "rgba(184,75,47,0.22)";
+    ctx.lineWidth = 2.4;
     const sh = CFG.abstractShape;
-    if (sh === "bars") {
-      for (let i = -1; i <= 1; i++) {
-        ctx.fillRect(cx - 72, cy + i * 32 - 9, 144, 18);
-        ctx.strokeRect(cx - 72, cy + i * 32 - 9, 144, 18);
+    if (sh === "bar") {
+      ctx.fillRect(cx - 86, cy - 15, 172, 30);
+      ctx.strokeRect(cx - 86, cy - 15, 172, 30);
+    } else if (sh === "two-bars") {
+      ctx.fillRect(cx - 86, cy - 34, 172, 22);
+      ctx.strokeRect(cx - 86, cy - 34, 172, 22);
+      ctx.fillRect(cx - 60, cy + 12, 120, 22);
+      ctx.strokeRect(cx - 60, cy + 12, 120, 22);
+    } else if (sh === "four-bars") {
+      for (let i = 0; i < 4; i++) {
+        const y0 = cy - 60 + i * 34;
+        ctx.fillRect(cx - 68, y0, 136, 18);
+        ctx.strokeRect(cx - 68, y0, 136, 18);
       }
-    } else if (sh === "triangle") {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 68);
-      ctx.lineTo(cx + 76, cy + 56);
-      ctx.lineTo(cx - 76, cy + 56);
-      ctx.closePath();
-      ctx.fill(); ctx.stroke();
-    } else if (sh === "ellipse") {
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, 78, 48, -0.22, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, 50, 28, -0.22, 0, Math.PI * 2);
-      ctx.stroke();
+    } else if (sh === "pair") {
+      ctx.fillRect(cx - 56, cy - 68, 30, 136);
+      ctx.strokeRect(cx - 56, cy - 68, 30, 136);
+      ctx.fillRect(cx + 26, cy - 68, 30, 136);
+      ctx.strokeRect(cx + 26, cy - 68, 30, 136);
+    } else if (sh === "weave") {
+      ctx.strokeStyle = "#b88a34";
+      ctx.lineWidth = 10;
+      for (const dx of [-46, 0, 46]) {
+        ctx.beginPath(); ctx.moveTo(cx + dx, cy - 58); ctx.lineTo(cx + dx, cy + 58); ctx.stroke();
+      }
+      ctx.strokeStyle = "#3c6e68";
+      for (const dy of [-40, 0, 40]) {
+        ctx.beginPath(); ctx.moveTo(cx - 72, cy + dy); ctx.lineTo(cx + 72, cy + dy); ctx.stroke();
+      }
     } else if (sh === "arc") {
       ctx.lineWidth = 10;
       ctx.lineCap = "round";
@@ -199,26 +204,73 @@
       ctx.fillStyle = "rgba(184,75,47,0.85)";
       for (let r = -2; r <= 2; r++) {
         for (let c = -2; c <= 2; c++) {
-          ctx.beginPath();
-          ctx.arc(cx + c * 22, cy + r * 22, 5.2, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + c * 22, cy + r * 22, 5.2, 0, Math.PI * 2); ctx.fill();
         }
       }
-    } else if (sh === "pair") {
-      ctx.fillRect(cx - 64, cy - 56, 48, 112);
-      ctx.strokeRect(cx - 64, cy - 56, 48, 112);
-      ctx.fillRect(cx + 16, cy - 56, 48, 112);
-      ctx.strokeRect(cx + 16, cy - 56, 48, 112);
-    } else if (sh === "book") {
-      ctx.fillRect(cx - 72, cy - 56, 72, 112);
-      ctx.strokeRect(cx - 72, cy - 56, 72, 112);
-      ctx.fillRect(cx, cy - 56, 72, 112);
-      ctx.strokeRect(cx, cy - 56, 72, 112);
-      ctx.beginPath(); ctx.moveTo(cx, cy - 56); ctx.lineTo(cx, cy + 56); ctx.stroke();
-    } else {
-      ctx.fillRect(cx - 58, cy - 62, 116, 124);
-      ctx.strokeRect(cx - 58, cy - 62, 116, 124);
     }
+    ctx.restore();
+  }
+
+  function drawKenWeave(phase) {
+    // Bold over-under strand-weave explicitly weaving 僉's 一 + 口 enclosure + central vertical axis
+    const sway = Math.sin(phase * Math.PI * 2) * 2.5;
+    const rTop = inkRect({ x0: 0.51, y0: 0.35, x1: 0.89, y1: 0.35 });
+    const rMid = inkRect({ x0: 0.48, y0: 0.46, x1: 0.93, y1: 0.46 });
+    const rBot = inkRect({ x0: 0.48, y0: 0.67, x1: 0.93, y1: 0.67 });
+    const rVL = inkRect({ x0: 0.515, y0: 0.43, x1: 0.515, y1: 0.70 });
+    const rVC = inkRect({ x0: 0.705, y0: 0.33, x1: 0.705, y1: 0.71 });
+    const rVR = inkRect({ x0: 0.895, y0: 0.43, x1: 0.895, y1: 0.70 });
+    const lw = Math.max(11, REC_SCALE * 23);
+
+    const drawVert = (vx, y0, y1, ph) => {
+      ctx.strokeStyle = "#b88936";
+      ctx.lineWidth = lw;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      for (let k = 0; k <= 16; k++) {
+        const t = k / 16;
+        const px = vx + Math.sin(t * Math.PI * 2 + ph) * lw * 0.14;
+        const py = y0 + (y1 - y0) * t;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = "#e2bc6b";
+      ctx.lineWidth = lw * 0.36;
+      ctx.stroke();
+    };
+    const drawHoriz = (x0, x1, hy, tilt) => {
+      ctx.save();
+      ctx.strokeStyle = "rgba(32,42,38,0.34)";
+      ctx.lineWidth = lw * 1.06;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x0, hy + tilt + lw * 0.14);
+      ctx.lineTo(x1, hy - tilt + lw * 0.14);
+      ctx.stroke();
+      ctx.strokeStyle = "#3f6f68";
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(x0, hy + tilt);
+      ctx.lineTo(x1, hy - tilt);
+      ctx.stroke();
+      ctx.strokeStyle = "#6fa49c";
+      ctx.lineWidth = lw * 0.32;
+      ctx.stroke();
+      ctx.restore();
+    };
+    ctx.save();
+    // Base vertical warp strands (left wall, central spine, right wall of 口)
+    drawVert(rVL.x, rVL.y, rVL.y + rVL.h, 0.4);
+    drawVert(rVC.x, rVC.y, rVC.y + rVC.h, 1.8);
+    drawVert(rVR.x, rVR.y, rVR.y + rVR.h, 3.1);
+    // Horizontal weft strands crossing over (一 bar, 口 top bar, 口 bottom bar)
+    drawHoriz(rTop.x, rTop.x + rTop.w, rTop.y, sway * 0.4);
+    drawHoriz(rMid.x, rMid.x + rMid.w, rMid.y, -sway * 0.5);
+    drawHoriz(rBot.x, rBot.x + rBot.w, rBot.y, sway * 0.5);
+    // Over-weave vertical bridge segments so true over/under interlacing reads clearly
+    drawVert(rVC.x, rMid.y - lw * 0.65, rMid.y + lw * 0.65, 1.8);
+    drawVert(rVL.x, rBot.y - lw * 0.65, rBot.y + lw * 0.65, 0.4);
+    drawVert(rVR.x, rBot.y - lw * 0.65, rBot.y + lw * 0.65, 3.1);
     ctx.restore();
   }
 
@@ -231,121 +283,27 @@
       ctx.scale(-1, 1);
       ctx.translate(-cx, 0);
     }
-    if (CFG.mode === "bit-counter") {
-      const off = document.createElement("canvas");
-      off.width = 1280; off.height = 720;
-      const octx = off.getContext("2d");
-      mat.draw(octx, phase);
-      ctx.filter = "brightness(1.48) contrast(1.22)";
-      ctx.drawImage(off, 140, 140, 1000, 440, spec.x, spec.y, spec.w, spec.h);
+    if (CFG.filter) ctx.filter = CFG.filter;
+
+    if (CFG.mode === "weave-ken") {
+      drawKenWeave(phase);
+    } else if (CFG.mode === "reconstruct" && typeof mat.reconstruct === "function") {
+      for (const b of spec.boxes) {
+        ctx.fillStyle = "rgba(14,20,32,0.96)";
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = "rgba(255,194,86,0.90)";
+        ctx.lineWidth = Math.max(2.2, b.w * 0.065);
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+      }
+      ctx.filter = "brightness(1.55) contrast(1.26) saturate(1.25)";
+      mat.reconstruct(ctx, spec.boxes, phase);
       ctx.filter = "none";
-      ctx.strokeStyle = "rgba(104,232,188,0.88)";
-      ctx.lineWidth = Math.max(2, spec.w * 0.011);
-      ctx.strokeRect(spec.x, spec.y, spec.w, spec.h);
-    } else if (CFG.mode === "ribbon-curve" && CFG.ribbonPts && CFG.ribbonPts.length >= 2) {
-      const pts = CFG.ribbonPts.map(inkPt);
-      const pal = mat.palette || { cyan: "#5ae6ff", magenta: "#f072d8" };
-      const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
-      g.addColorStop(0, pal.cyan || "#5ae6ff");
-      g.addColorStop(0.55, pal.magenta || "#f072d8");
-      g.addColorStop(1, "#ff9f58");
-      const traceSmooth = () => {
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length - 1; i++) {
-          const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
-          const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
-          ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
-        }
-        ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
-      };
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = g;
-      ctx.lineWidth = Math.max(15, REC_SCALE * 30);
-      ctx.shadowColor = "rgba(90,230,255,0.58)";
-      ctx.shadowBlur = 18;
-      traceSmooth();
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(255,255,255,0.82)";
-      ctx.lineWidth = Math.max(4.5, REC_SCALE * 8);
-      traceSmooth();
-      ctx.stroke();
     } else if (typeof mat.substitute === "function") {
-      if (CFG.bookFrame) {
-        const pad = Math.max(6, spec.w * 0.035);
-        ctx.fillStyle = "#591d1c";
-        ctx.beginPath();
-        ctx.roundRect(spec.x - pad, spec.y - pad * 0.8, spec.w + pad * 2, spec.h + pad * 1.6, 6);
-        ctx.fill();
-        ctx.strokeStyle = "#d9a95b";
-        ctx.lineWidth = Math.max(2, spec.w * 0.012);
-        ctx.stroke();
-      }
       mat.substitute(ctx, spec, phase);
-      if (CFG.ellipseBoost) {
-        // Reinforce gyre-ellipse's fine orbital rings so pulled-back weight matches bold 700 typography
-        const ecx = spec.x + spec.w * 0.5;
-        const ecy = spec.y + spec.h * 0.5;
-        const rx = spec.w * 0.44;
-        const ry = spec.h * 0.36;
-        const a = Math.sin(phase * Math.PI * 2) * 0.14;
-        ctx.save();
-        ctx.translate(ecx, ecy);
-        ctx.strokeStyle = "rgba(232,244,255,0.92)";
-        ctx.lineWidth = Math.max(5.5, REC_SCALE * 10);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx, ry, -0.22 + a, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(244,192,98,0.88)";
-        ctx.lineWidth = Math.max(4, REC_SCALE * 7.5);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx * 0.72, ry * 0.86, 0.34 - a, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = "#ffd37a";
-        ctx.beginPath();
-        ctx.arc(Math.cos(-0.22 + a) * rx, Math.sin(-0.22 + a) * ry, Math.max(5, REC_SCALE * 9), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      if (CFG.bookFrame) {
-        const midX = spec.x + spec.w * 0.5;
-        const gShade = ctx.createLinearGradient(midX - spec.w * 0.08, 0, midX + spec.w * 0.08, 0);
-        gShade.addColorStop(0, "rgba(25,20,16,0)");
-        gShade.addColorStop(0.5, "rgba(25,20,16,0.48)");
-        gShade.addColorStop(1, "rgba(25,20,16,0)");
-        ctx.fillStyle = gShade;
-        ctx.fillRect(midX - spec.w * 0.08, spec.y, spec.w * 0.16, spec.h);
-        ctx.strokeStyle = "rgba(38,32,26,0.42)";
-        ctx.lineWidth = Math.max(1.5, spec.w * 0.008);
-        for (let row = 0; row < 6; row++) {
-          const ly = spec.y + spec.h * (0.16 + row * 0.125);
-          ctx.beginPath();
-          ctx.moveTo(spec.x + spec.w * 0.08, ly);
-          ctx.lineTo(midX - spec.w * 0.07, ly);
-          ctx.moveTo(midX + spec.w * 0.07, ly);
-          ctx.lineTo(spec.x + spec.w * 0.92, ly);
-          ctx.stroke();
-        }
-        ctx.fillStyle = "#b8322a";
-        ctx.fillRect(midX - spec.w * 0.014, spec.y + spec.h * 0.72, spec.w * 0.028, spec.h * 0.34);
-      }
     } else if (typeof mat.draw === "function") {
       mat.draw(ctx, phase);
     }
-
-    if (CFG.drawGlassCrossbar) {
-      const r = inkRect({ x0: 0.01, y0: 0.255, x1: 0.34, y1: 0.255 });
-      const cy = r.y;
-      ctx.lineCap = "round";
-      ctx.strokeStyle = "rgba(116,216,252,0.92)";
-      ctx.lineWidth = Math.max(11, spec.h * 0.068);
-      ctx.beginPath(); ctx.moveTo(r.x, cy); ctx.lineTo(r.x + r.w, cy); ctx.stroke();
-      ctx.strokeStyle = "#f9b84a";
-      ctx.lineWidth = Math.max(4.5, spec.h * 0.028);
-      ctx.beginPath(); ctx.moveTo(r.x + r.w * 0.06, cy); ctx.lineTo(r.x + r.w * 0.94, cy); ctx.stroke();
-    }
+    ctx.filter = "none";
     ctx.restore();
   }
 
@@ -357,10 +315,15 @@
       ctx.fillStyle = CFG.bg;
       ctx.fillRect(0, 0, W, H);
       if (ready) {
-        if (CFG.mode !== "field") {
+        if (CFG.mode === "field") {
+          renderMaterial(mat, phase);
+        } else if (CFG.matOnTop) {
           ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+          renderMaterial(mat, phase);
+        } else {
+          ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+          renderMaterial(mat, phase);
         }
-        renderMaterial(mat, phase);
       }
       return;
     }
@@ -454,7 +417,7 @@
     while (Date.now() < dl) {
       const cw = matFrame.contentWindow;
       const m = cw && cw.MATERIAL;
-      if (m && (m.ready === true || (m.ready === undefined && (typeof m.substitute === "function" || typeof m.draw === "function")))) break;
+      if (m && (m.ready === true || (m.ready === undefined && (typeof m.substitute === "function" || typeof m.reconstruct === "function" || typeof m.draw === "function")))) break;
       await new Promise((r) => setTimeout(r, 40));
     }
     await new Promise((r) => setTimeout(r, 150));

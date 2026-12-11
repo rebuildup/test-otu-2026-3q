@@ -1,19 +1,19 @@
 id: proposal-末-dot-ground
 kind: glyph-proposal
-name: 太字骨格を琥珀LEDドット場へ定着した「末」
+name: 太字骨格を高輝度琥珀LEDドット場へ定着した「末」
 target_glyph: 末
 glyph_scope: whole
-abstraction: 上長下短の二横画と左右払いを持つ「末」全体を、高コントラストなLEDドット場（dot-field）の点滅格子として定着する。
+abstraction: 上長下短の二横画と左右払いを持つ「末」全体を、引き縮尺でも鮮明に発色する高コントラストLEDドット場（dot-field）の点滅格子として定着する。
 parts:
   - asset: dot-field
     region: 字形全体のLED格子
-    contribution: 上長下短の二横画と左右払いを持つ「末」全体を、高コントラストなLEDドット場（dot-field）の点滅格子として定着する。
+    contribution: 上長下短の二横画と左右払いを持つ「末」全体を、引き縮尺でも鮮明に発色する高コントラストLEDドット場（dot-field）の点滅格子として定着する。
     role: primary
 approach_key: 末-dot-ground
 status: prototyped
 produced_by: agent:main
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/末/dot_ground.png
 standalone_criteria:

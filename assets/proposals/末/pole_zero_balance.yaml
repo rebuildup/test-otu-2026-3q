@@ -1,20 +1,20 @@
 id: proposal-末-pole-zero-balance
 kind: glyph-proposal
-name: 上下二横画を暗空間の不等長石英極零点天秤へ置換した「末」
+name: 上下二横画を太字量感の不等長石英極零点天秤へ置換した「末」
 target_glyph: 末
 glyph_scope: parts
 coverage_complete: true
-abstraction: 暗空間の太字縦芯・下払いに交差する上長下短の二横画を、極・零点レティクルが発光する石英天秤（pole-zero-scales）へ置換する。
+abstraction: 暗空間の太字縦芯・下払いに交差する上長下短の二横画を、活字と等重量の厚みを持つ発光石英極零点天秤（pole-zero-scales）へ置換する。
 parts:
   - asset: pole-zero-scales
     region: 上下の長短二横画
-    contribution: 暗空間の太字縦芯・下払いに交差する上長下短の二横画を、極・零点レティクルが発光する石英天秤（pole-zero-scales）へ置換する。
+    contribution: 暗空間の太字縦芯・下払いに交差する上長下短の二横画を、活字と等重量の厚みを持つ発光石英極零点天秤（pole-zero-scales）へ置換する。
     role: primary
 approach_key: 末-pole-zero-balance
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/末/pole_zero_balance.png
 standalone_criteria:

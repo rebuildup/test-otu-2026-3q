@@ -1,20 +1,20 @@
 id: proposal-た-damped-sweep-tail
 kind: glyph-proposal
-name: 右下の最終払いを暗空間の液体金属メニスカス弧に置換した「た」
+name: 右下の最終払いを太字量感の液体金属メニスカス弧に置換した「た」
 target_glyph: た
 glyph_scope: parts
 coverage_complete: true
-abstraction: 暗空間の太字「ナ」と「こ」上画に対し、右下で大きく払う最終画を輝く液体金属メニスカス弧（liquid-mercury-arc）へ置換する。
+abstraction: 暗空間の太字「ナ」と「こ」上画と線幅を揃え、右下で大きく払う最終画を輝く液体金属メニスカス弧（liquid-mercury-arc）へ置換する。
 parts:
   - asset: liquid-mercury-arc
     region: 右下の最終払い弧
-    contribution: 暗空間の太字「ナ」と「こ」上画に対し、右下で大きく払う最終画を輝く液体金属メニスカス弧（liquid-mercury-arc）へ置換する。
+    contribution: 暗空間の太字「ナ」と「こ」上画と線幅を揃え、右下で大きく払う最終画を輝く液体金属メニスカス弧（liquid-mercury-arc）へ置換する。
     role: primary
 approach_key: た-damped-sweep-tail
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/た/damped_sweep_tail.png
 standalone_criteria:
