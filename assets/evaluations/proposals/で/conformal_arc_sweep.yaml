@@ -1,0 +1,28 @@
+unit: "proposal-で-conformal-arc-sweep"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/で/conformal_arc_sweep.yaml, sha256: "33045c27bb5ae3141a993fcee1b01bf24cfcec513e99894872c8fdb813dea31b"}
+  previews:
+    - {path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "a6d9277827dfabd8fd817d6f823060213cd614cd3ffca5d85455968f9e70f683"}
+  materials:
+    - {id: "conformal-arc-map", sha256: "f086793f663b75a53b71c4eb0ab36e13df2b7d4db531459019ebbf251dd2284e"}
+  compared_with:
+    - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
+    - {proposal: "proposal-で-letterpress-bridge", sha256: "3661e42d2f4a51552fdf10bebadca656fc7bc2adcc6d151878937fbd22096dbb"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "71fbd264be3996e0aeeae007936eac4a9e268afe4caeb2a56de09c7c27df04aa"}
+    - {proposal: "proposal-で-top-layers", sha256: "b9dba2edaf32d01e235dbe61f3deccde736101b0f7ca47fb7b5c26aa2e62260a"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "2206c9acfcfed8fc77243f55b95a92d655f9aa987c81c34ea0930f5909e0a65a"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/conformal_arc_sweep.png）および無ラベル引き一覧（unlabelled_35_v3.png #26 / v3_11_small.png）で、濃紺暗空間の太字クリーム濁点2画に対し、「て」の上横画と深いC字湾曲一筆が太線化された金・シアンの直交等角写像網＋上部平行4線（conformal-arc-map）へ置換されている。従来上部へ大きくはみ出していた扇象限の突出が解消され、無ラベル引きでも「で」として即座に判読できる。", evidence: [{path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "a6d9277827dfabd8fd817d6f823060213cd614cd3ffca5d85455968f9e70f683"}, {path: assets/previews/proposals/で/reconstructions/conformal_arc_sweep.png, sha256: "893f77a8f32494a62c9b043c25269428c663b90b1ee285f165bfa752e446f224"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "同心円弧と上部平行4線の線幅を十分に太く再設計したことで、右肩の太字クリーム濁点と視覚的重量が均等に釣り合うようになった。扇の上端も上部水平4線位置で綺麗に収まり（実寸で最外周金弧角が最上線に3〜4px接する程度で見切りは端正）、単なる線のなぞりではなく等角写像の空間曲率として「て」の骨格を支える必然性が高い。", evidence: [{path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "a6d9277827dfabd8fd817d6f823060213cd614cd3ffca5d85455968f9e70f683"}, {path: assets/previews/proposals/で/reconstructions/conformal_arc_sweep.png, sha256: "893f77a8f32494a62c9b043c25269428c663b90b1ee285f165bfa752e446f224"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ「て」本体を対象とする one-ribbon（連続発光位相リボン）・curve-gyre（閉楕円軌道）や、上横棒の letterpress-bridge / top-layers、濁点の twin-register-beacons と異なり、太線化した同心弧と放射線が直交する数理的な等角写像格子網で「て」の湾曲空間を構築する手法が独自である。", evidence: [{path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "a6d9277827dfabd8fd817d6f823060213cd614cd3ffca5d85455968f9e70f683"}, {path: assets/previews/proposals/で/reconstructions/conformal_arc_sweep.png, sha256: "893f77a8f32494a62c9b043c25269428c663b90b1ee285f165bfa752e446f224"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

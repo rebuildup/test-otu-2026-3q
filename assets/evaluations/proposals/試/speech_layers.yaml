@@ -1,0 +1,29 @@
+unit: "proposal-試-speech-layers"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/試/speech_layers.yaml, sha256: "17f63024338dadbfcbc448c73e2456d673872d7b04c2767a7da61c7f653f2b0a"}
+  previews:
+    - {path: assets/previews/proposals/試/speech_layers.png, sha256: "0e08f08f67ecc2f4a9a03c60a12e57a0652529e0bd343fbbd3eee4bf5593bf23"}
+  materials:
+    - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
+  compared_with:
+    - {proposal: "proposal-試-aperture-chamber", sha256: "50e851bbd7df28a7e09ddb833f292f7c37cfe39fd12afcc31f25f0c3a5e360d7"}
+    - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
+    - {proposal: "proposal-試-halftone-work", sha256: "93ae2a1a66e14538bd347bb883609ccd33b1c3cb0ad0b41f2dd9ea7d479708d9"}
+    - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
+    - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "4c37a1c7cc06acd47dbca7fd8382c009fd5c8286d8e9c5a30bbf7187ec88e0e5"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル2が言偏上部の4本横画に一致する4段水平バーへ改訂され、パネル3も6層建築スラブ全体（layer-architecture）を見切れなく表示している。再構成図では太字黒活字の「口」と「式」に対し言偏上部の4横画が旧筆画残渣なく4層の面取り建築プレートへ置換され、実寸・ラベルなし引き一覧（unlabelled_35_v3 #10 / v3_11_small）の双方で明快に「試」と判読できる。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "0e08f08f67ecc2f4a9a03c60a12e57a0652529e0bd343fbbd3eee4bf5593bf23"}, {path: assets/previews/proposals/試/reconstructions/speech_layers.png, sha256: "81fadadb4c675bdff8bedce940d42273d62e5b1fab988235a342317a492ae263"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "4層の青灰・濃青緑・黄土茶スラブの明度と影の締まりが前回より一段重厚に引き締められたことで、太字の「口」「式」と視覚的重量がしっかり釣り合い、クリーム紙地上での図地分離と建築的積層感が引き縮尺（unlabelled_35_v3 #10 / v3_11_small）でも力強く機能している。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "0e08f08f67ecc2f4a9a03c60a12e57a0652529e0bd343fbbd3eee4bf5593bf23"}, {path: assets/previews/proposals/試/reconstructions/speech_layers.png, sha256: "81fadadb4c675bdff8bedce940d42273d62e5b1fab988235a342317a492ae263"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（「工」上下横画の halftone-work、「弋」反り跳ね画の rite-ribbon / ceramic-hook-pendulum、「口」の aperture-chamber / mouth-book、記録カード片スライスの prompt-echo-cards）と異なり、言偏上部の4横画を重厚な建築的水平層スラブ群で置換する独自手法である。", evidence: [{path: assets/previews/proposals/試/speech_layers.png, sha256: "0e08f08f67ecc2f4a9a03c60a12e57a0652529e0bd343fbbd3eee4bf5593bf23"}, {path: assets/previews/proposals/試/reconstructions/speech_layers.png, sha256: "81fadadb4c675bdff8bedce940d42273d62e5b1fab988235a342317a492ae263"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

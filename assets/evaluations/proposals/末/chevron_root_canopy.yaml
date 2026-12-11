@@ -12,10 +12,11 @@ subject:
     - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
-    - {proposal: "proposal-末-dot-ground", sha256: "1820889f6451e2601a0d34f6bee0e7600f9f8aceef8ce55064fa4050621bf35a"}
+    - {proposal: "proposal-末-dot-ground", sha256: "0d8dcbc40fce834549b3894d7f9b890b9fafc3dc59b3bdd198efce82a77a0387"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
-    - {proposal: "proposal-末-pole-zero-balance", sha256: "6872f0b36912d4fa3cc15f348909622821fd677dc47e4bf52ccd2a11317c5b72"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "52501d55dd7dc99c4a0fc0f9d547cd79e032aa390ea342f85c9a2ab0cc8680b6"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "暗紺背景上に太字生成り白の上長下短二横画と貫通縦芯を明瞭に保持し、旧払いの破線跡や交点下の楔状残骸を完全に除去した位置へ、銀白・藍灰の交互面と金肋線で構成された山形プリーツ折板（pleated-chevron-fold）を配置している。実寸および引き縮小（fix6_small / fix6_tiny）の双方で左右八の字の開脚幅と上長下短の比率が明快に保たれ、「末」と即座に判読できる。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "e496dc6af5e809d22023b465f14b767edf07f063346fdbdcd41e959e2aa6a2ee"}, {path: assets/previews/proposals/末/reconstructions/chevron_root_canopy.png, sha256: "eab15f69e9e10c51bda6b9451ab0f9418417d57e40c0f68a4ba0cd5729573b99"}]}

@@ -1,0 +1,29 @@
+unit: "proposal-た-damped-sweep-tail"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p4
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/た/damped_sweep_tail.yaml, sha256: "77b72e4a970538aec38d3858a4b2cd2529afef893373a3d28dae5afe97c5a90b"}
+  previews:
+    - {path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "84e291a15a63690ff28ce109af257b62f88d2ce637bac191112f7a7662879edb"}
+  materials:
+    - {id: "liquid-mercury-arc", sha256: "b7ad13f47a295202d45318e6e81602a3b4e503d5dcdc36f84eb6d8f72bf5b2ae"}
+  compared_with:
+    - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "6878533f0d0f5aa26775b568ceddb6ea365f9bd858b35e5aa5cafe433256b281"}
+    - {proposal: "proposal-た-letterpress-crossbar", sha256: "145f30cc5065b8996e4e4f6372e83bdfe6d0e2506430392bc5b027b8a6c13ee6"}
+    - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "暗紺空間上に太い生成り色の「ナ」と「こ」上画を活字として置き、右下の最終払い弧を太字量感へ厚肉化した銀青の液体金属メニスカス管（liquid-mercury-arc）で置換している。前版で細身だった払い弧の線幅が太字「ナ」「一」としっかり揃い、旧筆画の残滓もなく、実寸再構成図・引き一覧（v3_11_small）・ラベルなし一覧（unlabelled_35_v3 #34）のすべてで事前知識なしに「た」として即座に判読できる。", evidence: [{path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "84e291a15a63690ff28ce109af257b62f88d2ce637bac191112f7a7662879edb"}, {path: assets/previews/proposals/た/reconstructions/damped_sweep_tail.png, sha256: "5fb9ca094c337cb868b7fb75ac14d432447b5816483fad1bba82e65e97038d3d"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "文字末尾を右へ受け流す最終払いの位置・幅に対し、太肉化された鏡面液体金属管の艶やかなハイライトと視覚的重量がマットな生成り活字と綺麗に釣合い、右端の軽快な跳ね上がりも「こ」下画の払いと自然に調和している。", evidence: [{path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "84e291a15a63690ff28ce109af257b62f88d2ce637bac191112f7a7662879edb"}, {path: assets/previews/proposals/た/reconstructions/damped_sweep_tail.png, sha256: "5fb9ca094c337cb868b7fb75ac14d432447b5816483fad1bba82e65e97038d3d"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（左上水平層 band-architecture、右側2画網点板 bipartite-echo-slabs、左横活版梁 letterpress-crossbar、欧文連字 ligature-type、左十字治具 orthogonal-divider-cross、右側楕円軌道 sweep-ellipse）と異なり、右下の最終払い1画のみを暗空間上の太肉鏡面流体金属弧へ置換する局所対比手法が独自である。", evidence: [{path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "84e291a15a63690ff28ce109af257b62f88d2ce637bac191112f7a7662879edb"}, {path: assets/previews/proposals/た/reconstructions/damped_sweep_tail.png, sha256: "5fb9ca094c337cb868b7fb75ac14d432447b5816483fad1bba82e65e97038d3d"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

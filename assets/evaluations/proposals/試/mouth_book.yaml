@@ -16,7 +16,7 @@ subject:
     - {proposal: "proposal-試-halftone-work", sha256: "93ae2a1a66e14538bd347bb883609ccd33b1c3cb0ad0b41f2dd9ea7d479708d9"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
     - {proposal: "proposal-試-rite-ribbon", sha256: "4c37a1c7cc06acd47dbca7fd8382c009fd5c8286d8e9c5a30bbf7187ec88e0e5"}
-    - {proposal: "proposal-試-speech-layers", sha256: "e0edcf3ff37ad68d9112f7e27c6ff7d28234aa103908984967a8a09ca42b209b"}
+    - {proposal: "proposal-試-speech-layers", sha256: "17f63024338dadbfcbc448c73e2456d673872d7b04c2767a7da61c7f653f2b0a"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "実寸再構成図で言偏下部の「口」を置換する生成り〜淡ベージュの開いた本（open-book）が、同系色のクリーム紙背景へ輪郭ごと同化している。引き縮小一覧（legacy_15_small）では「口」の領域がぼんやりした薄茶の滲みへ退行し、背景分離と引きでの文字構造の明瞭さを欠く。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "4ad9e433084fbfeef706725679e93e51725a28971f2ec6fa695c54ab409a5116"}, {path: assets/previews/proposals/試/reconstructions/mouth_book.png, sha256: "ecd1b9ca262c7f7895ac129ee8cfa5504d608526e9e1f1c70ff8842cd71c1be4"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "極細（300 300px）の針状黒活字に対し、淡色紙面オブジェクトを低コントラストのまま下に貼り置いているため、残存活字と置換素材の視覚的重量・明度階層が噛み合わず、引き縮尺で言偏の土台感が失われる。", evidence: [{path: assets/previews/proposals/試/mouth_book.png, sha256: "4ad9e433084fbfeef706725679e93e51725a28971f2ec6fa695c54ab409a5116"}, {path: assets/previews/proposals/試/reconstructions/mouth_book.png, sha256: "ecd1b9ca262c7f7895ac129ee8cfa5504d608526e9e1f1c70ff8842cd71c1be4"}]}

@@ -13,9 +13,10 @@ subject:
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
-    - {proposal: "proposal-末-dot-ground", sha256: "1820889f6451e2601a0d34f6bee0e7600f9f8aceef8ce55064fa4050621bf35a"}
-    - {proposal: "proposal-末-pole-zero-balance", sha256: "6872f0b36912d4fa3cc15f348909622821fd677dc47e4bf52ccd2a11317c5b72"}
+    - {proposal: "proposal-末-dot-ground", sha256: "0d8dcbc40fce834549b3894d7f9b890b9fafc3dc59b3bdd198efce82a77a0387"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "52501d55dd7dc99c4a0fc0f9d547cd79e032aa390ea342f85c9a2ab0cc8680b6"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "2つの明確な欠陥がある。(1) パネル3（素材単体）が大きく右端へ見切れており、約90%が黒い空白で右端に青い細線の弧の一部が覗くだけで、対応図1枚から素材単体と再構成の対応が読み取れない。(2) 実寸再構成図では第2横画の直下・縦芯右側に旧右払いの切り残し（ギザついた白い突起片）が残留している。", evidence: [{path: assets/previews/proposals/末/leg_ellipse.png, sha256: "95be8a34592a8e2673705b5d7d58088f499f18ef0c125dec65b0c8e6429ca08b"}, {path: assets/previews/proposals/末/reconstructions/leg_ellipse.png, sha256: "14e4a27c1fc2357fb7f9d1d5db1f3f086f0e6be0d841a67558c81b31235b1a2f"}]}

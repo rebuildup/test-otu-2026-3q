@@ -1,0 +1,30 @@
+unit: "proposal-期-two-value-pillars"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/期/two_value_pillars.yaml, sha256: "a1352e29f7d1181ce8ac292e6691da3b50fc09bf32458571670df556fc5674b0"}
+  previews:
+    - {path: assets/previews/proposals/期/two_value_pillars.png, sha256: "8c8edcfaae1308ae2f56d30f84b4e75e0dcf165770c1e34f2b1de4501ab2b2c3"}
+  materials:
+    - {id: "two-value-transition", sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "3a5e6bc6a99f857920725f2a9d8144dee2fd26104b55d28ca7359b2bdcdc2a4b"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
+    - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
+    - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "暗紺背景上に太字生成り白の「其」4横桁・八脚・右側「月」を欠損なく残し、左右2本の縦柱を途切れず前面に立つ金枠付き6セル二値遷移列（two-value-transition）へ置換している。前回の横桁遮蔽は完全に解消され、左右各6セルすべての銀白リング・オリーブ琥珀円盤が遮蔽なく視認でき、実寸・引き一覧（unlabelled_35_v3 #3 / v3_11_small）の双方で明快に「期」と読める。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "8c8edcfaae1308ae2f56d30f84b4e75e0dcf165770c1e34f2b1de4501ab2b2c3"}, {path: assets/previews/proposals/期/reconstructions/two_value_pillars.png, sha256: "8225944177ec80c240c2b67ad2ae01993d877b8473473756d8b5d8273bd065f5"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "二本縦柱を前面レイヤーに置くことで「其」の貫通縦構造と離散セル列の連続性が一体となり、太字横桁・八脚・「月」との視覚的重量バランスおよび暗背景での図地分離も優れている。引き縮尺でも各セルの明暗二値対比が潰れず保たれている。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "8c8edcfaae1308ae2f56d30f84b4e75e0dcf165770c1e34f2b1de4501ab2b2c3"}, {path: assets/previews/proposals/期/reconstructions/two_value_pillars.png, sha256: "8225944177ec80c240c2b67ad2ae01993d877b8473473756d8b5d8273bd065f5"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（内部3横桁の hurwitz-crossbars、右側「月」3D光学循環器の phase-prism、連字の radical-ligature、上部面・格子の layer-stacks / risograph-register、脚部の estate-partition、見開き本の month-book）と異なり、「其」を貫く2本縦柱のみを前面配置の二値遷移セル列へ置換する独自手法である。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "8c8edcfaae1308ae2f56d30f84b4e75e0dcf165770c1e34f2b1de4501ab2b2c3"}, {path: assets/previews/proposals/期/reconstructions/two_value_pillars.png, sha256: "8225944177ec80c240c2b67ad2ae01993d877b8473473756d8b5d8273bd065f5"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

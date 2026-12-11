@@ -17,7 +17,7 @@ subject:
     - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
     - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-two-value-pillars", sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "a1352e29f7d1181ce8ac292e6691da3b50fc09bf32458571670df556fc5674b0"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「月」の中段矩形のみを本見開きで置換した結果、最上部の細い黒横線と最下部の縦脚・跳ね先が切り残されて上下に浮遊しており、「月」全体の構造が分断されている。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "縦長で下に抜ける「月」の造形に対し、上下の端画を切り落とす形で開いた本を中段に当てはめており、字形の特徴との必然的な結びつきがない。", evidence: [{path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}]}

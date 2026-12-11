@@ -12,7 +12,7 @@ subject:
     - {id: "ribbon-sweep", sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
     - {proposal: "proposal-れ-bend-facet", sha256: "84caa4157a72f04d17938fc545b390e3fcc5ee4323584e1924a0a3488cfe4ff9"}
-    - {proposal: "proposal-れ-glazed-right-hook", sha256: "3d8f83d05d05f105d52302426f14b591fc99e729c9883c7b7b51ce8cae0d234e"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "8c309e79167a07f70f4bd1d3805484ac19d115e95984b40fcb0888b0ab374cbc"}
     - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "a44ea3f361b9da3d94fcef61b48eb4959222c149158dac0d3e392c70e9e7e417"}
     - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
     - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}

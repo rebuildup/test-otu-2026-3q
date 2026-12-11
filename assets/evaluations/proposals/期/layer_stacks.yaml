@@ -17,7 +17,7 @@ subject:
     - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
     - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-two-value-pillars", sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "a1352e29f7d1181ce8ac292e6691da3b50fc09bf32458571670df556fc5674b0"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「其」上部の横棒群だけでなく貫通する2本の縦画（廿の上端）まで矩形範囲で消去したうえ、左側に切断された黒い横画片と右側に黒点が残留しており、「其」の骨格対応が破綻している。", evidence: [{path: assets/previews/proposals/期/layer_stacks.png, sha256: "471218cfb2837ed272b9052169740aa7c437ac159628119b72a6f84cd225b7f4"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "縦画が貫通する「廿」の構造を単なる水平層板の積層に置換したため上下の連続性が断たれ、左側に横画端片が残るなど残存活字との接合が不自然である。", evidence: [{path: assets/previews/proposals/期/layer_stacks.png, sha256: "471218cfb2837ed272b9052169740aa7c437ac159628119b72a6f84cd225b7f4"}]}

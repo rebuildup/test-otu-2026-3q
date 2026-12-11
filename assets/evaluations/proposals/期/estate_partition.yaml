@@ -17,7 +17,7 @@ subject:
     - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
     - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-two-value-pillars", sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "a1352e29f7d1181ce8ac292e6691da3b50fc09bf32458571670df556fc5674b0"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「其」下部の水平土台と二脚（八）を置換する真鍮天秤が上部の「甘」に対して極端に小さく、水平幅と開脚支持の構造を保持できていないうえ、「其」と「月」の間に未除去の黒い筆画片が1点残留している。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "小型化された天秤が「甘」の下に間隙を空けて浮いたように置かれており、「其」の水平土台と左右の脚を支える構造として必然的に結びついていない。", evidence: [{path: assets/previews/proposals/期/estate_partition.png, sha256: "d7016b3e64565153c2e42a9e8134b91e18b0a116f4fa6ec5ff9ed646c7f41779"}]}

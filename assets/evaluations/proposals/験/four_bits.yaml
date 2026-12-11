@@ -11,7 +11,7 @@ subject:
   materials:
     - {id: "bit-counter", sha256: "f580e9a39fcf86ebd07dbf825f55a74ebd1fb5a25e4af9d2c4c58f2b33841f7a"}
   compared_with:
-    - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
+    - {proposal: "proposal-験-crowd-strands", sha256: "84f2a083eaa6331f8563acb2b27bcc714fd239916e0d0fb68463d3a4eaab76ec"}
     - {proposal: "proposal-験-four-relay-solenoids", sha256: "76a4eed2102aaebd20c6f08213476941423d5d4e02fc814e38853d74bf99480e"}
     - {proposal: "proposal-験-gable-chevron-roof", sha256: "8e748e14dfce31bc019bc092ebf4079705531c4007146780e26ab6cd04803c72"}
     - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}

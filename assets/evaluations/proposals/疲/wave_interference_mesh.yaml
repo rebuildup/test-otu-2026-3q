@@ -2,7 +2,7 @@ unit: "proposal-疲-wave-interference-mesh"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36v2-p2
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-11
+evaluated_at: 2026-12-12
 subject:
   spec:
     - {path: assets/proposals/疲/wave_interference_mesh.yaml, sha256: "8829daa14f0dc114c7ba256a6c952b7cc8195e5396615e8f991dc6c8d6b45d26"}
@@ -14,14 +14,15 @@ subject:
     - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
     - {proposal: "proposal-疲-collage-torn-vellum", sha256: "c6c78f10b6b8c50d93784c7563e29a0a3f460f3730fa1b4409cbbae4a291991e"}
+    - {proposal: "proposal-疲-counter-form", sha256: "48a5cbc7fe45449c954d26c4a3d9d095665c30715822065ea12db60800ecb9da"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
     - {proposal: "proposal-疲-letterpress-eave", sha256: "54b13714ece624658e7f73e405e12eda2294d31868bf7e47057c639b7f81cac6"}
     - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル1で「疒」の内側に収まる「皮」の内部空間全体を赤く指定し、パネル2の正方形領域抽象を経て、パネル4および実寸再構成では「皮」の旧筆画残渣を一切残さず青白モアレ干渉網（moire-damping-screen）の正方形フィールドへ置換している。太白ゴシックの「疒」との間に均整ある暗余白があり、引き（small/tiny一覧）でも外郭部首と内部幾何領域の対比が明瞭に読める。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "f09c736ca0895f55256666065f7340e8838a320edba424f025093f37f718f75c"}, {path: assets/previews/proposals/疲/reconstructions/wave_interference_mesh.png, sha256: "565f7708f0ac451ee022bb0c5cbb458ccf38181617daba47141051b5355cb139"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「疒」のL字外郭が抱え込む矩形空間を、角度差を持つ二層斜線格子の光学モアレ干渉場として抽象化する対応が明快である。暗紺背景上で高輝度シアン枠と斜線干渉縞が太白活字と釣り合う視覚的重みを備え、引き（tiny一覧）でも潰れず幾何学的な面として自立している。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "f09c736ca0895f55256666065f7340e8838a320edba424f025093f37f718f75c"}, {path: assets/previews/proposals/疲/reconstructions/wave_interference_mesh.png, sha256: "565f7708f0ac451ee022bb0c5cbb458ccf38181617daba47141051b5355cb139"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（右下「又」のちぎり和紙 collage-torn-vellum、上庇活版桁の letterpress-eave、左壁真鍮柱の brass-vertical-wall、開いた本の skin-book、全面ドットの dot-ground 等）と異なり、内部部首の領域全体を数理・光学モアレ干渉格子場へ置換する手法が独自である。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "f09c736ca0895f55256666065f7340e8838a320edba424f025093f37f718f75c"}, {path: assets/previews/proposals/疲/reconstructions/wave_interference_mesh.png, sha256: "565f7708f0ac451ee022bb0c5cbb458ccf38181617daba47141051b5355cb139"}]}
+  correspondence: {verdict: 不成立, method: still, observation: "実寸再構成では外郭の「疒」の内側が均一なシアン枠付き斜線モアレ正方形（moire-damping-screen）で全面置換されており、内側部首「皮」を識別させる縦芯・上鉤・左払い・右下「又」の固有形態がすべて消去されている。ラベルや事前知識なしで見ると「病」「痛」「症」「疾」など任意のやまいだれ漢字と区別できず、「疲」という文字全体の特徴を保持できていない。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "f09c736ca0895f55256666065f7340e8838a320edba424f025093f37f718f75c"}, {path: assets/previews/proposals/疲/reconstructions/wave_interference_mesh.png, sha256: "565f7708f0ac451ee022bb0c5cbb458ccf38181617daba47141051b5355cb139"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "暗紺地上の太白「疒」と高輝度シアン斜線格子のコントラスト自体は明快だが、均一な斜線正方形は「皮」特有の縦横構造と右下交差払いに対する必然的対応を欠いており、他のやまいだれ漢字の内部へ差し替えても同一に見えてしまう汎用矩形充填に留まっている。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "f09c736ca0895f55256666065f7340e8838a320edba424f025093f37f718f75c"}, {path: assets/previews/proposals/疲/reconstructions/wave_interference_mesh.png, sha256: "565f7708f0ac451ee022bb0c5cbb458ccf38181617daba47141051b5355cb139"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他8案（右下「又」のちぎり和紙 collage-torn-vellum、負空間抜きの counter-form、上庇活版桁の letterpress-eave、左壁真鍮柱の brass-vertical-wall、開いた本の skin-book、全面ドットの dot-ground 等）と異なり、内部領域全体を光学モアレ干渉格子場へ置換する着想自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "f09c736ca0895f55256666065f7340e8838a320edba424f025093f37f718f75c"}, {path: assets/previews/proposals/疲/reconstructions/wave_interference_mesh.png, sha256: "565f7708f0ac451ee022bb0c5cbb458ccf38181617daba47141051b5355cb139"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

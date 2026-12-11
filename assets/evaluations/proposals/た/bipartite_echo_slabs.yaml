@@ -12,8 +12,8 @@ subject:
     - {id: "halftone-echo-plates", sha256: "8bd95dc5fa0da98059a4e9f2e5bf0bbef5562d9e3fe780a6f04fc0bb15e0002e"}
   compared_with:
     - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
-    - {proposal: "proposal-た-damped-sweep-tail", sha256: "85523111382a1e051f2335f9eee2d02594fc96c7850349eacaad7adbe58b6103"}
-    - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "77b72e4a970538aec38d3858a4b2cd2529afef893373a3d28dae5afe97c5a90b"}
+    - {proposal: "proposal-た-letterpress-crossbar", sha256: "145f30cc5065b8996e4e4f6372e83bdfe6d0e2506430392bc5b027b8a6c13ee6"}
     - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
     - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
     - {proposal: "proposal-た-sweep-ellipse", sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}

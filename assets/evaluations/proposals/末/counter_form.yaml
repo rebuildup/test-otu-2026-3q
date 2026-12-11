@@ -1,0 +1,30 @@
+unit: "proposal-末-counter-form"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/末/counter_form.yaml, sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
+  previews:
+    - {path: assets/previews/proposals/末/counter_form.png, sha256: "27289960d92d768b4c9cd3295043ebe98e95365972859309d11a874541c97a71"}
+  materials:
+    - {id: "counter-form", sha256: "73d1706a05575fcfe36834acb9e89fa15b5b296248ed0b539e4a7e28c06b7b6d"}
+  compared_with:
+    - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-chevron-root-canopy", sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
+    - {proposal: "proposal-末-dot-ground", sha256: "0d8dcbc40fce834549b3894d7f9b890b9fafc3dc59b3bdd198efce82a77a0387"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "52501d55dd7dc99c4a0fc0f9d547cd79e032aa390ea342f85c9a2ab0cc8680b6"}
+    - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル1の全体強調、パネル2の矩形紙面上の抜き穴抽象図、パネル3の連続紙面＋抜かれた十字穴（counter-form）、パネル4および再構成図のトープ色正方形紙面に白抜きされた「末」が全パネルで一貫している。実寸およびラベルなし引き一覧（unlabelled_35_v3 #5）の双方で、上長下短の二横画・縦芯・左右対称の二払いが紙面の陰画（ネガ空間）として欠損なく判読できる。", evidence: [{path: assets/previews/proposals/末/counter_form.png, sha256: "27289960d92d768b4c9cd3295043ebe98e95365972859309d11a874541c97a71"}, {path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "字を「塗る」のではなく一枚の連続紙面から「抜く」反転造形により、抜き穴から外側の白地がそのまま透けて見える図地反転が自然に成立している（パネル3は背後の暗地、パネル4は背後の白地を見せる極性差があり、紙面上端はやや明るいが、引き一覧 #5 でも上横画を含め全画が十分なコントラストと線幅で途切れず読める）。", evidence: [{path: assets/previews/proposals/末/counter_form.png, sha256: "27289960d92d768b4c9cd3295043ebe98e95365972859309d11a874541c97a71"}, {path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ字形全体置換の dot-ground が暗格子上の離散LED点群で字を正方向に構成するのに対し、本案は連続紙面の抜き穴（負空間）で字を立ち上げる対極的アプローチであり、部分置換の他6案（pole-zero-balance・chevron-root-canopy・ceramic-spine 等）とも造形の生成規則が根本的に異なる。", evidence: [{path: assets/previews/proposals/末/counter_form.png, sha256: "27289960d92d768b4c9cd3295043ebe98e95365972859309d11a874541c97a71"}, {path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

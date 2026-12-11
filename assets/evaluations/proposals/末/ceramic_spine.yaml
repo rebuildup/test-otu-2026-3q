@@ -12,10 +12,11 @@ subject:
     - {id: "ceramic-spine-joint", sha256: "04e406c846d5a02e58c83cafa3bd4c400eaeee7dfe59cb405cdfeb6f81b5a0c7"}
   compared_with:
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
-    - {proposal: "proposal-末-dot-ground", sha256: "1820889f6451e2601a0d34f6bee0e7600f9f8aceef8ce55064fa4050621bf35a"}
+    - {proposal: "proposal-末-dot-ground", sha256: "0d8dcbc40fce834549b3894d7f9b890b9fafc3dc59b3bdd198efce82a77a0387"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
-    - {proposal: "proposal-末-pole-zero-balance", sha256: "6872f0b36912d4fa3cc15f348909622821fd677dc47e4bf52ccd2a11317c5b72"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "52501d55dd7dc99c4a0fc0f9d547cd79e032aa390ea342f85c9a2ab0cc8680b6"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "実寸再構成図で磁器脊椎（ceramic-spine-joint）が第1横画の下で止まっており、上端の突き抜け縦画と下端の縦足が欠損した位置に旧縦画の極細黒線残骸（ヘアライン片）だけが上下へ残っている。引き縮小一覧（legacy_15_small）では最上部の縦突き出しが完全に消え、「末」ではなく「天」の中央に小片を貼った字形に見える。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}, {path: assets/previews/proposals/末/reconstructions/ceramic_spine.png, sha256: "10549d2e9f57f59e6cd8cbd644d64365e95a498c1359c7d4c90414832582f5a0"}]}

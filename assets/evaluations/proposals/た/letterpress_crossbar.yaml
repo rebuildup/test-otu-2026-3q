@@ -1,0 +1,29 @@
+unit: "proposal-た-letterpress-crossbar"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p4
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/た/letterpress_crossbar.yaml, sha256: "145f30cc5065b8996e4e4f6372e83bdfe6d0e2506430392bc5b027b8a6c13ee6"}
+  previews:
+    - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "5d86a198873ce23276438244244c95d276bd44e97e2e479dab67689663063cb8"}
+  materials:
+    - {id: "letterpress-lead-type", sha256: "57101b5525a011da2725b074c199fa4c5be37fe571ee206251117726118ae509"}
+  compared_with:
+    - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "6878533f0d0f5aa26775b568ceddb6ea365f9bd858b35e5aa5cafe433256b281"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "77b72e4a970538aec38d3858a4b2cd2529afef893373a3d28dae5afe97c5a90b"}
+    - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
+    - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "生成り紙面上の重厚な黒太字「た」に対し、右側「こ」二画と左「ナ」の斜め縦幹を無傷のまま保持し、横画梁だけを真鍮枠と中央真鍮芯線で結ばれた5個の濃鉛活字ブロック梁（letterpress-lead-type）へ置換している。旧版にあった極細活字の貧弱さや縦幹を寸断する白い切り欠き・影残滓は完全に解消され、斜め縦幹がブロック梁の背後を切れ目なく貫通し、実寸再構成図・引き一覧（v3_11_small）・ラベルなし一覧（unlabelled_35_v3 #35）のいずれでも事前知識なしに「た」として鮮明に判読できる。", evidence: [{path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "5d86a198873ce23276438244244c95d276bd44e97e2e479dab67689663063cb8"}, {path: assets/previews/proposals/た/reconstructions/letterpress_crossbar.png, sha256: "a5b0f94eba53ca60cc4a24ba2f4899c9c4411aa5c6c4e2f51145063e6765b5f4"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "Panel 1の横棒強調・Panel 2の水平帯抽象・Panel 3の真鍮罫線付き鉛ブロック列・Panel 4の再構成が完全に一貫しており、太字「ナ」の斜め幹を水平に跨ぐ重厚な金属活字橋としてスケール・厚み・明度対比とも必然性を持って噛み合っている。", evidence: [{path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "5d86a198873ce23276438244244c95d276bd44e97e2e479dab67689663063cb8"}, {path: assets/previews/proposals/た/reconstructions/letterpress_crossbar.png, sha256: "a5b0f94eba53ca60cc4a24ba2f4899c9c4411aa5c6c4e2f51145063e6765b5f4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「た」の他6案（水平層板 band-architecture、右側2画網点エコー板 bipartite-echo-slabs、右下液体金属弧 damped-sweep-tail、欧文連字 ligature-type、左十字治具 orthogonal-divider-cross、右側円環軌道 sweep-ellipse）と異なり、左「ナ」の横画梁だけを真鍮芯線入りの離散鉛ブロック橋梁へ置換しており対象部位・印刷活版質感ともに明確に独自である。", evidence: [{path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "5d86a198873ce23276438244244c95d276bd44e97e2e479dab67689663063cb8"}, {path: assets/previews/proposals/た/reconstructions/letterpress_crossbar.png, sha256: "a5b0f94eba53ca60cc4a24ba2f4899c9c4411aa5c6c4e2f51145063e6765b5f4"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
