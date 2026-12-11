@@ -1,20 +1,20 @@
 id: proposal-し-mercury-bowl-sweep
 kind: glyph-proposal
-name: 下部湾曲一筆を暗空間の液体金属メニスカス弧で置換した「し」
+name: 下部湾曲一筆を太字量感の液体金属メニスカス弧で置換した「し」
 target_glyph: し
 glyph_scope: parts
 coverage_complete: true
-abstraction: 暗空間の太字上部縦柱から、底部で大きく右へ曲がり上がる湾曲弧を輝く液体金属メニスカス（liquid-mercury-arc）へ連続置換する。
+abstraction: 暗空間の太字上部縦柱と同じ太さで、底部から右上方へ滑らかに曲がり上がる湾曲弧を輝く液体金属メニスカス（liquid-mercury-arc）へ連続置換する。
 parts:
   - asset: liquid-mercury-arc
     region: し下部から右上へ抜ける湾曲掃引
-    contribution: 暗空間の太字上部縦柱から、底部で大きく右へ曲がり上がる湾曲弧を輝く液体金属メニスカス（liquid-mercury-arc）へ連続置換する。
+    contribution: 暗空間の太字上部縦柱と同じ太さで、底部から右上方へ滑らかに曲がり上がる湾曲弧を輝く液体金属メニスカス（liquid-mercury-arc）へ連続置換する。
     role: primary
 approach_key: し-mercury-bowl-sweep
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/し/mercury_bowl_sweep.png
 standalone_criteria:

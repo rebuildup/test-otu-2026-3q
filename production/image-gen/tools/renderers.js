@@ -1248,40 +1248,37 @@
 
   const PROC_SUB = {
     "proc-conformal-arc"(ctx, spec, phase) {
-      // Bold high-contrast sweeping conformal grid designed to trace curved strokes cleanly at pulled-back distance
+      // Bold high-contrast sweeping conformal grid matching solid 700 stroke mass with zero top overshoot
       const { x, y, w, h } = spec;
-      const cx = x + w * 0.62;
-      const cy = y + h * 0.54;
-      const maxR = Math.min(w, h) * 0.56;
-      const minR = maxR * 0.34;
-      const a0 = Math.PI * 0.58;
-      const a1 = Math.PI * 1.44;
-      const shift = Math.sin(phase * Math.PI * 2) * 0.04;
+      const cx = x + w * 0.64;
+      const cy = y + h * 0.56;
+      const maxR = Math.min(w, h) * 0.54;
+      const minR = maxR * 0.36;
+      const a0 = Math.PI * 0.60;
+      const a1 = Math.PI * 1.33;
+      const shift = Math.sin(phase * Math.PI * 2) * 0.03;
       ctx.save();
-      // Top horizontal sweep bridge leading into the curve
-      const topY = y + h * 0.14;
+      const topY = y + h * 0.11;
       ctx.lineCap = "round";
       for (let i = 0; i < 4; i++) {
         const ty = topY + i * (h * 0.036);
-        ctx.strokeStyle = i % 2 === 0 ? "rgba(96,216,255,0.92)" : "rgba(244,192,94,0.88)";
-        ctx.lineWidth = Math.max(2.6, h * 0.015);
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(104,224,255,0.96)" : "rgba(248,200,104,0.94)";
+        ctx.lineWidth = Math.max(4.0, h * 0.022);
         ctx.beginPath();
         ctx.moveTo(x + w * 0.04, ty + Math.sin(phase * 6.28 + i) * 2);
         ctx.lineTo(x + w * 0.78, ty - h * 0.025);
         ctx.stroke();
       }
-      // Concentric sweeping conformal arcs forming the belly of て
       for (let r = 0; r < 6; r++) {
         const rr = lerp(minR, maxR, r / 5);
-        ctx.strokeStyle = r % 2 === 0 ? "rgba(96,216,255,0.95)" : "rgba(245,194,96,0.92)";
-        ctx.lineWidth = r === 2 || r === 3 ? Math.max(3.6, h * 0.022) : Math.max(2.2, h * 0.013);
+        ctx.strokeStyle = r % 2 === 0 ? "rgba(104,224,255,0.98)" : "rgba(248,200,104,0.96)";
+        ctx.lineWidth = r === 2 || r === 3 ? Math.max(5.5, h * 0.032) : Math.max(3.4, h * 0.020);
         ctx.beginPath();
         ctx.arc(cx, cy, rr, a0 + shift, a1 + shift);
         ctx.stroke();
       }
-      // Orthogonal radial tick lines tying the conformal bundle together
-      ctx.strokeStyle = "rgba(245,212,135,0.68)";
-      ctx.lineWidth = Math.max(1.6, h * 0.008);
+      ctx.strokeStyle = "rgba(248,220,148,0.78)";
+      ctx.lineWidth = Math.max(2.0, h * 0.011);
       for (let k = 0; k <= 8; k++) {
         const ang = lerp(a0 + shift, a1 + shift, k / 8);
         ctx.beginPath();
@@ -1577,6 +1574,154 @@
       ctx.shadowColor = "rgba(72,240,255,0.75)";
       ctx.shadowBlur = 8;
       ctx.fillRect(bx - bw * 0.26, cy - Math.max(2.2, h * 0.01), bw * 1.52, Math.max(4.4, h * 0.02));
+      ctx.restore();
+    },
+    "img-pole-zero"(ctx, spec, phase) {
+      // Full-weight luminous frosted-quartz balance beams matching bold 700 typography mass
+      const groups = (spec.groups && spec.groups.length) ? spec.groups : [spec];
+      const wobble = Math.sin(phase * Math.PI * 2) * 0.015;
+      ctx.save();
+      groups.forEach((g, gi) => {
+        const bh = Math.max(22, g.h * 0.62);
+        const by = g.y + (g.h - bh) * 0.5;
+        const midX = g.x + g.w * 0.5;
+        const midY = by + bh * 0.5;
+        ctx.save();
+        ctx.translate(midX, midY);
+        ctx.rotate(gi === 0 ? wobble : -wobble * 1.1);
+        ctx.translate(-midX, -midY);
+        // Frosted quartz solid beam body with metallic sheen
+        const grad = ctx.createLinearGradient(g.x, by, g.x, by + bh);
+        grad.addColorStop(0, "#d8eeff");
+        grad.addColorStop(0.28, "#7da8c9");
+        grad.addColorStop(0.55, "#426480");
+        grad.addColorStop(0.84, "#92bfd9");
+        grad.addColorStop(1, "#e2f2ff");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(g.x, by, g.w, bh, bh * 0.22);
+        ctx.fill();
+        ctx.strokeStyle = "#dff4ff";
+        ctx.lineWidth = Math.max(2.2, bh * 0.08);
+        ctx.stroke();
+        // End-cap ferrules
+        const capW = Math.max(6, bh * 0.34);
+        ctx.fillStyle = "#c8dceb";
+        ctx.fillRect(g.x, by + 1, capW, bh - 2);
+        ctx.fillRect(g.x + g.w - capW, by + 1, capW, bh - 2);
+        // Luminous center scale line
+        ctx.strokeStyle = "rgba(235,248,255,0.78)";
+        ctx.lineWidth = Math.max(1.5, bh * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(g.x + capW, midY);
+        ctx.lineTo(g.x + g.w - capW, midY);
+        ctx.stroke();
+        // Cyan zero reticles (left) and magenta pole reticles (right)
+        const rBig = bh * 0.72;
+        const rSmall = bh * 0.36;
+        const zeros = [g.x + g.w * 0.24, g.x + g.w * 0.36];
+        const poles = [g.x + g.w * 0.64, g.x + g.w * 0.78];
+        for (const zx of zeros) {
+          ctx.strokeStyle = "#5ef2ff";
+          ctx.lineWidth = Math.max(2.4, bh * 0.09);
+          ctx.beginPath(); ctx.arc(zx, midY, rBig, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(zx, midY, rSmall, 0, Math.PI * 2); ctx.stroke();
+        }
+        for (const px of poles) {
+          ctx.strokeStyle = "#ff6eb4";
+          ctx.lineWidth = Math.max(2.6, bh * 0.095);
+          ctx.beginPath(); ctx.arc(px, midY, rBig, 0, Math.PI * 2); ctx.stroke();
+          const d = rSmall * 1.15;
+          ctx.beginPath();
+          ctx.moveTo(px - d, midY - d); ctx.lineTo(px + d, midY + d);
+          ctx.moveTo(px + d, midY - d); ctx.lineTo(px - d, midY + d);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+      ctx.restore();
+    },
+    "proc-glass-graft"(ctx, spec, phase) {
+      // Bold sculptural cobalt-glass 木 radical matching 700 bold 羕 stroke weight 1:1
+      const { x, y, w, h } = spec;
+      const trunkX = x + w * 0.56;
+      const barY = y + h * 0.27;
+      const strokeW = Math.max(18, w * 0.23);
+      const sway = Math.sin(phase * Math.PI * 2) * w * 0.015;
+      const drawGlassLimb = (pts, widthScale) => {
+        const lw = strokeW * widthScale;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        // Outer luminous cobalt-glass sleeve
+        ctx.strokeStyle = "#3f8ec4";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+        // Translucent bright cyan-glass bevel body
+        ctx.strokeStyle = "#8ce0ff";
+        ctx.lineWidth = lw * 0.68;
+        ctx.stroke();
+        // Warm amber inner capillary core (botanical inheritance vein)
+        ctx.strokeStyle = "#ffba42";
+        ctx.lineWidth = lw * 0.28;
+        ctx.stroke();
+        // Specular highlight thread
+        ctx.strokeStyle = "rgba(255,250,235,0.78)";
+        ctx.lineWidth = Math.max(1.8, lw * 0.09);
+        ctx.stroke();
+      };
+      ctx.save();
+      // Left sweeping root branch
+      drawGlassLimb([[trunkX, barY + h * 0.04], [x + w * 0.34, y + h * 0.56], [x + w * 0.14 + sway, y + h * 0.78]], 0.90);
+      // Right diagonal graft shoot (staying cleanly inside 木 footprint)
+      drawGlassLimb([[trunkX, barY + h * 0.10], [x + w * 0.86 - sway, y + h * 0.54]], 0.82);
+      // Central vertical glass trunk
+      drawGlassLimb([[trunkX, y + h * 0.03], [trunkX, y + h * 0.96]], 1.05);
+      // Horizontal glass crossbar
+      drawGlassLimb([[x + w * 0.10, barY], [x + w * 0.90, barY]], 0.98);
+      // Graft union brass/amber collar ring at the cross junction
+      ctx.fillStyle = "#ffba42";
+      ctx.strokeStyle = "#e8f8ff";
+      ctx.lineWidth = Math.max(2, strokeW * 0.08);
+      ctx.beginPath();
+      ctx.arc(trunkX, barY, strokeW * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    },
+    "proc-mercury-arc"(ctx, spec, phase) {
+      // Bold full-weight liquid-metal sweeping meniscus matching 700 bold stroke thickness
+      const { x, y, w, h } = spec;
+      const sway = Math.sin(phase * Math.PI * 2) * h * 0.04;
+      const lw = Math.max(16, Math.min(w, h) * 0.26);
+      const p0 = [x + w * 0.14, y + h * 0.76];
+      const cp = [x + w * 0.56, y + h * 0.84 + sway];
+      const p1 = [x + w * 0.88, y + h * 0.26 - sway];
+      ctx.save();
+      ctx.lineCap = "round";
+      const g = ctx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+      g.addColorStop(0, "#7f96b2");
+      g.addColorStop(0.28, "#cddcee");
+      g.addColorStop(0.55, "#ffffff");
+      g.addColorStop(0.80, "#a6c0dc");
+      g.addColorStop(1, "#dbe9f8");
+      ctx.strokeStyle = "#485b74";
+      ctx.lineWidth = lw * 1.14;
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.quadraticCurveTo(cp[0], cp[1], p1[0], p1[1]);
+      ctx.stroke();
+      ctx.strokeStyle = g;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.88)";
+      ctx.lineWidth = lw * 0.28;
+      ctx.beginPath();
+      ctx.moveTo(p0[0] + lw * 0.06, p0[1] - lw * 0.18);
+      ctx.quadraticCurveTo(cp[0], cp[1] - lw * 0.20, p1[0] - lw * 0.06, p1[1] - lw * 0.14);
+      ctx.stroke();
       ctx.restore();
     },
   };

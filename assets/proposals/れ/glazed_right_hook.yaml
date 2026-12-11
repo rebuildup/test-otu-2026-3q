@@ -1,20 +1,20 @@
 id: proposal-れ-glazed-right-hook
 kind: glyph-proposal
-name: 右側上昇ループと跳ねを暗空間の磁器鉤振子で置換した「れ」
+name: 右側上昇ループと跳ねを高輝度磁器鉤振子で置換した「れ」
 target_glyph: れ
 glyph_scope: parts
 coverage_complete: true
-abstraction: 暗空間の太字左柱・Z翼に対し、右側下降から底を回って右上へ跳ね上がる一筆を反転青磁鉤振子（glazed-hook-pendulum）へ置換する。
+abstraction: 暗空間の太字左柱・Z翼に対し、右側下降から底を回って右上へ跳ね上がる一筆を量感ある反転青磁鉤振子（glazed-hook-pendulum）へ置換する。
 parts:
   - asset: glazed-hook-pendulum
     region: れ右側の右跳ね鉤曲線
-    contribution: 暗空間の太字左柱・Z翼に対し、右側下降から底を回って右上へ跳ね上がる一筆を反転青磁鉤振子（glazed-hook-pendulum）へ置換する。
+    contribution: 暗空間の太字左柱・Z翼に対し、右側下降から底を回って右上へ跳ね上がる一筆を量感ある反転青磁鉤振子（glazed-hook-pendulum）へ置換する。
     role: primary
 approach_key: れ-glazed-right-hook
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/れ/glazed_right_hook.png
 standalone_criteria:

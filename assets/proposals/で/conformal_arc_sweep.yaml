@@ -1,20 +1,20 @@
 id: proposal-で-conformal-arc-sweep
 kind: glyph-proposal
-name: 「て」の大湾曲を濃紺等角写像網に置換した「で」
+name: 「て」の大湾曲を太線等角写像網に置換した「で」
 target_glyph: で
 glyph_scope: parts
 coverage_complete: true
-abstraction: 濃紺座標空間の太字濁点を保持し、「て」の上横画から深く湾曲する一筆を金・シアンの発光等角写像網（conformal-arc-map）へ置換する。
+abstraction: 濃紺座標空間の太字濁点と量感を揃え、「て」の上横画から深く湾曲する一筆を金・シアンの太線等角写像網（conformal-arc-map）へ置換する。
 parts:
   - asset: conformal-arc-map
     region: 「て」の連続湾曲一筆
-    contribution: 濃紺座標空間の太字濁点を保持し、「て」の上横画から深く湾曲する一筆を金・シアンの発光等角写像網（conformal-arc-map）へ置換する。
+    contribution: 濃紺座標空間の太字濁点と量感を揃え、「て」の上横画から深く湾曲する一筆を金・シアンの太線等角写像網（conformal-arc-map）へ置換する。
     role: primary
 approach_key: で-conformal-arc-sweep
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 preview:
   still: assets/previews/proposals/で/conformal_arc_sweep.png
 standalone_criteria:

@@ -492,7 +492,7 @@
     },
     {
       "id": "proposal-し-mercury-bowl-sweep",
-      "name": "下部湾曲一筆を暗空間の液体金属メニスカス弧で置換した「し」",
+      "name": "下部湾曲一筆を太字量感の液体金属メニスカス弧で置換した「し」",
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/mercury_bowl_sweep.png"
@@ -541,14 +541,14 @@
     },
     {
       "id": "proposal-た-damped-sweep-tail",
-      "name": "右下の最終払いを暗空間の液体金属メニスカス弧に置換した「た」",
+      "name": "右下の最終払いを太字量感の液体金属メニスカス弧に置換した「た」",
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/damped_sweep_tail.png"
     },
     {
       "id": "proposal-た-letterpress-crossbar",
-      "name": "左側「ナ」の横棒梁を活版金属インテル桁で置換した「た」",
+      "name": "左側「ナ」の横棒梁を重厚な鉛活字ブロック梁で置換した「た」",
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/letterpress_crossbar.png"
@@ -576,7 +576,7 @@
     },
     {
       "id": "proposal-で-conformal-arc-sweep",
-      "name": "「て」の大湾曲を濃紺等角写像網に置換した「で」",
+      "name": "「て」の大湾曲を太線等角写像網に置換した「で」",
       "kind": "proposal",
       "glyph": "で",
       "still": "assets/previews/proposals/で/conformal_arc_sweep.png"
@@ -625,7 +625,7 @@
     },
     {
       "id": "proposal-れ-glazed-right-hook",
-      "name": "右側上昇ループと跳ねを暗空間の磁器鉤振子で置換した「れ」",
+      "name": "右側上昇ループと跳ねを高輝度磁器鉤振子で置換した「れ」",
       "kind": "proposal",
       "glyph": "れ",
       "still": "assets/previews/proposals/れ/glazed_right_hook.png"
@@ -758,7 +758,7 @@
     },
     {
       "id": "proposal-末-dot-ground",
-      "name": "太字骨格を琥珀LEDドット場へ定着した「末」",
+      "name": "太字骨格を高輝度琥珀LEDドット場へ定着した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/dot_ground.png"
@@ -772,7 +772,7 @@
     },
     {
       "id": "proposal-末-pole-zero-balance",
-      "name": "上下二横画を暗空間の不等長石英極零点天秤へ置換した「末」",
+      "name": "上下二横画を太字量感の不等長石英極零点天秤へ置換した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/pole_zero_balance.png"
@@ -821,7 +821,7 @@
     },
     {
       "id": "proposal-様-tree-inheritance-graft",
-      "name": "「木」偏を濃紺空間の琥珀ガラス接ぎ木樹に置換した「様」",
+      "name": "「木」偏を太字量感の琥珀硼珪酸ガラス接ぎ木樹に置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/tree_inheritance_graft.png"
@@ -947,14 +947,14 @@
     },
     {
       "id": "proposal-試-speech-layers",
-      "name": "言偏の横棒群を層構造にした「試」",
+      "name": "言偏の横棒群を重厚な建築層構造にした「試」",
       "kind": "proposal",
       "glyph": "試",
       "still": "assets/previews/proposals/試/speech_layers.png"
     },
     {
       "id": "proposal-験-crowd-strands",
-      "name": "僉の横画群を交差する紐にした「験」",
+      "name": "「僉」中段の「一＋口」交差構造を織成する紐網へ置換した「験」",
       "kind": "proposal",
       "glyph": "験",
       "still": "assets/previews/proposals/験/crowd_strands.png"
