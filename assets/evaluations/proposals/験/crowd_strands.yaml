@@ -12,11 +12,11 @@ subject:
     - {id: "strand-weave", sha256: "1ac764d0934237f10f0675bf101daecafbf3cd7003b2836ca930a789338a2cd8"}
   compared_with:
     - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
-    - {proposal: "proposal-験-four-relay-solenoids", sha256: "add7908dacc443d012b7e9bafff103b841b731d5e0ca34a66484c4304b9690c4"}
-    - {proposal: "proposal-験-gable-chevron-roof", sha256: "6f7aa0bdb87f0b449c376b5702c0471f93eb224ead20bf65a7ecbce1dda5ac34"}
+    - {proposal: "proposal-験-four-relay-solenoids", sha256: "76a4eed2102aaebd20c6f08213476941423d5d4e02fc814e38853d74bf99480e"}
+    - {proposal: "proposal-験-gable-chevron-roof", sha256: "8e748e14dfce31bc019bc092ebf4079705531c4007146780e26ab6cd04803c72"}
     - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}
     - {proposal: "proposal-験-mobius-lattice", sha256: "e6d5282e6d6c43f5cb18f9f83cac31467b21ccb346dc77299debd4be7819519d"}
-    - {proposal: "proposal-験-right-book", sha256: "b2083d3877e14ea1ca4764ea3ad0ba2fbfc6bc2fb7af3e3ce74542719d175f08"}
+    - {proposal: "proposal-験-right-book", sha256: "8bf90995367f11791ca1384ba4474cc903abd386e3cf7f9d0b1151196bf9dee6"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「僉」の上部から中段にかけて薄茶色の矩形ブロック片と細切れの網テクスチャ片が雑然と貼り込まれ、元の屋根・横画・口の構造が崩壊しており、「験」の右側字形として正常に読めない。", evidence: [{path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "交差する紐の格子面を字形部位へ無理やり矩形切り貼りした結果、断片的なパッチと残留黒線が生じ、字形の特徴との必然的な結びつきが欠如している。", evidence: [{path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}]}

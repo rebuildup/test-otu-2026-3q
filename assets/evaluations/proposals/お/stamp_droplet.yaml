@@ -1,0 +1,30 @@
+unit: "proposal-お-stamp-droplet"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p2
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/お/stamp_droplet.yaml, sha256: "cb3982fdd3301e1e891c383ebc5c93e8ba1c44a9cfbffdb9f5f058f870be9922"}
+  previews:
+    - {path: assets/previews/proposals/お/stamp_droplet.png, sha256: "af18a46b018f07e2fb5b2456b575f45ae47071f38e10ad2e4a601911eedf7d0c"}
+  materials:
+    - {id: "inkstamp-halo-mark", sha256: "ed78d97c1b702e24ff337526f744416fa186c45f41c273f30d05c2e3069b1c81"}
+  compared_with:
+    - {proposal: "proposal-お-brass-vertical-spine", sha256: "9672f1e91e52a6c12e768eae91bb291fbc8588e63395ba08bf419bed81ec1fb4"}
+    - {proposal: "proposal-お-corner-facet", sha256: "56ce1e18e0723894155960e0d59acb56cd67cc749e6dc06a4d9d7a083d2b5e75"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "2f409dbe30cf78f8069a80b4b79b5239fe98959ce36931274f0c42df5175568d"}
+    - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
+    - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
+    - {proposal: "proposal-お-letterpress-top-bar", sha256: "5c90322fa3c4f0139b0d31b61d5d502e56b54b3b59e2639e7020923efa8c9adb"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "338348875e3e223cc9328301247a5ab89dd533035e237ea701dad9e46de65ae9"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で右上の独立点1画を赤く抽出し、修正後のパネル2では単一の朱核と多重同心円輪として抽象図が正確に整合している。パネル4および実寸再構成では旧打点を完全に消去した位置へ朱黒同心活版印影（inkstamp-halo-mark）を配し、クリーム紙面上の太明朝「お」本体と合わせて引き（fix6_small/fix6_tiny）でも鮮明な可読性と対応を保っている。", evidence: [{path: assets/previews/proposals/お/stamp_droplet.png, sha256: "af18a46b018f07e2fb5b2456b575f45ae47071f38e10ad2e4a601911eedf7d0c"}, {path: assets/previews/proposals/お/reconstructions/stamp_droplet.png, sha256: "74c560e618469be7dae3c39041f9fafbda3080fd227d84a71673f2d190a1a8af"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "右上に離れて打たれる独立点の緊張感を、朱核と黒縁・同心波紋リングからなる活版印影（inkstamp-halo-mark）へ置換した造形は自然で必然性が高い。クリーム紙面上の太明朝黒活字と朱黒同心円が重量・コントラストともに調和し、引き（fix6_tiny）でも鮮明に成立している。", evidence: [{path: assets/previews/proposals/お/stamp_droplet.png, sha256: "af18a46b018f07e2fb5b2456b575f45ae47071f38e10ad2e4a601911eedf7d0c"}, {path: assets/previews/proposals/お/reconstructions/stamp_droplet.png, sha256: "74c560e618469be7dae3c39041f9fafbda3080fd227d84a71673f2d190a1a8af"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（下部円弧の paper-spiral-scroll / curve-ellipse、左上十字の cross-junction-valve、縦幹の brass-vertical-spine、上部横画の letterpress-top-bar、中央ファセットの corner-facet、全面ドットの dot-ground）に対し、右上の独立点のみを同心活版印影波紋へ置換する部位・手法は明確に独自である。", evidence: [{path: assets/previews/proposals/お/stamp_droplet.png, sha256: "af18a46b018f07e2fb5b2456b575f45ae47071f38e10ad2e4a601911eedf7d0c"}, {path: assets/previews/proposals/お/reconstructions/stamp_droplet.png, sha256: "74c560e618469be7dae3c39041f9fafbda3080fd227d84a71673f2d190a1a8af"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

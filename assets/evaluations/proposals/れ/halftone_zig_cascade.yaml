@@ -1,0 +1,30 @@
+unit: "proposal-れ-halftone-zig-cascade"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/れ/halftone_zig_cascade.yaml, sha256: "a44ea3f361b9da3d94fcef61b48eb4959222c149158dac0d3e392c70e9e7e417"}
+  previews:
+    - {path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "a741c640f26637e70ccf27d3c1d6ff23d351d726d2e3e7f7278e6c12a8d34b89"}
+  materials:
+    - {id: "cyanotype-zig-ribbon", sha256: "b84bd35eba14aff260a1d56bf85be9dd982c086cb902ff55504ca9422943dbb8"}
+  compared_with:
+    - {proposal: "proposal-れ-bend-facet", sha256: "84caa4157a72f04d17938fc545b390e3fcc5ee4323584e1924a0a3488cfe4ff9"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "3d8f83d05d05f105d52302426f14b591fc99e729c9883c7b7b51ce8cae0d234e"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
+    - {proposal: "proposal-れ-ribbon-left-wing", sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
+    - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/halftone_zig_cascade.png）および引き一覧（small/tiny）にて、クリーム紙面上の太字黒縦柱と右側大弧が明瞭に保たれ、左側のZ字折り返し構造が深いプルシアンブルーの青写真矩形版（cyanotype-zig-ribbon）と白抜きZ字波形へ置換されている。紙面とのコントラストおよび太字活字との視覚的重量バランスが強く、極小引きでも「れ」として明瞭に読める。", evidence: [{path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "a741c640f26637e70ccf27d3c1d6ff23d351d726d2e3e7f7278e6c12a8d34b89"}, {path: assets/previews/proposals/れ/reconstructions/halftone_zig_cascade.png, sha256: "4f8ebf95232ab8173e2947fbd6be87c58864c0de7698929d6f63515327967f02"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「れ」左側の斜め上上がり〜左下払い〜再上昇のZ字折り返し位相に対し、青写真グリッド上のわずかに右上傾斜した白抜きZ字帯が印刷版面コラージュとして自然に対応している。留意点として、水色縁取りの矩形版が中央縦柱の中央左半分に重なって被さるためやや貼込カード感が残る点、縦柱右肩に旧横画端の小突起が残る点、notes記載のハザード棘線がPanel 4に見当たらない点が観察されるが、全体の対応と造形的成立は保たれている。", evidence: [{path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "a741c640f26637e70ccf27d3c1d6ff23d351d726d2e3e7f7278e6c12a8d34b89"}, {path: assets/previews/proposals/れ/reconstructions/halftone_zig_cascade.png, sha256: "4f8ebf95232ab8173e2947fbd6be87c58864c0de7698929d6f63515327967f02"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一部位を扱う bend-facet（3面立体折紙三角形）や ribbon-left-wing（発光グラデーション帯）、および他部位の glazed-right-hook（暗空間右磁器鉤）・impulse-bar-stem（真鍮縦軸）等と明確に異なり、背景付きサイアノタイプ青写真版面による印刷図版コラージュという独自手法をとっている。", evidence: [{path: assets/previews/proposals/れ/halftone_zig_cascade.png, sha256: "a741c640f26637e70ccf27d3c1d6ff23d351d726d2e3e7f7278e6c12a8d34b89"}, {path: assets/previews/proposals/れ/reconstructions/halftone_zig_cascade.png, sha256: "4f8ebf95232ab8173e2947fbd6be87c58864c0de7698929d6f63515327967f02"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

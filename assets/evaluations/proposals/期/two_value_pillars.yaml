@@ -1,0 +1,30 @@
+unit: "proposal-期-two-value-pillars"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:image-gen-02"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/期/two_value_pillars.yaml, sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
+  previews:
+    - {path: assets/previews/proposals/期/two_value_pillars.png, sha256: "36ac5de548e3c4cc96a47f7abe954042dd68c1aadb1c133da8a6f5a88967432f"}
+  materials:
+    - {id: "two-value-transition", sha256: "2bbf018c2740cf7d085c31b8159b7dc3796e8148685667f386a3e2da032f5894"}
+  compared_with:
+    - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
+    - {proposal: "proposal-期-hurwitz-crossbars", sha256: "3a5e6bc6a99f857920725f2a9d8144dee2fd26104b55d28ca7359b2bdcdc2a4b"}
+    - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
+    - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
+    - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
+    - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "暗紺背景上に太字生成り白の「其」4横桁・八脚および右側「月」を欠損なく保持し、上から底桁まで貫く2本の縦柱を金枠付きの二値遷移セル列（two-value-transition）へ置換している。旧縦画の残骸はなく、実寸および引き縮小（fix6_small / fix6_tiny）の双方で2本縦柱と横桁の格子構造が明瞭に視認でき、「期」全体が即座に判読できる。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "36ac5de548e3c4cc96a47f7abe954042dd68c1aadb1c133da8a6f5a88967432f"}, {path: assets/previews/proposals/期/reconstructions/two_value_pillars.png, sha256: "76db35de34b04e1ad00cbd8e84670d084718c7e56b8badd13fa411d9be6b4947"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "暗空間へ切り替えたことで銀白リングとオリーブ琥珀円盤の二値セル列が白飛びせず際立ち、太字の横桁・八脚・「月」と柱幅・視覚的重量が自然に釣り合っている。引き極小（fix6_tiny）でも2本の金枠セル列と内部の環・円盤の対比が消失せず成立している。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "36ac5de548e3c4cc96a47f7abe954042dd68c1aadb1c133da8a6f5a88967432f"}, {path: assets/previews/proposals/期/reconstructions/two_value_pillars.png, sha256: "76db35de34b04e1ad00cbd8e84670d084718c7e56b8badd13fa411d9be6b4947"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（内部3横桁の hurwitz-crossbars、右側「月」3D光学循環器の phase-prism、連字の radical-ligature、上部面・格子の layer-stacks / risograph-register、脚部の estate-partition、見開き本の month-book）と異なり、「其」を縦に貫く2本縦柱のみを暗空間の離散二値遷移セル列へ置換する独自手法である。", evidence: [{path: assets/previews/proposals/期/two_value_pillars.png, sha256: "36ac5de548e3c4cc96a47f7abe954042dd68c1aadb1c133da8a6f5a88967432f"}, {path: assets/previews/proposals/期/reconstructions/two_value_pillars.png, sha256: "76db35de34b04e1ad00cbd8e84670d084718c7e56b8badd13fa411d9be6b4947"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

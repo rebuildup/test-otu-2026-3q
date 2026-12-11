@@ -1,0 +1,28 @@
+unit: "proposal-で-top-layers"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p3
+produced_by: "agent:main"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/で/top_layers.yaml, sha256: "b9dba2edaf32d01e235dbe61f3deccde736101b0f7ca47fb7b5c26aa2e62260a"}
+  previews:
+    - {path: assets/previews/proposals/で/top_layers.png, sha256: "c9261c36abed0419b91d15f45c156d84761c6ad16bd6d33a4ecd1b1cbeab9b31"}
+  materials:
+    - {id: "layer-architecture", sha256: "1c4072b7dd27f095290919641d7ffe7bc5fd6e6f7a5fd18e11b18803b19b379d"}
+  compared_with:
+    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "a6731a7215445da623b3fc79cdd2a70fa0ce3c7485d8cb5d8891046c36f48cd8"}
+    - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
+    - {proposal: "proposal-で-letterpress-bridge", sha256: "3661e42d2f4a51552fdf10bebadca656fc7bc2adcc6d151878937fbd22096dbb"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "71fbd264be3996e0aeeae007936eac4a9e268afe4caeb2a56de09c7c27df04aa"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "2206c9acfcfed8fc77243f55b95a92d655f9aa987c81c34ea0930f5909e0a65a"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "実寸再構成（reconstructions/top_layers.png）では最上部横画位置に3段の水平プレートが置かれ、太字黒活字の下部C字湾曲と濁点と合わせて「で」と判読できるが、引き一覧（tiny）では下段の淡ベージュ層がクリーム紙面へほぼ同化し、上横画の存在感が大きく弱まっている。", evidence: [{path: assets/previews/proposals/で/top_layers.png, sha256: "c9261c36abed0419b91d15f45c156d84761c6ad16bd6d33a4ecd1b1cbeab9b31"}, {path: assets/previews/proposals/で/reconstructions/top_layers.png, sha256: "b150098b49e2df4a24c5cb672f2681097b9f8efb9467e5397dfcd0208277eb70"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "Panel 3では暗背景で明縁と重厚さが際立つ layer-architecture を明るいクリーム紙面（#f5f2eb）へ置いた結果、各プレートの明るい上面・縁が背景色と完全に同化し、実寸でも約10〜12pxの淡灰緑・淡ベージュの細い下面3本だけが残る。約58pxの漆黒極太C字弧・濁点に対して上部が極端に軽く低コントラストな3本の細線に崩壊しており、引き一覧（small/tiny）での背景分離と視覚的重量の釣合（evaluation.md §1）を満たさない。さらに単一の上横画を隙間のある3本細線へ分割した点と黒弧上端の水平な切断境界も不自然である。", evidence: [{path: assets/previews/proposals/で/top_layers.png, sha256: "c9261c36abed0419b91d15f45c156d84761c6ad16bd6d33a4ecd1b1cbeab9b31"}, {path: assets/previews/proposals/で/reconstructions/top_layers.png, sha256: "b150098b49e2df4a24c5cb672f2681097b9f8efb9467e5397dfcd0208277eb70"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ上横画を扱う letterpress-bridge（離散的な鉛活字ブロック列＋貫通罫線）や他4案に対し、連続する積層建築プレート群で上部横桁を構成する着眼自体は独自である。", evidence: [{path: assets/previews/proposals/で/top_layers.png, sha256: "c9261c36abed0419b91d15f45c156d84761c6ad16bd6d33a4ecd1b1cbeab9b31"}, {path: assets/previews/proposals/で/reconstructions/top_layers.png, sha256: "b150098b49e2df4a24c5cb672f2681097b9f8efb9467e5397dfcd0208277eb70"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

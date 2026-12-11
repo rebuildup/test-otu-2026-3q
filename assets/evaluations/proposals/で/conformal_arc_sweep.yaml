@@ -1,0 +1,28 @@
+unit: "proposal-で-conformal-arc-sweep"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p3
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/で/conformal_arc_sweep.yaml, sha256: "a6731a7215445da623b3fc79cdd2a70fa0ce3c7485d8cb5d8891046c36f48cd8"}
+  previews:
+    - {path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "d3a0466e57d35fdc6be209ff3f0ac757e598d461769329b0d2a2e979cd455098"}
+  materials:
+    - {id: "conformal-arc-map", sha256: "f086793f663b75a53b71c4eb0ab36e13df2b7d4db531459019ebbf251dd2284e"}
+  compared_with:
+    - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
+    - {proposal: "proposal-で-letterpress-bridge", sha256: "3661e42d2f4a51552fdf10bebadca656fc7bc2adcc6d151878937fbd22096dbb"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "71fbd264be3996e0aeeae007936eac4a9e268afe4caeb2a56de09c7c27df04aa"}
+    - {proposal: "proposal-で-top-layers", sha256: "b9dba2edaf32d01e235dbe61f3deccde736101b0f7ca47fb7b5c26aa2e62260a"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "2206c9acfcfed8fc77243f55b95a92d655f9aa987c81c34ea0930f5909e0a65a"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/conformal_arc_sweep.png）および引き一覧（small/tiny）で、濃紺暗空間に太字オフホワイトの濁点2画を保持し、「て」の上横画とC字湾曲一筆を金・シアンの直交等角写像網＋上部平行4線（conformal-arc-map）へ置換している。暗空間との高コントラストにより極小引きでも「で」の骨格と濁点が明瞭に判読できる。", evidence: [{path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "d3a0466e57d35fdc6be209ff3f0ac757e598d461769329b0d2a2e979cd455098"}, {path: assets/previews/proposals/で/reconstructions/conformal_arc_sweep.png, sha256: "e3409eb2a6a8e3e9bdfff154e9901e847efdca17b58060b9f986a3552205096e"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "上横画から大きく左へ張り出して湾曲する「て」の曲線構造を極座標的な直交等角写像グリッドへ変換する抽象化が明快で、単なる線のなぞりではなく座標空間の曲率表現として成立している。留意点として、極座標扇の上端象限が上部水平4線より上方へ突出している点、および極小引きでは線画格子が太字白濁点より視覚的密度がやや軽く見える点が観察されるが、全体の対応と造形的必然性は十分に保たれている。", evidence: [{path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "d3a0466e57d35fdc6be209ff3f0ac757e598d461769329b0d2a2e979cd455098"}, {path: assets/previews/proposals/で/reconstructions/conformal_arc_sweep.png, sha256: "e3409eb2a6a8e3e9bdfff154e9901e847efdca17b58060b9f986a3552205096e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ「て」本体を対象とする one-ribbon（連続発光位相リボン）・curve-gyre（閉楕円軌道）や、上横棒の letterpress-bridge / top-layers、濁点の twin-register-beacons と異なり、同心弧と放射線が直交する数理的な等角写像格子網で「て」の湾曲空間を構築する手法が独自である。", evidence: [{path: assets/previews/proposals/で/conformal_arc_sweep.png, sha256: "d3a0466e57d35fdc6be209ff3f0ac757e598d461769329b0d2a2e979cd455098"}, {path: assets/previews/proposals/で/reconstructions/conformal_arc_sweep.png, sha256: "e3409eb2a6a8e3e9bdfff154e9901e847efdca17b58060b9f986a3552205096e"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

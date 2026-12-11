@@ -1,0 +1,30 @@
+unit: "proposal-し-turn-facet"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p4
+produced_by: "agent:main"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/し/turn_facet.yaml, sha256: "98d2205fe33bbd06865dbe44c3dc0d4efebc50456629ba4f74b9bc01a0dc1a35"}
+  previews:
+    - {path: assets/previews/proposals/し/turn_facet.png, sha256: "e34f3a78ee1fa06227b2ceac9aac8349b194aa662796ef5128b5d20dc92106d6"}
+  materials:
+    - {id: "fold-plane", sha256: "90097d53c1cafbd1632647f8a40862c566d37299d574d851cad247f0f0cabeec"}
+  compared_with:
+    - {proposal: "proposal-し-column-plate", sha256: "fbce03c59fb0b1a5a8922c178ada592c7bf31ea0bf694c669673c02f59c68cc2"}
+    - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
+    - {proposal: "proposal-し-glazed-j-hook", sha256: "c4fbe1640551bc1162193383cd85275e849edf270dd619a4493e2add537ed012"}
+    - {proposal: "proposal-し-mercury-bowl-sweep", sha256: "778d8ba2793dc6e954f764f5125b54b6ba6e50b699f1797607c6ad636ced7b00"}
+    - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
+    - {proposal: "proposal-し-one-ribbon", sha256: "5e48f20e61fc373672e8731b74822aa9787b502103e5ab5a59ec5188fa947e3e"}
+    - {proposal: "proposal-し-silk-thread-tension", sha256: "be28fe0486196242a69512a9206c8e5f2464373f5a7ebea627e617d2d1c47257"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "生成り紙面上で太い黒活字の上部垂直幹と右掃引尾を残し、両者が出会う底部の屈曲隅だけを朱褐・灰褐・黄土の3面立体折紙三角面（fold-plane）へ置換している。三角面と活字の視覚的重量・コントラストが良く釣り合い、旧筆画の残滓もなく、実寸再構成図および引き一覧（small・tiny）の両方で「し」全体が破綻なく即座に認識できる。", evidence: [{path: assets/previews/proposals/し/turn_facet.png, sha256: "e34f3a78ee1fa06227b2ceac9aac8349b194aa662796ef5128b5d20dc92106d6"}, {path: assets/previews/proposals/し/reconstructions/turn_facet.png, sha256: "6f54738d69e78ec4b8c767ca3c26ba695121181bebdc61f5ed8b03f0b96cdab4"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "Panel 1の底部屈曲強調からPanel 2の三角形抽象化を経て、垂直降下と右上がり掃引の方向転換点を3面の折り目で受ける逆三角錐状の折紙面へ置き換えた構成は、expression-principles §2の幾何抽象置換として極めて自然で構造的な必然性がある。", evidence: [{path: assets/previews/proposals/し/turn_facet.png, sha256: "e34f3a78ee1fa06227b2ceac9aac8349b194aa662796ef5128b5d20dc92106d6"}, {path: assets/previews/proposals/し/reconstructions/turn_facet.png, sha256: "6f54738d69e78ec4b8c767ca3c26ba695121181bebdc61f5ed8b03f0b96cdab4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（上縦積層板 column-plate、PCB銅配線 copper-trace-bend、磁器鉤振子 glazed-j-hook、液体金属弧 mercury-bowl-sweep、極座標軌跡 nyquist-trajectory、発光帯 one-ribbon、朱糸包絡 silk-thread-tension）と異なり、上下左右の活字を保ったまま底の屈曲角だけを明紙面上の立体折紙三角面へ幾何抽象化しており独自性が高い。", evidence: [{path: assets/previews/proposals/し/turn_facet.png, sha256: "e34f3a78ee1fa06227b2ceac9aac8349b194aa662796ef5128b5d20dc92106d6"}, {path: assets/previews/proposals/し/reconstructions/turn_facet.png, sha256: "6f54738d69e78ec4b8c767ca3c26ba695121181bebdc61f5ed8b03f0b96cdab4"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

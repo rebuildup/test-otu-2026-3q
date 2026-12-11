@@ -1,8 +1,8 @@
 unit: "proposal-様-chevron-water-spray"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p3
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/様/chevron_water_spray.yaml, sha256: "2f88c6211a1729d3c62e28ef7bd620694a3f3c9c777a7a2d5853be5c94dc02fb"}
@@ -11,17 +11,17 @@ subject:
   materials:
     - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
   compared_with:
-    - {proposal: "proposal-様-brass-center-spine", sha256: "d6f3b9e6c057e39e86b243281eb3aa89dd4b56cfc223e7ab31b2779606d3c302"}
+    - {proposal: "proposal-様-brass-center-spine", sha256: "caee3008cea33d569be92824ec45b00da78f0046a4a60025d333ee3fdd34c022"}
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
-    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
+    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "07e831a6ee45104e29f07766d5db6135b93ce8b99b6f432deb7ff5eeb3fac97e"}
     - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
-    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "d8c5643e390fe105b609ca659e46c746f264c9b047ebf79a2d214f4f101c1870"}
-    - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
+    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "cfec8e8592edf336e09f38219890b32f9dbc64fb17d48456e7dc728fdc570bac"}
+    - {proposal: "proposal-様-water-counter", sha256: "3a096c9909ed265af5872b10c71d8a1411e85d7167ce5c55d4bf95dda20c8075"}
     - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "4パネル図（chevron_water_spray.png）および再構成単体図（reconstructions/chevron_water_spray.png）にて、「木」偏・上部「羊」三段横画と頂点二点・中央縦芯（下端鉤まで）が黒活字として明瞭に保持され、下部「氺」左右払いが左右対称の山型プリーツ折板（pleated-chevron-fold）に置換されている。左下孤立点および折板頂点右上の小髭残骸は完全に除去されており、縦芯は折板頂点背後を途切れず貫通している。3段目横画直下の縦芯右脇および折板左翼内側の縦芯左脇に数ピクセルの微小な黒縁突起は残るが、可読性や結合を損なわず「様」として自然に成立している。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "中央縦軸を挟んで左右八の字に開く「氺」の下部四払いの広がりに対し、濃灰と淡灰の面が交互に折れ返り金縁で輪郭付けられた山型プリーツ折板が左右対称の張力と角度で噛み合い、縦芯との視覚的整合も高い。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「様」の他7案（brass-center-spineは右半縦軸、hurwitz-strata-bars・sheep-bandsは羊三横画、tree-inheritance-graft・wood-weaveは木偏、water-counterは水部4ビットカウンタ、pixel-mosaic-splashは氺のアクリル断片散乱）と異なり、中央縦軸を黒活字のまま残しつつ「氺」左右払いのみを連続折り畳み山形プリーツ折板へ置換する手法が独自である。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}]}
+  correspondence: {verdict: 不成立, method: still, observation: "引き一覧（legacy_15_small.png）および実寸再構成（reconstructions/chevron_water_spray.png）で、白銀〜淡灰の山形プリーツ折板（pleated-chevron-fold）がクリーム地（#f5f2eb）とほぼ同明度になって背景に溶け込み、引きでは淡い灰点の連なりへと消失している。さらに「氺」固有の4飛沫構造が単一の逆V字「∧」へ還元されたことで右下が「木／未」のように見え、極細300ウェイト黒活字とのコントラスト差も含めて「様」全体の構造保持が成立していない。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}, {path: assets/previews/proposals/様/reconstructions/chevron_water_spray.png, sha256: "2dbb99f75c5adfca1e8a4c4c6145d51d56bd77f889162bd1ccfc8719a8dba950"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "暗地で立体陰影が立つ淡灰プリーツ折板を明色クリーム紙面へ置いたため背景分離が破綻し、極細針状の残存黒活字と縦芯脇の切り欠き小残渣も相まって、改訂evaluation.md §1の引き視認性・背景分離・視覚的重量釣合を満たさない。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}, {path: assets/previews/proposals/様/reconstructions/chevron_water_spray.png, sha256: "2dbb99f75c5adfca1e8a4c4c6145d51d56bd77f889162bd1ccfc8719a8dba950"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「様」の他7案と異なり、「氺」左右払いを連続折り畳み山形プリーツ折板で表現する手法自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/様/chevron_water_spray.png, sha256: "8ea8d3779fc72fbbe75d3825f90215f4564638379037d1642c22105e3065dfd3"}, {path: assets/previews/proposals/様/reconstructions/chevron_water_spray.png, sha256: "2dbb99f75c5adfca1e8a4c4c6145d51d56bd77f889162bd1ccfc8719a8dba950"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

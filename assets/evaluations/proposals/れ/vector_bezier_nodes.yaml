@@ -11,9 +11,9 @@ subject:
   materials:
     - {id: "bezier-tension-arcs", sha256: "9191543e97584cc14eb7c5a728c11747d4228a91a84dd894b2b966476e1c5ec9"}
   compared_with:
-    - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
-    - {proposal: "proposal-れ-glazed-right-hook", sha256: "fc36c54da5450fa3c5f32dc21540e340d274ba102b2b9480be2470cc7c2b2176"}
-    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-bend-facet", sha256: "84caa4157a72f04d17938fc545b390e3fcc5ee4323584e1924a0a3488cfe4ff9"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "3d8f83d05d05f105d52302426f14b591fc99e729c9883c7b7b51ce8cae0d234e"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "a44ea3f361b9da3d94fcef61b48eb4959222c149158dac0d3e392c70e9e7e417"}
     - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
     - {proposal: "proposal-れ-ribbon-left-wing", sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
     - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}

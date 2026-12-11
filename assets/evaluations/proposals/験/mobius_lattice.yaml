@@ -13,10 +13,10 @@ subject:
   compared_with:
     - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
     - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
-    - {proposal: "proposal-験-four-relay-solenoids", sha256: "add7908dacc443d012b7e9bafff103b841b731d5e0ca34a66484c4304b9690c4"}
-    - {proposal: "proposal-験-gable-chevron-roof", sha256: "6f7aa0bdb87f0b449c376b5702c0471f93eb224ead20bf65a7ecbce1dda5ac34"}
+    - {proposal: "proposal-験-four-relay-solenoids", sha256: "76a4eed2102aaebd20c6f08213476941423d5d4e02fc814e38853d74bf99480e"}
+    - {proposal: "proposal-験-gable-chevron-roof", sha256: "8e748e14dfce31bc019bc092ebf4079705531c4007146780e26ab6cd04803c72"}
     - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}
-    - {proposal: "proposal-験-right-book", sha256: "b2083d3877e14ea1ca4764ea3ad0ba2fbfc6bc2fb7af3e3ce74542719d175f08"}
+    - {proposal: "proposal-験-right-book", sha256: "8bf90995367f11791ca1384ba4474cc903abd386e3cf7f9d0b1151196bf9dee6"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「僉」中段の「口・人」の筆画シルエットに沿って暗いメビウス格子画像を粗くマスク切り抜き（斜め払いには階段状のピクセル段差あり）しただけであり、素材固有の双対渦構造による再構成ではなく単なる筆画の塗りつぶしに留まっている。", evidence: [{path: assets/previews/proposals/験/mobius_lattice.png, sha256: "00526f6fa02eae0e186ce7699062fac8da699ea1a730db00d95903390418564e"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "双曲渦を持つ座標網の造形規則が活字の「口・人」の線幅内に切り詰められて消失しており、筆画シルエットのテクスチャ充填（stroke-filling）であって必然的な造形対応になっていない。", evidence: [{path: assets/previews/proposals/験/mobius_lattice.png, sha256: "00526f6fa02eae0e186ce7699062fac8da699ea1a730db00d95903390418564e"}]}

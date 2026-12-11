@@ -1,8 +1,8 @@
 unit: "proposal-れ-ribbon-left-wing"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p2
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/れ/ribbon_left_wing.yaml, sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
@@ -11,17 +11,17 @@ subject:
   materials:
     - {id: "ribbon-sweep", sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
-    - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
-    - {proposal: "proposal-れ-glazed-right-hook", sha256: "fc36c54da5450fa3c5f32dc21540e340d274ba102b2b9480be2470cc7c2b2176"}
-    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-bend-facet", sha256: "84caa4157a72f04d17938fc545b390e3fcc5ee4323584e1924a0a3488cfe4ff9"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "3d8f83d05d05f105d52302426f14b591fc99e729c9883c7b7b51ce8cae0d234e"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "a44ea3f361b9da3d94fcef61b48eb4959222c149158dac0d3e392c70e9e7e417"}
     - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
     - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
     - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
     - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "Panel 1の左側Z字折り返し翼に対し、Panel 4およびreconstructions/ribbon_left_wing.pngではシアン〜マゼンタ〜シアンの連続発光リボン（ribbon-sweep）がZ字一筆帯として滑らかに置換されている。懸念されていた中央縦幹の歯欠けや右斜め上がりアーチ（5・9画）の切り欠きは完全に解消されて黒活字が連続しており、縦幹左縁の微小な2px角部を除き残渣もなく「れ」全体の可読性を十分に保持している。", evidence: [{path: assets/previews/proposals/れ/ribbon_left_wing.png, sha256: "d2fc2a4e00452ab7d108e200f6db7167a776578881a85ec39318b850ef85eee2"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "左へ張り出して左下へ鋭く折り返す「れ」の連続運筆に対し、一筆の連続掃引発光リボンが折り返し頂点と斜め払いの軌跡を自然に担っており、無傷の中央縦幹と右アーチとも視覚的に明瞭に分離・接続している。", evidence: [{path: assets/previews/proposals/れ/ribbon_left_wing.png, sha256: "d2fc2a4e00452ab7d108e200f6db7167a776578881a85ec39318b850ef85eee2"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「れ」の他7案と明確に異なり、同じ左側折り返し領域を扱う halftone-zig-cascade（紺色サイアノタイプ印刷Zステップ図形）に対しても、本案は2D発光グラデーションの連続掃引リボン（位相運動）として造形手法・質感ともに独自である。", evidence: [{path: assets/previews/proposals/れ/ribbon_left_wing.png, sha256: "d2fc2a4e00452ab7d108e200f6db7167a776578881a85ec39318b850ef85eee2"}]}
+  correspondence: {verdict: 不成立, method: still, observation: "実寸再構成（reconstructions/ribbon_left_wing.png）および引き一覧（legacy_15_small.png）で、暗空間向けの発光素材（ribbon-sweep）を明るいクリーム紙面へ置いたため淡い水色・桃色の光輪が白飛びして背景に溶け込み、引きでは左翼が薄い「7」の残像のようにかすれて「れ」全体の背景分離と構造保持が破綻している。", evidence: [{path: assets/previews/proposals/れ/ribbon_left_wing.png, sha256: "d2fc2a4e00452ab7d108e200f6db7167a776578881a85ec39318b850ef85eee2"}, {path: assets/previews/proposals/れ/reconstructions/ribbon_left_wing.png, sha256: "4c0533c0541e70a80e72e9d3213d31f527a8a210fee4ab8efdceeadd369baf98"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "極細針状の300ウェイト黒活字に対してクリーム地上で白飛びする淡色発光リボンを重ねたことで、明度階層・視覚的重量の釣合が完全に崩れている。また縦幹交差部に旧筆画の黒い角残渣が覗くうえ、単純な「7」字なぞりに留まり抽象化としての必然性を欠く。", evidence: [{path: assets/previews/proposals/れ/ribbon_left_wing.png, sha256: "d2fc2a4e00452ab7d108e200f6db7167a776578881a85ec39318b850ef85eee2"}, {path: assets/previews/proposals/れ/reconstructions/ribbon_left_wing.png, sha256: "4c0533c0541e70a80e72e9d3213d31f527a8a210fee4ab8efdceeadd369baf98"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「れ」の他7案と比べ、左側折り返し翼に2D発光グラデーションの連続掃引リボンを用いる表現手法自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/れ/ribbon_left_wing.png, sha256: "d2fc2a4e00452ab7d108e200f6db7167a776578881a85ec39318b850ef85eee2"}, {path: assets/previews/proposals/れ/reconstructions/ribbon_left_wing.png, sha256: "4c0533c0541e70a80e72e9d3213d31f527a8a210fee4ab8efdceeadd369baf98"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

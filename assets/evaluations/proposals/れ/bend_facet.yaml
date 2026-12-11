@@ -1,0 +1,30 @@
+unit: "proposal-れ-bend-facet"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p3
+produced_by: "agent:main"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/れ/bend_facet.yaml, sha256: "84caa4157a72f04d17938fc545b390e3fcc5ee4323584e1924a0a3488cfe4ff9"}
+  previews:
+    - {path: assets/previews/proposals/れ/bend_facet.png, sha256: "6fb03e8d7ca14a031ce4d021e5901f8b6a383944e58dcf68db1940a2d1b33ee2"}
+  materials:
+    - {id: "fold-plane", sha256: "90097d53c1cafbd1632647f8a40862c566d37299d574d851cad247f0f0cabeec"}
+  compared_with:
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "3d8f83d05d05f105d52302426f14b591fc99e729c9883c7b7b51ce8cae0d234e"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "a44ea3f361b9da3d94fcef61b48eb4959222c149158dac0d3e392c70e9e7e417"}
+    - {proposal: "proposal-れ-impulse-bar-stem", sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
+    - {proposal: "proposal-れ-ribbon-left-wing", sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
+    - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
+    - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
+    - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/bend_facet.png）および引き一覧（small/tiny）のいずれでも、太字の黒縦柱と右側大弧を鮮明に保ちつつ、左側Z字屈曲翼が旧筆画残渣なく3面の立体折紙三角形（fold-plane）へ置換されている。クリーム地に対する黒活字とテラコッタ・黄土・灰褐3面のコントラストが十分で、極小引きでも「れ」として即座に判読できる。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "6fb03e8d7ca14a031ce4d021e5901f8b6a383944e58dcf68db1940a2d1b33ee2"}, {path: assets/previews/proposals/れ/reconstructions/bend_facet.png, sha256: "0de4aadc06499ed61c0d2c6f9c650e5976751715b7506c7b837f119592747eee"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "左へ突き出して左下へ鋭く折れ返る「れ」の屈曲領域を1枚の折紙三角面へ抽象化する対応が明快で、上辺・下頂点の位置と太字黒活字との視覚的重量バランスが良好である。縦柱右脇に微小な横画端の小突起は残るが接合部の破綻には至らず、折り面の陰影が立体的な置換として自然に噛み合っている（なおPanel 3の素材単体コマは右下端に偏ってトリミングされている点は留意）。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "6fb03e8d7ca14a031ce4d021e5901f8b6a383944e58dcf68db1940a2d1b33ee2"}, {path: assets/previews/proposals/れ/reconstructions/bend_facet.png, sha256: "0de4aadc06499ed61c0d2c6f9c650e5976751715b7506c7b837f119592747eee"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ左Z字領域を扱う halftone-zig-cascade（紺地青写真カード上の白抜きZ図版）や ribbon-left-wing（発光帯）および他部位を置換する glazed-right-hook（暗空間右磁器鉤）・impulse-bar-stem（真鍮縦柱）等と異なり、折れ曲がり領域そのものを幾何学的な3面立体折紙三角形へ大胆に還元する抽象置換手法が独自である。", evidence: [{path: assets/previews/proposals/れ/bend_facet.png, sha256: "6fb03e8d7ca14a031ce4d021e5901f8b6a383944e58dcf68db1940a2d1b33ee2"}, {path: assets/previews/proposals/れ/reconstructions/bend_facet.png, sha256: "0de4aadc06499ed61c0d2c6f9c650e5976751715b7506c7b837f119592747eee"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

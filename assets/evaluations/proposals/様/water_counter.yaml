@@ -1,0 +1,30 @@
+unit: "proposal-様-water-counter"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p3
+produced_by: "agent:main"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/様/water_counter.yaml, sha256: "3a096c9909ed265af5872b10c71d8a1411e85d7167ce5c55d4bf95dda20c8075"}
+  previews:
+    - {path: assets/previews/proposals/様/water_counter.png, sha256: "b2ca388be51c0de420cde12192ccbb4bd5b945132bbfc56b7b131fef4b76e62d"}
+  materials:
+    - {id: "bit-counter", sha256: "f580e9a39fcf86ebd07dbf825f55a74ebd1fb5a25e4af9d2c4c58f2b33841f7a"}
+  compared_with:
+    - {proposal: "proposal-様-brass-center-spine", sha256: "caee3008cea33d569be92824ec45b00da78f0046a4a60025d333ee3fdd34c022"}
+    - {proposal: "proposal-様-chevron-water-spray", sha256: "2f88c6211a1729d3c62e28ef7bd620694a3f3c9c777a7a2d5853be5c94dc02fb"}
+    - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
+    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "07e831a6ee45104e29f07766d5db6135b93ce8b99b6f432deb7ff5eeb3fac97e"}
+    - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
+    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "cfec8e8592edf336e09f38219890b32f9dbc64fb17d48456e7dc728fdc570bac"}
+    - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
+axes:
+  correspondence: {verdict: 不成立, method: still, observation: "実寸再構成（reconstructions/water_counter.png）および引き一覧（small/tiny）で、「氺」の中央縦鉤を含む全体が消去され、細いミント緑枠の黒い横長UI画面に丸ごと置き換わっている。背景の濃紺（#0f1520）に対して消去用マスクと枠内下部の純黒矩形（#000000）が段差として露出し、「羊」下辺と「木」右払いに干渉しているうえ、極小引きでは枠内の極細1px波形が潰れて空洞の暗箱にしか見えず、「木」「羊」の太字白活字に対して「氺」の視覚的重量が崩壊している。", evidence: [{path: assets/previews/proposals/様/water_counter.png, sha256: "b2ca388be51c0de420cde12192ccbb4bd5b945132bbfc56b7b131fef4b76e62d"}, {path: assets/previews/proposals/様/reconstructions/water_counter.png, sha256: "43559c30725d7979fdb98bb9e2f2453b9ce9221765317473bbdca1a47c7afa1e"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "expression-principles.md §2が明示的に禁じる「0/1表示」（枠内の黄色い「0」「1」「1」「1」の数字ラベル表示）を含む矩形オシロ画面を「氺」領域へそのまま貼付しており、放射状に広がる「氺」四点と縦鉤の構造に対する抽象化が成立していない。さらにPanel 2の抽象化図が横3本帯で「氺」とも4段カウンタとも不整合であり、Panel 3の素材単体も上半分が空白でカウンタ本体が下端に大きく見切れている。", evidence: [{path: assets/previews/proposals/様/water_counter.png, sha256: "b2ca388be51c0de420cde12192ccbb4bd5b945132bbfc56b7b131fef4b76e62d"}, {path: assets/previews/proposals/様/reconstructions/water_counter.png, sha256: "43559c30725d7979fdb98bb9e2f2453b9ce9221765317473bbdca1a47c7afa1e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「様」の他7案に対し、下部「氺」領域を4段電子ビットカウンタの波形表示モジュールに置換する着眼自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/様/water_counter.png, sha256: "b2ca388be51c0de420cde12192ccbb4bd5b945132bbfc56b7b131fef4b76e62d"}, {path: assets/previews/proposals/様/reconstructions/water_counter.png, sha256: "43559c30725d7979fdb98bb9e2f2453b9ce9221765317473bbdca1a47c7afa1e"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

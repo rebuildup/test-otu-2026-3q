@@ -13,11 +13,11 @@ subject:
   compared_with:
     - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
-    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "c6c78f10b6b8c50d93784c7563e29a0a3f460f3730fa1b4409cbbae4a291991e"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
-    - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
-    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
+    - {proposal: "proposal-疲-letterpress-eave", sha256: "54b13714ece624658e7f73e405e12eda2294d31868bf7e47057c639b7f81cac6"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "8829daa14f0dc114c7ba256a6c952b7cc8195e5396615e8f991dc6c8d6b45d26"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4で右側の「皮」全体が開いた本の不透明な長方形で覆い隠されており、「皮」の縦画・鉤・交差払いの特徴が消失し、上端に旧筆画の黒い切り残し点が残って「疲」として判読できない。", evidence: [{path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "複雑な交差と払いを持つ「皮」を平らな見開き長方形で単純に置換しており、字形の骨格と開いた本の形態が必然的に結びついていない。", evidence: [{path: assets/previews/proposals/疲/skin_book.png, sha256: "7263da1c93b6ffc32ec9341d84394959a884791c94381c503b537b2c07416241"}]}
