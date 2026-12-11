@@ -1,13 +1,13 @@
 unit: "proposal-末-pole-zero-balance"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36h-p1
-produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+produced_by: "agent:main"
+evaluator: "agent:eval-36-counter-form"
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/末/pole_zero_balance.yaml, sha256: "f6149f941b0c14c2846094612a5b25e1a266413311e168ebb9e05160136a518a"}
   previews:
-    - {path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "569b307441b9ccae04806f5872575b68309fdf7b483026ad0807c0ad208faf7e"}
+    - {path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "5887799c22c9c05a1f76accaacc8382a506c6f05720fee3abfae4100a9f0a61d"}
   materials:
     - {id: "pole-zero-scales", sha256: "ae44ac856f3e4ba97a19a2703ed1a14b45a9cde5e3aa4d264965b80392670679"}
   compared_with:
@@ -19,9 +19,9 @@ subject:
     - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
     - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、上長・下短の二本の石英ビーム（pole-zero-scales）の背後にあった黒い三日月状・円環状の残骸がクリーム地上で完全に消滅し、透明石英バーの奥に背景が抜けてシアンとマゼンタの極・零点レティクルが鮮明に視認できる。中央縦画は上端から下端まで連続し、左右へ開く下部「ハ」字二脚も下段ビーム直下で隙間なく縦画へ滑らかに接続しており、「末」全体が欠損・残墨なく成立している。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "569b307441b9ccae04806f5872575b68309fdf7b483026ad0807c0ad208faf7e"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「末」の識別特徴である上長下短の二横画比を、極・零点対が配置された長短一対の水平石英ビームの比例対比としてそのまま構造化しており、縦軸・払いの骨格と自然に統合されている。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "569b307441b9ccae04806f5872575b68309fdf7b483026ad0807c0ad208faf7e"}]}
-  distinctness: {verdict: 成立, method: still, observation: "上下の長短二横画を不等長石英ビームと極・零点レティクル（pole-zero-scales）に置換する手法。counter-form は字形全体を紙一枚から抜いた穴として残す「ない」側の解法で、本案のように二横画だけを透明水晶へ差し替えるのとは置換範囲と素材形が違う。cross-ligature も二横画を扱うが活字の連字、ceramic-spine は中央縦軸を磁器と黒鉛の粒柱で、chevron-root-canopy と woodcut-canopy と leg-ellipse は左右二払いを、dot-ground は全体のドット場と、いずれも別の手法である。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
+  correspondence: {verdict: 成立, method: still, observation: "再構成面で、二本の石英ビームは半透明のグレーの体を持ち、シアンの極レティクルとマゼンタの零点レティクルが同心円と十字線で明瞭に視認できる。旧再構成（.cache/port/before-pole-zero.png）ではビームは淡白く洗い流され、レティクルも三日月片もほぼ消えて、二本の横画は「末」の重い線の上に載った薄いかすみにしか読めなかった。現状は二本の横画が材質として置換されていることが読み取れる。縦画は上端から下端まで連続し、左右の二払いも下段ビーム直下から隙間なく接続し、字形に欠落はない。縮小一覧でも「末」の上長下短の横画比は保たれていて文字認識できる。ただし新しい接地（ビームのシルエットを暗く置く）が、素材のもつ柔らかなグロー領域を黒い塊として描き出したため、レティクル位置にはにじんだインク状の黒斑と三日月片が残り、下段の横画ではその黒が連続した帯となって横画の線上に重なっている。活字残存部と置換素材の境界は下段横画で明瞭ではなくなり、横画二本の視覚的重量差（上が硝子、下が黒帯）も大きくなった。対応は説明でき素材集合が「末」の特徴を保持していると判断するが、この黒の残滓は直すべき破綻として記す。", evidence: [{path: assets/previews/proposals/末/reconstructions/pole_zero_balance.png, sha256: "5f9eeb413f7713ef44676ff06a8314e3327fe51e2bca3389ade5d57ddff4e8d9"}, {path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "5887799c22c9c05a1f76accaacc8382a506c6f05720fee3abfae4100a9f0a61d"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「末」の識別特徴である上長下短の二横画が、極・零点レティクルを持つ不等長の石英ビームの対という素材自身の論理（天秤の二つの梁）に対応し、縦軸・払いとの骨格に自然に統合されている。旧再構成では梁の体が薄く、素材ではなく「かすみ」として読めたため必然性も弱かった。現状は素材が天秤として読め、置換が「別解」ではなく素材の形から必然的に出ている。ただし黒の接地が横画の線上に重なるため、下段の横画は「筆が残っている横画に計器を乗せた」ように見え、対応の自然さを損ねている分がある（案の造形規則ではなく描画の側の問題）。", evidence: [{path: assets/previews/proposals/末/reconstructions/pole_zero_balance.png, sha256: "5f9eeb413f7713ef44676ff06a8314e3327fe51e2bca3389ade5d57ddff4e8d9"}, {path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "5887799c22c9c05a1f76accaacc8382a506c6f05720fee3abfae4100a9f0a61d"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他案と並べると手法の差異は明確で、本案だけが横画を硝子の梁と発光点で形づくっている。ceramic-spine は中央縦軸を磁器と黒鉛の粒柱に、chevron-root-canopy と woodcut_canopy と leg_ellipse は左右二払いを、dot_ground は字形全体を点径変調の点場に、counter_form は字形全体を紙一枚から抜いた穴として残す。横画二本を対象とするのは本案と cross_ligature のみで、cross_ligature は活字の連字を横へ潰して貼るのに対し、本案は半透明の石英梁に発光する光学計器（極・零点レティクル）を載せる法で、生成規則（内部に目盛りを持つ計器を光で描く）が別物である。今回は素材のレンダリングの接地と描画のみが変わり案の造形規則は変わらないため、差異も変わらない。", evidence: [{path: assets/previews/proposals/末/reconstructions/pole_zero_balance.png, sha256: "5f9eeb413f7713ef44676ff06a8314e3327fe51e2bca3389ade5d57ddff4e8d9"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified
