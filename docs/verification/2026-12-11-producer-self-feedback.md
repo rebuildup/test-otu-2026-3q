@@ -130,10 +130,9 @@ PR #85 のレビューで指摘された点: `scripts/resync-evaluations.ts` が
 
 | 検証 | 結果 |
 |---|---|
-| `bun run validate` | 0 error / 0 warning |
+| `bun run validate` | 0 error / 1 warning（`fold_plane` の評価が stale。意図どおりで、集計から外れている） |
 | `bun test` | 72 pass（回帰4件を含む） |
 | `bun run coverage --gate` | `exploration: COMPLETE` |
 | `guard check` | violations 0 |
 
 統合SHAと PR: PR #85（`release-0-1-0` → `36-counter-form`）。`main` へはマージしていない。
-いない。
