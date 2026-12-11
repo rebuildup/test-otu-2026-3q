@@ -1,0 +1,39 @@
+id: proposal-末-counter-form
+kind: glyph-proposal
+name: 字を抜いた穴として残す「末」
+target_glyph: 末
+glyph_scope: whole
+abstraction: >-
+  「末」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく
+  「ない」側に立つ。点で字を作るドットグラフィックに対する、負の側の答え方。
+parts:
+  - asset: counter-form
+    region: "字形全体"
+    contribution: >-
+      「末」の ink を穴として持つ紙面。穴の輪郭だけが字の形として残り、
+      紙は一枚の連続した面として読める。
+    role: primary
+approach_key: 末-counter-form
+status: prototyped
+produced_by: agent:main
+created: 2026-12-11
+updated: 2026-12-11
+preview:
+  still: assets/previews/proposals/末/counter_form.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「字形全体」。counter-form がその単位に自然に応えて
+  置換される。字を「ある」図で持つのではなく、抜いた穴として持つ。
+substitution:
+  unit: "字形全体"
+  region: {x0: 0, y0: 0, x1: 1, y1: 1}
+  material: counter-form
+  mode: silhouette
+  type_region: >-
+    置換部位は字形全体なので、旧筆画は残らない。紙面に抜かれた穴だけが
+    字の形として残り、その外は紙の一枚である。
+  evidence:
+    - assets/previews/proposals/末/reconstructions/counter_form.png

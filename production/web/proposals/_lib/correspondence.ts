@@ -566,6 +566,29 @@ const PROPOSALS: Proposal[] = [
     ],
   },
   {
+    id: "proposal-末-counter-form",
+    glyph: "末",
+    title: "字を抜いた穴として残す「末」",
+    abstraction:
+      "「末」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。点で字を作るドットグラフィックに対する、負の側の答え方。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "punched-sheet",
+        asset: "counter-form",
+        assetPage: "production/web/counter-form/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "字形全体",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "silhouette",
+          count: 1,
+          shape: "punched-sheet",
+        },
+      },
+    ],
+  },
+  {
     id: "proposal-様-sheep-bands",
     glyph: "様",
     title: "羊の三段を層構造にした「様」",
@@ -699,6 +722,29 @@ const PROPOSALS: Proposal[] = [
           mode: "silhouette",
           count: 1,
           shape: "dots",
+        },
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-counter-form",
+    glyph: "疲",
+    title: "字を抜いた穴として残す「疲」",
+    abstraction:
+      "「疲」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。点で字を作るドットグラフィックに対する、負の側の答え方。",
+    parts: [
+      {
+        label: "字形全体",
+        shape: "punched-sheet",
+        asset: "counter-form",
+        assetPage: "production/web/counter-form/index.html",
+        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
+        substitution: {
+          unit: "字形全体",
+          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
+          mode: "silhouette",
+          count: 1,
+          shape: "punched-sheet",
         },
       },
     ],
@@ -1355,6 +1401,33 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
+      break;
+    }
+    case "punched-sheet": {
+      // the sheet, and the hole the character leaves in it. The hole is the
+      // character's own silhouette, taken from the measured mask, so the
+      // abstraction says what it is: a hole shaped like this character.
+      ctx.save();
+      const m = characterMask();
+      const iw = inkBox.w, ih = inkBox.h;
+      const s = Math.min(112 / iw, 86 / ih);
+      const w = iw * s, h = ih * s;
+      // the sheet
+      ctx.globalAlpha = 0.26;
+      ctx.strokeRect(-w / 2 - 18, -h / 2 - 14, w + 36, h + 28);
+      ctx.globalAlpha = 1;
+      // the hole: the silhouette, opened up so that what is left is its edge
+      ctx.globalAlpha = 0.7;
+      ctx.drawImage(m, inkBox.x, inkBox.y, iw, ih, -w / 2, -h / 2, w, h);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.drawImage(
+        m,
+        inkBox.x, inkBox.y, iw, ih,
+        -w / 2 + w * 0.055, -h / 2 + h * 0.055, w * 0.89, h * 0.89,
+      );
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      ctx.restore();
       break;
     }
     case "dots": {

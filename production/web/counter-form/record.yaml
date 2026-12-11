@@ -1,0 +1,84 @@
+id: counter-form
+kind: material
+name: 型抜き面 — 文字が抜かれた穴として残る一枚の紙
+created: 2026-12-09
+updated: 2026-12-11
+status: prototyped
+produced_by: agent:main
+intent: >-
+  一枚の紙から字形を抜いた穴。字は「ある」のではなく「ない」側として残る。
+  面は連続した一枚のままで、穴だけが字の形をしている。点で字を作る
+  ドットグラフィックとは逆の{figure}で、字形全体に対する一つの答え方。
+subjects:
+  - subject: punched-sheet
+    terms: [型抜き, 穴, 紙面]
+    provenance: user-brief
+  - subject: negative-shape
+    terms: [負, 抜き, 抜け型]
+    provenance: user-brief
+role: [glyph-component, generative-structure, typography]
+media: [2d, diagrammatic]
+form_properties: [continuous, planar, negative]
+motion_properties: [cyclic, drifting, subtle]
+form: >-
+  温白色の紙面。字形の ink がそのまま穴として抜かれ、穴の縁に光が
+  溜まる。紙は一枚の連続した面であり、穴だけが字の形をしている。
+  単体表示では、一つの字形（縦の茎と横の画、端がわずかに先細る）が
+  抜かれた形で示され、素材が何を抜くのかが形そのもので分かる。
+motion: >-
+  紙面の目（繊維の筋）がフレームごとに少しずつずれる。穴の形そのものは
+  動かない。周期末尾で繊維は元の位置に戻る。
+local_composition: >-
+  紙は画面の八割を占め、穴はちょうど中央にある。穴の周囲には
+  紙の地が四辺とも残り、面の連続が穴の形を立たせる。
+standalone_criteria:
+  - 穴の形だけで字が読める
+  - 紙面が途切れずに一枚として読める
+  - 穴の縁の光で穴の深さが読める
+parameters:
+  - {name: periodMs, type: int, default: 1968, range: "1000..4000"}
+output_conditions:
+  fps: 24
+  resolution: 1280x720
+  alpha: opaque
+  colorspace: sRGB
+sources:
+  - {env: web, path: production/web/counter-form/index.html}
+  - {env: web, path: production/web/counter-form/main.js}
+  - {env: web, path: production/web/counter-form/capture.ts}
+preview:
+  still: assets/previews/materials/counter-form/still.png
+  video: assets/previews/materials/counter-form/motion.mp4
+deliverables:
+  - kind: preview-pair
+    path: assets/previews/materials/counter-form
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/counter-form/capture.ts"
+      verified: true
+      evidence: "production/web/counter-form/handoff.log (sha256=9b633c74a2102999cbcacaf17a353a26aa15a0dd3fe9c8465ffbaf6f27ed3cc8)"
+  - kind: frame-sequence
+    path: deliverables/counter-form/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/tools/capture.ts --url production/web/counter-form/index.html --out deliverables/counter-form --frames 48 --fps 24 --size 1280x720 --step 41"
+      verified: false
+      evidence: null
+regenerate:
+  command: "bun run production/web/counter-form/capture.ts"
+  verified: true
+ae_execution: not-applicable
+ae_evidence: []
+usage:
+  unit: individual
+  alpha: opaque
+  matte: null
+  editable_source: production/web/counter-form/index.html
+  ae_notes: >-
+    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque の塊であり、
+    AE に取り込むのは deliverables/counter-form/frames の連番 PNG である。連番はそのまま
+    footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+constraints:
+  - 各運動はページ内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - ラベル・文字・数値テキストを一切描かない
+  - プレビューと AE 用の連番は別の成果物であり、前者をそのまま footage として扱わない

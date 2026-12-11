@@ -113,6 +113,13 @@
       "still": "assets/previews/materials/conformal-arc-map/still.png"
     },
     {
+      "id": "counter-form",
+      "name": "型抜き面 — 文字が抜かれた穴として残る一枚の紙",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/counter-form/still.png"
+    },
+    {
       "id": "counter-stages",
       "name": "カウンタ・ステージ — 4段の非同期リップルカウンタ",
       "kind": "material",
@@ -736,6 +743,13 @@
       "still": "assets/previews/proposals/末/chevron_root_canopy.png"
     },
     {
+      "id": "proposal-末-counter-form",
+      "name": "字を抜いた穴として残す「末」",
+      "kind": "proposal",
+      "glyph": "末",
+      "still": "assets/previews/proposals/末/counter_form.png"
+    },
+    {
       "id": "proposal-末-cross-ligature",
       "name": "上下の横を活字にした「末」",
       "kind": "proposal",
@@ -846,6 +860,13 @@
       "kind": "proposal",
       "glyph": "疲",
       "still": "assets/previews/proposals/疲/collage_torn_vellum.png"
+    },
+    {
+      "id": "proposal-疲-counter-form",
+      "name": "字を抜いた穴として残す「疲」",
+      "kind": "proposal",
+      "glyph": "疲",
+      "still": "assets/previews/proposals/疲/counter_form.png"
     },
     {
       "id": "proposal-疲-dot-ground",
