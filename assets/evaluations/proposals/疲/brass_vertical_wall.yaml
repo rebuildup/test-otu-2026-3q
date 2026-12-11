@@ -13,6 +13,7 @@ subject:
   compared_with:
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
     - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+    - {proposal: "proposal-疲-counter-form", sha256: "48a5cbc7fe45449c954d26c4a3d9d095665c30715822065ea12db60800ecb9da"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
     - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
@@ -21,7 +22,7 @@ subject:
 axes:
   correspondence: {verdict: 成立, method: still, observation: "Panel 1で「疒」左壁の長縦払いのみが強調され、Panel 2の縦長矩形とPanel 3の真鍮バーニア柱（etched-brass-scale）を経て、Panel 4では旧筆画の黒残渣を残さず真鍮柱に置換されている。外側の「冫」二点はいずれも欠損なく完全に残存し、頂点「丶」・上庇・内側「皮」と合わせて「疲」全体の骨格と可読性を明瞭に保っている。", evidence: [{path: assets/previews/proposals/疲/brass_vertical_wall.png, sha256: "669e9308092959e2ab3bfcdb0fe16432a8a7ae7f4c5930efa0574f2e91b17111"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "「疒」の屋根を支える左側の垂直柱という構造役割に対し、直立する細長い真鍮目盛柱の形状が自然に一致している。上庇直下に無理なく収まり、左外「冫」二点の先端も真鍮柱の左縁へ破綻なく接している。", evidence: [{path: assets/previews/proposals/疲/brass_vertical_wall.png, sha256: "669e9308092959e2ab3bfcdb0fe16432a8a7ae7f4c5930efa0574f2e91b17111"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他7案（片持ち庇・ちぎり和紙・全面ドット・点欠落・上横庇活版桁・開いた本・モアレ網）と異なり、同じ「疒」対象でも「冫」と上庇を活字で保全したまま左垂直壁のみを3D真鍮バーニア計測柱に置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/疲/brass_vertical_wall.png, sha256: "669e9308092959e2ab3bfcdb0fe16432a8a7ae7f4c5930efa0574f2e91b17111"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「冫」二点と上庇と内側「皮」を黒活字のまま保全し、「疒」の左垂直壁だけを直立する真鍮目盛柱へ差し替える手法は変わらない。比較対象に加わった counter-form（字形全体を「一枚の紙に字形の穴を開けた負の面」として扱い、線を持たず字を穴の輪郭として残す案）と並べても、本案が「一部部件を別素材の立体へ差し込む」＝正の挿入であるのに対し counter-form は「紙地という連続面を保ったまま字形を全面で抜く」＝負の置換であり、生成方向が逆で重複しない。letterpress-eave（最上段の横庇を活版金属活字列へ）や cantilever-canopy（外郭を黒鉄片持ち梁と柱へ）と同じ外郭部位の立体物挿入系統に属する点では近いが、挿入部位が左垂直壁の一本に限られ、counter-form のような全面の穴抜きとは別の単位である。", evidence: [{path: assets/previews/proposals/疲/brass_vertical_wall.png, sha256: "669e9308092959e2ab3bfcdb0fe16432a8a7ae7f4c5930efa0574f2e91b17111"}, {path: assets/previews/proposals/疲/reconstructions/counter_form.png, sha256: "757f2879b3f75add199689db9bd1af6504bf9e68878d0caef1eefe3ba2591689"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

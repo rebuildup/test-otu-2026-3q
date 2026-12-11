@@ -12,6 +12,7 @@ subject:
     - {id: "ceramic-spine-joint", sha256: "04e406c846d5a02e58c83cafa3bd4c400eaeee7dfe59cb405cdfeb6f81b5a0c7"}
   compared_with:
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "bd74ca295190bbcf9913deb565b1769bdb41df6170009fc0672846dcc99d555b"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
     - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
@@ -20,7 +21,7 @@ subject:
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で上長下短の二横画と左右の払いを活字のまま保持しつつ、中央の垂直軸を白磁と黒鉛スリップリングの同期軸で置換し、「末」としての文字全体構造が明瞭に成立している（最上端の突き抜けは極微細な線のみだが全体の判読性を損なわない）。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "すべての横画と払いの交点を通る中央垂直主幹の役割と、節構造を持つ垂直磁器軸の造形が自然に結びついている。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他案（上下横画の石英ビーム・連字、左右払いの木版根・折板・楕円群、全体のドット場）と異なり、中央の垂直軸のみを3D彫刻的同期軸に置換する手法である。", evidence: [{path: assets/previews/proposals/末/ceramic_spine.png, sha256: "d2c3c9c9949e7abd1cb0b480801945511702f24f30c6589d83114638978c0683"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他案は活字の黒 ink をそのまま残し、中央の垂直軸だけを磁器椎骨と黒鉛スリップリングの同期軸（ceramic-spine-joint）に置換する手法で、二横画と左右の払いは活字のままで、字は「ある」側に立つ。counter-form（紙一枚から字形全体を抜いた穴として残す素材）は字形全体を「ない」側に倒す解法で、この案の一部位換とは正反対の立場にある。その他 pole-zero-balance（上下二横画を不等長石英ビームと極・零点レティクルに）、cross-ligature（二横画を活字の連字に）、chevron-root-canopy（二払いを折板コンクリートとアルミ肋材の階層庇に）、woodcut-canopy（二払いを木版彫りの代襲分岐の扇形根系に）、leg-ellipse（下部払いを三つの環を持つ楕円陀螺儀に）、dot-ground（全体を点径変調のドット場が作る）とも置換部位と素材形が異なる。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

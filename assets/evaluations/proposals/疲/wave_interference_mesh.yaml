@@ -14,6 +14,7 @@ subject:
     - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
     - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+    - {proposal: "proposal-疲-counter-form", sha256: "48a5cbc7fe45449c954d26c4a3d9d095665c30715822065ea12db60800ecb9da"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
     - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
@@ -21,7 +22,7 @@ subject:
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 4は「皮」の画を別の造形構造へ置換するのではなく、元書体の筆画輪郭をそのまま残してモアレ模様でテクスチャ塗り潰し（stroke-filling）しただけに留まっている。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "Panel 3の広域モアレ干渉格子を既成フォントの細い筆画形状で切り抜いて貼っただけであり、筆画の造形や空間場を干渉構造として再構成する必然性がない。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他7案（真鍮左壁・片持ち庇・和紙コラージュ・ドット格子・点欠落・上横庇活版桁・開いた本）に対し、「皮」領域に二層格子のモアレ干渉縞を用いる表現要素と対象部位は他案と異なる。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「皮」領域に二層格子のモアレ干渉縞を用いる表現要素と対象部位は他案と異なる。counter-form（字形全体を紙一枚に開けた穴として負に抜き、線を持たない案）が加わっても、本案は既成の筆画輪郭を残したまま干渉縞という異質な質感を貼り付けるのに対し counter-form は筆画そのものを紙地と入れ替えて輪郭以外を消すので、面の扱い（線が残る／線が消える）が正反対である。", evidence: [{path: assets/previews/proposals/疲/wave_interference_mesh.png, sha256: "09ca3604af4770857b8370c7285f2a15db47a6fb0ff01ad958552a6c81b26d19"}, {path: assets/previews/proposals/疲/reconstructions/counter_form.png, sha256: "757f2879b3f75add199689db9bd1af6504bf9e68878d0caef1eefe3ba2591689"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

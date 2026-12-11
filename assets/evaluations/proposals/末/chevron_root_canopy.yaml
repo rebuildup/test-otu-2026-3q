@@ -12,6 +12,7 @@ subject:
     - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
     - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
@@ -20,7 +21,7 @@ subject:
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、上長・下短の二横画と中央貫通縦軸が黒活字として保持され、下部の左右に開く二本の払い（八の字）が山形プリーツ折板（pleated-chevron-fold）に置換されている。旧払いの斜め点線跡や黒筆画片は完全に除去されており、全体として明瞭に「末」と判読できる。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "d7f4cce1fdaa44270c6a65247ed8aafbd0d2d81ddede52f49b4f3a97c669e804"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "折板の山形角度と左右の広がりが「末」下部の二本払いの開脚幅に対応し、中央縦軸とも交差して八の字の安定構造を形成している（下横画直下の縦軸ごく近傍に小さな角とわずかな間隙はあるが、置換境界の明瞭さと字形との自然な連関を損なわない）。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "d7f4cce1fdaa44270c6a65247ed8aafbd0d2d81ddede52f49b4f3a97c669e804"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同じ下部二払いを扱う woodcut-canopy（有機的木版分岐根系）や leg-ellipse（軌道楕円列）、ならびに横画・縦軸・全体の他案と明確に異なる幾何学折板による置換手法である。", evidence: [{path: assets/previews/proposals/末/chevron_root_canopy.png, sha256: "d7f4cce1fdaa44270c6a65247ed8aafbd0d2d81ddede52f49b4f3a97c669e804"}]}
+  distinctness: {verdict: 成立, method: still, observation: "下部左右の二払いを折板コンクリートとアルミ肋材の階層庇（pleated-chevron-fold）に置換する手法で、中央縦軸と上下二横画は活字の黒 ink のままである。counter-form は字形全体を紙一枚から抜いた穴として残す「ない」側の解法であり、この案が払いの部分だけを折板に差し替えるのとは、置換範囲・素材形・極性の三点で別物である。同じ二払いを扱う woodcut-canopy（木版彫りの代襲分岐の扇形根系）と leg-ellipse（三つの環を持つ楕円陀螺儀の楕円スタンプ列）は部位を共有するが素材形が異なる。ceramic-spine（中央縦軸を磁器と黒鉛の粒柱に）、pole-zero-balance と cross-ligature（二横画）、dot-ground（全体を金の点格子で）も手法が別物である。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

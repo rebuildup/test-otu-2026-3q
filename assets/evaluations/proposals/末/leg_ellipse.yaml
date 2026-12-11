@@ -13,6 +13,7 @@ subject:
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "bd74ca295190bbcf9913deb565b1769bdb41df6170009fc0672846dcc99d555b"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
     - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
     - {proposal: "proposal-末-pole-zero-balance", sha256: "f6149f941b0c14c2846094612a5b25e1a266413311e168ebb9e05160136a518a"}
@@ -20,7 +21,7 @@ subject:
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で左右の払いと下部縦画の筆画上に極小の楕円アイコンを均等にスタンプ配置したうえ、その下に黒い筆画の断片が多数残留しており、一体の造形による置換になっていない。", evidence: [{path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "「二つの払いが一つの運動体になる」という意図に反し、元の筆画軌跡に沿って小アイコンを等間隔に並べただけの断片的な点描処理に留まっている。", evidence: [{path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}]}
-  distinctness: {verdict: 成立, method: still, observation: "下部払い領域を軌道楕円で扱う着想自体は他案（木版分岐根系や山形プリーツ折板等）と異なるが、筆画スタンプ化により不成立である。", evidence: [{path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}]}
+  distinctness: {verdict: 成立, method: still, observation: "左右の払いに楕円の数理造形（gyre-ellipse、三つの環を持つ陀螺儀）をスタンプ列として置く着想で、counter-form（字形全体を紙から抜いた穴として残す）とは違い、字は黒 ink の「ある」側に残ったまま下部だけを差し替える。chevron-root-canopy（同じ二払いを折板コンクリートとアルミ肋材の階層庇に）と woodcut-canopy（同じ払いを木版彫りの扇形根系に）も部位を共有するが素材形が異なる。ceramic-spine（中央縦軸）、pole-zero-balance と cross-ligature（二横画）、dot-ground（全体を点径変調の点で）はいずれも部位も手法も別物。ただし本案は筆画スタンプ化で再構成面が破綻している。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

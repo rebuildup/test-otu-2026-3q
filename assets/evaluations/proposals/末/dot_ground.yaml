@@ -13,6 +13,7 @@ subject:
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "bd74ca295190bbcf9913deb565b1769bdb41df6170009fc0672846dcc99d555b"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
     - {proposal: "proposal-末-pole-zero-balance", sha256: "f6149f941b0c14c2846094612a5b25e1a266413311e168ebb9e05160136a518a"}
@@ -20,7 +21,7 @@ subject:
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で暗色地上のドット格子における点径変調によって「末」全体が構成されており、上長下短の二横画・中央縦軸・左右の払いのすべてが鮮明に判読できる。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "ドット密度場の生成規則をそのまま字形全体の明暗・点径分布へ展開しており、不自然な切り抜きや破綻のない統一的な対応になっている。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他の6案がいずれも特定部位の部分置換であるのに対し、字形全体を単一のドット径変調規則で再構成する独自手法である。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "eaa753c856cc906de07bc68a9e5ea77400b4d03f97bf5730e62ab4c16219bb16"}]}
+  distinctness: {verdict: 成立, method: still, observation: "counter-form と共に字形全体を作り直す型の解法で、最も近い対になる。dot-ground は暗色の点格子の上に点径を変調した金の点（dot-field）を増やして字を「ある」側に作るのに対し、counter-form は連続した一枚の紙面から字を抜いた穴として「ない」側に作る。生成規則（離散点の蓄積／連続面の除去）、地の性質（点の格子／一枚の紙）、極性（暗い地上の明るい字／明るい紙面と明るい穴）がすべて逆で、色違いや同一手法の異形にはあたらない。残る 6 案（ceramic-spine の中央縦軸、pole-zero-balance と cross-ligature の二横画、chevron-root-canopy と woodcut-canopy と leg-ellipse の二払い）はいずれも活字の黒 ink を残す部位置換で、点による字形全体の再構成とは別の手法である。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

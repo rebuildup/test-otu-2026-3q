@@ -14,6 +14,7 @@ subject:
     - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
     - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+    - {proposal: "proposal-疲-counter-form", sha256: "48a5cbc7fe45449c954d26c4a3d9d095665c30715822065ea12db60800ecb9da"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
     - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
@@ -21,7 +22,7 @@ subject:
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "Panel 2の抽象図が別素材の3重楕円軌道にすり替わっており対応図として整合せず、Panel 4でも格子穴（mesh-void）が頂点の極小な灰色T字片に潰れており、対応関係が成立していない。", evidence: [{path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "「疒の点」を格子の欠落穴として見せる意図に対し、Panel 4は周囲の格子場を伴わない小さな灰色のT字金具状の貼付になっており、形状の必然性がない。", evidence: [{path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「疒」の頂点一点のみを欠落ホール表現に割り当てる着眼自体は他7案と異なる。", evidence: [{path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「疒」の頂点一点を格子欠落穴として扱う着眼は、counter-form（字形全体を紙一枚に開けた穴として負に抜く案）が加わったことで「欠落＝負の論理を使うのはこの案だけ」ではなくなった。残る差異は二つで、ひとつは対象の規模（本案は頂点一点、counter-form は字形全体）、もうひとつは結果の構造（本案は不透明な灰色金具が載るため字の線が残り、counter-form は紙面が連続したまま線全ての替わりに輪郭だけが残る）である。ただし本案の再構成は頂点が極小の灰色T字片に潰れており、他の上庇を置換する letterpress-eave（活版金属活字列と真鍮罫線）や cantilever-canopy（黒鉄片持ち梁）と同じ「疒」の上部を横長の帯へ置換する系統に近い。本案の distinctness は依然として説明できる差異を残すが、他のどの案よりも余裕は小さい。", evidence: [{path: assets/previews/proposals/疲/illness_void.png, sha256: "15dd150f03e0a78ebf8837d8f58d7e1022f2edf286775d2d4025c723b41ae6cd"}, {path: assets/previews/proposals/疲/reconstructions/counter_form.png, sha256: "757f2879b3f75add199689db9bd1af6504bf9e68878d0caef1eefe3ba2591689"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

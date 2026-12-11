@@ -13,6 +13,7 @@ subject:
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "bd74ca295190bbcf9913deb565b1769bdb41df6170009fc0672846dcc99d555b"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
     - {proposal: "proposal-末-pole-zero-balance", sha256: "f6149f941b0c14c2846094612a5b25e1a266413311e168ebb9e05160136a518a"}
@@ -20,7 +21,7 @@ subject:
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で上下の横画に連字素材を扁平に押し潰して重ねた結果、旧横画の黒線残渣や下端の小さなアーチ片・縦画の途切れが生じており、健全な文字対応になっていない。", evidence: [{path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "本来縦長のアーチ連字である素材を横画へ無理に潰して貼り重ねており、素材の造形と「末」の横画構造との間に必然性がない。", evidence: [{path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案と異なり type-ligature を上下横画に当てた手法だが、再構成面で破綻している。", evidence: [{path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}]}
+  distinctness: {verdict: 成立, method: still, observation: "type-ligature（活字の連字）を上下二横画へ押し潰して当てた手法で、counter-form（字形全体を紙一枚から抜いた穴として残す）とは、置換部位（二横画だけ／字形全体）と素材形（細線の連字／紙と穴）が異なる。字は双方とも「ある」側に残るので、原理的には近い立場にある。pole-zero-balance も二横画を扱うが水晶ビームと極・零点レティクル、ceramic-spine は中央縦軸を磁器と黒鉛の粒柱で、chevron-root-canopy と woodcut-canopy と leg-ellipse は左右二払いを、dot-ground は全体を点径変調の点で作り、いずれも手法が別物である。ただし本案は再構成面で破綻している。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

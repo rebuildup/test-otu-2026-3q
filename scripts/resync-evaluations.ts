@@ -52,7 +52,17 @@ function resync(file: string, evaluation: Record<string, any>): { changed: boole
   const comparisonChanged =
     previous.size !== current.size || [...previous].some((p) => !current.has(p));
 
+  const text = readFileSync(file, "utf8");
+  const existing = text.slice(text.indexOf("subject:"), text.indexOf("\naxes:") + 1);
+
   const lines: string[] = ["subject:"];
+  // The committed records quote their paths and ids in two different ways, and
+  // a re-bind that rewrites the other way churns files it does not have to
+  // touch. So the shape of THIS file's own subject block decides how it is
+  // written back.
+  const quoted = (label: string): boolean => new RegExp(`- \\{${label}: "`).test(existing);
+  const quotePath = quoted("path");
+  const quoteId = quoted("id") || quoted("proposal");
   // `materials` and `compared_with` are keyed by ID, not by path, but the hash
   // is of the FILE. Hashing the bare id yields nothing, so the path has to be
   // resolved first.
@@ -60,7 +70,9 @@ function resync(file: string, evaluation: Record<string, any>): { changed: boole
     if (entries.length === 0) return;
     lines.push(`  ${key}:`);
     for (const e of entries) {
-      lines.push(`    - {${e.label}: ${rel(e.value)}, sha256: "${shaOf(e.path)}"}`);
+      const q = e.label === "path" ? quotePath : quoteId;
+      const value = q ? `"${rel(e.value)}"` : rel(e.value);
+      lines.push(`    - {${e.label}: ${value}, sha256: "${shaOf(e.path)}"}`);
     }
   };
   section(
@@ -88,11 +100,10 @@ function resync(file: string, evaluation: Record<string, any>): { changed: boole
     lines.push("  compared_with:");
     for (const p of expected.compared_with) {
       const path = repo.proposalPaths[p] ?? p;
-      lines.push(`    - {proposal: ${rel(p)}, sha256: "${shaOf(path)}"}`);
+      lines.push(`    - {proposal: "${rel(p)}", sha256: "${shaOf(path)}"}`);
     }
   }
 
-  const text = readFileSync(file, "utf8");
   const lines2 = text.split("\n");
   const start = lines2.findIndex((l) => l.startsWith("subject:"));
   if (start < 0) return { changed: false, comparisonChanged };

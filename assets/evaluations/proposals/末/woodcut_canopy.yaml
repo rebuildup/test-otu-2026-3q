@@ -13,6 +13,7 @@ subject:
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "bd74ca295190bbcf9913deb565b1769bdb41df6170009fc0672846dcc99d555b"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
     - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
@@ -20,7 +21,7 @@ subject:
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4で上部の二横画と中央縦幹を活字で保持しつつ、分岐点で左右に広がる木版根系が左右の払い領域に対応し、全体として「末」と判読できる（旧払いの跡にごく薄い点線跡が残り根系の横幅がやや内向きではあるが、全体構造は保たれている）。", evidence: [{path: assets/previews/proposals/末/woodcut_canopy.png, sha256: "3e87f4f1db614ab38c44700f10dcd7248f94cc9bbbeae841829eb0c932a4af33"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "下部で左右へ分岐・展開する「末」の二払いの運動感と、木版分岐根系の対称的な枝分かれが有機的かつ版画的に結びついている。", evidence: [{path: assets/previews/proposals/末/woodcut_canopy.png, sha256: "3e87f4f1db614ab38c44700f10dcd7248f94cc9bbbeae841829eb0c932a4af33"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同じ左右の払い領域を扱う chevron-root-canopy（幾何学的な山形プリーツ折板）や leg-ellipse（楕円スタンプ列）とは異なり、有機的な二色木版彫刻の分岐根系で置換する手法である。", evidence: [{path: assets/previews/proposals/末/woodcut_canopy.png, sha256: "3e87f4f1db614ab38c44700f10dcd7248f94cc9bbbeae841829eb0c932a4af33"}]}
+  distinctness: {verdict: 成立, method: still, observation: "左右の二払いを木版彫りの代襲分岐の扇形根系（woodcut-root-fan）に置換する有機的な手法。counter-form は字形全体を紙一枚から抜いた穴として残す白抜きの平面で、素材も表現様式も別物である。chevron-root-canopy（同じ二払いを折板コンクリートとアルミ肋材の階層庇に）、leg-ellipse（同じ払いを楕円スタンプ列に）も部位を共有するが手法は別。ceramic-spine（中央縦軸）、pole-zero-balance と cross-ligature（二横画）、dot-ground（全体を点径変調の点で）も別物である。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

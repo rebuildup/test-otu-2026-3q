@@ -13,6 +13,7 @@ subject:
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "bd74ca295190bbcf9913deb565b1769bdb41df6170009fc0672846dcc99d555b"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
     - {proposal: "proposal-末-dot-ground", sha256: "e0dbcba179ccc16d6e697d91305771389d8961406b58449c41970455c13399ac"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "42f1674ad977d9fc0f45cdb4aae658e3a511df8f4ccce8b8b9c7f6e4d9cabfe2"}
@@ -20,7 +21,7 @@ subject:
 axes:
   correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、上長・下短の二本の石英ビーム（pole-zero-scales）の背後にあった黒い三日月状・円環状の残骸がクリーム地上で完全に消滅し、透明石英バーの奥に背景が抜けてシアンとマゼンタの極・零点レティクルが鮮明に視認できる。中央縦画は上端から下端まで連続し、左右へ開く下部「ハ」字二脚も下段ビーム直下で隙間なく縦画へ滑らかに接続しており、「末」全体が欠損・残墨なく成立している。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "569b307441b9ccae04806f5872575b68309fdf7b483026ad0807c0ad208faf7e"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "「末」の識別特徴である上長下短の二横画比を、極・零点対が配置された長短一対の水平石英ビームの比例対比としてそのまま構造化しており、縦軸・払いの骨格と自然に統合されている。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "569b307441b9ccae04806f5872575b68309fdf7b483026ad0807c0ad208faf7e"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同じ二横画を扱う cross-ligature（平面黒活字の連字）や、中央縦軸の ceramic-spine、下部二脚の chevron-root-canopy / leg-ellipse / woodcut-canopy、全体の dot-ground と異なり、発光レティクル付きの透明石英ビーム対を用いる手法で明確に差別化されている。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "569b307441b9ccae04806f5872575b68309fdf7b483026ad0807c0ad208faf7e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "上下の長短二横画を不等長石英ビームと極・零点レティクル（pole-zero-scales）に置換する手法。counter-form は字形全体を紙一枚から抜いた穴として残す「ない」側の解法で、本案のように二横画だけを透明水晶へ差し替えるのとは置換範囲と素材形が違う。cross-ligature も二横画を扱うが活字の連字、ceramic-spine は中央縦軸を磁器と黒鉛の粒柱で、chevron-root-canopy と woodcut-canopy と leg-ellipse は左右二払いを、dot-ground は全体のドット場と、いずれも別の手法である。", evidence: [{path: assets/previews/proposals/末/reconstructions/counter_form.png, sha256: "a5c0c370ad12a7735f4164572cbc5db0bd6ea4401b2cc2bd08d1f12ef13c90ec"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

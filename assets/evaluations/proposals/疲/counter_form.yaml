@@ -1,0 +1,31 @@
+unit: "proposal-疲-counter-form"
+unit_kind: "glyph-proposal"
+produced_by: "agent:main"
+evaluator: "agent:eval-36-counter-form"
+evaluated_at: 2026-12-11
+subject:
+  spec:
+    - {path: assets/proposals/疲/counter_form.yaml, sha256: "48a5cbc7fe45449c954d26c4a3d9d095665c30715822065ea12db60800ecb9da"}
+  previews:
+    - {path: assets/previews/proposals/疲/counter_form.png, sha256: "dae11fa075238f3d68e965af7f7128230eb1d6d8b52abc25ae6bb8038a5692be"}
+  materials:
+    - {id: "counter-form", sha256: "73d1706a05575fcfe36834acb9e89fa15b5b296248ed0b539e4a7e28c06b7b6d"}
+  compared_with:
+    - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
+    - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
+    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+    - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
+    - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
+    - {proposal: "proposal-疲-letterpress-eave", sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
+    - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "再構成図 reconstructions/counter_form.png は参考字・マスク・ガイドを一切含まない一枚絵で、黄土色の連続した紙面（x306-973 / y34-685）の中央に「疲」自身の輪郭だけが穴として開いている。穴の形だけで「疒」の頂点「丶」・上庇・左縦壁・左外の二点「冫」と、内側「皮」の上部横画・縦鉤・交差する二払いが明瞭に読め、320x180 に縮小しても「疲」と判読できる。旧筆画の黒は一枚も残っておらず、穴の外は地のまま一枚で連続している。対応図 Panel 3 の素材単体は同じ「紙＋穴」構造の単純形（十字穴）であり、Panel 4 でその穴が「疲」輪郭に開かれている。難を言えば穴の縁に光や紙の繊維目がなく平坦なオフホワイトで、穴ではなく白い形を描いたように見える面があり、素材 record が述べる「穴の縁に光が溜まる」性状は再構成面上では出ていないが、字形全体という単位への対応と可読性は保たれている。", evidence: [{path: assets/previews/proposals/疲/reconstructions/counter_form.png, sha256: "757f2879b3f75add199689db9bd1af6504bf9e68878d0caef1eefe3ba2591689"}, {path: assets/previews/proposals/疲/counter_form.png, sha256: "dae11fa075238f3d68e965af7f7128230eb1d6d8b52abc25ae6bb8038a5692be"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "開いた穴の輪郭は字形の ink box そのもの（穴の外形 x372-907 / y97-620）で、「疒」の払い先と二点「冫」の位置、「皮」の横画・縦鉤の交差と右下へ開く払いの開きを字の線幅ごと再現している。内部の余白（疒の庇と「皮」の上部横画のあいだ、「皮」の鉤と払いのあいだ、右上の三角の空き）は紙の地として残され、字の向こう側が抜けている。紙面はその ink box から四辺とも約12%（各辺約60-66px）の余地を残して連続した一枚围绕む。置換領域は字形全体であり、旧筆画の残滓は一枚も観測されない。", evidence: [{path: assets/previews/proposals/疲/reconstructions/counter_form.png, sha256: "757f2879b3f75add199689db9bd1af6504bf9e68878d0caef1eefe3ba2591689"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他8案（真鍮目盛柱で「疒」の左垂直壁を置換、黒鉄片持ち庇と柱で外郭を置換、ちぎり和紙二片と朱線で「皮」下部「又」の交差を置換、黒地のドット格子で字形全体を正の点描として描く、格子欠落穴を「疒」の頂点一点に割り当てる、活版金属活字列と真鍮罫線で最上段の横庇を置換、見開き本の立体面へ内側「皮」全体を置換、二層格子のモアレ干渉縞で「皮」の画を塗り潰す）と異なり、本案は文字全体を「一枚の紙に字形の穴を開けた負の面」として扱い、線を持たず、字が在るのは穴の輪郭だけである。dot-ground も同じ字形全体単位の扱いだが、そちらは黒地に明るい点で字を描く正の点描であり、本案は連続した実紙面に字を穴として残す負の表現で、生成規則（点描 vs 面の抜き）と極性が違う。illness-void も欠落（負）の論理を使うが対象は頂点一点で不透明な金具の貼付けに留まり、「紙面が連続したまま字形全体を負とする」構造とは別物である。", evidence: [{path: assets/previews/proposals/疲/reconstructions/counter_form.png, sha256: "757f2879b3f75add199689db9bd1af6504bf9e68878d0caef1eefe3ba2591689"}, {path: assets/previews/proposals/疲/reconstructions/dot_ground.png, sha256: "3916da7e25daa144bc5073208a7d3990d99259f430e89f42eb2cdb2413b7fb56"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []
