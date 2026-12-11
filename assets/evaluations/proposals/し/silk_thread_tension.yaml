@@ -1,42 +1,27 @@
 unit: "proposal-し-silk-thread-tension"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36f-p3
+evaluator: agent:eval-36v2-p4
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/し/silk_thread_tension.yaml, sha256: "8e90a707c3949bb296267a0a03dd80b1d859e2e407a52781ed359024752a29ee"}
+    - {path: assets/proposals/し/silk_thread_tension.yaml, sha256: "be28fe0486196242a69512a9206c8e5f2464373f5a7ebea627e617d2d1c47257"}
   previews:
-    - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
+    - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "0c03ff8a85431353a9f4b5b8f282fa410688428a110860e3935f3efe2b237ec0"}
   materials:
     - {id: "silk-tension-hook", sha256: "dc2af6eb65ee6971aee895efe90c1e4c09ccde1032f2c621694411b0d43b0458"}
   compared_with:
     - {proposal: "proposal-し-column-plate", sha256: "fbce03c59fb0b1a5a8922c178ada592c7bf31ea0bf694c669673c02f59c68cc2"}
     - {proposal: "proposal-し-copper-trace-bend", sha256: "c231248174086bbd3176fd5c264dcb060012621b26f75fb9c874651223486c7f"}
     - {proposal: "proposal-し-glazed-j-hook", sha256: "c4fbe1640551bc1162193383cd85275e849edf270dd619a4493e2add537ed012"}
-    - {proposal: "proposal-し-mercury-bowl-sweep", sha256: "4e8798804673379313dcf7b1dd64532695b9ea5b96967251b5b131b1e6ffffcb"}
+    - {proposal: "proposal-し-mercury-bowl-sweep", sha256: "778d8ba2793dc6e954f764f5125b54b6ba6e50b699f1797607c6ad636ced7b00"}
     - {proposal: "proposal-し-nyquist-trajectory", sha256: "bab132715f020f00d9466dc9116ed87ae2e0a3aa87e4eb9e3aa20e82215bad84"}
     - {proposal: "proposal-し-one-ribbon", sha256: "5e48f20e61fc373672e8731b74822aa9787b502103e5ab5a59ec5188fa947e3e"}
-    - {proposal: "proposal-し-turn-facet", sha256: "d8b64b8507b5ac592b8641aded6c2f7a2c0d07a995e180680921b1106ad3e4fa"}
+    - {proposal: "proposal-し-turn-facet", sha256: "98d2205fe33bbd06865dbe44c3dc0d4efebc50456629ba4f74b9bc01a0dc1a35"}
 axes:
-  correspondence:
-    verdict: 不成立
-    method: still
-    observation: "Panel 1のハイライト時点で最底部の画が抜けており、再構成図（Panel 4）では黒色の縦画・中央に浮く絹糸包絡線（silk-tension-hook）・その下方に孤立して残存する黒色の底辺画片の3つに分断されている。さらに右端の立ち上がりも水平に途切れており、一筆の連続曲線としての「し」の全体対応が成立していない。"
-    evidence:
-      - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
-  "glyph-fit":
-    verdict: 不成立
-    method: still
-    observation: "直線群の包絡曲線で底の急旋回を表す着想自体は明確だが、実際の再構成図では残存した底辺活字片の真上に包絡線矩形が二重に浮かび、縦画とも滑らかに接続していないため、字形への必然的な置換に見えない。"
-    evidence:
-      - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "他7案（積層板、PCB配線、3D磁器鉤振子、液体金属弧、ナイキスト線図、発光帯、折り畳み三角面）と異なり、真鍮ピンと紅藍絹糸によるストリングアート包絡線（silk-tension-hook）で曲線を構成する手法自体は独自である。"
-    evidence:
-      - {path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "ea2a4306fd8ffb5ecb8d5ea0ba749c80f5733a8825819608736379325c58e0b1"}
+  correspondence: {verdict: 成立, method: still, observation: "漆黒の暗空間上で「し」一筆全体を朱赤と象牙色の直線張力糸群とその包絡線（silk-tension-hook）へ完全置換している。残存筆画や切り抜き残滓は一切なく、太い朱・象牙芯の包絡曲線が暗背景から鮮明に分離し、実寸再構成図だけでなく引き一覧（small・tiny）でも直線張力網の骨格と「し」全体のJ字シルエットが崩れず即座に判読できる。", evidence: [{path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "0c03ff8a85431353a9f4b5b8f282fa410688428a110860e3935f3efe2b237ec0"}, {path: assets/previews/proposals/し/reconstructions/silk_thread_tension.png, sha256: "c0244a9d7b885a3df0821d6b4cc9b244424cb11a1a0585ecfa761dd895d8c14e"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "垂直軸と斜め底軸の間に張った多数の直線糸が双曲包絡線として滑らかな湾曲を立ち上げる生成規則そのものが、垂直降下から底を回って右上へ抜ける「し」の一筆曲率と数学的・造形的に必然的に一致している。", evidence: [{path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "0c03ff8a85431353a9f4b5b8f282fa410688428a110860e3935f3efe2b237ec0"}, {path: assets/previews/proposals/し/reconstructions/silk_thread_tension.png, sha256: "c0244a9d7b885a3df0821d6b4cc9b244424cb11a1a0585ecfa761dd895d8c14e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ全画置換の glazed-j-hook（3D磁器鉤振子）・nyquist-trajectory（極座標制御線図）・one-ribbon（発光帯）や部分置換の4案（column-plate・copper-trace-bend・mercury-bowl-sweep・turn-facet）と異なり、直線群の張力網から包絡曲線を生み出す糸掛け幾何構造として「し」全体を構成する手法が独自である。", evidence: [{path: assets/previews/proposals/し/silk_thread_tension.png, sha256: "0c03ff8a85431353a9f4b5b8f282fa410688428a110860e3935f3efe2b237ec0"}, {path: assets/previews/proposals/し/reconstructions/silk_thread_tension.png, sha256: "c0244a9d7b885a3df0821d6b4cc9b244424cb11a1a0585ecfa761dd895d8c14e"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

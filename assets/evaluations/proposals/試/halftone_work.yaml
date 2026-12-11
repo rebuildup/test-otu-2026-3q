@@ -1,13 +1,13 @@
 unit: "proposal-試-halftone-work"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36f-p1
+evaluator: agent:eval-36v2-p1
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/試/halftone_work.yaml, sha256: "6bd4b8b83ee3302e793f9f5c3c391e5f4bdaa7ae25329983e08f09a8545294ce"}
+    - {path: assets/proposals/試/halftone_work.yaml, sha256: "93ae2a1a66e14538bd347bb883609ccd33b1c3cb0ad0b41f2dd9ea7d479708d9"}
   previews:
-    - {path: assets/previews/proposals/試/halftone_work.png, sha256: "58b6400efd3cecb5ba5d95730cc22d7ad9d1d34c3094a8d286d561e7c04fca6d"}
+    - {path: assets/previews/proposals/試/halftone_work.png, sha256: "7f6417437ed5082c7d6d11ac46b115428421553ff99cb157eafc62bbd05da0bb"}
   materials:
     - {id: "halftone-echo-plates", sha256: "8bd95dc5fa0da98059a4e9f2e5bf0bbef5562d9e3fe780a6f04fc0bb15e0002e"}
   compared_with:
@@ -15,12 +15,12 @@ subject:
     - {proposal: "proposal-試-ceramic-hook-pendulum", sha256: "bf9bcf897160e5c16f6f6ed1caa0221e86babd0a0b88b26d2196ff3b04b6f9ba"}
     - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
-    - {proposal: "proposal-試-rite-ribbon", sha256: "36af737957e5722bd7cc0753a493efd1610107f96cd97b1b984d50f067fa4f03"}
-    - {proposal: "proposal-試-speech-layers", sha256: "30c754ce1d47b7c59a03f366f097791e2cb46fe1b234fd7a3dda814925b310ea"}
+    - {proposal: "proposal-試-rite-ribbon", sha256: "4c37a1c7cc06acd47dbca7fd8382c009fd5c8286d8e9c5a30bbf7187ec88e0e5"}
+    - {proposal: "proposal-試-speech-layers", sha256: "e0edcf3ff37ad68d9112f7e27c6ff7d28234aa103908984967a8a09ca42b209b"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル1で「工」の上下二横画を赤く示し、パネル4では左側の「言」・外側の「戈」および「工」の中心縦柱を黒活字のまま残して、上下二横画帯だけを橙・青の網点位相差プレート（halftone-echo-plates）で置換しており、残留線や欠損なく「試」全体が明瞭に成立している。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "58b6400efd3cecb5ba5d95730cc22d7ad9d1d34c3094a8d286d561e7c04fca6d"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "パネル3の上下二段に分かれた橙・青網点帯の対構造が、「工」の中心縦柱を挟む上下二水平画の骨格と自然に結びついており、水平方向の網点径グラデーションも横帯の輪郭に無理なく収まっている。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "58b6400efd3cecb5ba5d95730cc22d7ad9d1d34c3094a8d286d561e7c04fca6d"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（口を置換する aperture-chamber / mouth-book、言偏横画群の prompt-echo-cards / speech-layers、弋の ceramic-hook-pendulum / rite-ribbon）とは異なり、「式」内側の「工」上下横帯のみを網点位相差プレートで置換する独自の手法である。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "58b6400efd3cecb5ba5d95730cc22d7ad9d1d34c3094a8d286d561e7c04fca6d"}]}
+  correspondence: {verdict: 成立, method: still, observation: "太字黒活字の「言」「弋」および「工」中央縦柱を無傷に保ちつつ、「工」上下2本の横画を旧筆画残骸なく濃紺地上の朱（上）・青（下）対向網点プレート（halftone-echo-plates）へ置換している。クリーム地に対する高コントラストな分離があり、実寸・引き縮小一覧（small/tiny）ともに明快に「試」と読める。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "7f6417437ed5082c7d6d11ac46b115428421553ff99cb157eafc62bbd05da0bb"}, {path: assets/previews/proposals/試/reconstructions/halftone_work.png, sha256: "a4cbabce702bad0efe8529436e633d231fb35fc8749f914695b63ea33a2ce3a4"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "縦柱を挟んで上下に対向する「工」の二横帯構造と、朱・青の二枚組網点印刷板の対比が構造的に噛み合っている。太字黒画と濃紺プレート＋鮮明な朱青網点の視覚的重量が釣り合っており、引き極小（tiny）でも二色の横帯が潰れず鮮やかに機能している。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "7f6417437ed5082c7d6d11ac46b115428421553ff99cb157eafc62bbd05da0bb"}, {path: assets/previews/proposals/試/reconstructions/halftone_work.png, sha256: "a4cbabce702bad0efe8529436e633d231fb35fc8749f914695b63ea33a2ce3a4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（言偏横画の speech-layers / prompt-echo-cards、「弋」反り跳ね画の rite-ribbon / ceramic-hook-pendulum、「口」の aperture-chamber / mouth-book）と異なり、内側の「工」の上下二横画を二色網点印刷プレートで置換する独自の手法である。", evidence: [{path: assets/previews/proposals/試/halftone_work.png, sha256: "7f6417437ed5082c7d6d11ac46b115428421553ff99cb157eafc62bbd05da0bb"}, {path: assets/previews/proposals/試/reconstructions/halftone_work.png, sha256: "a4cbabce702bad0efe8529436e633d231fb35fc8749f914695b63ea33a2ce3a4"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

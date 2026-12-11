@@ -1,8 +1,8 @@
 unit: "proposal-れ-impulse-bar-stem"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p2
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/れ/impulse_bar_stem.yaml, sha256: "1b39c892c7c553181b2289c1d53c3e69537530b211ba7dab7f05b93266619ebf"}
@@ -11,17 +11,17 @@ subject:
   materials:
     - {id: "etched-brass-scale", sha256: "101df4e1839107cc0e18e4504e5eaac480ed7ffacdc3f8c1a0136e18e15e932e"}
   compared_with:
-    - {proposal: "proposal-れ-bend-facet", sha256: "48ca6e338af9a610b73203c0ebb2adbfa98439b2cf92a2b0785c4f5625009427"}
-    - {proposal: "proposal-れ-glazed-right-hook", sha256: "fc36c54da5450fa3c5f32dc21540e340d274ba102b2b9480be2470cc7c2b2176"}
-    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "8155c300a5f29174129b0d22eddcf49b5e49829077b8db64f6b77a0dcaa9570f"}
+    - {proposal: "proposal-れ-bend-facet", sha256: "84caa4157a72f04d17938fc545b390e3fcc5ee4323584e1924a0a3488cfe4ff9"}
+    - {proposal: "proposal-れ-glazed-right-hook", sha256: "3d8f83d05d05f105d52302426f14b591fc99e729c9883c7b7b51ce8cae0d234e"}
+    - {proposal: "proposal-れ-halftone-zig-cascade", sha256: "a44ea3f361b9da3d94fcef61b48eb4959222c149158dac0d3e392c70e9e7e417"}
     - {proposal: "proposal-れ-ribbon-left-wing", sha256: "e66154e2559204f32f17aa75214244d6d7835bdd5c2a394165f9d77d1f724642"}
     - {proposal: "proposal-れ-right-book", sha256: "f42e2dd29b003fd007ca6035dff088c1a4f9c8335c4cd9ccaf9ead109b4a2ace"}
     - {proposal: "proposal-れ-vector-bezier-nodes", sha256: "53f2791f9970cfae49944655b330cb268e7538f09b3fa33fb72b2a462fc4995b"}
     - {proposal: "proposal-れ-vertical-weave", sha256: "2f96bfe72a5b5fc3a6c469a55cad50ab0f3c80d1bc859e2c9929deeb87fc09d6"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "Panel 1で抽出した左側の垂直基準軸に対し、Panel 4およびreconstructions/impulse_bar_stem.pngでは交差部の横縞（ゼブラ残渣）および上端の細縦線突起が完全に除去され、目盛りと水色カーソル線を持つ真鍮計測柱（etched-brass-scale）へ明瞭に置換されている。左横折り返しと右上アーチ・跳ねの黒活字も欠損なく残存し、「れ」全体の骨格を保持している。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "03e786c5a61ad272b53b6c432443435e4094dafb36b901e903fd90d85fa7c80e"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「れ」左側を上下に貫通する真っ直ぐな垂直基準軸の特徴に対し、細長い直立真鍮バーニア柱の比率と垂直性が自然に一致しており、交差する横折れ画・斜画との間にも明瞭な境界余白を保って破綻がない。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "03e786c5a61ad272b53b6c432443435e4094dafb36b901e903fd90d85fa7c80e"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「れ」の他7案（中央三角ファセット・右磁器鉤・青写真Zステップ帯・左翼発光リボン・見開き本・ベジェ張力弧・交差紐織り）と比べ、左側Z翼と右側曲線全体を黒活字で残したまま垂直基準軸のみを3D真鍮計測柱に置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "03e786c5a61ad272b53b6c432443435e4094dafb36b901e903fd90d85fa7c80e"}]}
+  correspondence: {verdict: 成立, method: still, observation: "実寸再構成（reconstructions/impulse_bar_stem.png）では左縦棒が真鍮計測柱に置き換わり残存画も欠けず「れ」として一応判読できるが、引き一覧（legacy_15_small.png）では淡い黄土色の真鍮棒がクリーム地に対して背景分離が弱く、極細黒活字との視認バランスが低下している。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "03e786c5a61ad272b53b6c432443435e4094dafb36b901e903fd90d85fa7c80e"}, {path: assets/previews/proposals/れ/reconstructions/impulse_bar_stem.png, sha256: "2fb1d682458c58a6e6ffa00f1f0c5dce8bcca9c3ac3e2a00592c2c43fed8c93c"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "改訂evaluation.md §1の引き・重量釣合・背景分離・抽象化の基準に照らすと、極細針状の300ウェイト活字に対して真っ直ぐ切り落とした真鍮定規片をそのまま貼付しており、引き縮尺（legacy_15_small.png）で淡金色の定規がクリーム背景に溶け込んで微細目盛りも潰れる。交差するZ画を白余白でぶつ切りにする処理も抽象化不足であり、独立素材としての視覚完成度を欠く。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "03e786c5a61ad272b53b6c432443435e4094dafb36b901e903fd90d85fa7c80e"}, {path: assets/previews/proposals/れ/reconstructions/impulse_bar_stem.png, sha256: "2fb1d682458c58a6e6ffa00f1f0c5dce8bcca9c3ac3e2a00592c2c43fed8c93c"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「れ」の他7案に対し、左側垂直基準軸のみを真鍮バーニア計測柱に置換する着眼自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/れ/impulse_bar_stem.png, sha256: "03e786c5a61ad272b53b6c432443435e4094dafb36b901e903fd90d85fa7c80e"}, {path: assets/previews/proposals/れ/reconstructions/impulse_bar_stem.png, sha256: "2fb1d682458c58a6e6ffa00f1f0c5dce8bcca9c3ac3e2a00592c2c43fed8c93c"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

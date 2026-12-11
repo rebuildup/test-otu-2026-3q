@@ -1,40 +1,25 @@
 unit: "proposal-で-one-ribbon"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p3
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:main"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/で/one_ribbon.yaml, sha256: "24909e64f4653949fbe1b5797d3c31bbf42cf84024aa50d3fd1091e44760b20b"}
+    - {path: assets/proposals/で/one_ribbon.yaml, sha256: "71fbd264be3996e0aeeae007936eac4a9e268afe4caeb2a56de09c7c27df04aa"}
   previews:
-    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
+    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "f10dc743e25c778b97a4b6ce3c1885565608b66b1e0652d0e9a1e923d84439cb"}
   materials:
     - {id: "ribbon-sweep", sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
   compared_with:
-    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
+    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "a6731a7215445da623b3fc79cdd2a70fa0ce3c7485d8cb5d8891046c36f48cd8"}
     - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
     - {proposal: "proposal-で-letterpress-bridge", sha256: "3661e42d2f4a51552fdf10bebadca656fc7bc2adcc6d151878937fbd22096dbb"}
-    - {proposal: "proposal-で-top-layers", sha256: "977cf50c0d0fd5ea6b8efd16d88985feeb6a17dc325ab6827ad8bcf0111d0963"}
-    - {proposal: "proposal-で-twin-register-beacons", sha256: "a6c596b7e188a509799ad51b89a0183b7d763d209318c116e21391a94060c30a"}
+    - {proposal: "proposal-で-top-layers", sha256: "b9dba2edaf32d01e235dbe61f3deccde736101b0f7ca47fb7b5c26aa2e62260a"}
+    - {proposal: "proposal-で-twin-register-beacons", sha256: "2206c9acfcfed8fc77243f55b95a92d655f9aa987c81c34ea0930f5909e0a65a"}
 axes:
-  correspondence:
-    verdict: 不成立
-    method: still
-    observation: "Panel 3では滑らかな単一の弧として示されているが、再構成図（Panel 4）では上部が太く滲んだピンク・シアンの塊となり、下部の湾曲部は角張って折れ曲がった青い中空ポリゴン状のループへと形状が破綻している。一筆の湾曲としての連続性が保たれず「で」の字形対応が崩れている。"
-    evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
-  "glyph-fit":
-    verdict: 不成立
-    method: still
-    observation: "再構成図で膨張した上部筆致と鋭角に折れ返る多角形輪郭の経路は、Panel 2/3が意図する滑らかな発光帯とも「て」本来のC字湾曲とも一致しておらず、幾何学的に破綻した置換になっている。"
-    evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "同じ一筆全体を対象とするcurve-gyre（閉じた3重楕円軌道）や他の部分置換4案に対し、本案は一筆の掃引軌跡を位相の流れる発光帯（ribbon-sweep）で辿る手法を採っており、他5案と表現手法は異なる。"
-    evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/one_ribbon.png）および引き一覧（small/tiny）で、濃紺暗空間に太字オフホワイトの濁点2画を置き、「て」の横引き〜折り返し〜大湾曲の連続一筆をシアン→マゼンタ→橙の白芯発光リボン（ribbon-sweep）へ置換している。暗空間上で発光と太さが最大限に機能し、極小引きでも「で」として極めて鮮明に判読できる。", evidence: [{path: assets/previews/proposals/で/one_ribbon.png, sha256: "f10dc743e25c778b97a4b6ce3c1885565608b66b1e0652d0e9a1e923d84439cb"}, {path: assets/previews/proposals/で/reconstructions/one_ribbon.png, sha256: "63cdb04101497af2e29c43a0d129e3b2ec8e2606124da1eaae508305fa56d044"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "一筆書きで位相が連続移行する「て」の骨格に対し、色の連続遷移と光芯を備えた掃引発光リボンの運動特性・線幅が自然に一致しており、右肩に配された無彩色マットな太字白濁点との材質対比および視覚的重量バランスも申し分ない。", evidence: [{path: assets/previews/proposals/で/one_ribbon.png, sha256: "f10dc743e25c778b97a4b6ce3c1885565608b66b1e0652d0e9a1e923d84439cb"}, {path: assets/previews/proposals/で/reconstructions/one_ribbon.png, sha256: "63cdb04101497af2e29c43a0d129e3b2ec8e2606124da1eaae508305fa56d044"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「で」の他5案（等角写像格子網・閉楕円軌道・活版鉛インテル橋・積層プレート・双極放電管）と明確に異なり、暗空間における連続位相グラデーションの発光チューブ1本で「て」の連続一筆軌道を担う表現手法が独自である。", evidence: [{path: assets/previews/proposals/で/one_ribbon.png, sha256: "f10dc743e25c778b97a4b6ce3c1885565608b66b1e0652d0e9a1e923d84439cb"}, {path: assets/previews/proposals/で/reconstructions/one_ribbon.png, sha256: "63cdb04101497af2e29c43a0d129e3b2ec8e2606124da1eaae508305fa56d044"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

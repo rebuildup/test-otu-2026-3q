@@ -1,27 +1,27 @@
 unit: "proposal-様-tree-inheritance-graft"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p3
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/様/tree_inheritance_graft.yaml, sha256: "d8c5643e390fe105b609ca659e46c746f264c9b047ebf79a2d214f4f101c1870"}
+    - {path: assets/proposals/様/tree_inheritance_graft.yaml, sha256: "cfec8e8592edf336e09f38219890b32f9dbc64fb17d48456e7dc728fdc570bac"}
   previews:
-    - {path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}
+    - {path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "497932fe1e9feb193a17214557358e94b31a2dc1f997d8d3f4884e6142daed37"}
   materials:
     - {id: "glass-botanical-graft", sha256: "e3e7a992646e1b02cc496e9d9ef2ea13887494e4b7c52a8bb1671c1f7abe37fa"}
   compared_with:
-    - {proposal: "proposal-様-brass-center-spine", sha256: "d6f3b9e6c057e39e86b243281eb3aa89dd4b56cfc223e7ab31b2779606d3c302"}
+    - {proposal: "proposal-様-brass-center-spine", sha256: "caee3008cea33d569be92824ec45b00da78f0046a4a60025d333ee3fdd34c022"}
     - {proposal: "proposal-様-chevron-water-spray", sha256: "2f88c6211a1729d3c62e28ef7bd620694a3f3c9c777a7a2d5853be5c94dc02fb"}
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
-    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
+    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "07e831a6ee45104e29f07766d5db6135b93ce8b99b6f432deb7ff5eeb3fac97e"}
     - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
-    - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
+    - {proposal: "proposal-様-water-counter", sha256: "3a096c9909ed265af5872b10c71d8a1411e85d7167ce5c55d4bf95dda20c8075"}
     - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "4パネル図（tree_inheritance_graft.png）および再構成単体図（reconstructions/tree_inheritance_graft.png）にて、左側の旧「木」偏黒インク輪郭・細線は完全に除去されており、右半「羕」の黒活字は欠損や干渉なく鮮明に保たれている。再構成図の木偏領域では、淡青色ガラス管と琥珀色毛細管芯からなる垂直幹の上部に水平横梁が明瞭に架橋されて「十」字構造を形成し、下端左斜め枝と中腹分岐枝と合わせて「様」として無理なく読める（なおPanel 3単体図では水平梁がなく3斜枝構成で、Panel 4再構成で木偏用水平梁を付加し中腹枝が上向きに分岐する構成になっている）。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「木」偏という樹木・分岐骨格に対し、垂直主幹と水平ガラス横梁・分岐管内を琥珀色の流光が通う硼珪酸ガラス接ぎ木樹の造形が意味・構造の両面で適合しており、右端の横梁も「羊」最上段横画に干渉せず収まっている。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「様」の他7案のうち同じ「木」偏を扱うwood-weave（木偏輪郭マスクで切り抜いた交差織り紐格子）および右半「羕」各部を置換する他6案と異なり、旧活字輪郭を完全に排した独立の透明ガラス管＋琥珀流動芯による水平梁付き分岐樹体で木偏全体を再構成しており明確に差別化されている。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "d6367e690a795fefc3007a4e81b46049a275058db4e20418345a7415f357cfe3"}]}
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/tree_inheritance_graft.png）および引き一覧（small/tiny）で、濃紺暗空間上の太字オフホワイト「羕」に対し左側「木」偏の旧筆画が完全に除去され、ガラス幹・枝と上部水平梁による接ぎ木樹（glass-botanical-graft）へ置換されている。幹・枝内部の琥珀発光芯と上部水色梁のおかげで極小引きでも「木」偏の骨格が視認でき、「様」として明瞭に判読できる。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "497932fe1e9feb193a17214557358e94b31a2dc1f997d8d3f4884e6142daed37"}, {path: assets/previews/proposals/様/reconstructions/tree_inheritance_graft.png, sha256: "1f0376f5d92288b3d295f93fa34d38e8bf6ae07ab017f53cf945d6796a7c4d1e"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「木」偏の縦幹・水平横画・左右枝分かれをガラス接ぎ木樹へ見立てる対応は構造的に自然である。ただし具体的改善点として、(1)ガラス幹・斜枝（約11px）が右側の太字「羕」（約38px）より細く暗めの青灰色で重量差がある点、(2)後から追加された上部水平梁が下の半透明ガラス幹より高彩度・平坦な水色で太く質感差が目立つ点、(3)右上斜枝の先端が水平梁の上縁をわずかに突き抜けている点、が実寸および引きで観察される。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "497932fe1e9feb193a17214557358e94b31a2dc1f997d8d3f4884e6142daed37"}, {path: assets/previews/proposals/様/reconstructions/tree_inheritance_graft.png, sha256: "1f0376f5d92288b3d295f93fa34d38e8bf6ae07ab017f53cf945d6796a7c4d1e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ「木」偏を扱う wood-weave（紙面上の矩形断片紐織り）および右半「羕」の各部位を対象とする他6案と異なり、濃紺暗空間で「木」偏全体を半透明ガラス管と琥珀毛細管の立体接ぎ木樹へ置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/様/tree_inheritance_graft.png, sha256: "497932fe1e9feb193a17214557358e94b31a2dc1f997d8d3f4884e6142daed37"}, {path: assets/previews/proposals/様/reconstructions/tree_inheritance_graft.png, sha256: "1f0376f5d92288b3d295f93fa34d38e8bf6ae07ab017f53cf945d6796a7c4d1e"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

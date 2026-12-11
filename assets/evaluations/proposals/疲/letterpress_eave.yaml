@@ -1,27 +1,27 @@
 unit: "proposal-疲-letterpress-eave"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36f-p2
+evaluator: agent:eval-36v2-p2
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/疲/letterpress_eave.yaml, sha256: "d8b3ee4e99278ccf5647162fd45b57358e504bb89f9e28b07f302576f0fde3b1"}
+    - {path: assets/proposals/疲/letterpress_eave.yaml, sha256: "54b13714ece624658e7f73e405e12eda2294d31868bf7e47057c639b7f81cac6"}
   previews:
-    - {path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "3a525cd5e3cf7fc20739bec9b96800b8e0c67002a817cd1246f7bed27b014979"}
+    - {path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "02ae298646a703226f3b9b666d3272ca2e20439fa1b4c332328c6812625c600c"}
   materials:
     - {id: "letterpress-lead-type", sha256: "57101b5525a011da2725b074c199fa4c5be37fe571ee206251117726118ae509"}
   compared_with:
     - {proposal: "proposal-疲-brass-vertical-wall", sha256: "3b2129deb99e83ce6c2c16ff25f64d487b866d41e8976907253e887084adb4e6"}
     - {proposal: "proposal-疲-cantilever-canopy", sha256: "85fcf58a5275ec182310287e398d1f2b5e3b790938607ac380f1de6893a4ddaf"}
-    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "ed48f7efe1ff1d434edd201512cc5b627110da47d3ddbabaae8feba152fbdc4b"}
+    - {proposal: "proposal-疲-collage-torn-vellum", sha256: "c6c78f10b6b8c50d93784c7563e29a0a3f460f3730fa1b4409cbbae4a291991e"}
     - {proposal: "proposal-疲-dot-ground", sha256: "f5f2650964b3188512f9e216169d6fc45a4f7ccf760aa30350cfda86d86aacf9"}
     - {proposal: "proposal-疲-illness-void", sha256: "aed70bcb443e15ab8e2cf5d88b2f604d457d5dce3565878c7081c543adcffe18"}
     - {proposal: "proposal-疲-skin-book", sha256: "173b785af457bb6b1c1223d0b356b7e97227f3818c298e06055443a9d8f10f44"}
-    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "de534c7ba1055e2e30e961255b9a3e18eec2e814ca7100b951a576ada41c55b3"}
+    - {proposal: "proposal-疲-wave-interference-mesh", sha256: "8829daa14f0dc114c7ba256a6c952b7cc8195e5396615e8f991dc6c8d6b45d26"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "Panel 1・2で指定された「疒」最上段の水平庇梁のみを、Panel 4および再構成図では旧筆画の残渣なく真鍮罫線付き金属活字ブロック6連（letterpress-lead-type）へ置換している。頂点「丶」・左外「冫」二点・左縦壁・内側「皮」がすべて黒活字として無傷で残存し、「疲」全体の骨格と可読性を明瞭に保っている。", evidence: [{path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "3a525cd5e3cf7fc20739bec9b96800b8e0c67002a817cd1246f7bed27b014979"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「疒」の上部を水平に覆う細長い直線庇梁の特徴に対し、真鍮罫線で水平一列に並んだ6個の金属活字ブロック列の厚み・スパン・水平線が無理なく自然に結びついている。上下の「丶」や「皮」とも干渉せず明瞭な造形対応を成している。", evidence: [{path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "3a525cd5e3cf7fc20739bec9b96800b8e0c67002a817cd1246f7bed27b014979"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他7案（真鍮左壁・片持ち庇・ちぎり和紙・全面ドット・点欠落・開いた本・モアレ網）と比べ、同じ「疒」対象でも最上段の水平庇梁のみを活版金属ブロック＋真鍮罫線列へ置換する印刷表現として明確に独自である。", evidence: [{path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "3a525cd5e3cf7fc20739bec9b96800b8e0c67002a817cd1246f7bed27b014979"}]}
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「疒」最上部の水平庇1画を赤く示し、修正後のパネル2では単一の水平矩形バーとして対応図が正確に整合している。パネル4および実寸再構成では頂点「丶」・左壁「冫」・内側「皮」と一切干渉せず最上部の水平庇だけを重厚な5連鉛活字梁へ置換しており、引き（fix6_small/fix6_tiny）でも「疲」全体の骨格と可読性が鮮明に成立している。", evidence: [{path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "02ae298646a703226f3b9b666d3272ca2e20439fa1b4c332328c6812625c600c"}, {path: assets/previews/proposals/疲/reconstructions/letterpress_eave.png, sha256: "af8137b52c06b25c4f16beb89cff767a0c8e25521bc4c1540654efe3fe457e25"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「疲」全体を覆う最上部の水平庇横梁に、真鍮芯線を貫いた5連の重厚な濃灰鉛活字ブロック梁（letterpress-lead-type）が必然的に合致している。クリーム紙面上の太黒ゴシック活字と濃灰・金縁ブロック梁の視覚重量とコントラストが均衡し、引き（fix6_tiny）でも鮮明に成立している。", evidence: [{path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "02ae298646a703226f3b9b666d3272ca2e20439fa1b4c332328c6812625c600c"}, {path: assets/previews/proposals/疲/reconstructions/letterpress_eave.png, sha256: "af8137b52c06b25c4f16beb89cff767a0c8e25521bc4c1540654efe3fe457e25"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（ちぎり和紙の collage-torn-vellum、モアレ面の wave-interference-mesh、左壁真鍮柱の brass-vertical-wall、片持ち庇の cantilever-canopy、頂点欠落の illness-void、開いた本の skin-book、全面ドットの dot-ground）と異なり、「疒」最上部の水平庇1本のみを活版金属活字梁へ置換する部位・手法は明確に独自である。", evidence: [{path: assets/previews/proposals/疲/letterpress_eave.png, sha256: "02ae298646a703226f3b9b666d3272ca2e20439fa1b4c332328c6812625c600c"}, {path: assets/previews/proposals/疲/reconstructions/letterpress_eave.png, sha256: "af8137b52c06b25c4f16beb89cff767a0c8e25521bc4c1540654efe3fe457e25"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

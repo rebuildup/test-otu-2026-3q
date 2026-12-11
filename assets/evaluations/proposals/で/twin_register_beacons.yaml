@@ -1,25 +1,25 @@
 unit: "proposal-で-twin-register-beacons"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p3
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/で/twin_register_beacons.yaml, sha256: "a6c596b7e188a509799ad51b89a0183b7d763d209318c116e21391a94060c30a"}
+    - {path: assets/proposals/で/twin_register_beacons.yaml, sha256: "2206c9acfcfed8fc77243f55b95a92d655f9aa987c81c34ea0930f5909e0a65a"}
   previews:
-    - {path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}
+    - {path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8aef06dd93eaca1ced761f037959a25f3cd759b6de09724c3c58c71d7235493a"}
   materials:
     - {id: "twin-register-beacons", sha256: "52a933873e5e2dfd6a581ffaf9a107213236146104853465b7d56cb41909e69f"}
   compared_with:
-    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "d08a7ba67b31dc1c54e15b1393afa7e0b31c29873b109153f9d84eab8468db6f"}
+    - {proposal: "proposal-で-conformal-arc-sweep", sha256: "a6731a7215445da623b3fc79cdd2a70fa0ce3c7485d8cb5d8891046c36f48cd8"}
     - {proposal: "proposal-で-curve-gyre", sha256: "5745fb622412e89edc0a86790a60285f4597896326a04992ef356027af306a58"}
     - {proposal: "proposal-で-letterpress-bridge", sha256: "3661e42d2f4a51552fdf10bebadca656fc7bc2adcc6d151878937fbd22096dbb"}
-    - {proposal: "proposal-で-one-ribbon", sha256: "24909e64f4653949fbe1b5797d3c31bbf42cf84024aa50d3fd1091e44760b20b"}
-    - {proposal: "proposal-で-top-layers", sha256: "977cf50c0d0fd5ea6b8efd16d88985feeb6a17dc325ab6827ad8bcf0111d0963"}
+    - {proposal: "proposal-で-one-ribbon", sha256: "71fbd264be3996e0aeeae007936eac4a9e268afe4caeb2a56de09c7c27df04aa"}
+    - {proposal: "proposal-で-top-layers", sha256: "b9dba2edaf32d01e235dbe61f3deccde736101b0f7ca47fb7b5c26aa2e62260a"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "4パネル図（twin_register_beacons.png）および再構成単体図（reconstructions/twin_register_beacons.png）にて、黒活字「て」全体が欠損・干渉なく保持され、右上の濁点2画（strokes [9, 12]）のみが真鍮台座付きの縦型真空放電管ビーコン厳密に2本（左＝橙色点灯管、右＝青灰・非点灯対向管）で置換されている。以前の4本重複や旧濁点インク残骸は一切なく、位置・大きさとも「で」として即座に判読できる。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「て」を「で」へ反転させる濁点という二点対の記号要素に対し、相補状態（点灯Q／消灯Q̄）を対で示す二連JK-FF真空放電管の並列配置が数的にも機能的にも自然に一致している。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「で」の他5案（上横を置換するletterpress-bridge・top-layers、主湾曲弧を置換するconformal-arc-sweep、「て」一筆全体を置換するcurve-gyre・one-ribbon）がいずれも「て」本体の画を扱うのに対し、本案のみが右上の濁点二画だけを独立2本の相補放電管ビーコンで置換しており明確に異なる。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "c16ee6cc164e8a6d59b942c279ca93ac8093eb96c46c1d17063d67808e1a269b"}]}
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/twin_register_beacons.png）および引き一覧（small/tiny）で、濃紺暗空間上に太字オフホワイトの「て」本体が端正に保たれ、右肩の濁点2画が旧筆画の残存や4本重複なしに2本1組の相補発光放電管（twin-register-beacons：左橙Q・右水色Q̄、真鍮台座付き）へ置換されている。極小引きでも2本の発光管が明瞭に分離し、「で」として即座に判読できる。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8aef06dd93eaca1ced761f037959a25f3cd759b6de09724c3c58c71d7235493a"}, {path: assets/previews/proposals/で/reconstructions/twin_register_beacons.png, sha256: "891141bfb0f470d17499cf3fc4ff3164012f118043009c2ffaa96f73c39a662f"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "二連で並び「て」を「で」へ状態反転させる濁点二画の役割と数に対し、JKフリップフロップの相補出力（Q／Q̄）を対で示す双極放電管2本の造形・配置・寸法比が極めて必然的に噛み合っている。太字白活字との視覚的重量バランスと暗空間上のコントラストも優秀である。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8aef06dd93eaca1ced761f037959a25f3cd759b6de09724c3c58c71d7235493a"}, {path: assets/previews/proposals/で/reconstructions/twin_register_beacons.png, sha256: "891141bfb0f470d17499cf3fc4ff3164012f118043009c2ffaa96f73c39a662f"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「で」の他5案がいずれも「て」本体全体または上横画を置換するのに対し、本案のみが「て」本体を太字活字のまま残し右肩の濁点二画だけを双極電子放電管ペアへ置換する独自の構成をとっている。", evidence: [{path: assets/previews/proposals/で/twin_register_beacons.png, sha256: "8aef06dd93eaca1ced761f037959a25f3cd759b6de09724c3c58c71d7235493a"}, {path: assets/previews/proposals/で/reconstructions/twin_register_beacons.png, sha256: "891141bfb0f470d17499cf3fc4ff3164012f118043009c2ffaa96f73c39a662f"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

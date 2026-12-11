@@ -1,8 +1,8 @@
 unit: "proposal-た-letterpress-crossbar"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p3
+evaluator: agent:eval-36v2-p4
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/た/letterpress_crossbar.yaml, sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
@@ -12,30 +12,15 @@ subject:
     - {id: "letterpress-lead-type", sha256: "57101b5525a011da2725b074c199fa4c5be37fe571ee206251117726118ae509"}
   compared_with:
     - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
-    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "118c056bda1f51e31f7df90d46d1f0a52f8e7913158e6e7ea042b8dae97ba4dd"}
-    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "6878533f0d0f5aa26775b568ceddb6ea365f9bd858b35e5aa5cafe433256b281"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "85523111382a1e051f2335f9eee2d02594fc96c7850349eacaad7adbe58b6103"}
     - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
     - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
-    - {proposal: "proposal-た-sweep-ellipse", sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: "再構成図（Panel 4）で右側の「こ」二画と左「ナ」を貫く斜め縦画の上端・下脚が活字として明瞭に残され、最上部の横画梁のみが6個の鉛インテルと連続する真鍮罫線からなる活版ブロック列（letterpress-lead-type）に置換されている。縦幹の交差部から下脚への連続性も保たれ、「た」の文字全体が破綻なく読める。"
-    evidence:
-      - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: "「た」の左「ナ」の斜め縦幹を横切って架かる水平横棒という構造に対し、等間隔に並んだ活版金属ブロック列を1本の真鍮罫線が貫通して支える橋梁的造形が幅・高さ・位置とも自然に噛み合っている。"
-    evidence:
-      - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "「た」の他6案（上部の連続水平層板band-architecture、欧文連字カードligature-type、左十字治具orthogonal-divider-cross、右側「こ」網点板bipartite-echo-slabs、右下払い液体金属弧damped-sweep-tail、下部3重楕円sweep-ellipse）と異なり、縦幹の上端と下脚を保ったまま左横棒梁だけを離散鉛ブロック＋真鍮罫線の活版組版構造へ置換しており明確に独自である。"
-    evidence:
-      - {path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}
+  correspondence: {verdict: 不成立, method: still, observation: "極細ウェイト（300相当）の針金状「た」活字を母体にしており、置換領域の矩形マスクが横棒直下の斜め縦幹を白く寸断しているほか、左端下に薄い灰色の切り残し影も見える。引き一覧（legacy_15_small）では6個の鉛ブロックと極細真鍮罫線が微細な灰色点列の滲みへ潰れ、細い活字幹の切断と相まって素材構造も文字の重量釣合も成立していない。", evidence: [{path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}, {path: assets/previews/proposals/た/reconstructions/letterpress_crossbar.png, sha256: "b647c4cf843ab13cea6c06d00e1300d5394a028caaf53293af6e75c9104f976c"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "Panel 3で立体感ある金属活字群として描かれた letterpress-lead-type を極小帯へ押し潰して極細活字上へ部分貼付しており、縦幹との交差部に不自然な白い切れ目が生じたまま素材固有のスケールと質感を失っている。", evidence: [{path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}, {path: assets/previews/proposals/た/reconstructions/letterpress_crossbar.png, sha256: "b647c4cf843ab13cea6c06d00e1300d5394a028caaf53293af6e75c9104f976c"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「た」の他6案（水平層板、網点エコー板、液体金属弧、欧文連字、ステンレス十字治具、数理楕円軌道）と異なり、左横棒梁だけを離散鉛ブロック＋真鍮罫線の活版組版列に置換する着想自体は他案と異なる。", evidence: [{path: assets/previews/proposals/た/letterpress_crossbar.png, sha256: "d1a12cd0833fcbcdff1e0db68c2b610de1f70b3b85d642b6adc7df568ab96845"}, {path: assets/previews/proposals/た/reconstructions/letterpress_crossbar.png, sha256: "b647c4cf843ab13cea6c06d00e1300d5394a028caaf53293af6e75c9104f976c"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

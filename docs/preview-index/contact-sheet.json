@@ -422,7 +422,7 @@
     },
     {
       "id": "proposal-お-cross-junction-valve",
-      "name": "左上の十字交差をアクセス弁管路に置換した「お」",
+      "name": "左上の十字交差を暗空間のアクセス弁管路に置換した「お」",
       "kind": "proposal",
       "glyph": "お",
       "still": "assets/previews/proposals/お/cross_junction_valve.png"
@@ -450,14 +450,14 @@
     },
     {
       "id": "proposal-お-paper-spiral-scroll",
-      "name": "「の」の円弧を色紙スパイラル彫刻に置換した「お」",
+      "name": "「お」下部円弧を多層色紙スパイラル彫刻に置換した「お」",
       "kind": "proposal",
       "glyph": "お",
       "still": "assets/previews/proposals/お/paper_spiral_scroll.png"
     },
     {
       "id": "proposal-お-stamp-droplet",
-      "name": "右上の点を活版インパルス印影に置換した「お」",
+      "name": "右上の独立点を朱黒同心活版印影へ置換した「お」",
       "kind": "proposal",
       "glyph": "お",
       "still": "assets/previews/proposals/お/stamp_droplet.png"
@@ -485,7 +485,7 @@
     },
     {
       "id": "proposal-し-mercury-bowl-sweep",
-      "name": "下底の湾曲掃引を流体金属弧で連続置換した「し」",
+      "name": "下部湾曲一筆を暗空間の液体金属メニスカス弧で置換した「し」",
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/mercury_bowl_sweep.png"
@@ -506,14 +506,14 @@
     },
     {
       "id": "proposal-し-silk-thread-tension",
-      "name": "底の折れ上がりを絹糸張力包絡に置換した「し」",
+      "name": "「し」一筆全体を朱糸の双曲張力包絡線へ置換した「し」",
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/silk_thread_tension.png"
     },
     {
       "id": "proposal-し-turn-facet",
-      "name": "折れ曲がりを色面にした「し」",
+      "name": "縦から横への屈曲部を折紙三角面へ抽象化した「し」",
       "kind": "proposal",
       "glyph": "し",
       "still": "assets/previews/proposals/し/turn_facet.png"
@@ -527,14 +527,14 @@
     },
     {
       "id": "proposal-た-bipartite-echo-slabs",
-      "name": "「こ」二画を対向網点印刷版に置換した「た」",
+      "name": "右側「こ」の上下二画を対向網点印刷板に置換した「た」",
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/bipartite_echo_slabs.png"
     },
     {
       "id": "proposal-た-damped-sweep-tail",
-      "name": "右下の払いを液体金属メニスカスに置換した「た」",
+      "name": "右下の最終払いを暗空間の液体金属メニスカス弧に置換した「た」",
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/damped_sweep_tail.png"
@@ -562,14 +562,14 @@
     },
     {
       "id": "proposal-た-sweep-ellipse",
-      "name": "払いを楕円にした「た」",
+      "name": "右側「こ」の軌道を暗空間の傾く数理楕円へ置換した「た」",
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/sweep_ellipse.png"
     },
     {
       "id": "proposal-で-conformal-arc-sweep",
-      "name": "「て」の主湾曲を等角写像帯に置換した「で」",
+      "name": "「て」の大湾曲を濃紺等角写像網に置換した「で」",
       "kind": "proposal",
       "glyph": "で",
       "still": "assets/previews/proposals/で/conformal_arc_sweep.png"
@@ -590,42 +590,42 @@
     },
     {
       "id": "proposal-で-one-ribbon",
-      "name": "一筆の曲線を帯にした「で」",
+      "name": "「て」本体一筆を発光位相リボンへ置換した「で」",
       "kind": "proposal",
       "glyph": "で",
       "still": "assets/previews/proposals/で/one_ribbon.png"
     },
     {
       "id": "proposal-で-top-layers",
-      "name": "上の横を層にした「で」",
+      "name": "「で」の上の横棒を重厚な層構造にした「で」",
       "kind": "proposal",
       "glyph": "で",
       "still": "assets/previews/proposals/で/top_layers.png"
     },
     {
       "id": "proposal-で-twin-register-beacons",
-      "name": "濁点2画を二連JK-FF放電管に置換した「で」",
+      "name": "濁点2画を漆黒空間の双極JK-FF放電管に置換した「で」",
       "kind": "proposal",
       "glyph": "で",
       "still": "assets/previews/proposals/で/twin_register_beacons.png"
     },
     {
       "id": "proposal-れ-bend-facet",
-      "name": "折れ曲がりを三角の色面にした「れ」",
+      "name": "左側のZ字屈曲翼を折紙三角面へ抽象化した「れ」",
       "kind": "proposal",
       "glyph": "れ",
       "still": "assets/previews/proposals/れ/bend_facet.png"
     },
     {
       "id": "proposal-れ-glazed-right-hook",
-      "name": "右側上昇ループと跳ねを磁器J字鉤振子で置換した「れ」",
+      "name": "右側上昇ループと跳ねを暗空間の磁器鉤振子で置換した「れ」",
       "kind": "proposal",
       "glyph": "れ",
       "still": "assets/previews/proposals/れ/glazed_right_hook.png"
     },
     {
       "id": "proposal-れ-halftone-zig-cascade",
-      "name": "折り返し連筆を青写真ステップ波形に置換した「れ」",
+      "name": "左側のZ字折り返しを青写真ジグザグ版面へ置換した「れ」",
       "kind": "proposal",
       "glyph": "れ",
       "still": "assets/previews/proposals/れ/halftone_zig_cascade.png"
@@ -674,7 +674,7 @@
     },
     {
       "id": "proposal-期-hurwitz-crossbars",
-      "name": "「其」の三段水平横桁を多段ブロック群で置換した「期」",
+      "name": "「其」の三段水平横画を多段ブロック群で置換した「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/hurwitz_crossbars.png"
@@ -702,7 +702,7 @@
     },
     {
       "id": "proposal-期-radical-ligature",
-      "name": "二つの偏を活字の連字にした「期」",
+      "name": "偏と旁を連結字形の連続輪郭へ抽象化した「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/radical_ligature.png"
@@ -716,7 +716,7 @@
     },
     {
       "id": "proposal-期-two-value-pillars",
-      "name": "「其」を貫く二本縦柱を二値遷移掃引列で置換した「期」",
+      "name": "「其」を貫く二本縦柱を暗空間の二値遷移セル列で置換した「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/two_value_pillars.png"
@@ -730,7 +730,7 @@
     },
     {
       "id": "proposal-末-chevron-root-canopy",
-      "name": "左右に開く下部払いを山形プリーツ折板で置換した「末」",
+      "name": "左右に開く下部払いを暗空間の折板プリーツ庇で置換した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/chevron_root_canopy.png"
@@ -744,21 +744,21 @@
     },
     {
       "id": "proposal-末-dot-ground",
-      "name": "背景付きドットグラフィックとして「末」",
+      "name": "太字骨格を琥珀LEDドット場へ定着した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/dot_ground.png"
     },
     {
       "id": "proposal-末-leg-ellipse",
-      "name": "左右の払いを楕円にした「末」",
+      "name": "左右下払いを傾く数理楕円軌道へ抽象化した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/leg_ellipse.png"
     },
     {
       "id": "proposal-末-pole-zero-balance",
-      "name": "上下二横画を不等長石英極零点天秤に置換した「末」",
+      "name": "上下二横画を暗空間の不等長石英極零点天秤へ置換した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/pole_zero_balance.png"
@@ -772,7 +772,7 @@
     },
     {
       "id": "proposal-様-brass-center-spine",
-      "name": "右半「羕」の中央縦軸を真鍮バーニア柱で置換した「様」",
+      "name": "「羊＋氺」の中央縦軸を暗空間の真鍮目盛柱で置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/brass_center_spine.png"
@@ -793,7 +793,7 @@
     },
     {
       "id": "proposal-様-pixel-mosaic-splash",
-      "name": "「氺」を解放メモリ・アクリル断片に置換した「様」",
+      "name": "「氺」四点の飛沫を鮮烈モザイク断片群に置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/pixel_mosaic_splash.png"
@@ -807,14 +807,14 @@
     },
     {
       "id": "proposal-様-tree-inheritance-graft",
-      "name": "「木」偏を十字・分岐の琥珀ガラス接ぎ木樹に置換した「様」",
+      "name": "「木」偏を濃紺空間の琥珀ガラス接ぎ木樹に置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/tree_inheritance_graft.png"
     },
     {
       "id": "proposal-様-water-counter",
-      "name": "水の部分をカウンタにした「様」",
+      "name": "「氺」の四点を4ビットカウンタモジュールに置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/water_counter.png"
@@ -842,7 +842,7 @@
     },
     {
       "id": "proposal-疲-collage-torn-vellum",
-      "name": "「皮」の交叉払いをちぎり和紙片に置換した「疲」",
+      "name": "「皮」の交叉払いを濃紺台紙のちぎり和紙片に置換した「疲」",
       "kind": "proposal",
       "glyph": "疲",
       "still": "assets/previews/proposals/疲/collage_torn_vellum.png"
@@ -863,7 +863,7 @@
     },
     {
       "id": "proposal-疲-letterpress-eave",
-      "name": "「疒」最上段の横庇を活版金属インテル桁で置換した「疲」",
+      "name": "「广」最上部の横梁を重厚な鉛活字梁で置換した「疲」",
       "kind": "proposal",
       "glyph": "疲",
       "still": "assets/previews/proposals/疲/letterpress_eave.png"
@@ -877,7 +877,7 @@
     },
     {
       "id": "proposal-疲-wave-interference-mesh",
-      "name": "「皮」領域を減衰モアレ干渉場に置換した「疲」",
+      "name": "「皮」の内部構造を青白モアレ干渉面へ置換した「疲」",
       "kind": "proposal",
       "glyph": "疲",
       "still": "assets/previews/proposals/疲/wave_interference_mesh.png"
@@ -898,7 +898,7 @@
     },
     {
       "id": "proposal-試-halftone-work",
-      "name": "「式」内側の「工」上下横帯を網点位相差プレートで置換した「試」",
+      "name": "「式」内側の「工」上下横画を網点対向プレートで置換した「試」",
       "kind": "proposal",
       "glyph": "試",
       "still": "assets/previews/proposals/試/halftone_work.png"
@@ -919,7 +919,7 @@
     },
     {
       "id": "proposal-試-rite-ribbon",
-      "name": "式の構文を位相の帯にした「試」",
+      "name": "「式」の反り跳ねる斜画を位相リボンへ置換した「試」",
       "kind": "proposal",
       "glyph": "試",
       "still": "assets/previews/proposals/試/rite_ribbon.png"
@@ -947,14 +947,14 @@
     },
     {
       "id": "proposal-験-four-relay-solenoids",
-      "name": "「馬」の四点を4連ソレノイドに置換した「験」",
+      "name": "「馬」の四点を4連発光ソレノイドに置換した「験」",
       "kind": "proposal",
       "glyph": "験",
       "still": "assets/previews/proposals/験/four_relay_solenoids.png"
     },
     {
       "id": "proposal-験-gable-chevron-roof",
-      "name": "「僉」の屋根を折板コンクリート庇に置換した「験」",
+      "name": "「僉」の屋根を暗空間の折板コンクリート庇に置換した「験」",
       "kind": "proposal",
       "glyph": "験",
       "still": "assets/previews/proposals/験/gable_chevron_roof.png"
@@ -975,7 +975,7 @@
     },
     {
       "id": "proposal-験-right-book",
-      "name": "右側の矩形を開いた本にした「験」",
+      "name": "「僉」の矩形領域全体を開いた本に抽象置換した「験」",
       "kind": "proposal",
       "glyph": "験",
       "still": "assets/previews/proposals/験/right_book.png"

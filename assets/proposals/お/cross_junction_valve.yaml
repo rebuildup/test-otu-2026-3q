@@ -1,33 +1,53 @@
 id: proposal-お-cross-junction-valve
 kind: glyph-proposal
-name: "左上の十字交差をアクセス弁管路に置換した「お」"
+name: 左上の十字交差を暗空間のアクセス弁管路に置換した「お」
 target_glyph: お
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「お」左上の縦横交差を、切削アルミ管路と発光ロックピンが交わるアクセス制御弁（cross-valve-pin）に置き換える。"
+abstraction: 暗空間の太字下部円弧・点を保持し、左上の横画と縦軸が直交する交点をアルミ管路と真鍮弁（cross-valve-pin）へ置換する。
 parts:
   - asset: cross-valve-pin
-    region: "上部の縦横交差"
-    contribution: "「お」左上の縦横交差を、切削アルミ管路と発光ロックピンが交わるアクセス制御弁（cross-valve-pin）に置き換える。"
+    region: 左上の十字交差
+    contribution: 暗空間の太字下部円弧・点を保持し、左上の横画と縦軸が直交する交点をアルミ管路と真鍮弁（cross-valve-pin）へ置換する。
     role: primary
 approach_key: お-cross-junction-valve
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/お/cross_junction_valve.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "3d/abstract-space / SA II / 縦管下の切断空白と細縦線残骸を除き下弧交点へ自然に連続接続させた十字弁。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: 3d/abstract-space / SA II / 縦管下の切断空白と細縦線残骸を除き下弧交点へ自然に連続接続させた十字弁。
 substitution:
-  unit: "上部の縦横交差"
-  strokes: [0, 3, 5, 7]
+  unit: 左上の十字交差
+  strokes:
+    - 0
+    - 3
+    - 5
+    - 7
   mode: whole
   material: cross-valve-pin
-  live_type: [1, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 1
+    - 2
+    - 4
+    - 6
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/お/reconstructions/cross_junction_valve.png

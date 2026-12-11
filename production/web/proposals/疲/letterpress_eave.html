@@ -4,42 +4,47 @@
 <meta charset="utf-8">
 <title>proposal-疲-letterpress-eave</title>
 <style>
-  html, body { margin: 0; padding: 0; overflow: hidden; background: #f7f4ee; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #f5f1e9; }
   canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
-  iframe.mat { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; border: 1px solid rgba(40,36,30,0.2); background: #0b0e14; }
+  .matWrap { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; overflow: hidden; border: 1px solid rgba(40,36,30,0.22); background: #0b0e14; }
+  iframe.mat { position: absolute; left: 71px; top: 0; width: 1280px; height: 720px; border: 0; transform: scale(0.338889); transform-origin: top left; }
 </style>
 </head>
 <body>
 <canvas id="stage" width="1280" height="720"></canvas>
-<iframe id="matFrame" class="mat" src="../../letterpress-lead-type/index.html?phase=0.25"></iframe>
+<div id="matWrap" class="matWrap"><iframe id="matFrame" class="mat" src="../../letterpress-lead-type/index.html?phase=0.25"></iframe></div>
 <script>
 (function () {
   "use strict";
   const W = 1280, H = 720;
-  const GLYPH = "疲";
-  const PART = {"label":"疒上部の水平庇梁","shape":"上部を覆う水平活字桁","asset":"letterpress-lead-type","assetPage":"../../letterpress-lead-type/index.html","unit":{"name":"疒上部の水平庇梁","mode":"whole","footprint":{"x0":0.1942,"y0":0.1218,"x1":0.9856,"y1":0.1624},"ink":[{"x0":0.1942,"y0":0.1218,"x1":0.9856,"y1":0.1402},{"x0":0.1942,"y0":0.1439,"x1":0.9856,"y1":0.1624}],"cut":[{"x0":0.17,"y0":0.11,"x1":1.01,"y1":0.175}],"others":[{"x0":0.5,"y0":0,"x1":0.62,"y1":0.11},{"x0":0,"y0":0.18,"x1":1,"y1":1}],"weight":9.585367999999994,"strokeInk":[[{"x0":0.1942,"y0":0.1218,"x1":0.9856,"y1":0.1402}],[{"x0":0.1942,"y0":0.1439,"x1":0.9856,"y1":0.1624}]],"strokes":[{"region":{"x0":0.1942,"y0":0.1218,"x1":0.9856,"y1":0.1402},"along":"x","count":6,"note":""},{"region":{"x0":0.1942,"y0":0.1439,"x1":0.9856,"y1":0.1624},"along":"x","count":6,"note":""}],"groups":[{"cells":[{"x0":0.1942,"y0":0.1218,"x1":0.9856,"y1":0.1402},{"x0":0.1942,"y0":0.1439,"x1":0.9856,"y1":0.1624}],"footprint":{"x0":0.1942,"y0":0.1218,"x1":0.9856,"y1":0.1624}}],"customBoxes":null}};
-  const SPEC_PAD = {"x":-0.01,"y":-0.025,"w":0.02,"h":0.05};
-  const TITLE = "「疒」最上段の横庇を活版金属インテル桁で置換した「疲」";
-  const ABSTRACTION = "頂点「丶」・左「冫」二点・左縦壁・内側「皮」すべてを黒活字のまま残し、「疒」最上部を水平に覆う長い庇梁（1・2画）を真鍮罫線付き金属活字ブロック列（letterpress-lead-type）に置換する。";
-  const FOOTER = "proposal-疲-letterpress-eave  /  letterpress-lead-type (print,diagrammatic / SA II)";
+  const CFG = {"glyph":"疲","material":"letterpress-lead-type","label":"「广」最上部の水平庇","title":"「广」最上部の横梁を重厚な鉛活字梁で置換した「疲」","abstraction":"太字の「疲」最上部を覆う「广」水平庇を、真鍮芯線を貫いた重厚な鉛活字ブロック梁（letterpress-lead-type）で堂々と置換する。","footer":"proposal-疲-letterpress-eave  /  letterpress-lead-type (print,typography / AI活用)","font":"700 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif","bg":"#f4efe6","ink":"#181512","isDark":false,"mode":"whole","count":1,"footprint":{"x0":0.16,"y0":0.1,"x1":0.99,"y1":0.23},"groups":null,"cut":[{"x0":0.155,"y0":0.1,"x1":1.02,"y1":0.235}],"others":[{"x0":0,"y0":0,"x1":1,"y1":0.1},{"x0":0,"y0":0.235,"x1":1,"y1":1},{"x0":0,"y0":0.1,"x1":0.15,"y1":1}],"pad":{"x":0,"y":0,"w":0,"h":0},"solenoidBoost":false,"brassBoost":false,"abstractShape":"bar"};
   const ONLY = new URLSearchParams(location.search).get("only");
 
   const canvas = document.getElementById("stage");
   const ctx = canvas.getContext("2d");
+  const matWrap = document.getElementById("matWrap");
   const matFrame = document.getElementById("matFrame");
-  if (ONLY === "reconstruction") matFrame.style.display = "none";
+  if (ONLY === "reconstruction") matWrap.style.display = "none";
 
-  const FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
   const glyphCv = document.createElement("canvas");
   glyphCv.width = 520; glyphCv.height = 520;
   const gCtx = glyphCv.getContext("2d");
-  gCtx.fillStyle = "#181512";
-  gCtx.font = FONT;
+  gCtx.fillStyle = CFG.ink;
+  gCtx.font = CFG.font;
   gCtx.textAlign = "center";
   gCtx.textBaseline = "middle";
-  gCtx.fillText(GLYPH, 260, 260);
+  gCtx.fillText(CFG.glyph, 260, 260);
 
-  const imgData = gCtx.getImageData(0, 0, 520, 520).data;
+  const maskCv = document.createElement("canvas");
+  maskCv.width = 520; maskCv.height = 520;
+  const mCtx0 = maskCv.getContext("2d");
+  mCtx0.fillStyle = "#181512";
+  mCtx0.font = CFG.font;
+  mCtx0.textAlign = "center";
+  mCtx0.textBaseline = "middle";
+  mCtx0.fillText(CFG.glyph, 260, 260);
+
+  const imgData = mCtx0.getImageData(0, 0, 520, 520).data;
   let minX = 520, minY = 520, maxX = 0, maxY = 0;
   for (let y = 0; y < 520; y++) {
     for (let x = 0; x < 520; x++) {
@@ -58,12 +63,12 @@
   const SHAPE_CX = CELL.x + CELL.w * 1.25, SHAPE_CY = CELL.y + CELL.h * 0.5;
   const MAT = { x: 60, y: 416, w: 576, h: 244 };
   const REC = { x: 670, y: 416, w: 550, h: 244 };
-  const FIT = 212;
+  const FIT = 210;
   const INK_SCALE = FIT / Math.max(inkBox.w, inkBox.h);
   const INK_CX = inkBox.x + inkBox.w * 0.5;
   const INK_CY = inkBox.y + inkBox.h * 0.5;
 
-  const REC_FIT = ONLY === "reconstruction" ? 420 : 212;
+  const REC_FIT = ONLY === "reconstruction" ? 480 : 210;
   const REC_SCALE = REC_FIT / Math.max(inkBox.w, inkBox.h);
   const REC_CX = ONLY === "reconstruction" ? W * 0.5 : REC.x + REC.w * 0.5;
   const REC_CY = ONLY === "reconstruction" ? H * 0.5 : REC.y + REC.h * 0.5;
@@ -80,7 +85,12 @@
       cx.globalCompositeOperation = "destination-out";
       cx.fillStyle = "#000";
       for (const r of cut) {
-        cx.fillRect(inkBox.x + r.x0 * inkBox.w - 3, inkBox.y + r.y0 * inkBox.h - 3, (r.x1 - r.x0) * inkBox.w + 6, (r.y1 - r.y0) * inkBox.h + 6);
+        cx.fillRect(
+          inkBox.x + r.x0 * inkBox.w - 3,
+          inkBox.y + r.y0 * inkBox.h - 3,
+          (r.x1 - r.x0) * inkBox.w + 6,
+          (r.y1 - r.y0) * inkBox.h + 6
+        );
       }
       cx.restore();
       if (others && others.length) {
@@ -93,7 +103,12 @@
         const mx = mask.getContext("2d");
         mx.fillStyle = "#000";
         for (const r of others) {
-          mx.fillRect(inkBox.x + r.x0 * inkBox.w - 0.5, inkBox.y + r.y0 * inkBox.h - 0.5, (r.x1 - r.x0) * inkBox.w + 1, (r.y1 - r.y0) * inkBox.h + 1);
+          mx.fillRect(
+            inkBox.x + r.x0 * inkBox.w - 0.5,
+            inkBox.y + r.y0 * inkBox.h - 0.5,
+            (r.x1 - r.x0) * inkBox.w + 1,
+            (r.y1 - r.y0) * inkBox.h + 1
+          );
         }
         kx.globalCompositeOperation = "destination-in";
         kx.drawImage(mask, 0, 0);
@@ -112,72 +127,72 @@
     };
   }
 
-  function buildBoxes() {
-    const u = PART.unit;
-    if (u.customBoxes && u.customBoxes.length) {
-      return u.customBoxes.map((b) => ({
-        ...inkRect(b),
-        along: b.along || "x",
-        count: b.count || 1,
-        curve: b.curve,
-      }));
-    }
-    return (u.strokes || []).map((s) => ({
-      ...inkRect(s.region),
-      along: s.along || "x",
-      count: 4,
-      curve: s.curve,
-    }));
-  }
-
   function buildSpec() {
-    const u = PART.unit;
-    const f = u.footprint;
-    const base = {
-      x: REC_GLYPH_X + (inkBox.x + f.x0 * inkBox.w) * REC_SCALE,
-      y: REC_GLYPH_Y + (inkBox.y + f.y0 * inkBox.h) * REC_SCALE,
-      w: (f.x1 - f.x0) * inkBox.w * REC_SCALE,
-      h: (f.y1 - f.y0) * inkBox.h * REC_SCALE,
-    };
+    const f = CFG.footprint;
+    const base = inkRect(f);
     const bw = inkBox.w * REC_SCALE;
     const bh = inkBox.h * REC_SCALE;
-    if (SPEC_PAD) {
-      base.x += SPEC_PAD.x * bw;
-      base.y += SPEC_PAD.y * bh;
-      base.w += SPEC_PAD.w * bw;
-      base.h += SPEC_PAD.h * bh;
-    }
+    base.x += CFG.pad.x * bw;
+    base.y += CFG.pad.y * bh;
+    base.w += CFG.pad.w * bw;
+    base.h += CFG.pad.h * bh;
+    const groups = CFG.groups ? CFG.groups.map(inkRect) : [base];
+    const boxes = groups.map((g) => ({ ...g, along: g.w >= g.h ? "x" : "y", count: CFG.count || 6 }));
     return {
-      unit: u.name,
-      mode: u.mode,
-      unitWeight: (u.weight || 0) * REC_SCALE,
-      unitInk: (u.ink || []).map(inkRect),
-      strokeInk: (u.strokeInk || []).map((cells) => cells.map(inkRect)),
-      groups: (u.groups || []).map((g) => inkRect(g.footprint)),
-      boxes: buildBoxes(),
+      unit: CFG.label,
+      mode: CFG.mode === "reconstruct" ? "group" : CFG.mode,
+      count: CFG.count,
+      mask: maskCv,
+      maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
+      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
+      glyphScale: REC_SCALE,
+      groups,
+      boxes,
       ...base,
     };
   }
 
   function drawAbstractUnit(cx, cy) {
-    const u = PART.unit;
-    const s = FIT / Math.max(inkBox.w, inkBox.h);
-    const gx = cx - INK_CX * s;
-    const gy = cy - INK_CY * s;
     ctx.save();
-    ctx.strokeStyle = "rgba(42,38,32,0.75)";
-    ctx.fillStyle = "rgba(184,75,47,0.16)";
-    ctx.lineWidth = 1.6;
-    const list = u.customBoxes && u.customBoxes.length
-      ? u.customBoxes
-      : (u.groups && u.groups.length ? u.groups.map((g) => g.footprint) : [u.footprint]);
-    for (const f of list) {
-      const rx = gx + (inkBox.x + f.x0 * inkBox.w) * s;
-      const ry = gy + (inkBox.y + f.y0 * inkBox.h) * s;
-      const rw = Math.max(4, (f.x1 - f.x0) * inkBox.w * s);
-      const rh = Math.max(4, (f.y1 - f.y0) * inkBox.h * s);
-      ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeRect(rx, ry, rw, rh);
+    ctx.strokeStyle = "rgba(38,34,29,0.85)";
+    ctx.fillStyle = "rgba(184,75,47,0.22)";
+    ctx.lineWidth = 2.4;
+    const sh = CFG.abstractShape;
+    if (sh === "bar") {
+      ctx.fillRect(cx - 86, cy - 15, 172, 30);
+      ctx.strokeRect(cx - 86, cy - 15, 172, 30);
+    } else if (sh === "vbar") {
+      ctx.fillRect(cx - 16, cy - 76, 32, 152);
+      ctx.strokeRect(cx - 16, cy - 76, 32, 152);
+    } else if (sh === "dot") {
+      ctx.fillStyle = "rgba(184,75,47,0.86)";
+      ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(184,75,47,0.58)";
+      ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(38,34,29,0.38)";
+      ctx.beginPath(); ctx.arc(cx, cy, 58, 0, Math.PI * 2); ctx.stroke();
+    } else if (sh === "four-dots") {
+      for (let i = 0; i < 4; i++) {
+        const bx = cx - 72 + i * 42;
+        const by = cy + (1.5 - i) * 6 - 24;
+        ctx.fillRect(bx, by, 22, 48);
+        ctx.strokeRect(bx, by, 22, 48);
+      }
+    } else if (sh === "chevron") {
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(184,75,47,0.88)";
+      ctx.beginPath();
+      ctx.moveTo(cx - 76, cy + 48);
+      ctx.lineTo(cx, cy - 48);
+      ctx.lineTo(cx + 76, cy + 48);
+      ctx.stroke();
+    } else if (sh === "pair") {
+      ctx.fillRect(cx - 56, cy - 68, 30, 136);
+      ctx.strokeRect(cx - 56, cy - 68, 30, 136);
+      ctx.fillRect(cx + 26, cy - 68, 30, 136);
+      ctx.strokeRect(cx + 26, cy - 68, 30, 136);
     }
     ctx.restore();
   }
@@ -185,77 +200,124 @@
   function renderMaterial(mat, phase) {
     const spec = buildSpec();
     ctx.save();
-    if (PART.asset === "ribbon-sweep" && typeof mat.reconstruct === "function") {
+    if (CFG.mode === "reconstruct" && typeof mat.reconstruct === "function") {
+      for (const b of spec.boxes) {
+        ctx.fillStyle = "rgba(16,22,34,0.92)";
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = "rgba(232,161,60,0.72)";
+        ctx.lineWidth = Math.max(1.8, b.w * 0.055);
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+      }
       mat.reconstruct(ctx, spec.boxes, phase);
+    } else if (CFG.solenoidBoost && typeof mat.substitute === "function") {
+      for (const g of spec.groups) {
+        ctx.fillStyle = "rgba(255,156,64,0.22)";
+        ctx.beginPath();
+        ctx.roundRect(g.x - 2, g.y + g.h * 0.14, g.w + 4, g.h * 0.88, 4);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,188,108,0.82)";
+        ctx.lineWidth = Math.max(1.6, g.w * 0.05);
+        ctx.strokeRect(g.x, g.y + g.h * 0.22, g.w, g.h * 0.78);
+      }
+      ctx.filter = "brightness(1.62) contrast(1.22) saturate(1.30)";
+      mat.substitute(ctx, spec, phase);
+      ctx.filter = "none";
+      for (const g of spec.groups) {
+        ctx.fillStyle = "#ffb85c";
+        ctx.fillRect(g.x - 1, g.y + g.h * 0.92, g.w + 2, Math.max(3, g.h * 0.09));
+      }
+    } else if (CFG.brassBoost && typeof mat.substitute === "function") {
+      ctx.filter = "brightness(1.16) contrast(1.14) saturate(1.18)";
+      mat.substitute(ctx, spec, phase);
+      ctx.filter = "none";
+      ctx.strokeStyle = "rgba(255,222,135,0.68)";
+      ctx.lineWidth = Math.max(1.5, spec.w * 0.04);
+      ctx.strokeRect(spec.x, spec.y, spec.w, spec.h);
     } else if (typeof mat.substitute === "function") {
       mat.substitute(ctx, spec, phase);
-    } else if (typeof mat.reconstruct === "function") {
-      mat.reconstruct(ctx, spec.boxes, phase);
     }
     ctx.restore();
   }
 
   function draw(phase) {
+    const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
+    const ready = mat && (mat.ready !== false);
+
     if (ONLY === "reconstruction") {
-      ctx.fillStyle = "#f7f4ee";
+      ctx.fillStyle = CFG.bg;
       ctx.fillRect(0, 0, W, H);
-      const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
-      if (mat && (mat.ready || typeof mat.reconstruct === "function" || typeof mat.substitute === "function")) {
-        ctx.drawImage(glyphWithout(PART.unit.cut, PART.unit.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-        renderMaterial(mat, phase);
+      if (ready) {
+        if (CFG.mode === "reconstruct") {
+          renderMaterial(mat, phase);
+          ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+        } else {
+          ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+          renderMaterial(mat, phase);
+        }
       }
       return;
     }
 
-    ctx.fillStyle = "#f7f4ee";
+    ctx.fillStyle = "#f5f1e9";
     ctx.fillRect(0, 0, W, H);
 
     ctx.save();
     ctx.translate(GLYPH_CX - INK_CX * INK_SCALE, GLYPH_CY - INK_CY * INK_SCALE);
     ctx.scale(INK_SCALE, INK_SCALE);
-    ctx.lineWidth = 2.4 / INK_SCALE;
-    ctx.strokeStyle = "rgba(38,34,29,0.34)";
-    ctx.font = FONT;
+    ctx.lineWidth = 2.6 / INK_SCALE;
+    ctx.strokeStyle = "rgba(38,34,29,0.42)";
+    ctx.font = CFG.font;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.strokeText(GLYPH, 260, 260);
-
-    const mCv = document.createElement("canvas");
-    mCv.width = 520; mCv.height = 520;
-    const mCtx = mCv.getContext("2d");
-    mCtx.drawImage(glyphCv, 0, 0);
-    const rCv = document.createElement("canvas");
-    rCv.width = 520; rCv.height = 520;
-    const rCtx = rCv.getContext("2d");
-    rCtx.fillStyle = "#000";
-    for (const c of PART.unit.cut) {
-      rCtx.fillRect(inkBox.x + c.x0 * inkBox.w, inkBox.y + c.y0 * inkBox.h, (c.x1 - c.x0) * inkBox.w, (c.y1 - c.y0) * inkBox.h);
+    ctx.strokeText(CFG.glyph, 260, 260);
+    if (CFG.cut.length) {
+      const mCv = document.createElement("canvas");
+      mCv.width = 520; mCv.height = 520;
+      const mc = mCv.getContext("2d");
+      mc.drawImage(maskCv, 0, 0);
+      const rCv = document.createElement("canvas");
+      rCv.width = 520; rCv.height = 520;
+      const rc = rCv.getContext("2d");
+      rc.fillStyle = "#000";
+      for (const c of CFG.cut) {
+        rc.fillRect(inkBox.x + c.x0 * inkBox.w, inkBox.y + c.y0 * inkBox.h, (c.x1 - c.x0) * inkBox.w, (c.y1 - c.y0) * inkBox.h);
+      }
+      if (CFG.others && CFG.others.length) {
+        rc.globalCompositeOperation = "destination-out";
+        for (const o of CFG.others) {
+          rc.fillRect(inkBox.x + o.x0 * inkBox.w, inkBox.y + o.y0 * inkBox.h, (o.x1 - o.x0) * inkBox.w, (o.y1 - o.y0) * inkBox.h);
+        }
+      }
+      mc.globalCompositeOperation = "source-in";
+      mc.drawImage(rCv, 0, 0);
+      mc.fillStyle = "rgba(184,75,47,0.92)";
+      mc.fillRect(0, 0, 520, 520);
+      ctx.drawImage(mCv, 0, 0);
     }
-    mCtx.globalCompositeOperation = "source-in";
-    mCtx.drawImage(rCv, 0, 0);
-    mCtx.fillStyle = "rgba(184,75,47,0.92)";
-    mCtx.fillRect(0, 0, 520, 520);
-    ctx.drawImage(mCv, 0, 0);
     ctx.restore();
 
     drawAbstractUnit(SHAPE_CX, SHAPE_CY);
 
     ctx.save();
-    ctx.fillStyle = "#fbf9f5";
+    ctx.fillStyle = CFG.bg;
     ctx.fillRect(REC.x, REC.y, REC.w, REC.h);
-    ctx.strokeStyle = "rgba(40,36,30,0.18)";
+    ctx.strokeStyle = "rgba(40,36,30,0.25)";
     ctx.strokeRect(REC.x, REC.y, REC.w, REC.h);
     ctx.beginPath();
     ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
     ctx.clip();
-    const mat = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
-    if (mat && (mat.ready || typeof mat.reconstruct === "function" || typeof mat.substitute === "function")) {
-      ctx.drawImage(glyphWithout(PART.unit.cut, PART.unit.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-      renderMaterial(mat, phase);
+    if (ready) {
+      if (CFG.mode === "reconstruct") {
+        renderMaterial(mat, phase);
+        ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+      } else {
+        ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+        renderMaterial(mat, phase);
+      }
     }
     ctx.restore();
 
-    ctx.fillStyle = "rgba(85,78,68,1)";
+    ctx.fillStyle = "rgba(75,68,58,1)";
     ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 12);
@@ -263,31 +325,32 @@
     ctx.fillText("3 素材単体", MAT.x + MAT.w / 2, MAT.y - 12);
     ctx.fillText("4 再構成（下絵なし・実素材を字形へ置換）", REC.x + REC.w / 2, REC.y - 12);
 
-    ctx.fillStyle = "rgba(38,34,29,0.88)";
+    ctx.fillStyle = "rgba(38,34,29,0.9)";
     ctx.font = "600 17px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText(PART.label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 24);
+    ctx.fillText(CFG.label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 24);
 
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(38,34,29,0.95)";
-    ctx.font = "600 24px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText(TITLE, 60, 48);
-    ctx.fillStyle = "rgba(85,78,68,1)";
+    ctx.fillStyle = "rgba(32,28,24,0.96)";
+    ctx.font = "700 24px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+    ctx.fillText(CFG.title, 60, 48);
+    ctx.fillStyle = "rgba(78,70,60,1)";
     ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    ctx.fillText(ABSTRACTION.slice(0, 74) + (ABSTRACTION.length > 74 ? "…" : ""), 60, 76);
+    ctx.fillText(CFG.abstraction.slice(0, 74) + (CFG.abstraction.length > 74 ? "…" : ""), 60, 76);
 
-    ctx.fillStyle = "rgba(95,88,78,0.82)";
+    ctx.fillStyle = "rgba(92,84,74,0.85)";
     ctx.font = "12px ui-monospace, Menlo, Consolas, monospace";
-    ctx.fillText(FOOTER, 60, 702);
+    ctx.fillText(CFG.footer, 60, 702);
   }
 
   async function boot() {
-    const dl = Date.now() + 8000;
+    const dl = Date.now() + 9000;
     while (Date.now() < dl) {
-      const m = matFrame.contentWindow && matFrame.contentWindow.MATERIAL;
-      if (m && (m.ready || typeof m.reconstruct === "function" || typeof m.substitute === "function")) break;
+      const cw = matFrame.contentWindow;
+      const m = cw && cw.MATERIAL;
+      if (m && (m.ready === true || (m.ready === undefined && (typeof m.substitute === "function" || typeof m.reconstruct === "function" || typeof m.draw === "function")))) break;
       await new Promise((r) => setTimeout(r, 40));
     }
-    await new Promise((r) => setTimeout(r, 100));
+    await new Promise((r) => setTimeout(r, 150));
     window.__ready = true;
     draw(0.25);
     window.renderPhase = draw;

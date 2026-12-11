@@ -1,8 +1,8 @@
 unit: "proposal-お-brass-vertical-spine"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36f-p2
+evaluator: agent:eval-36v2-p2
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
     - {path: assets/proposals/お/brass_vertical_spine.yaml, sha256: "9672f1e91e52a6c12e768eae91bb291fbc8588e63395ba08bf419bed81ec1fb4"}
@@ -12,16 +12,16 @@ subject:
     - {id: "etched-brass-scale", sha256: "101df4e1839107cc0e18e4504e5eaac480ed7ffacdc3f8c1a0136e18e15e932e"}
   compared_with:
     - {proposal: "proposal-お-corner-facet", sha256: "56ce1e18e0723894155960e0d59acb56cd67cc749e6dc06a4d9d7a083d2b5e75"}
-    - {proposal: "proposal-お-cross-junction-valve", sha256: "459a83542f2de6e30bfd77d2c88755035c62cda8cdd81fbaea3a17b737e54ad8"}
+    - {proposal: "proposal-お-cross-junction-valve", sha256: "2f409dbe30cf78f8069a80b4b79b5239fe98959ce36931274f0c42df5175568d"}
     - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
     - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
     - {proposal: "proposal-お-letterpress-top-bar", sha256: "5c90322fa3c4f0139b0d31b61d5d502e56b54b3b59e2639e7020923efa8c9adb"}
-    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
-    - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "338348875e3e223cc9328301247a5ab89dd533035e237ea701dad9e46de65ae9"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "cb3982fdd3301e1e891c383ebc5c93e8ba1c44a9cfbffdb9f5f058f870be9922"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "Panel 1・2で抽出した「お」の中心縦幹（上端から下端まで貫通する主軸）に対し、Panel 4および再構成図では旧筆画の黒残渣を残さず細長い真鍮バーニア柱（etched-brass-scale）へ置換されている。残存する上横画・左下折り返し・右大弧・右上打点の黒活字との境界も明瞭で、「お」全体の字形と可読性を十分に保持している。", evidence: [{path: assets/previews/proposals/お/brass_vertical_spine.png, sha256: "198d181de0c96e15ccbdd6f38f7175e48540b41d9dd58dbc99d4079c8d717c2f"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "上端から底まで直立して文字を支える「お」の中心縦幹という構造特性に対し、刻み目盛りと水色基準線を持つ直立真鍮計測柱の細長い垂直形態と幅感が自然に一致しており、交差する横画・斜画との噛み合いも破綻がない。", evidence: [{path: assets/previews/proposals/お/brass_vertical_spine.png, sha256: "198d181de0c96e15ccbdd6f38f7175e48540b41d9dd58dbc99d4079c8d717c2f"}]}
-  distinctness: {verdict: 成立, method: still, observation: "他7案（中央ファセット・左上十字管路弁・下部楕円軌道・全体ドット格子・上部活版横桁・下部色紙スパイラル・右上印影波紋）と異なり、上横画や右弧を活字のまま残して中心縦幹軸のみを3D真鍮計測バーニア柱に置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/お/brass_vertical_spine.png, sha256: "198d181de0c96e15ccbdd6f38f7175e48540b41d9dd58dbc99d4079c8d717c2f"}]}
+  correspondence: {verdict: 不成立, method: still, observation: "実寸再構成では中心の真鍮定規の左右で上横画・左下折り返し・右大弧のすべての黒筆画が広い空白を隔てて切断されており、左下折り返しの底角も定規下端に接続せず宙に浮いているため、「お」の連続した字形骨格が分断されている。", evidence: [{path: assets/previews/proposals/お/brass_vertical_spine.png, sha256: "198d181de0c96e15ccbdd6f38f7175e48540b41d9dd58dbc99d4079c8d717c2f"}, {path: assets/previews/proposals/お/reconstructions/brass_vertical_spine.png, sha256: "8810045fd48ff4d7dad39f7a70c353e76aaa44216766707f9cbfb6962fba72a4"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "淡いクリーム紙面上に極細の針金状活字と暗スタジオ向けに作られた淡金色の真鍮バーニア（etched-brass-scale）を載せており、引き（legacy_15_small）では真鍮柱が背景色へ溶け込む低コントラストの細い薄黄線に痩せて視覚的重量も背景分離も成立していない。", evidence: [{path: assets/previews/proposals/お/brass_vertical_spine.png, sha256: "198d181de0c96e15ccbdd6f38f7175e48540b41d9dd58dbc99d4079c8d717c2f"}, {path: assets/previews/proposals/お/reconstructions/brass_vertical_spine.png, sha256: "8810045fd48ff4d7dad39f7a70c353e76aaa44216766707f9cbfb6962fba72a4"}]}
+  distinctness: {verdict: 成立, method: still, observation: "他7案（中央ファセット・左上十字管路弁・下部楕円軌道・全体ドット格子・上部活版横桁・下部色紙スパイラル・右上印影波紋）と異なり、中心縦幹軸のみを真鍮計測バーニア柱に置換する着想自体は区別できる。", evidence: [{path: assets/previews/proposals/お/brass_vertical_spine.png, sha256: "198d181de0c96e15ccbdd6f38f7175e48540b41d9dd58dbc99d4079c8d717c2f"}, {path: assets/previews/proposals/お/reconstructions/brass_vertical_spine.png, sha256: "8810045fd48ff4d7dad39f7a70c353e76aaa44216766707f9cbfb6962fba72a4"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

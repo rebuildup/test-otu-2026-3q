@@ -1,33 +1,53 @@
 id: proposal-お-paper-spiral-scroll
 kind: glyph-proposal
-name: "「の」の円弧を色紙スパイラル彫刻に置換した「お」"
+name: 「お」下部円弧を多層色紙スパイラル彫刻に置換した「お」
 target_glyph: お
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「お」下部の大きく回り込む弧を、深緋・生成・藍の厚紙を切り抜いた多層スパイラル帯（cutpaper-spiral-coil）に置き換える。"
+abstraction: 太字の上部十字・縦画・右点を保持し、下部の大きく回り込む円弧全体を朱・黄土・藍の多層切絵スパイラル（cutpaper-spiral-coil）へ置換する。
 parts:
   - asset: cutpaper-spiral-coil
-    region: "下部の大きな円弧"
-    contribution: "「お」下部の大きく回り込む弧を、深緋・生成・藍の厚紙を切り抜いた多層スパイラル帯（cutpaper-spiral-coil）に置き換える。"
+    region: 下部の大きな円弧
+    contribution: 太字の上部十字・縦画・右点を保持し、下部の大きく回り込む円弧全体を朱・黄土・藍の多層切絵スパイラル（cutpaper-spiral-coil）へ置換する。
     role: primary
 approach_key: お-paper-spiral-scroll
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/お/paper_spiral_scroll.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "2d/diagrammatic / AI活用 / 影を伴う切り絵層の重なりが平仮名の柔らかな弧に物理的厚みを与えている。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: 2d/diagrammatic / AI活用 / 影を伴う切り絵層の重なりが平仮名の柔らかな弧に物理的厚みを与えている。
 substitution:
-  unit: "下部の大きな円弧"
-  strokes: [11, 18, 19]
+  unit: 下部の大きな円弧
+  strokes:
+    - 11
+    - 18
+    - 19
   mode: whole
   material: cutpaper-spiral-coil
-  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/お/reconstructions/paper_spiral_scroll.png

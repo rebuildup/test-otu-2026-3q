@@ -1,41 +1,26 @@
 unit: "proposal-た-sweep-ellipse"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p3
+evaluator: agent:eval-36v2-p4
 produced_by: "agent:main"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/た/sweep_ellipse.yaml, sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
+    - {path: assets/proposals/た/sweep_ellipse.yaml, sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}
   previews:
-    - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
+    - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "38e21ea7f6fd526d8408e6dfbd173e06afe3e14eda382df51aab9e949413971d"}
   materials:
     - {id: "gyre-ellipse", sha256: "0ddbb4c4ca3060b3443bf3b6af0bd71275b0f30e278a7b3b0c37e778d7e03e8e"}
   compared_with:
     - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
-    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "118c056bda1f51e31f7df90d46d1f0a52f8e7913158e6e7ea042b8dae97ba4dd"}
-    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "6878533f0d0f5aa26775b568ceddb6ea365f9bd858b35e5aa5cafe433256b281"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "85523111382a1e051f2335f9eee2d02594fc96c7850349eacaad7adbe58b6103"}
     - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
     - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
     - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
 axes:
-  correspondence:
-    verdict: 不成立
-    method: still
-    observation: "下部領域の置換により、再構成図（Panel 4）で左側の斜め払いの下半分と右側「こ」の下画カーブの両方が同時に消去され、その下方に一つの水平な3重楕円（gyre-ellipse）が中央配置されている。上部には「ナ一」のような断片だけが残るため、「た」の文字全体としての構造（特に「こ」の対と左脚の伸び）が成立していない。"
-    evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
-  "glyph-fit":
-    verdict: 不成立
-    method: still
-    observation: "左右で独立した二つの異なる下部筆画を横断して一つの扁平な3重楕円に置き換えているため、各筆画の方向性や曲率と結びつかず、下部に別図形が置かれただけの恣意的な対応に見える。"
-    evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "他6案（band-architecture, bipartite-echo-slabs, damped-sweep-tail, letterpress-crossbar, ligature-type, orthogonal-divider-cross）と異なり、下部帯を閉じた3重楕円軌道（gyre-ellipse）へ変換する手法自体は他案と異なる。"
-    evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
+  correspondence: {verdict: 成立, method: still, observation: "暗紺空間上に太明朝の生成り「ナ」を左側に置き、右側「こ」が囲う曲線領域全体を淡青・黄土の太い二重環と内部の傾く細線楕円軌道・金色周回点からなる数理楕円造形（gyre-ellipse）へ抽象置換している。左の太明朝「ナ」と右の二重軌道環の線幅・明度対比が良く釣り合い、旧筆画の残滓もなく、実寸再構成図および引き一覧（small・tiny）でも内部極細線こそ弱まるものの太い二重環と「ナ」の配置関係により「た」の抽象構成として明瞭に読める。", evidence: [{path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "38e21ea7f6fd526d8408e6dfbd173e06afe3e14eda382df51aab9e949413971d"}, {path: assets/previews/proposals/た/reconstructions/sweep_ellipse.png, sha256: "7e530d37adf41211bbc1168bf8700cd9e6214703e7c9cd816ea45348689551c0"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「こ」の上下二画が右下領域に囲い込む弧状ポケットを単一の数理楕円軌道へ置換する抽象化は expression-principles §2 の曲線領域の楕円置換に沿っており、太明朝「ナ」とのスケール比・配置バランスも自然である。なおPanel 3の単体プレビューが右端寄りに大きくトリミングされ、Panel 4外輪も正円に近い点は改善余地があるが、造形全体の自然さは成立している。", evidence: [{path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "38e21ea7f6fd526d8408e6dfbd173e06afe3e14eda382df51aab9e949413971d"}, {path: assets/previews/proposals/た/reconstructions/sweep_ellipse.png, sha256: "7e530d37adf41211bbc1168bf8700cd9e6214703e7c9cd816ea45348689551c0"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じ右側「こ」を扱う bipartite-echo-slabs（2段平行網点板）や右下最終画のみの damped-sweep-tail（液体金属弧）、左側を置換する他4案と異なり、「こ」の2画を分解せず単一の閉じた数理楕円軌道系として丸ごと抽象置換する手法が独自である。", evidence: [{path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "38e21ea7f6fd526d8408e6dfbd173e06afe3e14eda382df51aab9e949413971d"}, {path: assets/previews/proposals/た/reconstructions/sweep_ellipse.png, sha256: "7e530d37adf41211bbc1168bf8700cd9e6214703e7c9cd816ea45348689551c0"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

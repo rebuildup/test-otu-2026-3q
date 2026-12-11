@@ -1,26 +1,26 @@
 unit: "proposal-験-four-relay-solenoids"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p1
+evaluator: agent:eval-36v2-p2
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/験/four_relay_solenoids.yaml, sha256: "add7908dacc443d012b7e9bafff103b841b731d5e0ca34a66484c4304b9690c4"}
+    - {path: assets/proposals/験/four_relay_solenoids.yaml, sha256: "76a4eed2102aaebd20c6f08213476941423d5d4e02fc814e38853d74bf99480e"}
   previews:
-    - {path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "3d05a851ea12ffc2fc0197211cbabda4f2dd4f5a45086c987bc744125c0cbcc6"}
+    - {path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "7031e7cec15187fc88a8d8a76ad1c303a4e6bee699d3e9e80076d99a24023f86"}
   materials:
     - {id: "solenoid-relay-bank", sha256: "c66724544ecc77a748729840b9c7345cfc895f623270d75004217ccbe7c83b5e"}
   compared_with:
     - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
     - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
-    - {proposal: "proposal-験-gable-chevron-roof", sha256: "6f7aa0bdb87f0b449c376b5702c0471f93eb224ead20bf65a7ecbce1dda5ac34"}
+    - {proposal: "proposal-験-gable-chevron-roof", sha256: "8e748e14dfce31bc019bc092ebf4079705531c4007146780e26ab6cd04803c72"}
     - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}
     - {proposal: "proposal-験-mobius-lattice", sha256: "e6d5282e6d6c43f5cb18f9f83cac31467b21ccb346dc77299debd4be7819519d"}
-    - {proposal: "proposal-験-right-book", sha256: "b2083d3877e14ea1ca4764ea3ad0ba2fbfc6bc2fb7af3e3ce74542719d175f08"}
+    - {proposal: "proposal-験-right-book", sha256: "8bf90995367f11791ca1384ba4474cc903abd386e3cf7f9d0b1151196bf9dee6"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、「馬」の上部・縦画・底鉤および右側の「僉」の全画が完全な黒活字として保持され、「馬」下部の四点（灬）位置に4基のソレノイドリレー（solenoid-relay-bank）が配置されている。左下点の先端残骸（36画含む）および旧四点の黒筆画片は完全に消去されている。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "3d05a851ea12ffc2fc0197211cbabda4f2dd4f5a45086c987bc744125c0cbcc6"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "左から右へ段階的に高さと奥行きを変える4基の透明アクリル製ソレノイド列が「馬」底鉤の内側余白に無理なく収まり、四点の反復リズム・配置と自然に呼応している。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "3d05a851ea12ffc2fc0197211cbabda4f2dd4f5a45086c987bc744125c0cbcc6"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同じく「馬」下部四点を扱う four-bits（4ビットカウンタ基板群）や、右側「僉」を扱う他5案と異なり、透明アクリル筐体・銅コイル・鋼鉄ロッドによる3D立体機構として明確に区別できる。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "3d05a851ea12ffc2fc0197211cbabda4f2dd4f5a45086c987bc744125c0cbcc6"}]}
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「馬」下部の横並び四点「灬」を赤く示し、修正後のパネル2では右上がり階段状に並んだ4縦長矩形として対応図が正確に整合している。パネル4および実寸再構成では旧筆画残骸を完全に除去した位置へ高輝度銅コイル4連ソレノイドを収め、右端4基目も「馬」縦鉤内縁へ重ならず整列しており、引き（fix6_small/fix6_tiny）でも4連の並びと「験」全体の字形が明瞭に判読できる。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "7031e7cec15187fc88a8d8a76ad1c303a4e6bee699d3e9e80076d99a24023f86"}, {path: assets/previews/proposals/験/reconstructions/four_relay_solenoids.png, sha256: "6e77514e479d99b7f7b38c40a66349bc9191a8dc425746b92a33a8a630455c46"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「馬」下部に水平配列される4つの小点という構造に対し、段差付きプランジャを備えた4連電磁ソレノイド（solenoid-relay-bank）が必然的に結びついている。高輝度の銅コイル発光と白銀枠・階段状の橙アクセント帯により暗空間の太白ゴシックと釣り合う視覚的重みと背景分離を備え、引き（fix6_tiny）でも4基のリズムが潰れず自立している。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "7031e7cec15187fc88a8d8a76ad1c303a4e6bee699d3e9e80076d99a24023f86"}, {path: assets/previews/proposals/験/reconstructions/four_relay_solenoids.png, sha256: "6e77514e479d99b7f7b38c40a66349bc9191a8dc425746b92a33a8a630455c46"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（同部位の2Dデジタルカウンタ four-bits や、右側「僉」を扱う gable-chevron-roof / right-book / halftone-mouth-pair / crowd-strands / mobius-lattice）と異なり、馬偏下部四点を高輝度3D物理電磁ソレノイド4連へ置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/験/four_relay_solenoids.png, sha256: "7031e7cec15187fc88a8d8a76ad1c303a4e6bee699d3e9e80076d99a24023f86"}, {path: assets/previews/proposals/験/reconstructions/four_relay_solenoids.png, sha256: "6e77514e479d99b7f7b38c40a66349bc9191a8dc425746b92a33a8a630455c46"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

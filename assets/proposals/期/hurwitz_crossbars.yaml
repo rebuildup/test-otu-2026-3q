@@ -1,33 +1,71 @@
 id: proposal-期-hurwitz-crossbars
 kind: glyph-proposal
-name: "「其」の三段水平横桁を多段ブロック群で置換した「期」"
+name: 「其」の三段水平横画を多段ブロック群で置換した「期」
 target_glyph: 期
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「其」を貫く二本の縦柱と底横桁・八脚・右側の「月」を活字のまま残し、格子内部を構成する三本の水平横桁を多段指標ブロック（hurwitz-matrix-blocks）の三段に置換する。"
+abstraction: 「其」の縦柱間に架かる三段の水平横画を、安定判別の段差ブロック（hurwitz-matrix-blocks）で置換する。
 parts:
   - asset: hurwitz-matrix-blocks
-    region: "其の三段水平横桁"
-    contribution: "「其」を貫く二本の縦柱と底横桁・八脚・右側の「月」を活字のまま残し、格子内部を構成する三本の水平横桁を多段指標ブロック（hurwitz-matrix-blocks）の三段に置換する。"
+    region: 其の三段水平横画
+    contribution: 「其」の縦柱間に架かる三段の水平横画を、安定判別の段差ブロック（hurwitz-matrix-blocks）で置換する。
     role: primary
 approach_key: 期-hurwitz-crossbars
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/期/hurwitz_crossbars.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "math/abstract-space / 制御工学B / 縦柱・底桁・月を無傷のまま三段横桁だけを大きく明瞭な計器板群へ置換。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: math/abstract-space / 制御工学B / 縦柱・底桁・月を無傷のまま三段横桁だけを大きく明瞭な計器板群へ置換。
 substitution:
-  unit: "其の三段水平横桁"
-  strokes: [6, 7, 8, 15, 18, 21, 22]
+  unit: 其の三段水平横画
+  strokes:
+    - 6
+    - 7
+    - 8
+    - 15
+    - 18
+    - 21
+    - 22
   mode: whole
   material: hurwitz-matrix-blocks
-  live_type: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 16, 17, 19, 20, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 16
+    - 17
+    - 19
+    - 20
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/期/reconstructions/hurwitz_crossbars.png

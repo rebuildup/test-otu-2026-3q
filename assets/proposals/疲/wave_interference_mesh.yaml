@@ -1,33 +1,61 @@
 id: proposal-疲-wave-interference-mesh
 kind: glyph-proposal
-name: "「皮」領域を減衰モアレ干渉場に置換した「疲」"
+name: 「皮」の内部構造を青白モアレ干渉面へ置換した「疲」
 target_glyph: 疲
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「疲」の右側「皮」の領域を覆う網状フィールドとして、二層格子が干渉縞を作る減衰モアレ場（moire-damping-screen）を置く。"
+abstraction: 暗空間の太字「广」が囲う右側「皮」の空間全体を、高コントラストな青白モアレ干渉網（moire-damping-screen）へ置換する。
 parts:
   - asset: moire-damping-screen
-    region: "内側「皮」の領域場"
-    contribution: "「疲」の右側「皮」の領域を覆う網状フィールドとして、二層格子が干渉縞を作る減衰モアレ場（moire-damping-screen）を置く。"
+    region: 「皮」の内部空間全体
+    contribution: 暗空間の太字「广」が囲う右側「皮」の空間全体を、高コントラストな青白モアレ干渉網（moire-damping-screen）へ置換する。
     role: primary
 approach_key: 疲-wave-interference-mesh
 status: prototyped
 produced_by: agent:image-gen-01
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/疲/wave_interference_mesh.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "math/abstract-space / 制御工学B / fieldモードにより「皮」の筆画と干渉縞が視覚的ビートを生み、単なる塗りつぶしを回避。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: math/abstract-space / 制御工学B / fieldモードにより「皮」の筆画と干渉縞が視覚的ビートを生み、単なる塗りつぶしを回避。
 substitution:
-  unit: "内側「皮」の領域場"
-  strokes: [6, 7, 13, 14, 15, 16, 17, 21]
+  unit: 「皮」の内部空間全体
+  strokes:
+    - 6
+    - 7
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 21
   mode: field
   material: moire-damping-screen
-  live_type: [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 18, 19, 20, 22, 23, 24, 25, 26, 27]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 18
+    - 19
+    - 20
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/疲/reconstructions/wave_interference_mesh.png

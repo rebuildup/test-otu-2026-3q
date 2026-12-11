@@ -1,27 +1,27 @@
 unit: "proposal-期-hurwitz-crossbars"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p1
+evaluator: agent:eval-36v2-p1
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/期/hurwitz_crossbars.yaml, sha256: "0a7c15c9433cf511d7c50ea1727524c1dc68c60bdd2f2f4fc00518f1640ddda0"}
+    - {path: assets/proposals/期/hurwitz_crossbars.yaml, sha256: "3a5e6bc6a99f857920725f2a9d8144dee2fd26104b55d28ca7359b2bdcdc2a4b"}
   previews:
-    - {path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "3bc9bf128a49aa8193fc21c623fe9fccf4e378d36643509ef73887a9147f2e3c"}
+    - {path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "41a5c42c54f9602c0f94e26befbc8b89a077e6ef672a8a1d07ab6db15cd842b1"}
   materials:
     - {id: "hurwitz-matrix-blocks", sha256: "5f4c71b8fd27f876876f368e6ed9be69fe664bcd913d17fe22526fc811bead44"}
   compared_with:
     - {proposal: "proposal-期-estate-partition", sha256: "3bb32974cfb70da7adcec22257e88dee02dd4ed4c1997b05499ad9d636c47659"}
     - {proposal: "proposal-期-layer-stacks", sha256: "b5deaad2d0f890f4fec2a7146d1501529c58564c37e7492f4420f5a55de8147e"}
     - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
-    - {proposal: "proposal-期-phase-prism", sha256: "00c0b7fe161cf985cf0940ee8c7aff42bf12cdf3a0bc8e3414e02f170d303aa0"}
-    - {proposal: "proposal-期-radical-ligature", sha256: "c998c2be17c8adea170f7108344d1c04d25872900488e0deeebb10b0a6b7d9a7"}
+    - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
+    - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-two-value-pillars", sha256: "2c1075bc8f17f3d3c3df64790609f9185f9af20d151eb79f6c1c4c74dc09e92c"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、「其」の二本縦柱・底横桁・八脚と右側の「月」が黒活字として無傷で保持され、三段水平横桁の位置が三段の指標ブロック群（hurwitz-matrix-blocks）で置換されている。旧横桁の黒筆画片や輪郭残骸・縦柱の欠けは一切見られない。", evidence: [{path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "3bc9bf128a49aa8193fc21c623fe9fccf4e378d36643509ef73887a9147f2e3c"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "上段から下段へ向かってわずかに幅を狭める三段ブロックと金帯・シアン指標点の配置が「其」の縦柱間の格子比率に自然に噛み合い、置換境界が明瞭である。", evidence: [{path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "3bc9bf128a49aa8193fc21c623fe9fccf4e378d36643509ef73887a9147f2e3c"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（層構造の layer-stacks、格子版面の risograph-register、二本縦柱の two-value-pillars、土台と二脚の estate-partition、「月」側の month-book / phase-prism、全体の radical-ligature）と異なり、「其」内部の三段水平横桁だけを計器指標ブロック群で置換する手法である。", evidence: [{path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "3bc9bf128a49aa8193fc21c623fe9fccf4e378d36643509ef73887a9147f2e3c"}]}
+  correspondence: {verdict: 成立, method: still, observation: "実寸再構成図および引き縮小一覧（small/tiny）の双方で、太字黒活字の「其」の縦柱・上下突出し横桁・八脚と右側「月」を欠損なく残し、縦柱間の内部横画群を3段の藍灰・黄帯・青緑点付き段差ブロック（hurwitz-matrix-blocks）へ置換している。旧横画の残骸はなく、クリーム地に対する背景分離も良好で、引き縮小でも即座に「期」と判読できる。", evidence: [{path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "41a5c42c54f9602c0f94e26befbc8b89a077e6ef672a8a1d07ab6db15cd842b1"}, {path: assets/previews/proposals/期/reconstructions/hurwitz_crossbars.png, sha256: "360ad686c8e5d904f19037ea3f7c9122e39782eee1eeaeb058ba3b4144290446"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "パネル3の階段状に幅を減ずる3段ブロック群が、「其」の二本縦柱に挟まれた多段水平空間に視覚的重量の釣合を保って収まっている。太字の黒縦柱と藍灰＋黄帯ブロックの量感が拮抗し、引き（small/tiny）でもブロックの3段構成と明度差が消失しない。", evidence: [{path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "41a5c42c54f9602c0f94e26befbc8b89a077e6ef672a8a1d07ab6db15cd842b1"}, {path: assets/previews/proposals/期/reconstructions/hurwitz_crossbars.png, sha256: "360ad686c8e5d904f19037ea3f7c9122e39782eee1eeaeb058ba3b4144290446"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（右側「月」を3D光学循環器に換える phase-prism、連字の radical-ligature、縦柱の two-value-pillars、上部面・格子の layer-stacks / risograph-register、脚部の estate-partition、見開き本の month-book）と異なり、「其」内部の多段横桁のみを制御安定判別ブロック群へ置き換える独立手法である。", evidence: [{path: assets/previews/proposals/期/hurwitz_crossbars.png, sha256: "41a5c42c54f9602c0f94e26befbc8b89a077e6ef672a8a1d07ab6db15cd842b1"}, {path: assets/previews/proposals/期/reconstructions/hurwitz_crossbars.png, sha256: "360ad686c8e5d904f19037ea3f7c9122e39782eee1eeaeb058ba3b4144290446"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

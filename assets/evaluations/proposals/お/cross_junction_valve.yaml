@@ -1,13 +1,13 @@
 unit: "proposal-お-cross-junction-valve"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36g-p2
+evaluator: agent:eval-36v2-p2
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/お/cross_junction_valve.yaml, sha256: "459a83542f2de6e30bfd77d2c88755035c62cda8cdd81fbaea3a17b737e54ad8"}
+    - {path: assets/proposals/お/cross_junction_valve.yaml, sha256: "2f409dbe30cf78f8069a80b4b79b5239fe98959ce36931274f0c42df5175568d"}
   previews:
-    - {path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "73eaa208e86df49adf72d53dee6d776ce1abb4b86542d23d0fe6bba6f4df85c6"}
+    - {path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}
   materials:
     - {id: "cross-valve-pin", sha256: "98c73b882c5f9fc584fe187e32be3429bdbe353848f3ab7c75056c93fb826435"}
   compared_with:
@@ -16,12 +16,12 @@ subject:
     - {proposal: "proposal-お-curve-ellipse", sha256: "9b2acb725219813c94e852f482f7e51dd602571195846071d3594bfe23671a4b"}
     - {proposal: "proposal-お-dot-ground", sha256: "49f3223f9cf341da1c48e28c1d8d35a6674a6101df0fe969e6cead1392e18fe9"}
     - {proposal: "proposal-お-letterpress-top-bar", sha256: "5c90322fa3c4f0139b0d31b61d5d502e56b54b3b59e2639e7020923efa8c9adb"}
-    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "bfda7d633a1b6d2614e5c5b43287a5a240ac9a4c5e579f271e8a2e82b15459fa"}
-    - {proposal: "proposal-お-stamp-droplet", sha256: "2262ad255f232c17ea486394dbcc3623d29ac75df6da8a4b2b76aa1ac113fe85"}
+    - {proposal: "proposal-お-paper-spiral-scroll", sha256: "338348875e3e223cc9328301247a5ab89dd533035e237ea701dad9e46de65ae9"}
+    - {proposal: "proposal-お-stamp-droplet", sha256: "cb3982fdd3301e1e891c383ebc5c93e8ba1c44a9cfbffdb9f5f058f870be9922"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "Panel 1の左上十字交差部およびPanel 3の切削アルミ十字管路・金真鍮弁ブロック・発光ロックピン（cross-valve-pin）に対し、Panel 4およびreconstructions/cross_junction_valve.pngでは旧筆画の黒線・1px縦細線残骸を一切残さず置換されている。縦管下端は下部折り返しループの頂点へ途切れなく連続接続し、左下折れ・右大弧・右上打点の黒活字とも境界が明瞭で、「お」全体の骨格と可読性を十分に保持している。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "73eaa208e86df49adf72d53dee6d776ce1abb4b86542d23d0fe6bba6f4df85c6"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「お」の縦幹上部と上横画が直交して交わる構造に対し、丸端アルミ縦横管路と中央の弁ブロック・ロックピンによる十字接合形態が自然に噛み合っており、直下の斜画・弧の交点への接地も破綻がない。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "73eaa208e86df49adf72d53dee6d776ce1abb4b86542d23d0fe6bba6f4df85c6"}]}
-  distinctness: {verdict: 成立, method: still, observation: "「お」の他7案（中心縦幹真鍮柱・中央ファセット・下部楕円軌道・全体ドット格子・上部活版金属横桁・下部色紙スパイラル・右上印影波紋）のいずれとも異なり、左上の縦横交差部位のみを3Dアクセス制御弁管路へ置換する造形と機構が明確に独自である。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "73eaa208e86df49adf72d53dee6d776ce1abb4b86542d23d0fe6bba6f4df85c6"}]}
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「お」左上の十字交差部を赤く抽出し、パネル2の十字図形、パネル3のアルミ管路と真鍮弁（cross-valve-pin）を経て、パネル4および実寸再構成では旧筆画の残骸なく下弧の肩へ縦管下端を連続接続させている。暗紺背景上の太白下部円弧・右上打点と合わせて、引き（small/tiny一覧）でも「お」全体が即座に判読できる。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}, {path: assets/previews/proposals/お/reconstructions/cross_junction_valve.png, sha256: "63bd7c4be7baad7c5f24d9baec551850a6371e2a00bd0cc2b4b1a6104e798b44"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "横画と縦軸が直交する「お」左上の骨格構造に、立体陰影のある銀灰管路と中央の真鍮弁体・朱ピンの十字機構が必然的に合致している。管の太さと明度が太白活字と釣り合い、引き（tiny一覧）でも背景から明瞭に分離して視覚的破綻がない。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}, {path: assets/previews/proposals/お/reconstructions/cross_junction_valve.png, sha256: "63bd7c4be7baad7c5f24d9baec551850a6371e2a00bd0cc2b4b1a6104e798b44"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（下部色紙スパイラルの paper-spiral-scroll、右上印影の stamp-droplet、縦幹単体の brass-vertical-spine、横画単体の letterpress-top-bar 等）と異なり、縦横2画の交点全体を一体の立体管路弁機構へ置換する構成が独自である。", evidence: [{path: assets/previews/proposals/お/cross_junction_valve.png, sha256: "c0708e1e8da882717a64e32b1f9dd59d546b273501404c74fcce2ae34cce7f84"}, {path: assets/previews/proposals/お/reconstructions/cross_junction_valve.png, sha256: "63bd7c4be7baad7c5f24d9baec551850a6371e2a00bd0cc2b4b1a6104e798b44"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

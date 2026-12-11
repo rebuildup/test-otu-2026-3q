@@ -12,11 +12,11 @@ subject:
     - {id: "type-ligature", sha256: "f4f68f38b18d9f63302fd71e483b49e68ea222d58f28f71f89604c10db8e7295"}
   compared_with:
     - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
-    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "118c056bda1f51e31f7df90d46d1f0a52f8e7913158e6e7ea042b8dae97ba4dd"}
-    - {proposal: "proposal-た-damped-sweep-tail", sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "6878533f0d0f5aa26775b568ceddb6ea365f9bd858b35e5aa5cafe433256b281"}
+    - {proposal: "proposal-た-damped-sweep-tail", sha256: "85523111382a1e051f2335f9eee2d02594fc96c7850349eacaad7adbe58b6103"}
     - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
     - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
-    - {proposal: "proposal-た-sweep-ellipse", sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}
 axes:
   correspondence:
     verdict: 不成立

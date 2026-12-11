@@ -1,37 +1,35 @@
 id: proposal-た-sweep-ellipse
 kind: glyph-proposal
-name: 払いを楕円にした「た」
+name: 右側「こ」の軌道を暗空間の傾く数理楕円へ置換した「た」
 target_glyph: た
 glyph_scope: whole
-abstraction: >-
-  「た」の払いの部分を、扁平な三つの環を持つ数理的造形に置き換える。払いの曲率ではなく、閉じた運動が持ちうる形を使う。
+abstraction: 暗空間の太明朝「ナ」に対し、右側「こ」が上下に描く曲線領域全体を傾く発光楕円軌道（gyre-ellipse）へ抽象置換する。
 parts:
   - asset: gyre-ellipse
-    region: "払いの部分"
-    contribution: >-
-      「た」の払いの部分を、扁平な三つの環を持つ数理的造形に置き換える。払いの曲率ではなく、閉じた運動が持ちうる形を使う。
+    region: 右側「こ」の曲線領域
+    contribution: 暗空間の太明朝「ナ」に対し、右側「こ」が上下に描く曲線領域全体を傾く発光楕円軌道（gyre-ellipse）へ抽象置換する。
     role: primary
 approach_key: た-sweep-ellipse
 status: prototyped
 produced_by: agent:main
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/た/sweep_ellipse.png
 standalone_criteria:
   - 字形を見なくても素材単体として運動・構造が成立する
   - 対応図で抽象部位と素材の対応が1枚で読める
   - 再構成面で素材のスケール・構造・運動が失われていない
-notes: >-
-  抽象化の単位は「払いの部分」。gyre-ellipse がその単位に自然に応えて
-  置換される。ellipse として抽象し、払いの部分 を gyre-ellipse で置き換える。
-
+notes: 抽象化の単位は「払いの部分」。gyre-ellipse がその単位に自然に応えて 置換される。ellipse として抽象し、払いの部分 を gyre-ellipse で置き換える。
 substitution:
-  unit: "払いの部分"
-  region: {x0: 0.0, y0: 0.52, x1: 1.0, y1: 1.0}
+  unit: 右側「こ」の曲線領域
+  region:
+    x0: 0
+    y0: 0.52
+    x1: 1
+    y1: 1
   material: gyre-ellipse
   mode: whole
-  type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  type_region: この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/た/reconstructions/sweep_ellipse.png

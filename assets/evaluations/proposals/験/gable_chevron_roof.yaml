@@ -1,26 +1,26 @@
 unit: "proposal-験-gable-chevron-roof"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36h-p1
+evaluator: agent:eval-36v2-p2
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/験/gable_chevron_roof.yaml, sha256: "6f7aa0bdb87f0b449c376b5702c0471f93eb224ead20bf65a7ecbce1dda5ac34"}
+    - {path: assets/proposals/験/gable_chevron_roof.yaml, sha256: "8e748e14dfce31bc019bc092ebf4079705531c4007146780e26ab6cd04803c72"}
   previews:
-    - {path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "428e278e8fed14c1a26cc4dbf97084e20697b5221a0633af63d86221cdd1bab2"}
+    - {path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "c73a183aefd411ce44d47cf245592669ea00dcf24f25ec4baf831280f43b16a4"}
   materials:
     - {id: "pleated-chevron-fold", sha256: "042f13dd6c253218a047a7776b91ae79d653fdc66d53a995c7897882229be3da"}
   compared_with:
     - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
     - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
-    - {proposal: "proposal-験-four-relay-solenoids", sha256: "add7908dacc443d012b7e9bafff103b841b731d5e0ca34a66484c4304b9690c4"}
+    - {proposal: "proposal-験-four-relay-solenoids", sha256: "76a4eed2102aaebd20c6f08213476941423d5d4e02fc814e38853d74bf99480e"}
     - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}
     - {proposal: "proposal-験-mobius-lattice", sha256: "e6d5282e6d6c43f5cb18f9f83cac31467b21ccb346dc77299debd4be7819519d"}
-    - {proposal: "proposal-験-right-book", sha256: "b2083d3877e14ea1ca4764ea3ad0ba2fbfc6bc2fb7af3e3ce74542719d175f08"}
+    - {proposal: "proposal-験-right-book", sha256: "8bf90995367f11791ca1384ba4474cc903abd386e3cf7f9d0b1151196bf9dee6"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル4および再構成図で、「僉」最上部の「人」字屋根が折板コンクリート切妻模型（pleated-chevron-fold）に置換され、屋根裾の旧水平線・細点残骸は完全に除去されている。屋根直下の横画「一」は明瞭な黒活字として完全に復元され、中央縦軸の上端をT字に受けて「口」および下部二脚の骨格を支えており、左側の「馬」とも干渉せず「験」全体が成立している。", evidence: [{path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "428e278e8fed14c1a26cc4dbf97084e20697b5221a0633af63d86221cdd1bab2"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "左右対称に広がる「僉」頂部の「人」字屋根の三角構図と、折り目ごとに明暗が切り替わる切妻折板の建築的形態が必然的に適合しており、復元された「一」横画と協働して下部の構造を安定して覆っている。", evidence: [{path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "428e278e8fed14c1a26cc4dbf97084e20697b5221a0633af63d86221cdd1bab2"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（馬下部の four-bits / four-relay-solenoids、僉中段の halftone-mouth-pair / mobius-lattice / crowd-strands、僉全体の right-book）とは異なり、「僉」最上部の「人」字屋根のみを切妻折板模型で置換する独自の手法である。", evidence: [{path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "428e278e8fed14c1a26cc4dbf97084e20697b5221a0633af63d86221cdd1bab2"}]}
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「僉」上部の人字屋根を赤く抽出し、パネル2の三角形抽象を経て、パネル4および実寸再構成では旧筆画の残骸を残さず銀灰・金肋材の折板切妻（pleated-chevron-fold）に置換している。左「馬」と下段の横梁・口・人との間に明瞭な間隔があり、引き（small/tiny一覧）でも「験」全体の字形と屋根構造が破綻なく判読できる。", evidence: [{path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "c73a183aefd411ce44d47cf245592669ea00dcf24f25ec4baf831280f43b16a4"}, {path: assets/previews/proposals/験/reconstructions/gable_chevron_roof.png, sha256: "1c6b893d6b8018cc41386a1049d0a3ed7ea3751ea720bc33ff4bb3f5c155c992"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "左右対称に開く人字屋根の傾斜構造と、明暗を交互に折り返す建築的折板シェブロンの形態が必然的に結びついている。暗紺背景上で明灰面と金肋材が太白活字と釣り合う視覚的重み・輝度コントラストを備え、引き（tiny一覧）でも折板の稜線と太さが潰れず自然に収まっている。", evidence: [{path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "c73a183aefd411ce44d47cf245592669ea00dcf24f25ec4baf831280f43b16a4"}, {path: assets/previews/proposals/験/reconstructions/gable_chevron_roof.png, sha256: "1c6b893d6b8018cc41386a1049d0a3ed7ea3751ea720bc33ff4bb3f5c155c992"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（右側全体を開いた本にする right-book、中段横帯の halftone-mouth-pair / crowd-strands / mobius-lattice、馬四点の four-bits / four-relay-solenoids）と異なり、「僉」最上部の人字屋根のみを2D建築折板切妻へ置換する独自の部位・造形手法である。", evidence: [{path: assets/previews/proposals/験/gable_chevron_roof.png, sha256: "c73a183aefd411ce44d47cf245592669ea00dcf24f25ec4baf831280f43b16a4"}, {path: assets/previews/proposals/験/reconstructions/gable_chevron_roof.png, sha256: "1c6b893d6b8018cc41386a1049d0a3ed7ea3751ea720bc33ff4bb3f5c155c992"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

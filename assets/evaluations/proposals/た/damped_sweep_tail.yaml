@@ -1,41 +1,26 @@
 unit: "proposal-た-damped-sweep-tail"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36e-p3
+evaluator: agent:eval-36v2-p4
 produced_by: "agent:image-gen-01"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/た/damped_sweep_tail.yaml, sha256: "2aa0632fd5e810bb9ebbe0a8b897c5442ddb29699e5117ceeb518563594fd9ae"}
+    - {path: assets/proposals/た/damped_sweep_tail.yaml, sha256: "85523111382a1e051f2335f9eee2d02594fc96c7850349eacaad7adbe58b6103"}
   previews:
-    - {path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "9f2e27c81b024cd229bcf7b68fe016e566986a12dab7d93ca65c3bfae2c3aa0e"}
+    - {path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "550f64b40445b3b934ada7c0acbef485b3dea0b749298009c50121ead5a1bc56"}
   materials:
     - {id: "liquid-mercury-arc", sha256: "b7ad13f47a295202d45318e6e81602a3b4e503d5dcdc36f84eb6d8f72bf5b2ae"}
   compared_with:
     - {proposal: "proposal-た-band-architecture", sha256: "efeee41ea41bda83f0d6224086a6ecbd6458646436cc1e5e9daf3ccbf06dbbb1"}
-    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "118c056bda1f51e31f7df90d46d1f0a52f8e7913158e6e7ea042b8dae97ba4dd"}
+    - {proposal: "proposal-た-bipartite-echo-slabs", sha256: "6878533f0d0f5aa26775b568ceddb6ea365f9bd858b35e5aa5cafe433256b281"}
     - {proposal: "proposal-た-letterpress-crossbar", sha256: "764a4aa0d22c2cc9d4be7f9e7c87248e7f5ece35a1f27cd9f71ac91522d97747"}
     - {proposal: "proposal-た-ligature-type", sha256: "7ad7988ba63ad3c1f7a49e5839e639f14aed7ffb7f43d236faa9b20bed7aa975"}
     - {proposal: "proposal-た-orthogonal-divider-cross", sha256: "558a2d9ecd75929a4ec78d7ee7f46638613745c5056accc1ed0e501b0b02db0a"}
-    - {proposal: "proposal-た-sweep-ellipse", sha256: "59348620500d8fa7384dfbbe6b473e3c1c78a1f6209ec32b0805c651ca9ce5de"}
+    - {proposal: "proposal-た-sweep-ellipse", sha256: "5a24e6c7fb23ee8beae07d634c9214316c65b82a90f62dfd918d3c6f930b4753"}
 axes:
-  correspondence:
-    verdict: 成立
-    method: still
-    observation: "「た」の左「十」と右上画を活字として残し、右下の最終払い弧だけを銀色グラデーションの液体金属メニスカス弧（liquid-mercury-arc）に置き換えている。破綻や不要な残滓がなく、再構成図（Panel 4）で「た」全体が極めて明瞭に成立している。"
-    evidence:
-      - {path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "9f2e27c81b024cd229bcf7b68fe016e566986a12dab7d93ca65c3bfae2c3aa0e"}
-  "glyph-fit":
-    verdict: 成立
-    method: still
-    observation: "右下の最終画が持つ右上がりへの軽やかな余韻・掃引カーブと、表面張力で滑らかに弧を描いて収束する液体金属の曲率が自然に一致している。"
-    evidence:
-      - {path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "9f2e27c81b024cd229bcf7b68fe016e566986a12dab7d93ca65c3bfae2c3aa0e"}
-  distinctness:
-    verdict: 成立
-    method: still
-    observation: "「た」の他6案（上部の層・活版横梁・連字・十字治具、右側「こ」上下の網点板、下部の3重楕円）と異なり、右下の最終払い一画のみに焦点を当てて鏡面金属流体のメニスカス弧として表現しており、対象部位・素材表現ともに明確に差別化されている。"
-    evidence:
-      - {path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "9f2e27c81b024cd229bcf7b68fe016e566986a12dab7d93ca65c3bfae2c3aa0e"}
+  correspondence: {verdict: 成立, method: still, observation: "暗紺空間上に太い生成り色の「ナ」と「こ」上画を活字として置き、右下の最終払い弧のみを銀青に光る液体金属メニスカス弧（liquid-mercury-arc）へ置換している。液体金属弧の線幅は活字画よりやや細めだが、暗背景に対する強い鏡面ハイライトにより視認性が保たれ、旧筆画残滓もなく、実寸再構成図および引き一覧（small・tiny）の双方で「た」の4画構成が明瞭に判読できる。", evidence: [{path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "550f64b40445b3b934ada7c0acbef485b3dea0b749298009c50121ead5a1bc56"}, {path: assets/previews/proposals/た/reconstructions/damped_sweep_tail.png, sha256: "f229aa71a76c47a184d6005c07c3b5763fe21c230e09976c7a7108720d5037a0"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "文字末尾を右へ受け流す最終払いの位置と伸びに対し、艶やかな鏡面勾配を帯びた液体金属弧を暗空間上で対比させる配置が素直に収まっている。元字形の平坦な底払いより右端がやや上向きに反るものの、全体の運筆リズムと自然に調和している。", evidence: [{path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "550f64b40445b3b934ada7c0acbef485b3dea0b749298009c50121ead5a1bc56"}, {path: assets/previews/proposals/た/reconstructions/damped_sweep_tail.png, sha256: "f229aa71a76c47a184d6005c07c3b5763fe21c230e09976c7a7108720d5037a0"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（左上水平層 band-architecture、右側2画網点板 bipartite-echo-slabs、左横活版梁 letterpress-crossbar、欧文連字 ligature-type、左十字治具 orthogonal-divider-cross、右側楕円軌道 sweep-ellipse）と異なり、右下の最終払い1画のみを暗空間上の鏡面流体金属弧へ置換する局所対比手法が独自である。", evidence: [{path: assets/previews/proposals/た/damped_sweep_tail.png, sha256: "550f64b40445b3b934ada7c0acbef485b3dea0b749298009c50121ead5a1bc56"}, {path: assets/previews/proposals/た/reconstructions/damped_sweep_tail.png, sha256: "f229aa71a76c47a184d6005c07c3b5763fe21c230e09976c7a7108720d5037a0"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

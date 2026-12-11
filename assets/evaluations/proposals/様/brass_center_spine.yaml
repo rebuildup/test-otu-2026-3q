@@ -1,27 +1,27 @@
 unit: "proposal-様-brass-center-spine"
 unit_kind: "glyph-proposal"
-evaluator: agent:eval-36f-p3
+evaluator: agent:eval-36v2-p3
 produced_by: "agent:image-gen-02"
-evaluated_at: 2026-12-10
+evaluated_at: 2026-12-11
 subject:
   spec:
-    - {path: assets/proposals/様/brass_center_spine.yaml, sha256: "d6f3b9e6c057e39e86b243281eb3aa89dd4b56cfc223e7ab31b2779606d3c302"}
+    - {path: assets/proposals/様/brass_center_spine.yaml, sha256: "caee3008cea33d569be92824ec45b00da78f0046a4a60025d333ee3fdd34c022"}
   previews:
-    - {path: assets/previews/proposals/様/brass_center_spine.png, sha256: "00d7d33354d42a9fdacadc59fcd7c46091d143afb22c4aa7d92352952775641c"}
+    - {path: assets/previews/proposals/様/brass_center_spine.png, sha256: "5d16b66bc8d8f374479f48de445a70e315b8b665fd3dd630d1925f69cf8d1c79"}
   materials:
     - {id: "etched-brass-scale", sha256: "101df4e1839107cc0e18e4504e5eaac480ed7ffacdc3f8c1a0136e18e15e932e"}
   compared_with:
     - {proposal: "proposal-様-chevron-water-spray", sha256: "2f88c6211a1729d3c62e28ef7bd620694a3f3c9c777a7a2d5853be5c94dc02fb"}
     - {proposal: "proposal-様-hurwitz-strata-bars", sha256: "a8223c8decea0ca4bc2692425b50def53cbfc469777ba002ef3f57240e0b8f78"}
-    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "eec152967556200bc36524d7cc7da33ebfb62134373bfd59a1fda65ebe54b5c2"}
+    - {proposal: "proposal-様-pixel-mosaic-splash", sha256: "07e831a6ee45104e29f07766d5db6135b93ce8b99b6f432deb7ff5eeb3fac97e"}
     - {proposal: "proposal-様-sheep-bands", sha256: "c6c014d19664ec08a402c15ced0de0c3e2c4bbc9ac0eedbc4071cc99e66f75b7"}
-    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "d8c5643e390fe105b609ca659e46c746f264c9b047ebf79a2d214f4f101c1870"}
-    - {proposal: "proposal-様-water-counter", sha256: "0f44b21aac73b4a56c4c67b9f6c2135899bfaee71adbc325124ce636ee84b5cc"}
+    - {proposal: "proposal-様-tree-inheritance-graft", sha256: "cfec8e8592edf336e09f38219890b32f9dbc64fb17d48456e7dc728fdc570bac"}
+    - {proposal: "proposal-様-water-counter", sha256: "3a096c9909ed265af5872b10c71d8a1411e85d7167ce5c55d4bf95dda20c8075"}
     - {proposal: "proposal-様-wood-weave", sha256: "acf2f94f1645144dfbde2bba749b21efbd3b7be858bb46243e656ce36822ce4f"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "Panel 1で右半「羕」の中央縦軸が強調され、Panel 2で縦長矩形に抽象化され、Panel 3の真鍮計測バーニア柱（etched-brass-scale）がPanel 4で左「木」偏・頂点二点・三段横画・「氺」四払い・下端鉤の活字と整合した位置に垂直配置されている。最上段横画直下にわずかな隙間・小突起と2・3段目交差部に黒い横線片の重なりが見られるが、「様」全体の骨格と可読性を明瞭に保持している。", evidence: [{path: assets/previews/proposals/様/brass_center_spine.png, sha256: "00d7d33354d42a9fdacadc59fcd7c46091d143afb22c4aa7d92352952775641c"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "「羕」を上下に貫く直線的な中央垂直軸に対し、左側面に微細な目盛り刻みと基準線を備えた垂直真鍮バーニア柱の造形が構造的に無理なく一致している。", evidence: [{path: assets/previews/proposals/様/brass_center_spine.png, sha256: "00d7d33354d42a9fdacadc59fcd7c46091d143afb22c4aa7d92352952775641c"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（山形折板・3段石板・アクリル断片・3段層板・接ぎ木ガラス・4ビットカウンタ・木偏織り）がいずれも「羊」横画、「氺」払い／領域、または「木」偏を対象とするのに対し、本案のみが右半中央の垂直縦軸だけを真鍮バーニア柱に置換する手法をとっている。", evidence: [{path: assets/previews/proposals/様/brass_center_spine.png, sha256: "00d7d33354d42a9fdacadc59fcd7c46091d143afb22c4aa7d92352952775641c"}]}
+  correspondence: {verdict: 成立, method: still, observation: "4パネル図・実寸再構成（reconstructions/brass_center_spine.png）および引き一覧（fix6_small.png / fix6_tiny.png）で、濃紺暗空間上に太字オフホワイトの「木」「羊」横画群・「氺」左右4飛沫と下端鉤が鮮明に保たれ、右側「羊＋氺」の中央垂直軸が旧偏心や旧黒残渣を完全に解消した正中心の真鍮目盛柱（etched-brass-scale）へ置換されている。最上段横画下端から下端鉤まで隙間なく貫通し、極小引き（fix6_tiny.png）でも金色の垂直軸・シアン基準線・太字白活字が高コントラストで分離し「様」として即座に判読できる。", evidence: [{path: assets/previews/proposals/様/brass_center_spine.png, sha256: "5d16b66bc8d8f374479f48de445a70e315b8b665fd3dd630d1925f69cf8d1c79"}, {path: assets/previews/proposals/様/reconstructions/brass_center_spine.png, sha256: "4142b52b3729b91ea968ec8ace965f1c77f0419263e5efad060236916e4558c8"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「羊＋氺」を上下に貫通する中心縦軸の役割に対し、暗空間で金属光沢と目盛り・シアンカーソルが際立つ真鍮計測柱の太さ（約36px）と太字オフホワイト活字の線幅がほぼ1:1で釣り合っている。2・3段目の横画が真鍮柱の前面を明瞭に横断し、下端鉤とも自然に接合しており、引き縮尺を含む全体の視覚的重量バランス・背景分離・抽象化が十分に成立している。", evidence: [{path: assets/previews/proposals/様/brass_center_spine.png, sha256: "5d16b66bc8d8f374479f48de445a70e315b8b665fd3dd630d1925f69cf8d1c79"}, {path: assets/previews/proposals/様/reconstructions/brass_center_spine.png, sha256: "4142b52b3729b91ea968ec8ace965f1c77f0419263e5efad060236916e4558c8"}]}
+  distinctness: {verdict: 成立, method: still, observation: "「様」の他7案（pixel-mosaic-splashの氺四飛沫モザイク、tree-inheritance-graftの木偏ガラス接ぎ木樹、および横画・氺全体・木偏織りを扱う他案）と異なり、「木」「羊」横画と「氺」四飛沫を太字活字のまま残して右半中央の垂直基準軸のみを真鍮バーニア目盛柱へ置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/様/brass_center_spine.png, sha256: "5d16b66bc8d8f374479f48de445a70e315b8b665fd3dd630d1925f69cf8d1c79"}, {path: assets/previews/proposals/様/reconstructions/brass_center_spine.png, sha256: "4142b52b3729b91ea968ec8ace965f1c77f0419263e5efad060236916e4558c8"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified
