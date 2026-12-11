@@ -17,7 +17,7 @@ subject:
     - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
     - {proposal: "proposal-期-phase-prism", sha256: "5fb832e8b378936b02e8622f15e3776725dcf17125a46ec9c1db8acf4d59548b"}
     - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
-    - {proposal: "proposal-期-two-value-pillars", sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "a1352e29f7d1181ce8ac292e6691da3b50fc09bf32458571670df556fc5674b0"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "パネル4で「其」上部の格子構造を版面構成として再構築するのではなく、外枠付きのリソグラフ画像をフォント筆画のシルエット通りに切り抜いて内部を白抜きにしており、素材の網点・格子構造が筆画輪郭で分断されている。", evidence: [{path: assets/previews/proposals/期/risograph_register.png, sha256: "8b511f26b6652420989985eefe36ca66cd3fc66695cc6ff0db988e56fe2a07e5"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "実質的に筆画輪郭マスクによるテクスチャ塗りつぶし（stroke-filling）に留まっており、的模様やセルが筆画幅で不自然に切断され、素材の構造と字形が自然に結びついていない。", evidence: [{path: assets/previews/proposals/期/risograph_register.png, sha256: "8b511f26b6652420989985eefe36ca66cd3fc66695cc6ff0db988e56fe2a07e5"}]}

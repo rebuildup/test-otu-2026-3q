@@ -17,7 +17,7 @@ subject:
     - {proposal: "proposal-期-month-book", sha256: "769b7e843bb3596b8ad627353bbcc46adeb9514da412d92dfa547c87ec696756"}
     - {proposal: "proposal-期-radical-ligature", sha256: "91b265092d7067c249899135e28bd0a765c9e37856b37fed0a74890fb1a228c2"}
     - {proposal: "proposal-期-risograph-register", sha256: "037a2a3bda2153378d96f2cff2600680c6425000dc43babc372667e0ba6158c6"}
-    - {proposal: "proposal-期-two-value-pillars", sha256: "411c8bed2d5d52c9882c1a91cdd379c4f9b94dcfcc4dd769978048a08462645b"}
+    - {proposal: "proposal-期-two-value-pillars", sha256: "a1352e29f7d1181ce8ac292e6691da3b50fc09bf32458571670df556fc5674b0"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "暗紺背景上に生成り白の太字「其」を無傷で置き、右側「月」の全筆画を完全に除去した領域へ3段真鍮・ガラス光学プリズム循環器（phase-prism-loop）を配置している。旧「月」の端片や境界残骸はなく、実寸および引き縮小一覧（small/tiny）の双方で偏と旁の対置として「期」全体が明瞭に読める。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "de3f1d3cb48e943c70808f61bf19333899e55fed79aa33b1206980ce4c853a0e"}, {path: assets/previews/proposals/期/reconstructions/phase_prism.png, sha256: "151c6ba83d39a10fd3fdb88c0734a94303db34f1c7e86b89d6f1798b8673e851"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "パネル3の暗所スタジオ造形に合わせた暗背景と太字「其」を採用したことで白飛びや背景同化が起きず、縦長筐体内の3段ガラスプリズムが「月」の垂直区画構造と視覚的重量で釣り合っている（パネル3の水平光条は再構成では省略されているが、真鍮枠と3段の区切りが引き縮小でも明確に視認できる）。", evidence: [{path: assets/previews/proposals/期/phase_prism.png, sha256: "de3f1d3cb48e943c70808f61bf19333899e55fed79aa33b1206980ce4c853a0e"}, {path: assets/previews/proposals/期/reconstructions/phase_prism.png, sha256: "151c6ba83d39a10fd3fdb88c0734a94303db34f1c7e86b89d6f1798b8673e851"}]}

@@ -2,7 +2,7 @@ unit: "proposal-験-right-book"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36v2-p2
 produced_by: "agent:main"
-evaluated_at: 2026-12-11
+evaluated_at: 2026-12-12
 subject:
   spec:
     - {path: assets/proposals/験/right_book.yaml, sha256: "8bf90995367f11791ca1384ba4474cc903abd386e3cf7f9d0b1151196bf9dee6"}
@@ -11,16 +11,16 @@ subject:
   materials:
     - {id: "open-book", sha256: "83dda17316309bfadd594370c038979d26b0e22c512742834290855701840dfa"}
   compared_with:
-    - {proposal: "proposal-験-crowd-strands", sha256: "8a6f998f6826aff6b4c9c3f4a6125c26d214eb6db557940e522cecf8861125b2"}
+    - {proposal: "proposal-験-crowd-strands", sha256: "84f2a083eaa6331f8563acb2b27bcc714fd239916e0d0fb68463d3a4eaab76ec"}
     - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
     - {proposal: "proposal-験-four-relay-solenoids", sha256: "76a4eed2102aaebd20c6f08213476941423d5d4e02fc814e38853d74bf99480e"}
     - {proposal: "proposal-験-gable-chevron-roof", sha256: "8e748e14dfce31bc019bc092ebf4079705531c4007146780e26ab6cd04803c72"}
     - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}
     - {proposal: "proposal-験-mobius-lattice", sha256: "e6d5282e6d6c43f5cb18f9f83cac31467b21ccb346dc77299debd4be7819519d"}
 axes:
-  correspondence: {verdict: 成立, method: still, observation: "パネル1で「験」右側の「僉」領域全体を赤く指定し、パネル2の見開き二分割矩形を経て、パネル4および実寸再構成では旧筆画の残渣を一切残さず開いた本（open-book）へ置換している。暗紺背景上の太明朝「馬」と本体の高さ・左右間隔が整い、引き（small/tiny一覧）でも左右二部構成の塊として明瞭に読める（なおパネル3単体サムネイルは頁上縁の寄りトリミングになっている）。", evidence: [{path: assets/previews/proposals/験/right_book.png, sha256: "3352e89c6ff46ee9ee564e4bc334fa4e9ca14cd855d15ae429191c3023307246"}, {path: assets/previews/proposals/験/reconstructions/right_book.png, sha256: "220cb3c7e1f660f6859c2d8f003a382dd6853e229bd8905b2091987641c03663"}]}
-  "glyph-fit": {verdict: 成立, method: still, observation: "右部首の矩形ボリュームを「背表紙・見開き頁・水平罫線・赤栞紐を持つ開いた本」として抽象置換する意図が、暗背景に対するクリーム色頁と臙脂・金縁表紙の明瞭なコントラストで実現されている。太明朝「馬」と視覚的重量が均衡し、引き（tiny一覧）でも見開き二頁と中央背の対称構造が潰れず成立している。", evidence: [{path: assets/previews/proposals/験/right_book.png, sha256: "3352e89c6ff46ee9ee564e4bc334fa4e9ca14cd855d15ae429191c3023307246"}, {path: assets/previews/proposals/験/reconstructions/right_book.png, sha256: "220cb3c7e1f660f6859c2d8f003a382dd6853e229bd8905b2091987641c03663"}]}
-  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案はいずれも「馬」の四点や「僉」の屋根・中段など部分筆画を対象としており、右側部首の矩形領域全体を見開き書物オブジェクトへ一括抽象置換する本案は構造単位と表現手法の両面で明確に異なる。", evidence: [{path: assets/previews/proposals/験/right_book.png, sha256: "3352e89c6ff46ee9ee564e4bc334fa4e9ca14cd855d15ae429191c3023307246"}, {path: assets/previews/proposals/験/reconstructions/right_book.png, sha256: "220cb3c7e1f660f6859c2d8f003a382dd6853e229bd8905b2091987641c03663"}]}
+  correspondence: {verdict: 不成立, method: still, observation: "実寸再構成では左の「馬」の右側に汎用的な矩形見開き本（open-book）が置かれており、右旁「僉」を識別させる人字屋根・横画・口・下部二払いの固有形態がすべて消去されている。ラベルや事前知識なしで見ると「駅」「駆」「駐」「駒」など任意の馬偏漢字と区別できず、「験」という文字全体の特徴を保持できていない。", evidence: [{path: assets/previews/proposals/験/right_book.png, sha256: "3352e89c6ff46ee9ee564e4bc334fa4e9ca14cd855d15ae429191c3023307246"}, {path: assets/previews/proposals/験/reconstructions/right_book.png, sha256: "220cb3c7e1f660f6859c2d8f003a382dd6853e229bd8905b2091987641c03663"}]}
+  "glyph-fit": {verdict: 不成立, method: still, observation: "太明朝「馬」と開いた本の描画品質や重量バランス自体は整っているが、左右対称の平らな見開き長方形は「僉」特有の切妻屋根と二段構造に対する必然的対応を欠いており、他の馬偏漢字の右側へ差し替えても成立してしまう汎用矩形置換に留まっている。", evidence: [{path: assets/previews/proposals/験/right_book.png, sha256: "3352e89c6ff46ee9ee564e4bc334fa4e9ca14cd855d15ae429191c3023307246"}, {path: assets/previews/proposals/験/reconstructions/right_book.png, sha256: "220cb3c7e1f660f6859c2d8f003a382dd6853e229bd8905b2091987641c03663"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案はいずれも「馬」の四点や「僉」の屋根・中段など部分筆画を対象としており、右側部首の矩形領域全体を見開き書物オブジェクトへ一括置換する着想自体は他案と重複しない。", evidence: [{path: assets/previews/proposals/験/right_book.png, sha256: "3352e89c6ff46ee9ee564e4bc334fa4e9ca14cd855d15ae429191c3023307246"}, {path: assets/previews/proposals/験/reconstructions/right_book.png, sha256: "220cb3c7e1f660f6859c2d8f003a382dd6853e229bd8905b2091987641c03663"}]}
 handoff:
   readiness: incomplete
   reproducibility: unverified

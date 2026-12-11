@@ -16,7 +16,7 @@ subject:
     - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
     - {proposal: "proposal-試-rite-ribbon", sha256: "4c37a1c7cc06acd47dbca7fd8382c009fd5c8286d8e9c5a30bbf7187ec88e0e5"}
-    - {proposal: "proposal-試-speech-layers", sha256: "e0edcf3ff37ad68d9112f7e27c6ff7d28234aa103908984967a8a09ca42b209b"}
+    - {proposal: "proposal-試-speech-layers", sha256: "17f63024338dadbfcbc448c73e2456d673872d7b04c2767a7da61c7f653f2b0a"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "実寸再構成図で光学絞り框（micro-aperture-box）の右側に旧「口」右縦画の細長い黒ヘアライン残骸が1本丸ごと浮遊しており、左下角にも旧縦画の髭が残っている。残存する「言」上部・式は極細（300 300px）の針状黒線で、引き縮小一覧（legacy_15_small）でも不自然な縦線残骸と極端な重量偏りが目立つ。", evidence: [{path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}, {path: assets/previews/proposals/試/reconstructions/aperture_chamber.png, sha256: "9c7aa3a34bba640f6545f07ea8e7133cc08a26f1a651e489245432b99c7dc5a8"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "極細針状の残存活字に対して黒く重い写実3Dカメラ筐体を抽象化せず四角いシールのまま貼付しており、引き縮尺で黒箱だけが過度に重く沈み、視覚的重量の釣合と造形の統合性を欠いている。", evidence: [{path: assets/previews/proposals/試/aperture_chamber.png, sha256: "3e5e1cd7c9e23bbe708744aca8265c66addea001114e58ced1db5267d02051b3"}, {path: assets/previews/proposals/試/reconstructions/aperture_chamber.png, sha256: "9c7aa3a34bba640f6545f07ea8e7133cc08a26f1a651e489245432b99c7dc5a8"}]}

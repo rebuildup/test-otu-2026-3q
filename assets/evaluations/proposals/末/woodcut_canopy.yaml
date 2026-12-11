@@ -13,10 +13,11 @@ subject:
   compared_with:
     - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
     - {proposal: "proposal-末-chevron-root-canopy", sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
     - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
-    - {proposal: "proposal-末-dot-ground", sha256: "1820889f6451e2601a0d34f6bee0e7600f9f8aceef8ce55064fa4050621bf35a"}
+    - {proposal: "proposal-末-dot-ground", sha256: "0d8dcbc40fce834549b3894d7f9b890b9fafc3dc59b3bdd198efce82a77a0387"}
     - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
-    - {proposal: "proposal-末-pole-zero-balance", sha256: "6872f0b36912d4fa3cc15f348909622821fd677dc47e4bf52ccd2a11317c5b72"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "52501d55dd7dc99c4a0fc0f9d547cd79e032aa390ea342f85c9a2ab0cc8680b6"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "実寸再構成図で旧左右払いの破線状黒点跡が左右へ長く残留し、第2横画直下にも二股状の黒残骸が突き出している。木版根系（woodcut-root-fan）自体の幅も元の払いの半分未満に縮こまっており、引き縮小一覧（legacy_15_small）では針状十字の足元に小さな茶色の挿絵シールが貼り付いたように見え、「末」の払い構造を保持できていない。", evidence: [{path: assets/previews/proposals/末/woodcut_canopy.png, sha256: "3e87f4f1db614ab38c44700f10dcd7248f94cc9bbbeae841829eb0c932a4af33"}, {path: assets/previews/proposals/末/reconstructions/woodcut_canopy.png, sha256: "b58ab815602ee5260648b1332f4cae5c5bd5a899b01d2ed42ec1027bceb77eb5"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "極細針状の黒活字に対し、具象的な根系イラストを抽象化せず小さく中央に貼り付けた状態に留まり、スケール比・線密度・未除去残骸のいずれも字形と統合されていない。", evidence: [{path: assets/previews/proposals/末/woodcut_canopy.png, sha256: "3e87f4f1db614ab38c44700f10dcd7248f94cc9bbbeae841829eb0c932a4af33"}, {path: assets/previews/proposals/末/reconstructions/woodcut_canopy.png, sha256: "b58ab815602ee5260648b1332f4cae5c5bd5a899b01d2ed42ec1027bceb77eb5"}]}

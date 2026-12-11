@@ -1,0 +1,29 @@
+unit: "proposal-験-crowd-strands"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p2
+produced_by: "agent:main"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/験/crowd_strands.yaml, sha256: "84f2a083eaa6331f8563acb2b27bcc714fd239916e0d0fb68463d3a4eaab76ec"}
+  previews:
+    - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "c84ebf33dbc9e35a7dd607ad91ad9741ef488f32e1ba86a14d7e4a4cc90ea44b"}
+  materials:
+    - {id: "strand-weave", sha256: "1ac764d0934237f10f0675bf101daecafbf3cd7003b2836ca930a789338a2cd8"}
+  compared_with:
+    - {proposal: "proposal-験-four-bits", sha256: "ec45566111627e22e9aaf49188371fc6207588f7158f5cfc125418357ea5b320"}
+    - {proposal: "proposal-験-four-relay-solenoids", sha256: "76a4eed2102aaebd20c6f08213476941423d5d4e02fc814e38853d74bf99480e"}
+    - {proposal: "proposal-験-gable-chevron-roof", sha256: "8e748e14dfce31bc019bc092ebf4079705531c4007146780e26ab6cd04803c72"}
+    - {proposal: "proposal-験-halftone-mouth-pair", sha256: "42fae221bafe00a0d5c3c00fafc7576bbf3b9fea3eeaffa307e08164e21a717a"}
+    - {proposal: "proposal-験-mobius-lattice", sha256: "e6d5282e6d6c43f5cb18f9f83cac31467b21ccb346dc77299debd4be7819519d"}
+    - {proposal: "proposal-験-right-book", sha256: "8bf90995367f11791ca1384ba4474cc903abd386e3cf7f9d0b1151196bf9dee6"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル1で「僉」中段の「一＋口」交差構造を赤く抽出し、パネル2の青緑横糸3本×黄土縦糸3本の格子抽象、パネル3の織成素材（strand-weave）を経て、パネル4および実寸再構成では旧筆画残渣なく中段全体を上下に潜り合う織紐へ置換している。太黒ゴシックの「馬」・屋根「人」・下部「人」二払いと明瞭に連続し、ラベルなしの引き一覧（unlabelled_35_v3 #11 / v3_11_small）でも事前知識なしで即座に「験」と判読できる。", evidence: [{path: assets/previews/proposals/験/crowd_strands.png, sha256: "c84ebf33dbc9e35a7dd607ad91ad9741ef488f32e1ba86a14d7e4a4cc90ea44b"}, {path: assets/previews/proposals/験/reconstructions/crowd_strands.png, sha256: "d487fb83207a97b6626689c80e94da07e8164fc605548559a9e1c82da0a65a13"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "「一」の横桁と「口」の縦横枠・中央縦芯が直交する「僉」中段の骨格に対し、青緑の横紐と黄土の縦紐が上下交互に絡み合う織成構造（左右縦紐は口枠に収まり中央縦紐のみ最上横紐まで貫く）が必然的に合致している。クリーム紙面上で太黒活字と輪郭・影付きの太紐の視覚的重量が釣り合い、引き一覧でも織り目の上下関係が潰れず鮮明である。", evidence: [{path: assets/previews/proposals/験/crowd_strands.png, sha256: "c84ebf33dbc9e35a7dd607ad91ad9741ef488f32e1ba86a14d7e4a4cc90ea44b"}, {path: assets/previews/proposals/験/reconstructions/crowd_strands.png, sha256: "d487fb83207a97b6626689c80e94da07e8164fc605548559a9e1c82da0a65a13"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他6案（屋根折板の gable-chevron-roof、馬四点ソレノイドの four-relay-solenoids、馬四点カウンタの four-bits、右側本置換の right-book、中段網点二帯の halftone-mouth-pair、中段メビウス網の mobius-lattice）と異なり、「僉」中段の「一＋口」交差部全体を触覚的な縦横織紐構造へ置換する手法が明確に独自である。", evidence: [{path: assets/previews/proposals/験/crowd_strands.png, sha256: "c84ebf33dbc9e35a7dd607ad91ad9741ef488f32e1ba86a14d7e4a4cc90ea44b"}, {path: assets/previews/proposals/験/reconstructions/crowd_strands.png, sha256: "d487fb83207a97b6626689c80e94da07e8164fc605548559a9e1c82da0a65a13"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

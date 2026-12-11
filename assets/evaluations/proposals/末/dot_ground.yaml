@@ -1,0 +1,30 @@
+unit: "proposal-末-dot-ground"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:main"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/末/dot_ground.yaml, sha256: "0d8dcbc40fce834549b3894d7f9b890b9fafc3dc59b3bdd198efce82a77a0387"}
+  previews:
+    - {path: assets/previews/proposals/末/dot_ground.png, sha256: "9e664febad7fd8d1a6d4dd5966739f0558a62c6da58e06b3c57ce201efd9661a"}
+  materials:
+    - {id: "dot-field", sha256: "b1920f929d575a9bc5e125ae889d71b07e75bd23cffa7f64a6de80b329d906db"}
+  compared_with:
+    - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-chevron-root-canopy", sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
+    - {proposal: "proposal-末-pole-zero-balance", sha256: "52501d55dd7dc99c4a0fc0f9d547cd79e032aa390ea342f85c9a2ab0cc8680b6"}
+    - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル3の素材単体が中央配置の明快なドット発光群へ整理され、再構成図では暗赤消灯格子上に高輝度の黄白〜琥珀LEDドット（dot-field）で「末」全体が定着されている。上長下短の二横画・3列幅の縦芯・左右対称の二払いがすべて明瞭で、ラベルなし引き一覧（unlabelled_35_v3 #6 / v3_11_small）でも前回より輝度が上がり確実に「末」と判読できる。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "9e664febad7fd8d1a6d4dd5966739f0558a62c6da58e06b3c57ce201efd9661a"}, {path: assets/previews/proposals/末/reconstructions/dot_ground.png, sha256: "9d4c4d0c5612aab5366fc391ee44496e02f5b9358293a9527274a28a26549b7e"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "明度を引き上げた発光ドットと暗赤の消灯背景格子のコントラストが高く、背景付きドットグラフィックとして「末」の上長下短構造と斜め払いの離散表現が引き縮尺でも鮮明に成立している。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "9e664febad7fd8d1a6d4dd5966739f0558a62c6da58e06b3c57ce201efd9661a"}, {path: assets/previews/proposals/末/reconstructions/dot_ground.png, sha256: "9d4c4d0c5612aab5366fc391ee44496e02f5b9358293a9527274a28a26549b7e"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同じく字形全体を扱う counter-form が一枚の連続紙面から字を抜く負のシルエット表現であるのに対し、本案は暗格子上に離散発光ドットを積み上げる正のドットマトリクス表現であり、他の部分置換6案（pole-zero-balance・chevron-root-canopy 等）とも明確に異なる。", evidence: [{path: assets/previews/proposals/末/dot_ground.png, sha256: "9e664febad7fd8d1a6d4dd5966739f0558a62c6da58e06b3c57ce201efd9661a"}, {path: assets/previews/proposals/末/reconstructions/dot_ground.png, sha256: "9d4c4d0c5612aab5366fc391ee44496e02f5b9358293a9527274a28a26549b7e"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

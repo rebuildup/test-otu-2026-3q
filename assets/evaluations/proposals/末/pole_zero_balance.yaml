@@ -1,0 +1,30 @@
+unit: "proposal-末-pole-zero-balance"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36v2-p1
+produced_by: "agent:image-gen-01"
+evaluated_at: 2026-12-12
+subject:
+  spec:
+    - {path: assets/proposals/末/pole_zero_balance.yaml, sha256: "52501d55dd7dc99c4a0fc0f9d547cd79e032aa390ea342f85c9a2ab0cc8680b6"}
+  previews:
+    - {path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "e4a51e36a574d8744dc304681127fd504f2625e3da9533175a0efad23cc477dc"}
+  materials:
+    - {id: "pole-zero-scales", sha256: "ae44ac856f3e4ba97a19a2703ed1a14b45a9cde5e3aa4d264965b80392670679"}
+  compared_with:
+    - {proposal: "proposal-末-ceramic-spine", sha256: "a6c700c2ae7e01c4d7dacaff64fd883ee970fc80402fcae6adb9478d43bff73f"}
+    - {proposal: "proposal-末-chevron-root-canopy", sha256: "6e2e94491206447ffbcb600140992c8f32b2b595988d40bdb3640c17e6e023f9"}
+    - {proposal: "proposal-末-counter-form", sha256: "4e6212270e59e4c3a0c4969c092cb78c5b9ceb210304afb9902d89471d2a1c4f"}
+    - {proposal: "proposal-末-cross-ligature", sha256: "884091822120eb63675463058f23cd97b91b5146bbcb306aaf2099b18f11036e"}
+    - {proposal: "proposal-末-dot-ground", sha256: "0d8dcbc40fce834549b3894d7f9b890b9fafc3dc59b3bdd198efce82a77a0387"}
+    - {proposal: "proposal-末-leg-ellipse", sha256: "6b026b180d8dc802de3facbe9f339ec8c667302fc7c0be96907204384b5c9386"}
+    - {proposal: "proposal-末-woodcut-canopy", sha256: "5f4aee76733c038c9c3a15b994d83aa069f253cb1195c97daa84318f559f6708"}
+axes:
+  correspondence: {verdict: 成立, method: still, observation: "パネル1の赤強調・パネル2の上長下短2本帯・パネル3の不等長石英天秤（pole-zero-scales）・パネル4の再構成が一貫して対応している。暗紺背景上で太字生成り白の縦芯・左右下払いと旧横画残骸なく交差し、実寸およびラベルなし引き一覧（unlabelled_35_v3 #7 / v3_11_small）の双方で上長下短の「末」が即座に判読できる。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "e4a51e36a574d8744dc304681127fd504f2625e3da9533175a0efad23cc477dc"}, {path: assets/previews/proposals/末/reconstructions/pole_zero_balance.png, sha256: "63e0cd4f15fc1a8eb1e15af4541914c73c5c292d57b13f108b5369eddfd487f3"}]}
+  "glyph-fit": {verdict: 成立, method: still, observation: "再設計された青白発光石英ロッドは太字活字の縦芯・払いと1:1の視覚的重量・線厚を持ち、左側のシアン零点リング（O）と右側のマゼンタ極クロス（X）の対称配置が上下二横画の均衡関係へ力強く結びついている（パネル3単体の細い石英棒より再構成側は太径・二重記号化されているが、引き縮尺での重量均衡と極零点視認性が大幅に向上した）。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "e4a51e36a574d8744dc304681127fd504f2625e3da9533175a0efad23cc477dc"}, {path: assets/previews/proposals/末/reconstructions/pole_zero_balance.png, sha256: "63e0cd4f15fc1a8eb1e15af4541914c73c5c292d57b13f108b5369eddfd487f3"}]}
+  distinctness: {verdict: 成立, method: still, observation: "同一字形の他7案（正の全体LEDドット場の dot-ground、負の紙面抜き穴の counter-form、下部二払いの chevron-root-canopy / woodcut-canopy / leg-ellipse、縦芯の ceramic-spine、連字横画の cross-ligature）と異なり、暗空間の太径発光石英天秤とシアン零点・マゼンタ極で上下二横画を置換する手法である。", evidence: [{path: assets/previews/proposals/末/pole_zero_balance.png, sha256: "e4a51e36a574d8744dc304681127fd504f2625e3da9533175a0efad23cc477dc"}, {path: assets/previews/proposals/末/reconstructions/pole_zero_balance.png, sha256: "63e0cd4f15fc1a8eb1e15af4541914c73c5c292d57b13f108b5369eddfd487f3"}]}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

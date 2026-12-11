@@ -16,7 +16,7 @@ subject:
     - {proposal: "proposal-試-halftone-work", sha256: "93ae2a1a66e14538bd347bb883609ccd33b1c3cb0ad0b41f2dd9ea7d479708d9"}
     - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
     - {proposal: "proposal-試-prompt-echo-cards", sha256: "68bb54c2e56a1f8d0b5d8e42f2360e55b0e7d532da9d24e898081202cfd183fd"}
-    - {proposal: "proposal-試-speech-layers", sha256: "e0edcf3ff37ad68d9112f7e27c6ff7d28234aa103908984967a8a09ca42b209b"}
+    - {proposal: "proposal-試-speech-layers", sha256: "17f63024338dadbfcbc448c73e2456d673872d7b04c2767a7da61c7f653f2b0a"}
 axes:
   correspondence: {verdict: 成立, method: still, observation: "暗紺背景上に太字生成り白の「言」「工」および「弋」横画・右肩点を明瞭に残し、縦から右下に反り跳ねる主斜画一筆を発光位相リボン（ribbon-sweep）で正確に置換している。横画交差部の直下左縁に僅かな白角の切り欠きはあるが、上端の突き抜けから下端の跳ね先まで破綻なく連なり、実寸・引き縮小一覧（small/tiny）ともに鮮明に「試」と読める。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "bd0d56e1c1a262fbbc8666b9375b00c86ad3254c5972dc1c241f3a0f3abc60a4"}, {path: assets/previews/proposals/試/reconstructions/rite_ribbon.png, sha256: "fb4e5c3be02c2a4c61da1d9baee8c5b4c39aa7e4f1779764865a93e91effaa20"}]}
   "glyph-fit": {verdict: 成立, method: still, observation: "「弋」を貫く大きく反り跳ねる単一曲線ストロークの動勢と、シアンからマゼンタ・橙へ連続変化する発光リボンの線幅・曲率が自然に一致している。暗背景との高コントラストにより太字活字との視覚的重量もよく釣り合い、引き極小（tiny）でも発光軌跡の張りが失われない。", evidence: [{path: assets/previews/proposals/試/rite_ribbon.png, sha256: "bd0d56e1c1a262fbbc8666b9375b00c86ad3254c5972dc1c241f3a0f3abc60a4"}, {path: assets/previews/proposals/試/reconstructions/rite_ribbon.png, sha256: "fb4e5c3be02c2a4c61da1d9baee8c5b4c39aa7e4f1779764865a93e91effaa20"}]}

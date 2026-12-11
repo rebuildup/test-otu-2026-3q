@@ -16,7 +16,7 @@ subject:
     - {proposal: "proposal-試-halftone-work", sha256: "93ae2a1a66e14538bd347bb883609ccd33b1c3cb0ad0b41f2dd9ea7d479708d9"}
     - {proposal: "proposal-試-mouth-book", sha256: "088c72e70f63cee4122ae658fee1ea2092a6783e9a0186673009ee66fd470855"}
     - {proposal: "proposal-試-rite-ribbon", sha256: "4c37a1c7cc06acd47dbca7fd8382c009fd5c8286d8e9c5a30bbf7187ec88e0e5"}
-    - {proposal: "proposal-試-speech-layers", sha256: "e0edcf3ff37ad68d9112f7e27c6ff7d28234aa103908984967a8a09ca42b209b"}
+    - {proposal: "proposal-試-speech-layers", sha256: "17f63024338dadbfcbc448c73e2456d673872d7b04c2767a7da61c7f653f2b0a"}
 axes:
   correspondence: {verdict: 不成立, method: still, observation: "実寸再構成図で言偏上部の4横画へ当てた記録カード片スライス（prompt-echo-cards）の紙地がクリーム背景とほぼ同色のため、4本の水平帯としての連続輪郭が途切れ、第3・第4帯の右端には極細の黒線残骸も残っている。引き縮小一覧（legacy_15_small）では言偏上部が淡い色片の散らばりへ霧散し、水平4画の骨格が判読しにくい。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}, {path: assets/previews/proposals/試/reconstructions/prompt_echo_cards.png, sha256: "5bd2ceb140cce9113d8d00b16e86b9732cb357432d0fc776fef1c2c9789f4666"}]}
   "glyph-fit": {verdict: 不成立, method: still, observation: "極細針状（300 300px）の黒活字「口」「式」に対して、斜め縞カードを水平帯状に機械的トリミングした低コントラスト断片が置かれており、背景分離・抽象化・視覚的重量の釣合のいずれも成立していない。", evidence: [{path: assets/previews/proposals/試/prompt_echo_cards.png, sha256: "ab30d16fed633c7e1a95cb5f8edbbf1e3ddd8252b5758e5790e79158734bfbca"}, {path: assets/previews/proposals/試/reconstructions/prompt_echo_cards.png, sha256: "5bd2ceb140cce9113d8d00b16e86b9732cb357432d0fc776fef1c2c9789f4666"}]}
