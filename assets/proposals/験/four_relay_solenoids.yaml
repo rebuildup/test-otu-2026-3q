@@ -1,14 +1,14 @@
 id: proposal-験-four-relay-solenoids
 kind: glyph-proposal
-name: 「馬」の四点を4連ソレノイドに置換した「験」
+name: 「馬」の四点を4連発光ソレノイドに置換した「験」
 target_glyph: 験
 glyph_scope: parts
 coverage_complete: true
-abstraction: 暗空間の太字「馬」「僉」の下部に並ぶ四点「灬」を、4連銅コイル電磁ソレノイド（solenoid-relay-bank）に置き換える。
+abstraction: 暗空間の太字「馬」「僉」の下部に並ぶ四点「灬」を、高輝度銅コイル4連電磁ソレノイド（solenoid-relay-bank）へ衝突なく整列置換する。
 parts:
   - asset: solenoid-relay-bank
     region: 「馬」下部の四点
-    contribution: 暗空間の太字「馬」「僉」の下部に並ぶ四点「灬」を、4連銅コイル電磁ソレノイド（solenoid-relay-bank）に置き換える。
+    contribution: 暗空間の太字「馬」「僉」の下部に並ぶ四点「灬」を、高輝度銅コイル4連電磁ソレノイド（solenoid-relay-bank）へ衝突なく整列置換する。
     role: primary
 approach_key: 験-four-relay-solenoids
 status: prototyped

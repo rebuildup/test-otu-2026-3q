@@ -1547,6 +1547,38 @@
       }
       ctx.restore();
     },
+    "proc-brass-scale"(ctx, spec, phase) {
+      // Transparent-ground gleaming cylindrical brushed-brass vertical scale + vernier ticks + cyan index
+      const { x, y, w, h } = spec;
+      const bw = Math.max(w * 0.78, h * 0.09);
+      const bx = x + (w - bw) * 0.5;
+      ctx.save();
+      const grad = ctx.createLinearGradient(bx, y, bx + bw, y);
+      grad.addColorStop(0, "#a9863a");
+      grad.addColorStop(0.28, "#efd37f");
+      grad.addColorStop(0.55, "#fff0ad");
+      grad.addColorStop(0.82, "#c69e48");
+      grad.addColorStop(1, "#856625");
+      ctx.fillStyle = grad;
+      ctx.fillRect(bx, y, bw, h);
+      ctx.strokeStyle = "rgba(42,30,12,0.78)";
+      ctx.lineWidth = Math.max(1.2, bw * 0.04);
+      const ticks = 22;
+      for (let i = 1; i < ticks; i++) {
+        const ty = y + (h * i) / ticks;
+        const len = i % 5 === 0 ? bw * 0.52 : bw * 0.28;
+        ctx.beginPath();
+        ctx.moveTo(bx, ty);
+        ctx.lineTo(bx + len, ty);
+        ctx.stroke();
+      }
+      const cy = y + h * (0.28 + 0.46 * (0.5 + 0.5 * Math.sin(phase * Math.PI * 2)));
+      ctx.fillStyle = "#48f0ff";
+      ctx.shadowColor = "rgba(72,240,255,0.75)";
+      ctx.shadowBlur = 8;
+      ctx.fillRect(bx - bw * 0.26, cy - Math.max(2.2, h * 0.01), bw * 1.52, Math.max(4.4, h * 0.02));
+      ctx.restore();
+    },
   };
 
   window.IG_RUNTIME = {
@@ -1576,8 +1608,8 @@
           }
         },
         substitute(ctx, subSpec, phase) {
-          if (spec && spec.sub) return spec.sub(ctx, subSpec, phase, imgs);
           if (PROC_SUB[rendererKey]) return PROC_SUB[rendererKey](ctx, subSpec, phase);
+          if (spec && spec.sub) return spec.sub(ctx, subSpec, phase, imgs);
           if (proc) return genericSub(proc, ctx, subSpec, phase);
         },
       };
