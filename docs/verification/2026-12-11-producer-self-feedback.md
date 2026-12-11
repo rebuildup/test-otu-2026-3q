@@ -79,6 +79,32 @@ Issue #36 の最新本文（2026-12-10 本人差し戻し）と PR #83 の制作
 再取得で評価が古くなったものは、**再評価されるまで stale のまま**になる
 （`evaluation.md` §7）。
 
+### 4.1 索引（引き）で全84案を見たときに見えたこと
+
+上の1件を直したあとに、索引の縮尺（`assets/previews/proposals/<字>/reconstructions/` を
+8列に並べた像）で**全84案をもう一度見た**。これは制作主体自身の視認であり、誰の指摘
+から始めたものでもない。
+
+見えたのは、**同じ原因の欠陥が他の素材にも残っている**ということだった。
+
+- `お/curve_ellipse`・`た/sweep_ellipse`・`末/leg_ellipse`・`で/curve_gyre`（素材
+  `gyre-ellipse`）: 活字は重いのに、素材の環が細線で、索引では
+  **細い輪**しか残らない。
+- `し/nyquist_trajectory`（`nyquist-locus`）・`し/copper_trace_bend`
+  （`copper-trace-bend`）・`れ/impulse_bar_stem`（`impulse-bar-stem`）・
+  `期/phase_prism`（`phase-prism-loop`）・`様/pixel_mosaic_splash`（`pixel-mosaic`）・
+  `試/halftone_work`（`halftone-echo-plates`）・`試/ceramic_hook_pendulum`
+  （`ceramic-hook-pendulum`）: 同じで、**素材の線や点が消える**。
+
+原因は一つ: **素材の描く太さが、置換する画の太さと関係していない**。活字は
+18〜29px（520px の canvas 上）の太さを持つのに、素材の線は 1〜3px である。索引の縮尺
+では線は一ピクセル几分になり、点は消える。**置換された部分が持っていない**。
+
+直し方は素材ごとではなく**機構**にある: 対応図が文字の画の太さを測り、素材に渡す
+（`spec.unitWeight`）。 objectivity として区別できる太さを持つ线だけが、置換として
+成立する。本次の `pole-zero-scales` はこの方針の**一つの実装例**であり（自分の地-Roman
+と自分の形を持つ）、他素材へ広げるものは**それぞれの像を見てから**である。
+
 ## 5. 評価機構の健全性（同時に直した統合阻害要因）
 
 PR #85 のレビューで指摘された点: `scripts/resync-evaluations.ts` が
