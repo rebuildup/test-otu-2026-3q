@@ -148,9 +148,28 @@
         ctx.restore();
       },
       sub(ctx, spec, phase, imgs) {
+        // The ground a beam stands on, shaped by the beam's own silhouette.
+        //
+        // The beams were made for a dark studio ground. The correspondence
+        // page's ground is light, and a glow with nothing under it disappears
+        // there: the material's pale parts vanish and the substitution reads
+        // as a smudge on the character. Laying the beam's own silhouette down
+        // first gives the glow something to sit on, and it keeps the shape of
+        // the character around it, which a rectangle of ground would not.
+        const beamGround = (img, x, y, w, h) => {
+          if (!img || !img.width) return;
+          ctx.save();
+          ctx.filter = "brightness(0)";
+          drawContain(ctx, img, x, y, w, h, 0.0);
+          ctx.restore();
+        };
         const cleanBeam = (img) => {
           if (!img || !img.width) return img;
           if (img.__lightCleaned) return img.__lightCleaned;
+          // The beam keeps its own body. The cleaning that made this shape
+          // readable on a light ground also took the solid away, and a glow
+          // with nothing under it disappears: the material stops being there.
+          return img;
           const cv = document.createElement("canvas");
           cv.width = img.width;
           cv.height = img.height;
@@ -184,15 +203,18 @@
           ctx.save();
           ctx.translate(g0.x + g0.w * 0.5, g0.y + g0.h * 0.5);
           ctx.rotate(s * 0.02);
+          beamGround(imgs.upper, -g0.w * 0.56, -Math.max(g0.h * 2.2, 20), g0.w * 1.12, Math.max(g0.h * 4.4, 40));
           drawContain(ctx, cleanBeam(imgs.upper), -g0.w * 0.56, -Math.max(g0.h * 2.2, 20), g0.w * 1.12, Math.max(g0.h * 4.4, 40), 0.0);
           ctx.restore();
           const g1 = gs[1];
           ctx.save();
           ctx.translate(g1.x + g1.w * 0.5, g1.y + g1.h * 0.5);
           ctx.rotate(-s * 0.03);
+          beamGround(imgs.lower, -g1.w * 0.62, -Math.max(g1.h * 2.2, 18), g1.w * 1.24, Math.max(g1.h * 3.6, 36));
           drawContain(ctx, cleanBeam(imgs.lower), -g1.w * 0.62, -Math.max(g1.h * 2.2, 18), g1.w * 1.24, Math.max(g1.h * 4.4, 36), 0.0);
           ctx.restore();
         } else {
+          beamGround(imgs.cut, spec.x, spec.y, spec.w, spec.h);
           drawContain(ctx, cleanBeam(imgs.cut), spec.x, spec.y, spec.w, spec.h, 0.02);
         }
       },
