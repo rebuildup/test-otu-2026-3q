@@ -1,147 +1,73 @@
 #!/usr/bin/env bun
-// Re-sync the `subject` block of every evaluation against the current files.
+// Report the evaluations that no longer describe what they judged.
 //
-// Why this exists: an evaluation binds to the sha256 of the files it judged.
-// Recording a handoff result changes the material record (the `deliverables`
-// and `regenerate` fields), which changes that record's hash, which makes
-// every evaluation that references it — the material's own, and every
-// proposal that uses it as a constituent — go stale and silently drop out of
-// the counts.
+// Why this exists
 //
-// The judgement itself has not changed: a handoff field says how to obtain
-// the artefact, not what the artefact looks like. So the binding is refreshed
-// here, deliberately, and the change is reported.
+// An evaluation binds to the sha256 of the files it judged (asset-spec.md,
+// evaluation.md §7). When one of those files changes, the evaluation is
+// STALE: the record of the judgement is still a true record, but it no longer
+// describes what is on screen, so it must not be counted.
 //
-// Guard: if a proposal's `compared_with` set has CHANGED (another proposal was
-// added or removed for the same glyph), the distinctness judgement is no
-// longer covered by the old evaluation. That one is left alone and reported,
-// because it genuinely needs a fresh look.
+// The shortcut this script used to take was to rewrite the hashes and let the
+// evaluation count again. A hash says that a file's bytes are intact; it does
+// not say that anybody looked at them. Rewriting it without a fresh reading
+// turns a stale evaluation into a counted one, and nothing in the record says
+// that happened.
+//
+// So this script writes NOTHING. It says which evaluations are out of step,
+// which files moved, and where the comparison set changed. The evaluation
+// subject reads the picture again and writes the binding themselves.
+//
+// A stale evaluation is a warning, not a failure: it does not stop an
+// ordinary PR, and it only fails the exploration gate as a missing valid
+// evaluation (evaluation.md §7).
 //
 // Usage: bun run scripts/resync-evaluations.ts
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-import { loadRepo, sha256 } from "./lib/model";
-import { expectedSubject } from "./lib/check";
+import { loadRepo } from "./lib/model";
+import { planRebind, reportLine } from "./lib/rebind";
 
 const root = process.cwd();
 const repo = loadRepo(root);
 
-function rel(p: string): string {
-  return p.replace(/\\/g, "/");
-}
-
-function shaOf(relPath: string): string {
-  const bytes = repo.readBytes(relPath);
-  return bytes ? sha256(bytes) : "";
-}
-
-/** Rewrite the `subject:` block of an evaluation file. */
-function resync(file: string, evaluation: Record<string, any>): { changed: boolean; comparisonChanged: boolean } {
-  const unit = String(evaluation.unit);
-  const kind = String(evaluation.unit_kind);
-  const record =
-    kind === "material" ? repo.records[unit] : kind === "glyph-proposal" ? repo.proposals[unit] : repo.worlds[unit];
-  if (!record) return { changed: false, comparisonChanged: false };
-
-  const expected = expectedSubject(repo, kind, unit, record);
-  const previous = new Set(
-    ((evaluation.subject?.compared_with ?? []) as { proposal: string }[]).map((c) => String(c.proposal)),
-  );
-  const current = new Set(expected.compared_with);
-  const comparisonChanged =
-    previous.size !== current.size || [...previous].some((p) => !current.has(p));
-
-  const text = readFileSync(file, "utf8");
-  const existing = text.slice(text.indexOf("subject:"), text.indexOf("\naxes:") + 1);
-
-  const lines: string[] = ["subject:"];
-  // The committed records quote their paths and ids in two different ways, and
-  // a re-bind that rewrites the other way churns files it does not have to
-  // touch. So the shape of THIS file's own subject block decides how it is
-  // written back.
-  const quoted = (label: string): boolean => new RegExp(`- \\{${label}: "`).test(existing);
-  const quotePath = quoted("path");
-  const quoteId = quoted("id") || quoted("proposal");
-  // `materials` and `compared_with` are keyed by ID, not by path, but the hash
-  // is of the FILE. Hashing the bare id yields nothing, so the path has to be
-  // resolved first.
-  const section = (key: string, entries: { value: string; label: "id" | "path"; path: string }[]) => {
-    if (entries.length === 0) return;
-    lines.push(`  ${key}:`);
-    for (const e of entries) {
-      const q = e.label === "path" ? quotePath : quoteId;
-      const value = q ? `"${rel(e.value)}"` : rel(e.value);
-      lines.push(`    - {${e.label}: ${value}, sha256: "${shaOf(e.path)}"}`);
+function evaluationFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) {
+      out.push(...evaluationFiles(path));
+      continue;
     }
-  };
-  section(
-    "sources",
-    expected.sources.map((p) => ({ value: p, label: "path" as const, path: p })),
-  );
-  section(
-    "spec",
-    expected.spec.map((p) => ({ value: p, label: "path" as const, path: p })),
-  );
-  section(
-    "previews",
-    expected.previews.map((p) => ({ value: p, label: "path" as const, path: p })),
-  );
-  section(
-    "materials",
-    expected.materials.map((m) => ({
-      value: m,
-      label: "id" as const,
-      path: repo.recordPaths[m] ?? m,
-    })),
-  );
-  // compared_with entries are keyed by `proposal`, not `path`.
-  if (expected.compared_with.length) {
-    lines.push("  compared_with:");
-    for (const p of expected.compared_with) {
-      const path = repo.proposalPaths[p] ?? p;
-      lines.push(`    - {proposal: "${rel(p)}", sha256: "${shaOf(path)}"}`);
-    }
+    if (name.endsWith(".yaml")) out.push(path);
   }
-
-  const lines2 = text.split("\n");
-  const start = lines2.findIndex((l) => l.startsWith("subject:"));
-  if (start < 0) return { changed: false, comparisonChanged };
-  let end = lines2.length;
-  for (let i = start + 1; i < lines2.length; i += 1) {
-    if (/^[^\s#]/.test(lines2[i]) && lines2[i].trim() !== "") {
-      end = i;
-      break;
-    }
-  }
-  const rebuilt = [...lines2.slice(0, start), ...lines, ...lines2.slice(end)].join("\n");
-  if (rebuilt !== text) {
-    writeFileSync(file, rebuilt, "utf8");
-    return { changed: true, comparisonChanged };
-  }
-  return { changed: false, comparisonChanged };
+  return out;
 }
-
-const walk = (dir: string): string[] =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-    e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : [],
-  );
 
 const dir = join(root, "assets/evaluations");
-let changed = 0;
-const comparisonChanged: string[] = [];
+let stale = 0;
+let comparison = 0;
+const lines: string[] = [];
 
-for (const path of walk(dir)) {
-  const evaluation = (Bun as any).YAML.parse(readFileSync(path, "utf8"));
-  if (!evaluation) continue;
-  const result = resync(path, evaluation);
-  if (result.comparisonChanged) comparisonChanged.push(String(evaluation.unit));
-  if (result.changed) changed += 1;
+for (const path of evaluationFiles(dir)) {
+  let evaluation: Record<string, any>;
+  try {
+    evaluation = (Bun as any).YAML.parse(readFileSync(path, "utf8"));
+  } catch {
+    continue;
+  }
+  if (!evaluation || !evaluation.unit) continue;
+  const plan = planRebind(repo, path, evaluation);
+  if (plan.mismatches.length === 0 && !plan.comparisonChanged) continue;
+  stale += 1;
+  if (plan.comparisonChanged) comparison += 1;
+  lines.push(reportLine(plan));
 }
 
-console.log(`resync-evaluations: ${changed} evaluation(s) re-bound to the current files`);
-if (comparisonChanged.length) {
-  console.log(
-    `needs a fresh distinctness judgement (the comparison set changed): ${comparisonChanged.join(", ")}`,
-  );
-}
+for (const line of lines) console.log(line);
+console.log(
+  `\nresync-evaluations: ${stale} evaluation(s) are out of step with the files they judged` +
+    (comparison ? ` (${comparison} of them because the comparison set changed)` : "") +
+    ". Nothing was written: read those pictures again and write the binding yourself.",
+);
