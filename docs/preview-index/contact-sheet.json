@@ -716,7 +716,7 @@
     },
     {
       "id": "proposal-期-two-value-pillars",
-      "name": "「其」を貫く二本縦柱を二値遷移掃引列で置換した「期」",
+      "name": "「其」を貫く二本縦柱を暗空間の二値遷移セル列で置換した「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/two_value_pillars.png"
@@ -730,7 +730,7 @@
     },
     {
       "id": "proposal-末-chevron-root-canopy",
-      "name": "左右に開く下部払いを山形プリーツ折板で置換した「末」",
+      "name": "左右に開く下部払いを暗空間の折板プリーツ庇で置換した「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/chevron_root_canopy.png"
@@ -772,7 +772,7 @@
     },
     {
       "id": "proposal-様-brass-center-spine",
-      "name": "右半「羕」の中央縦軸を真鍮バーニア柱で置換した「様」",
+      "name": "「羊＋氺」の中央縦軸を暗空間の真鍮目盛柱で置換した「様」",
       "kind": "proposal",
       "glyph": "様",
       "still": "assets/previews/proposals/様/brass_center_spine.png"
@@ -947,7 +947,7 @@
     },
     {
       "id": "proposal-験-four-relay-solenoids",
-      "name": "「馬」の四点を4連ソレノイドに置換した「験」",
+      "name": "「馬」の四点を4連発光ソレノイドに置換した「験」",
       "kind": "proposal",
       "glyph": "験",
       "still": "assets/previews/proposals/験/four_relay_solenoids.png"

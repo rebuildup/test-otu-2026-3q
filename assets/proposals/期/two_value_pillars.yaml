@@ -1,34 +1,80 @@
 id: proposal-期-two-value-pillars
 kind: glyph-proposal
-name: "「其」を貫く二本縦柱を二値遷移掃引列で置換した「期」"
+name: 「其」を貫く二本縦柱を暗空間の二値遷移セル列で置換した「期」
 target_glyph: 期
 glyph_scope: parts
 coverage_complete: true
-abstraction: "「期」左半分「其」を上から底桁まで貫く左右二本の垂直柱だけを、リングとディスクが反転伝播する二値遷移セル列（two-value-transition）へ置換し、横桁群・八脚・「月」を黒活字のまま保持する。"
+abstraction: 暗空間の太字「其」横桁・八脚・「月」を保持し、上から底桁まで貫く左右二本の垂直柱を環と琥珀円盤が反転伝播する二値遷移セル列（two-value-transition）へ置換する。
 parts:
   - asset: two-value-transition
-    region: "其を貫く二本縦柱"
-    contribution: "「期」左半分「其」を上から底桁まで貫く左右二本の垂直柱だけを、リングとディスクが反転伝播する二値遷移セル列（two-value-transition）へ置換し、横桁群・八脚・「月」を黒活字のまま保持する。"
+    region: 其を貫く二本縦柱
+    contribution: 暗空間の太字「其」横桁・八脚・「月」を保持し、上から底桁まで貫く左右二本の垂直柱を環と琥珀円盤が反転伝播する二値遷移セル列（two-value-transition）へ置換する。
     role: primary
 approach_key: 期-two-value-pillars
 status: prototyped
 produced_by: agent:image-gen-02
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 preview:
   still: assets/previews/proposals/期/two_value_pillars.png
 standalone_criteria:
-  - "字形を見なくても素材単体として造形・構造が成立する"
-  - "対応図で抽象部位と実素材の対応が1枚で読める"
-  - "再構成面で活字残存部と置換素材の境界が明瞭である"
-notes: "2d/diagrammatic / 論理回路A / 横桟を残したまま縦貫二柱のみを明暗反転する二値状態セル列へ置換。"
+  - 字形を見なくても素材単体として造形・構造が成立する
+  - 対応図で抽象部位と実素材の対応が1枚で読める
+  - 再構成面で活字残存部と置換素材の境界が明瞭である
+notes: 2d/diagrammatic / 論理回路A / 横桟を残したまま縦貫二柱のみを明暗反転する二値状態セル列へ置換。
 substitution:
-  unit: "其を貫く二本縦柱"
-  strokes: [0, 1, 9, 11, 19, 20, 24, 28]
-  groups: [[0, 11, 20, 28], [1, 9, 19, 24]]
+  unit: 其を貫く二本縦柱
+  strokes:
+    - 0
+    - 1
+    - 9
+    - 11
+    - 19
+    - 20
+    - 24
+    - 28
+  groups:
+    - - 0
+      - 11
+      - 20
+      - 28
+    - - 1
+      - 9
+      - 19
+      - 24
   mode: group
   material: two-value-transition
-  live_type: [2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37]
-  type_region: "置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。"
+  live_type:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 10
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 21
+    - 22
+    - 23
+    - 25
+    - 26
+    - 27
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+  type_region: 置換対象以外の画は実際の活字として残し、置換部位には旧筆画を残さない。
   evidence:
     - assets/previews/proposals/期/reconstructions/two_value_pillars.png

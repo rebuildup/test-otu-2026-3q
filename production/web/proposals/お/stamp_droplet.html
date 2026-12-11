@@ -6,23 +6,25 @@
 <style>
   html, body { margin: 0; padding: 0; overflow: hidden; background: #f5f1e9; }
   canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
-  iframe.mat { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; border: 1px solid rgba(40,36,30,0.22); background: #0b0e14; }
+  .matWrap { position: absolute; left: 60px; top: 416px; width: 576px; height: 244px; overflow: hidden; border: 1px solid rgba(40,36,30,0.22); background: #0b0e14; }
+  iframe.mat { position: absolute; left: 71px; top: 0; width: 1280px; height: 720px; border: 0; transform: scale(0.338889); transform-origin: top left; }
 </style>
 </head>
 <body>
 <canvas id="stage" width="1280" height="720"></canvas>
-<iframe id="matFrame" class="mat" src="../../inkstamp-halo-mark/index.html?phase=0.25"></iframe>
+<div id="matWrap" class="matWrap"><iframe id="matFrame" class="mat" src="../../inkstamp-halo-mark/index.html?phase=0.25"></iframe></div>
 <script>
 (function () {
   "use strict";
   const W = 1280, H = 720;
-  const CFG = {"glyph":"お","material":"inkstamp-halo-mark","label":"右上の独立点","title":"右上の独立点を朱黒同心活版印影へ置換した「お」","abstraction":"太明朝の「お」本体に対し、右上に離れて打たれる独立点を存在感のある朱黒同心波紋の活版印影（inkstamp-halo-mark）に置換する。","footer":"proposal-お-stamp-droplet  /  inkstamp-halo-mark (print / 論理回路A)","font":"700 300px 'Yu Mincho', 'Hiragino Mincho ProN', serif","bg":"#f5f0e7","ink":"#181512","isDark":false,"mode":"whole","count":1,"footprint":{"x0":0.63,"y0":0.06,"x1":1.02,"y1":0.44},"groups":null,"cut":[{"x0":0.64,"y0":0.06,"x1":1.04,"y1":0.485}],"others":[{"x0":0,"y0":0,"x1":0.635,"y1":1},{"x0":0,"y0":0.49,"x1":1,"y1":1}],"pad":{"x":-0.04,"y":-0.04,"w":0.08,"h":0.08},"flipX":false,"drawGlassCrossbar":false,"bookFrame":false,"ellipseBoost":false,"ribbonPts":null,"abstractShape":"dots"};
+  const CFG = {"glyph":"お","material":"inkstamp-halo-mark","label":"右上の独立点","title":"右上の独立点を朱黒同心活版印影へ置換した「お」","abstraction":"太明朝の「お」本体に対し、右上に離れて打たれる独立点を存在感のある朱黒同心波紋の活版印影（inkstamp-halo-mark）に置換する。","footer":"proposal-お-stamp-droplet  /  inkstamp-halo-mark (print / 論理回路A)","font":"700 300px 'Yu Mincho', 'Hiragino Mincho ProN', serif","bg":"#f5f0e7","ink":"#181512","isDark":false,"mode":"whole","count":1,"footprint":{"x0":0.63,"y0":0.06,"x1":1.02,"y1":0.44},"groups":null,"cut":[{"x0":0.64,"y0":0.06,"x1":1.04,"y1":0.485}],"others":[{"x0":0,"y0":0,"x1":0.635,"y1":1},{"x0":0,"y0":0.49,"x1":1,"y1":1}],"pad":{"x":-0.04,"y":-0.04,"w":0.08,"h":0.08},"solenoidBoost":false,"brassBoost":false,"abstractShape":"dot"};
   const ONLY = new URLSearchParams(location.search).get("only");
 
   const canvas = document.getElementById("stage");
   const ctx = canvas.getContext("2d");
+  const matWrap = document.getElementById("matWrap");
   const matFrame = document.getElementById("matFrame");
-  if (ONLY === "reconstruction") matFrame.style.display = "none";
+  if (ONLY === "reconstruction") matWrap.style.display = "none";
 
   const glyphCv = document.createElement("canvas");
   glyphCv.width = 520; glyphCv.height = 520;
@@ -125,13 +127,6 @@
     };
   }
 
-  function inkPt(pt) {
-    return [
-      REC_GLYPH_X + (inkBox.x + pt[0] * inkBox.w) * REC_SCALE,
-      REC_GLYPH_Y + (inkBox.y + pt[1] * inkBox.h) * REC_SCALE,
-    ];
-  }
-
   function buildSpec() {
     const f = CFG.footprint;
     const base = inkRect(f);
@@ -142,10 +137,10 @@
     base.w += CFG.pad.w * bw;
     base.h += CFG.pad.h * bh;
     const groups = CFG.groups ? CFG.groups.map(inkRect) : [base];
-    const boxes = groups.map((g) => ({ ...g, along: g.w >= g.h ? "x" : "y", count: 4 }));
+    const boxes = groups.map((g) => ({ ...g, along: g.w >= g.h ? "x" : "y", count: CFG.count || 6 }));
     return {
       unit: CFG.label,
-      mode: CFG.mode === "ribbon-curve" ? "whole" : CFG.mode,
+      mode: CFG.mode === "reconstruct" ? "group" : CFG.mode,
       count: CFG.count,
       mask: maskCv,
       maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
@@ -159,65 +154,45 @@
 
   function drawAbstractUnit(cx, cy) {
     ctx.save();
-    ctx.strokeStyle = "rgba(38,34,29,0.82)";
-    ctx.fillStyle = "rgba(184,75,47,0.18)";
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "rgba(38,34,29,0.85)";
+    ctx.fillStyle = "rgba(184,75,47,0.22)";
+    ctx.lineWidth = 2.4;
     const sh = CFG.abstractShape;
-    if (sh === "bars") {
-      for (let i = -1; i <= 1; i++) {
-        ctx.fillRect(cx - 72, cy + i * 32 - 9, 144, 18);
-        ctx.strokeRect(cx - 72, cy + i * 32 - 9, 144, 18);
+    if (sh === "bar") {
+      ctx.fillRect(cx - 86, cy - 15, 172, 30);
+      ctx.strokeRect(cx - 86, cy - 15, 172, 30);
+    } else if (sh === "vbar") {
+      ctx.fillRect(cx - 16, cy - 76, 32, 152);
+      ctx.strokeRect(cx - 16, cy - 76, 32, 152);
+    } else if (sh === "dot") {
+      ctx.fillStyle = "rgba(184,75,47,0.86)";
+      ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(184,75,47,0.58)";
+      ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(38,34,29,0.38)";
+      ctx.beginPath(); ctx.arc(cx, cy, 58, 0, Math.PI * 2); ctx.stroke();
+    } else if (sh === "four-dots") {
+      for (let i = 0; i < 4; i++) {
+        const bx = cx - 72 + i * 42;
+        const by = cy + (1.5 - i) * 6 - 24;
+        ctx.fillRect(bx, by, 22, 48);
+        ctx.strokeRect(bx, by, 22, 48);
       }
-    } else if (sh === "triangle") {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 68);
-      ctx.lineTo(cx + 76, cy + 56);
-      ctx.lineTo(cx - 76, cy + 56);
-      ctx.closePath();
-      ctx.fill(); ctx.stroke();
-    } else if (sh === "ellipse") {
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, 78, 48, -0.22, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, 50, 28, -0.22, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (sh === "arc") {
+    } else if (sh === "chevron") {
       ctx.lineWidth = 10;
       ctx.lineCap = "round";
-      ctx.strokeStyle = "rgba(184,75,47,0.86)";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(184,75,47,0.88)";
       ctx.beginPath();
-      ctx.moveTo(cx - 50, cy - 64);
-      ctx.quadraticCurveTo(cx - 54, cy + 68, cx + 64, cy + 36);
+      ctx.moveTo(cx - 76, cy + 48);
+      ctx.lineTo(cx, cy - 48);
+      ctx.lineTo(cx + 76, cy + 48);
       ctx.stroke();
-    } else if (sh === "cross") {
-      ctx.fillRect(cx - 12, cy - 68, 24, 136);
-      ctx.strokeRect(cx - 12, cy - 68, 24, 136);
-      ctx.fillRect(cx - 68, cy - 12, 136, 24);
-      ctx.strokeRect(cx - 68, cy - 12, 136, 24);
-    } else if (sh === "dots") {
-      ctx.fillStyle = "rgba(184,75,47,0.85)";
-      for (let r = -2; r <= 2; r++) {
-        for (let c = -2; c <= 2; c++) {
-          ctx.beginPath();
-          ctx.arc(cx + c * 22, cy + r * 22, 5.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
     } else if (sh === "pair") {
-      ctx.fillRect(cx - 64, cy - 56, 48, 112);
-      ctx.strokeRect(cx - 64, cy - 56, 48, 112);
-      ctx.fillRect(cx + 16, cy - 56, 48, 112);
-      ctx.strokeRect(cx + 16, cy - 56, 48, 112);
-    } else if (sh === "book") {
-      ctx.fillRect(cx - 72, cy - 56, 72, 112);
-      ctx.strokeRect(cx - 72, cy - 56, 72, 112);
-      ctx.fillRect(cx, cy - 56, 72, 112);
-      ctx.strokeRect(cx, cy - 56, 72, 112);
-      ctx.beginPath(); ctx.moveTo(cx, cy - 56); ctx.lineTo(cx, cy + 56); ctx.stroke();
-    } else {
-      ctx.fillRect(cx - 58, cy - 62, 116, 124);
-      ctx.strokeRect(cx - 58, cy - 62, 116, 124);
+      ctx.fillRect(cx - 56, cy - 68, 30, 136);
+      ctx.strokeRect(cx - 56, cy - 68, 30, 136);
+      ctx.fillRect(cx + 26, cy - 68, 30, 136);
+      ctx.strokeRect(cx + 26, cy - 68, 30, 136);
     }
     ctx.restore();
   }
@@ -225,144 +200,41 @@
   function renderMaterial(mat, phase) {
     const spec = buildSpec();
     ctx.save();
-    if (CFG.flipX) {
-      const cx = spec.x + spec.w * 0.5;
-      ctx.translate(cx, 0);
-      ctx.scale(-1, 1);
-      ctx.translate(-cx, 0);
-    }
-    if (CFG.mode === "bit-counter") {
-      const off = document.createElement("canvas");
-      off.width = 1280; off.height = 720;
-      const octx = off.getContext("2d");
-      mat.draw(octx, phase);
-      ctx.filter = "brightness(1.48) contrast(1.22)";
-      ctx.drawImage(off, 140, 195, 1000, 315, spec.x, spec.y, spec.w, spec.h);
+    if (CFG.mode === "reconstruct" && typeof mat.reconstruct === "function") {
+      for (const b of spec.boxes) {
+        ctx.fillStyle = "rgba(16,22,34,0.92)";
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = "rgba(232,161,60,0.72)";
+        ctx.lineWidth = Math.max(1.8, b.w * 0.055);
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+      }
+      mat.reconstruct(ctx, spec.boxes, phase);
+    } else if (CFG.solenoidBoost && typeof mat.substitute === "function") {
+      for (const g of spec.groups) {
+        ctx.fillStyle = "rgba(255,156,64,0.22)";
+        ctx.beginPath();
+        ctx.roundRect(g.x - 2, g.y + g.h * 0.14, g.w + 4, g.h * 0.88, 4);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,188,108,0.82)";
+        ctx.lineWidth = Math.max(1.6, g.w * 0.05);
+        ctx.strokeRect(g.x, g.y + g.h * 0.22, g.w, g.h * 0.78);
+      }
+      ctx.filter = "brightness(1.62) contrast(1.22) saturate(1.30)";
+      mat.substitute(ctx, spec, phase);
       ctx.filter = "none";
-      ctx.strokeStyle = "rgba(104,232,188,0.88)";
-      ctx.lineWidth = Math.max(2, spec.w * 0.011);
+      for (const g of spec.groups) {
+        ctx.fillStyle = "#ffb85c";
+        ctx.fillRect(g.x - 1, g.y + g.h * 0.92, g.w + 2, Math.max(3, g.h * 0.09));
+      }
+    } else if (CFG.brassBoost && typeof mat.substitute === "function") {
+      ctx.filter = "brightness(1.16) contrast(1.14) saturate(1.18)";
+      mat.substitute(ctx, spec, phase);
+      ctx.filter = "none";
+      ctx.strokeStyle = "rgba(255,222,135,0.68)";
+      ctx.lineWidth = Math.max(1.5, spec.w * 0.04);
       ctx.strokeRect(spec.x, spec.y, spec.w, spec.h);
-    } else if (CFG.mode === "ribbon-curve" && CFG.ribbonPts && CFG.ribbonPts.length >= 2) {
-      const pts = CFG.ribbonPts.map(inkPt);
-      const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[pts.length - 1][0], pts[pts.length - 1][1]);
-      g.addColorStop(0, "#5ae6ff");
-      g.addColorStop(0.55, "#f072d8");
-      g.addColorStop(1, "#ff9f58");
-      const traceSmooth = () => {
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length - 1; i++) {
-          const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
-          const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
-          ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
-        }
-        ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
-      };
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = g;
-      ctx.lineWidth = Math.max(15, REC_SCALE * 30);
-      ctx.shadowColor = "rgba(90,230,255,0.58)";
-      ctx.shadowBlur = 18;
-      traceSmooth();
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(255,255,255,0.82)";
-      ctx.lineWidth = Math.max(4.5, REC_SCALE * 8);
-      traceSmooth();
-      ctx.stroke();
     } else if (typeof mat.substitute === "function") {
-      if (CFG.bookFrame) {
-        const pad = Math.max(6, spec.w * 0.035);
-        ctx.fillStyle = "#591d1c";
-        ctx.beginPath();
-        ctx.roundRect(spec.x - pad, spec.y - pad * 0.8, spec.w + pad * 2, spec.h + pad * 1.6, 6);
-        ctx.fill();
-        ctx.strokeStyle = "#d9a95b";
-        ctx.lineWidth = Math.max(2, spec.w * 0.012);
-        ctx.stroke();
-      }
-      if (CFG.material === "type-ligature") {
-        const tmp = document.createElement("canvas");
-        tmp.width = W; tmp.height = H;
-        const tc = tmp.getContext("2d");
-        tc.filter = "contrast(1.42) brightness(1.05)";
-        mat.substitute(tc, spec, phase);
-        tc.filter = "none";
-        const id = tc.getImageData(0, 0, W, H);
-        const d = id.data;
-        for (let i = 0; i < d.length; i += 4) {
-          if (d[i + 3] > 0 && d[i] > 185 && d[i + 1] > 185 && d[i + 2] > 185) {
-            d[i + 3] = 0;
-          }
-        }
-        tc.putImageData(id, 0, 0);
-        ctx.drawImage(tmp, 0, 0);
-      } else {
-        mat.substitute(ctx, spec, phase);
-      }
-      ctx.filter = "none";
-      if (CFG.ellipseBoost) {
-        // Reinforce gyre-ellipse's fine orbital rings so pulled-back weight matches bold 700 typography
-        const ecx = spec.x + spec.w * 0.5;
-        const ecy = spec.y + spec.h * 0.5;
-        const rx = spec.w * 0.44;
-        const ry = spec.h * 0.36;
-        const a = Math.sin(phase * Math.PI * 2) * 0.14;
-        ctx.save();
-        ctx.translate(ecx, ecy);
-        ctx.strokeStyle = "rgba(232,244,255,0.92)";
-        ctx.lineWidth = Math.max(5.5, REC_SCALE * 10);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx, ry, -0.22 + a, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(244,192,98,0.88)";
-        ctx.lineWidth = Math.max(4, REC_SCALE * 7.5);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx * 0.72, ry * 0.86, 0.34 - a, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = "#ffd37a";
-        ctx.beginPath();
-        ctx.arc(Math.cos(-0.22 + a) * rx, Math.sin(-0.22 + a) * ry, Math.max(5, REC_SCALE * 9), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      if (CFG.bookFrame) {
-        const midX = spec.x + spec.w * 0.5;
-        const gShade = ctx.createLinearGradient(midX - spec.w * 0.08, 0, midX + spec.w * 0.08, 0);
-        gShade.addColorStop(0, "rgba(25,20,16,0)");
-        gShade.addColorStop(0.5, "rgba(25,20,16,0.48)");
-        gShade.addColorStop(1, "rgba(25,20,16,0)");
-        ctx.fillStyle = gShade;
-        ctx.fillRect(midX - spec.w * 0.08, spec.y, spec.w * 0.16, spec.h);
-        ctx.strokeStyle = "rgba(38,32,26,0.42)";
-        ctx.lineWidth = Math.max(1.5, spec.w * 0.008);
-        for (let row = 0; row < 6; row++) {
-          const ly = spec.y + spec.h * (0.16 + row * 0.125);
-          ctx.beginPath();
-          ctx.moveTo(spec.x + spec.w * 0.08, ly);
-          ctx.lineTo(midX - spec.w * 0.07, ly);
-          ctx.moveTo(midX + spec.w * 0.07, ly);
-          ctx.lineTo(spec.x + spec.w * 0.92, ly);
-          ctx.stroke();
-        }
-        ctx.fillStyle = "#b8322a";
-        ctx.fillRect(midX - spec.w * 0.014, spec.y + spec.h * 0.72, spec.w * 0.028, spec.h * 0.34);
-      }
-    } else if (typeof mat.draw === "function") {
-      mat.draw(ctx, phase);
-    }
-
-    if (CFG.drawGlassCrossbar) {
-      const r = inkRect({ x0: 0.01, y0: 0.255, x1: 0.34, y1: 0.255 });
-      const cy = r.y;
-      ctx.lineCap = "round";
-      ctx.strokeStyle = "rgba(116,216,252,0.92)";
-      ctx.lineWidth = Math.max(11, spec.h * 0.068);
-      ctx.beginPath(); ctx.moveTo(r.x, cy); ctx.lineTo(r.x + r.w, cy); ctx.stroke();
-      ctx.strokeStyle = "#f9b84a";
-      ctx.lineWidth = Math.max(4.5, spec.h * 0.028);
-      ctx.beginPath(); ctx.moveTo(r.x + r.w * 0.06, cy); ctx.lineTo(r.x + r.w * 0.94, cy); ctx.stroke();
+      mat.substitute(ctx, spec, phase);
     }
     ctx.restore();
   }
@@ -375,10 +247,13 @@
       ctx.fillStyle = CFG.bg;
       ctx.fillRect(0, 0, W, H);
       if (ready) {
-        if (CFG.mode !== "field") {
+        if (CFG.mode === "reconstruct") {
+          renderMaterial(mat, phase);
           ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+        } else {
+          ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+          renderMaterial(mat, phase);
         }
-        renderMaterial(mat, phase);
       }
       return;
     }
@@ -395,10 +270,7 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.strokeText(CFG.glyph, 260, 260);
-    if (CFG.mode === "field") {
-      ctx.fillStyle = "rgba(184,75,47,0.88)";
-      ctx.fillText(CFG.glyph, 260, 260);
-    } else if (CFG.cut.length) {
+    if (CFG.cut.length) {
       const mCv = document.createElement("canvas");
       mCv.width = 520; mCv.height = 520;
       const mc = mCv.getContext("2d");
@@ -435,10 +307,13 @@
     ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
     ctx.clip();
     if (ready) {
-      if (CFG.mode !== "field") {
+      if (CFG.mode === "reconstruct") {
+        renderMaterial(mat, phase);
         ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+      } else {
+        ctx.drawImage(glyphWithout(CFG.cut, CFG.others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+        renderMaterial(mat, phase);
       }
-      renderMaterial(mat, phase);
     }
     ctx.restore();
 
@@ -472,7 +347,7 @@
     while (Date.now() < dl) {
       const cw = matFrame.contentWindow;
       const m = cw && cw.MATERIAL;
-      if (m && (m.ready === true || (m.ready === undefined && (typeof m.substitute === "function" || typeof m.draw === "function")))) break;
+      if (m && (m.ready === true || (m.ready === undefined && (typeof m.substitute === "function" || typeof m.reconstruct === "function" || typeof m.draw === "function")))) break;
       await new Promise((r) => setTimeout(r, 40));
     }
     await new Promise((r) => setTimeout(r, 150));
