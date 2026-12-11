@@ -2,39 +2,42 @@ unit: "proposal-末-leg-ellipse"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "1c12a5febe98ea4bdc7a01b345d3604c33bf35b383e6e2630fb0d180506b4ded"}
+    - {path: assets/proposals/末/leg_ellipse.yaml, sha256: "a3213222d355aa96caa992fc11fd2edb864c1c7c8dc8dd20e95285b2b80dd5f0"}
   previews:
-    - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
+    - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "7680ce17770cabd69638cda32cc59de839f7104588191472af088f8eb015862e"}
   materials:
-    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {id: gyre-ellipse, sha256: "029f560b5df096a9b14b53edcc0e76322bd07922eca0146e4bbf473e886f0a88"}
   compared_with:
-    - {proposal: proposal-末-cross-ligature, sha256: "8a40092686425936aee0a21bedc43402520f5b75b5ad94c583d04693ce0b2300"}
-    - {proposal: proposal-末-dot-ground, sha256: "4031ed118244b0f7e6456ec3474a468af3443a58ffab05fd7561200d7423ac0f"}
+    - {proposal: proposal-末-counter-form, sha256: "6bf40e6832c6acafc872599cec6beaa371a2b452e533d34351a5c7fde0047efd"}
+    - {proposal: proposal-末-cross-ligature, sha256: "904f4a1a84f9d22055998e61174fcadaba2024c16998a98fa79aaa2f8734eeb3"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、扁平な三つの環が「末」の左右の払いの位置に一つずつある。環は互いに異なる軸で回り、中心に質量が一つ。3面と同じ形と質量が保たれている。
+      再構成面には「末」の左の払いの位置に、扁平な三つの環と琥珀の質量が重なった姿がある。環は左の払いの先にちょうど乗じ、その位置の古い墨はない。縦の幹と上下の横と右の払いは活字の黒のままである。字全体は「末」の形として読めて、払いの位置には古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
+      - {path: assets/previews/proposals/末/leg_ellipse.reconstruction.png, sha256: "cb088624038f3b9d080491056680cc90abc76a1f606db7058aed9c6c0127bc18"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "7680ce17770cabd69638cda32cc59de839f7104588191472af088f8eb015862e"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      環が実測した「末」の左右の払いの領域に重なっている。字に無い構造の持ち込みはない。
+      扁平な環が払いの弧を置き換えるのは、素材の形が字の線と一致し、二つの払いが一つの運動体になる、という字形そのものの関係にも合う。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
+      - {path: assets/previews/proposals/末/leg_ellipse.reconstruction.png, sha256: "cb088624038f3b9d080491056680cc90abc76a1f606db7058aed9c6c0127bc18"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "7680ce17770cabd69638cda32cc59de839f7104588191472af088f8eb015862e"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の cross-ligature・dot-ground とは素材が別。
+      同じ字の counter-form（穴）と cross-ligature（活字の連字）とは、素材も抽象図も別で、この案は回転する数理的造形を使う。
     evidence:
-      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "583b254eeca6596740256546e62980b2ea389a777bd8541bad521665094d835a"}
+      - {path: assets/previews/proposals/末/leg_ellipse.reconstruction.png, sha256: "cb088624038f3b9d080491056680cc90abc76a1f606db7058aed9c6c0127bc18"}
+      - {path: assets/previews/proposals/末/leg_ellipse.png, sha256: "7680ce17770cabd69638cda32cc59de839f7104588191472af088f8eb015862e"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

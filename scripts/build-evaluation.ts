@@ -18,9 +18,9 @@
 // This script writes skeletons only. The evaluation is written by the
 // evaluating session (docs/policies/evaluation.md §6).
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 
-import { loadRepo, sha256, evalRelPath, type AnyRecord } from "./lib/model";
+import { loadRepo, sha256, type AnyRecord } from "./lib/model";
 import { expectedSubject } from "./lib/check";
 
 function kindOfUnit(repo: ReturnType<typeof loadRepo>, id: string): string {
@@ -157,9 +157,7 @@ function main(): void {
     ].join("\n");
 
     if (outDir) {
-      const rel = evalRelPath(kind, id, rec);
-      const path = join(resolve(outDir), rel.replace(/^assets\/evaluations\//, ""));
-      mkdirSync(dirname(path), { recursive: true });
+      const path = join(resolve(outDir), `${id}.yaml`);
       writeFileSync(path, yaml, "utf8");
       console.log(path);
     } else {

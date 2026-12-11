@@ -65,14 +65,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/question-refine/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/question-refine/handoff.log (sha256=404832c9ba6cc93e2e2d178d41295c42a2a2ffcae0e31599dfbfb748b0bea4b8)"
+      evidence: "production/web/question-refine/handoff.log (sha256=df8b34ec20feff9f390e6420462d8cb6c10a03a3e2c02ec8f3c831b8db0a16ce)"
   - kind: frame-sequence
     path: deliverables/question-refine/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/question-refine/index.html --out deliverables/question-refine --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/question-refine/frames.log (sha256=02960f2ec93c5fc58617c731b253953532845a24af337113608b24a2c6861087)"
+      evidence: "production/web/question-refine/handoff.log (sha256=df8b34ec20feff9f390e6420462d8cb6c10a03a3e2c02ec8f3c831b8db0a16ce)"
 regenerate:
   command: "bun run production/web/question-refine/render.ts"
   verified: true

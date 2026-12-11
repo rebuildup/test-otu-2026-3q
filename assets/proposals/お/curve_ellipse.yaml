@@ -2,12 +2,13 @@ id: proposal-お-curve-ellipse
 kind: glyph-proposal
 name: 曲線を楕円に集約した「お」
 target_glyph: お
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「お」の下部の弧を、扁平な三つの環を持つ一つの数理的造形に置き換える。弧の据わりではなく、閉じた曲線そのものが持ちうる運動をそのまま使う。
 parts:
   - asset: gyre-ellipse
-    region: "下部の弧の領域"
+    region: "「の」の下部の弧"
     contribution: >-
       「お」の下部の弧を、扁平な三つの環を持つ一つの数理的造形に置き換える。弧の据わりではなく、閉じた曲線そのものが持ちうる運動をそのまま使う。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「下部の弧の領域」。gyre-ellipse がその単位に自然に応えて
   置換される。ellipse として抽象し、下部の弧の領域 を gyre-ellipse で置き換える。
-
 substitution:
-  unit: "下部の弧の領域"
-  region: {x0: 0.3, y0: 0.42, x1: 0.92, y1: 0.96}
-  material: gyre-ellipse
+  unit: "「の」の下部の弧"
+  strokes: [11, 18, 19]
   mode: whole
+  material: gyre-ellipse
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/お/curve_ellipse.reconstruction.png

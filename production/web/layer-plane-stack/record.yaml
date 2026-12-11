@@ -58,14 +58,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/layer-plane-stack/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/layer-plane-stack/handoff.log (sha256=673c0633c11972430e4982c0b40726b07006046604333e4c50042352539f4425)"
+      evidence: "production/web/layer-plane-stack/handoff.log (sha256=426e9b1f11d346e1447e86d9ca32b4d5adfc72e4cce1baf315f9b72b3f5632e0)"
   - kind: frame-sequence
     path: deliverables/layer-plane-stack/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/layer-plane-stack/index.html --out deliverables/layer-plane-stack --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/layer-plane-stack/handoff.log (sha256=426e9b1f11d346e1447e86d9ca32b4d5adfc72e4cce1baf315f9b72b3f5632e0)"
 regenerate:
   command: "bun run production/web/layer-plane-stack/render.ts"
   verified: true

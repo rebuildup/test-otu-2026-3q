@@ -61,14 +61,14 @@ deliverables:
       kind: regenerate
       location: "blender -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out deliverables/flipflop-tower"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/blender/flipflop-tower/handoff.log (sha256=79a12ee22cdeffeba65c23bf5792442e5e5889c82ffe42158a9f786c2e5bdffc)"
+      evidence: "production/blender/flipflop-tower/handoff.log (sha256=77284fbf036978e6c4fec72888b3901c35b8393b021b967616cc7e428185d5ad)"
   - kind: frame-sequence
     path: deliverables/flipflop-tower/frames
     obtain:
       kind: regenerate
       location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/flipflop-tower/build.py -- --save production/blender/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out assets/previews/materials/flipflop-tower --out deliverables/flipflop-tower"
       verified: false
-      evidence: null
+      evidence: "production/blender/flipflop-tower/handoff.log (sha256=77284fbf036978e6c4fec72888b3901c35b8393b021b967616cc7e428185d5ad)"
 regenerate:
   command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/flipflop-tower/build.py -- --save production/blender/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out assets/previews/materials/flipflop-tower"
   verified: true

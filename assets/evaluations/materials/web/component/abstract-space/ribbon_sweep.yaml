@@ -6,10 +6,10 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/ribbon-sweep/index.html, sha256: "bca43e06bcadd91c7381ac4bb69be13af06b2191f0bca6a8a2957a51b218411f"}
-    - {path: production/web/ribbon-sweep/main.js, sha256: "8e863543e905cd474eb47331264d31cf225385d50764d0e2f61a8d9be9c7764b"}
+    - {path: production/web/ribbon-sweep/main.js, sha256: "ce1628380126239773060147bd8c6a1d84d034b139fd7aa007b02369651cf2af"}
     - {path: production/web/ribbon-sweep/capture.ts, sha256: "bb6d513edb86c3bf4422d3fad23fb2cb19a3747c22215f630d99e417f6599409"}
   spec:
-    - {path: production/web/ribbon-sweep/record.yaml, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+    - {path: production/web/ribbon-sweep/record.yaml, sha256: "5f70ff88b1f480b748550ca6cfb5d5aab3d97d4e4d031011c31f96a790647323"}
   previews:
     - {path: assets/previews/materials/ribbon-sweep/still.png, sha256: "48c3b3c128a5146a9ef9eb6aab72e389cea1ab32c350028d52b6cd67cb4b799d"}
     - {path: assets/previews/materials/ribbon-sweep/motion.mp4, sha256: "ce44b0e67a8fd9c929102fc1de97f9e03a4285d899be2b1209e6723fe2aa2158"}

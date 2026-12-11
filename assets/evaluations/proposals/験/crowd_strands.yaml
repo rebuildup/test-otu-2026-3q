@@ -2,39 +2,42 @@ unit: "proposal-験-crowd-strands"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/験/crowd_strands.yaml, sha256: "1a305555890db5fdf7f10ae2c03203645bfb67ea648d2123ffbae9fb0acf7d84"}
+    - {path: assets/proposals/験/crowd_strands.yaml, sha256: "1102ceb3df89fa0978817a0dbead681f05ace86a66a39f8674c3e7288f023dc4"}
   previews:
-    - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
+    - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "0455201183aba398652df1730f5f186f67cacd55646a8988803cdfa6333aadda"}
   materials:
-    - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
+    - {id: strand-weave, sha256: "f512f582d688cfb7cebcf9661fc1f8cf97ed624c7088c3c7a18a0b9583687372"}
   compared_with:
-    - {proposal: proposal-験-four-bits, sha256: "62ad9e32d02651632091382f0fc0d839cbc0dd97eadcfc8f49876978208fc841"}
-    - {proposal: proposal-験-right-book, sha256: "f1c66ad5128eec9b2c3df59c4ca6936f6612818af3670c84de619572cd0b2f72"}
+    - {proposal: proposal-験-four-bits, sha256: "2015cba909ae86601c242b83a2b7fd7759685a05978ad0afce8332f15dcdc9c8"}
+    - {proposal: proposal-験-right-book, sha256: "208e146c4c36e340e5956fb6b312e2f76b22f79c7df1f18899e90cdd85ee7b92"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、琥珀の縦の紐と灰緑の横の紐が「験」の僉の横画群に沿って交差している。横の紐が縦の紐の上で、影が重なりの手前に出る。交差が字の交差そのものになっている。
+      再構成面には「験」の右の偏の「僉」の吅の枡の位置に、灰緑の横の紐と琥珀の縦の紐の交差がある。紐は字の画と同じ太さで、交差の上下関係が保たれている。「馬」の縦横の格子と下部の四つの点と鉤と「僉」の残りは活字の黒のままである。字全体は「験」の形として読めて、枡の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
+      - {path: assets/previews/proposals/験/crowd_strands.reconstruction.png, sha256: "33e563424db5a316f2aa21d9e523605adf55b9f9b52816349a86fc1977a9a12e"}
+      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "0455201183aba398652df1730f5f186f67cacd55646a8988803cdfa6333aadda"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      紐が実測した僉の横画群の上にある。交差の位置が字の交差と一致する。
+      枡の枡の横と縦を二本の紐の交差として表すのは、字の線と素材の形がそのまま重なる。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
+      - {path: assets/previews/proposals/験/crowd_strands.reconstruction.png, sha256: "33e563424db5a316f2aa21d9e523605adf55b9f9b52816349a86fc1977a9a12e"}
+      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "0455201183aba398652df1730f5f186f67cacd55646a8988803cdfa6333aadda"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の four-bits（カウンタ）・right-book（開いた本）とは、素材も抽象図も別。
+      同じ字の four-bits（カウンタ）と right-book（開いた本）とは、素材も運動則も別で、紐の交差を使う案はこの一つ。
     evidence:
-      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "35de5a534c8d71e4ba89c44e15da411897631c42d7b99fd83f927bdef8bbfc8b"}
+      - {path: assets/previews/proposals/験/crowd_strands.reconstruction.png, sha256: "33e563424db5a316f2aa21d9e523605adf55b9f9b52816349a86fc1977a9a12e"}
+      - {path: assets/previews/proposals/験/crowd_strands.png, sha256: "0455201183aba398652df1730f5f186f67cacd55646a8988803cdfa6333aadda"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -56,14 +56,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/complex-conjugate-pair/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/complex-conjugate-pair/handoff.log (sha256=d4b54b0871f72a198e95d1aedd97093290f1829bfac187e314cd6da2cd78fa2f)"
+      evidence: "production/web/complex-conjugate-pair/handoff.log (sha256=a9aa1b80ecf0ee1a991990182869e960373780cfbfe4fdff055ab10c648a8eed)"
   - kind: frame-sequence
     path: deliverables/complex-conjugate-pair/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/complex-conjugate-pair/index.html --out deliverables/complex-conjugate-pair --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/complex-conjugate-pair/handoff.log (sha256=a9aa1b80ecf0ee1a991990182869e960373780cfbfe4fdff055ab10c648a8eed)"
 regenerate:
   command: "bun run production/web/complex-conjugate-pair/render.ts"
   verified: true

@@ -1,8 +1,8 @@
 # handoff verification — aefield-soft-focus
-date: 2026-12-08T18:04:19.178Z
+date: 2026-12-09T11:57:33.831Z
 command: bash production/ae/aefield-soft-focus/render.sh device-mac
 exit: 0
-elapsed_s: 373.8
+elapsed_s: 120.5
 --- produced preview pair ---
 C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\aefield-soft-focus\still.png sha256=4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8 size=111177
 C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\aefield-soft-focus\motion.mp4 sha256=5c17132d8fbc559bf835f6b67352296269df19e70536b76ebf93dcbeefd9567e size=62737

@@ -57,14 +57,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/taxonomy-levels/capture.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/taxonomy-levels/handoff.log (sha256=4b6acb526d05d9b9965867817d7bee7ad48155f38c1ac403492624b341f40e12)"
+      evidence: "production/web/taxonomy-levels/handoff.log (sha256=57cf58cebc889ad33feeeaaec23f05dfcc22dede2a04f6883dcfa3df76c42b81)"
   - kind: frame-sequence
     path: deliverables/taxonomy-levels/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/taxonomy-levels/index.html --out deliverables/taxonomy-levels --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/taxonomy-levels/frames.log (sha256=db5dde86b6d62a3810db1081d398b77c5ab487f130a291a008b633785bad8249)"
+      evidence: "production/web/taxonomy-levels/handoff.log (sha256=57cf58cebc889ad33feeeaaec23f05dfcc22dede2a04f6883dcfa3df76c42b81)"
 regenerate:
   command: "bun run production/web/taxonomy-levels/capture.ts"
   verified: true

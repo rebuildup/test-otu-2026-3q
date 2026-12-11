@@ -62,14 +62,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/complex-map/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/complex-map/handoff.log (sha256=80aed22bbe3dca802efc333e70b5dc8d68fa5516f6a4495709491a946b76d43d)"
+      evidence: "production/web/complex-map/handoff.log (sha256=413163d6a49d762558c5ffe9c0dd24f959762965e414459638b0ab4ea6d319c9)"
   - kind: frame-sequence
     path: deliverables/complex-map/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/complex-map/index.html --out deliverables/complex-map --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/complex-map/handoff.log (sha256=413163d6a49d762558c5ffe9c0dd24f959762965e414459638b0ab4ea6d319c9)"
 regenerate:
   command: "bun run production/web/complex-map/render.ts"
   verified: true

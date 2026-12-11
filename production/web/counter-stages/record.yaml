@@ -57,14 +57,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/counter-stages/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/counter-stages/handoff.log (sha256=da205d7a43b03364ab06b633992dc60dad82ffff3c637cf7d8b5ca3ee8403f1a)"
+      evidence: "production/web/counter-stages/handoff.log (sha256=e01c355ae6e63cab2cab839c72258d292d9f7037e418deaea0c99e45e7865b77)"
   - kind: frame-sequence
     path: deliverables/counter-stages/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/counter-stages/index.html --out deliverables/counter-stages --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/counter-stages/handoff.log (sha256=e01c355ae6e63cab2cab839c72258d292d9f7037e418deaea0c99e45e7865b77)"
 regenerate:
   command: "bun run production/web/counter-stages/render.ts"
   verified: true

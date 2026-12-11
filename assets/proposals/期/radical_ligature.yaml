@@ -1,15 +1,18 @@
 id: proposal-期-radical-ligature
 kind: glyph-proposal
-name: 二つの偏を活字の連字にした「期」
+name: 其の偏を活字の連字にした「期」
 target_glyph: 期
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
-  「試」の言偏下の口を、開いた本に置き換える。四角い口が、頁を持つ本の形に変わる。
+  「期」の「其」の偏を、活字の字形を一つに組み込んだ連字として置く。
+  字が書かれる時の並びを、生きた線ではなく活字で示す。
 parts:
   - asset: type-ligature
-    region: "其と月の二つの偏"
+    region: "「其」の偏"
     contribution: >-
-      「試」の言偏下の口を、開いた本に置き換える。四角い口が、頁を持つ本の形に変わる。
+      「期」の「其」の偏を、活字の字形を一つに組み込んだ連字として置く。
+      字が書かれる時の並びを、生きた線ではなく活字で示す。
     role: primary
 approach_key: 期-radical-ligature
 status: prototyped
@@ -25,13 +28,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「其と月の二つの偏」。type-ligature がその単位に自然に応えて
   置換される。type-units として抽象し、其と月の二つの偏 を type-ligature で置き換える。
-
 substitution:
-  unit: "其と月の二つの偏"
-  region: {x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0}
+  unit: "「其」の偏"
+  strokes: [0, 1, 6, 7, 8, 9, 11, 15, 18]
+  mode: whole
   material: type-ligature
-  mode: group
+  live_type: [2, 3, 4, 5, 10, 12, 13, 14, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/期/radical_ligature.reconstruction.png

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { duplicateTopLevelKeys, validateRepo } from "../scripts/lib/check";
@@ -341,6 +341,20 @@ describe("duplicate keys", () => {
   test("the same key at different depths is not a duplicate", () => {
     const text = ["form: one", "parameters:", "  - {name: form, type: int}"].join(String.fromCharCode(10));
     expect(duplicateTopLevelKeys(text)).toEqual([]);
+  });
+
+  test("a key repeated in a NESTED mapping is a duplicate", () => {
+    // this is how a record can carry one material's spec under another's
+    // key: the file parses and says nothing about the collision
+    const text = [
+      "id: mat",
+      "kind: material",
+      "deliverables:",
+      "  - kind: preview-pair",
+      "    path: a",
+      "    kind: frame-sequence",
+    ].join(String.fromCharCode(10));
+    expect(duplicateTopLevelKeys(text)).toEqual(["kind"]);
   });
 
   test("a record with a repeated key is rejected", () => {

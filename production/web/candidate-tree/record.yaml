@@ -67,14 +67,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/candidate-tree/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/candidate-tree/handoff.log (sha256=aef59985a9f893929fa6c002a25c335c50369cc03255f5080af01c3fca0a04ba)"
+      evidence: "production/web/candidate-tree/handoff.log (sha256=9e42a77693b3846361fb261426049b649f3130cab59656d36dc89acfed5416bd)"
   - kind: frame-sequence
     path: deliverables/candidate-tree/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/candidate-tree/index.html --out deliverables/candidate-tree --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/candidate-tree/handoff.log (sha256=9e42a77693b3846361fb261426049b649f3130cab59656d36dc89acfed5416bd)"
 regenerate:
   command: "bun run production/web/candidate-tree/render.ts"
   verified: true

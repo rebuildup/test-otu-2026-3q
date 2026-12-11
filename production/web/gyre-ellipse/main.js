@@ -15,9 +15,14 @@
   const MASS = [232, 214, 168];
   const AXIS = [96, 118, 128];
 
-  function render(ctx, x, y, w, h, phase) {
+  function render(ctx, x, y, w, h, phase, weight) {
     const cx = x + w / 2, cy = y + h / 2;
-    const rx = w * 0.44, ry = h * 0.30;
+    // The rings are as thick as the stroke they answer, and they reach the
+    // edge of the ink they stand on. A hairline in place of a stroke does not
+    // carry the character's weight, and the figure stops reading.
+    const t = Math.max(2, weight || 0);
+    const rx = Math.max(w * 0.44, t * 1.6);
+    const ry = Math.max(h * 0.30, t * 1.6);
     ctx.save();
     ctx.strokeStyle = "rgba(" + AXIS[0] + "," + AXIS[1] + "," + AXIS[2] + ",0.55)";
     ctx.lineWidth = Math.max(0.8, w * 0.004);
@@ -34,7 +39,7 @@
       ctx.scale(1, 0.32 + k * 0.16);
       ctx.rotate(spin);
       ctx.strokeStyle = "rgba(" + RING[k][0] + "," + RING[k][1] + "," + RING[k][2] + ",0.92)";
-      ctx.lineWidth = Math.max(1, w * 0.006);
+      ctx.lineWidth = t;
       ctx.beginPath();
       ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
       ctx.stroke();
@@ -66,6 +71,8 @@
       ctx.fillRect(0, 0, W, H);
       render(ctx, W * 0.12, H * 0.12, W * 0.76, H * 0.76, phase);
     },
-    substitute(ctx, spec, phase) { render(ctx, spec.x, spec.y, spec.w, spec.h, phase); },
+    substitute(ctx, spec, phase) {
+      render(ctx, spec.x, spec.y, spec.w, spec.h, phase, spec.unitWeight);
+    },
   };
 })();

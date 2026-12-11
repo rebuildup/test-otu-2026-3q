@@ -2,39 +2,42 @@ unit: "proposal-様-water-counter"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/様/water_counter.yaml, sha256: "b1060088b77d3b1b099a60506cfce7fcb6d2f63e922497a53f232285118d0ecc"}
+    - {path: assets/proposals/様/water_counter.yaml, sha256: "64488bb6b3adad8e2864fb5de3d32dc4752340ca123210bde217789d9a88c8b7"}
   previews:
-    - {path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}
+    - {path: assets/previews/proposals/様/water_counter.png, sha256: "4e932004b4ee03f1f0c6ba0467d57edce784097ad5659607df6aec65b7e9a58a"}
   materials:
-    - {id: bit-counter, sha256: "8a16d802fa1cc44bf4de35591f0e2dc019c5605f4f6ffa2d600fa6dfdeefcfd1"}
+    - {id: bit-counter, sha256: "a0713f921fae1eb59a900340850c03a75e57c853757c38ae74dfc5ce56dfc1bd"}
   compared_with:
-    - {proposal: proposal-様-sheep-bands, sha256: "9ad759ba88f354972de1b1bf8934ed11d7932c352733ae851d513725c55f70c2"}
-    - {proposal: proposal-様-wood-weave, sha256: "cdd67d9814280ff0f012d8bb955658ae4bb442b1a094b9ccd0249b2feea4e93f"}
+    - {proposal: proposal-様-sheep-bands, sha256: "2e64feb1f747597bdb66a94c9815e6377856ebd61adb822c0cb8ba3f572dc262"}
+    - {proposal: proposal-様-wood-weave, sha256: "42cc237f3739b0b0f85cee6fd43f12f85db101f798de333adc46bb71a6c847bd"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、4段のカウンタのモジュールが「様」の水の部分の四つの所に並んでいる。各モジュールは0/1のプレートと琥珀のランプを持ち、下に段ごとの波形が付く。反転間隔が段ごとに違う。
+      再構成面には「様」の「水」の部分の位置に、0 と 1 の帯と琥珀のランプを持つ四段のカウンタが小さい箱の列として並んでいる。大きい箱から小さい箱へ奥へ重なり、段ごとに大きさ 다르る。木偏と羊の上部と下部と水の一方の払いと縦の残りは活字の黒のままである。字全体は「様」の形として読めて、水の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}
+      - {path: assets/previews/proposals/様/water_counter.reconstruction.png, sha256: "11165d5aa6d6f19ac4c5fcd4a11446b5164b2be85fb875a2123f3ccde617eec8"}
+      - {path: assets/previews/proposals/様/water_counter.png, sha256: "4e932004b4ee03f1f0c6ba0467d57edce784097ad5659607df6aec65b7e9a58a"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      四つのモジュールが実測した水の下部の四つの位置に並んでいる。四つの等しい印が四段の計器になる。
+      水の四本の払いを四段のカウンタに置き換える対応は、個数を桁数にそのまま乗じていて、段の順序と反転の速さの差がそのまま水の払いの関係に効く。必然として読める。
     evidence:
-      - {path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}
+      - {path: assets/previews/proposals/様/water_counter.reconstruction.png, sha256: "11165d5aa6d6f19ac4c5fcd4a11446b5164b2be85fb875a2123f3ccde617eec8"}
+      - {path: assets/previews/proposals/様/water_counter.png, sha256: "4e932004b4ee03f1f0c6ba0467d57edce784097ad5659607df6aec65b7e9a58a"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の sheep-bands・wood-weave とは素材が別。
+      同じ字の sheep-bands（積層板）と wood-weave（交差する紐）とは、素材も運動則も別で、この案は状態遷移の計器を使う。
     evidence:
-      - {path: assets/previews/proposals/様/water_counter.png, sha256: "e73f5bc1aef25c0d8eb55fa1998d7710bbce0a320b50f0f4afaf0c17b1395113"}
+      - {path: assets/previews/proposals/様/water_counter.reconstruction.png, sha256: "11165d5aa6d6f19ac4c5fcd4a11446b5164b2be85fb875a2123f3ccde617eec8"}
+      - {path: assets/previews/proposals/様/water_counter.png, sha256: "4e932004b4ee03f1f0c6ba0467d57edce784097ad5659607df6aec65b7e9a58a"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

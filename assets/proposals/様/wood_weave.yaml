@@ -2,12 +2,13 @@ id: proposal-様-wood-weave
 kind: glyph-proposal
 name: 木偏を交差する紐にした「様」
 target_glyph: 様
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「様」の木偏を、上下の順序のある交差する紐に置き換える。縦の画と払いが交差し、網になる。
 parts:
   - asset: strand-weave
-    region: "木偏の縦と払い"
+    region: "「木」偏の縦と払い"
     contribution: >-
       「様」の木偏を、上下の順序のある交差する紐に置き換える。縦の画と払いが交差し、網になる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「木偏の縦と払い」。strand-weave がその単位に自然に応えて
   置換される。grid-lines として抽象し、木偏の縦と払い を strand-weave で置き換える。
-
 substitution:
-  unit: "木偏の縦と払い"
-  region: {x0: 0.0, y0: 0.0, x1: 0.36, y1: 1.0}
+  unit: "「木」偏の縦と払い"
+  strokes: [10, 12, 13, 17, 23, 24, 30]
+  mode: whole
   material: strand-weave
-  mode: per-part
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 14, 15, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29, 31, 32, 33, 34]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/様/wood_weave.reconstruction.png

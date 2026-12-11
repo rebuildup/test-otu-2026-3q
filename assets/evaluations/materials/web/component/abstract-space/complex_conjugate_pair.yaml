@@ -8,7 +8,7 @@ subject:
     - {path: production/web/complex-conjugate-pair/index.html, sha256: "e214b4e2fbcd498b24ef7a382eb6e1357d40c97613a3b7583610ee8f35e59c48"}
     - {path: production/web/complex-conjugate-pair/render.ts, sha256: "f6ab05a2543cab43231a112e6ba8c7a3bc7716ce8666d85efdd9fd24d457c529"}
   spec:
-    - {path: production/web/complex-conjugate-pair/record.yaml, sha256: "f7baa85e3bc7df630a2e53508d204dc6ff3e900bfa51c2bb45c2eb9a47bf815b"}
+    - {path: production/web/complex-conjugate-pair/record.yaml, sha256: "991e532b48a5379a2abe7fa9ab1a92bf2fe9a70303bced14241e1499685b6def"}
   previews:
     - {path: assets/previews/materials/complex-conjugate-pair/still.png, sha256: "aa48615ecf3180b1e09fc6c419e19b16a3ef1fa57074a0e094437c3587639099"}
     - {path: assets/previews/materials/complex-conjugate-pair/motion.mp4, sha256: "07c36b811ab38d27969cf208f61a55dd82017ccab91ed90bae321b3f80d9dc71"}

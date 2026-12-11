@@ -1,0 +1,37 @@
+id: proposal-疲-counter-form
+kind: glyph-proposal
+name: 字を抜いた穴として残す「疲」
+target_glyph: 疲
+glyph_scope: whole
+abstraction: >-
+  「疲」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。
+parts:
+  - asset: counter-form
+    region: "字形全体"
+    contribution: >-
+      「疲」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。
+    role: primary
+approach_key: 疲-counter-form
+status: prototyped
+produced_by: agent:main
+created: 2026-12-09
+updated: 2026-12-09
+preview:
+  still: assets/previews/proposals/疲/counter_form.png
+standalone_criteria:
+  - 字形を見なくても素材単体として運動・構造が成立する
+  - 対応図で抽象部位と素材の対応が1枚で読める
+  - 再構成面で素材のスケール・構造・運動が失われていない
+notes: >-
+  抽象化の単位は「字形全体」。counter-form がその単位に自然に応えて
+  置換される。counter-form として抽象し、字形全体 を counter-form で置き換える。
+substitution:
+  unit: "字形全体"
+  strokes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  mode: silhouette
+  material: counter-form
+  live_type: []
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
+  evidence:
+    - assets/previews/proposals/疲/counter_form.reconstruction.png

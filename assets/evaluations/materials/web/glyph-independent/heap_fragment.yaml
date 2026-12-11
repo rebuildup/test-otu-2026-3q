@@ -9,7 +9,7 @@ subject:
     - {path: production/web/heap-fragment/main.js, sha256: "388c813d708483daafc1fd50d172cec9c6ab429d5add3c03f19e7a37bc6ef4d1"}
     - {path: production/web/heap-fragment/render.ts, sha256: "4245938ea78a3f09c29665dd22e5636f05f8497d6169acaeef6ca337b879fbce"}
   spec:
-    - {path: production/web/heap-fragment/record.yaml, sha256: "4180919a78a2ca704e31b75530925741a0e25bcfdb3b35c3a1e1062a7528eb71"}
+    - {path: production/web/heap-fragment/record.yaml, sha256: "96d58f433f4ee0e01a0fb30f4eef542980e83f2760eac5712dca3b66d032224c"}
   previews:
     - {path: assets/previews/materials/heap-fragment/still.png, sha256: "944275e1f9a54b6fccd2a7195d3fff4632d1a3a8333f8de9a64c1a796d2c7e9a"}
     - {path: assets/previews/materials/heap-fragment/motion.mp4, sha256: "7dd46a00d2acfe36974e7f532b93bb4264576398bf3de25b549078203a4565a8"}

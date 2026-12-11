@@ -2,39 +2,42 @@ unit: "proposal-た-band-architecture"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/た/band_architecture.yaml, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
+    - {path: assets/proposals/た/band_architecture.yaml, sha256: "1d96d20c76f8930c48799b9c130f6c0227ba5c66d6177a76ab57f83cfaa23d7b"}
   previews:
-    - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
+    - {path: assets/previews/proposals/た/band_architecture.png, sha256: "9489c2bca68f46b1dddccb8301c46411c83b06ce1c4c827df0b4f0ee9fa29378"}
   materials:
-    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {id: layer-architecture, sha256: "a0c28cc1f0fd8c6d5cdd5a4697b81752cfae6b752ef9872f5f56d94f3ed27f44"}
   compared_with:
-    - {proposal: proposal-た-ligature-type, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
-    - {proposal: proposal-た-sweep-ellipse, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
+    - {proposal: proposal-た-ligature-type, sha256: "eac31abd5ed10608766e4c24012c588a40a208a78e7c2136aedc94ce2870195d"}
+    - {proposal: proposal-た-sweep-ellipse, sha256: "79a81433087df4289f640a106f3f7b8dc98d8bdf923882850ab13face6c0e0f1"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、水平の板が「た」の横画の連なりの位置に積層している。板の層が横画の連なりに対応し、層どうしの間に光が落ちる。3面の建築の断面と同じ階層が保たれている。
+      再構成面には「た」の「十」の横の連なりの位置に、淡い青灰と生成りの板が数枚、段をずらして積層して一枚の帯になっている。帯は縦の主画を横切って左右へ伸び、層と層のあいだに光が落ちる。縦の主画と右の偏の二本の弧は活字の黒のままである。字全体は縦と横の帯と弧の三者として読めて、横の帯の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
+      - {path: assets/previews/proposals/た/band_architecture.reconstruction.png, sha256: "91322ad9e4c3ee4d0a8099f647eb6b405b5db8fbc39d33bc1a68ab7f8d836375"}
+      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "9489c2bca68f46b1dddccb8301c46411c83b06ce1c4c827df0b4f0ee9fa29378"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      板が実測した「た」の横画の位置に重なっている。縦の主画の領域には板が入っていない。
+      横の連なりを積層した板で表すのは、横の線の本数と積層の枚数がそのまま向き合い、層構成が像の中に出ている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
+      - {path: assets/previews/proposals/た/band_architecture.reconstruction.png, sha256: "91322ad9e4c3ee4d0a8099f647eb6b405b5db8fbc39d33bc1a68ab7f8d836375"}
+      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "9489c2bca68f46b1dddccb8301c46411c83b06ce1c4c827df0b4f0ee9fa29378"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の sweep-ellipse（数理的造形）・ligature-type（活字）とは、素材も抽象図も別。
+      同じ字の sweep-ellipse（数理的造形）と ligature-type（活字の連字）とは、素材も抽象図も別で、この案は静的な積層体を使う。
     evidence:
-      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "78dbc4c8dd954afc7e4ae84834f979990fb9729a283276a0b67914ee0e502edc"}
+      - {path: assets/previews/proposals/た/band_architecture.reconstruction.png, sha256: "91322ad9e4c3ee4d0a8099f647eb6b405b5db8fbc39d33bc1a68ab7f8d836375"}
+      - {path: assets/previews/proposals/た/band_architecture.png, sha256: "9489c2bca68f46b1dddccb8301c46411c83b06ce1c4c827df0b4f0ee9fa29378"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

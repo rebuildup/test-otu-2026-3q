@@ -2,39 +2,42 @@ unit: "proposal-様-wood-weave"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/様/wood_weave.yaml, sha256: "cdd67d9814280ff0f012d8bb955658ae4bb442b1a094b9ccd0249b2feea4e93f"}
+    - {path: assets/proposals/様/wood_weave.yaml, sha256: "42cc237f3739b0b0f85cee6fd43f12f85db101f798de333adc46bb71a6c847bd"}
   previews:
-    - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
+    - {path: assets/previews/proposals/様/wood_weave.png, sha256: "72b278b3e785dac54384a5fc0f490a239e5aab39da21d6cc4bc9550a3c9f00dc"}
   materials:
-    - {id: strand-weave, sha256: "32770d60dc612ec5444f2229a676bf9b6fd3c0bf05d69adc13bcfd916b967ac7"}
+    - {id: strand-weave, sha256: "f512f582d688cfb7cebcf9661fc1f8cf97ed624c7088c3c7a18a0b9583687372"}
   compared_with:
-    - {proposal: proposal-様-sheep-bands, sha256: "9ad759ba88f354972de1b1bf8934ed11d7932c352733ae851d513725c55f70c2"}
-    - {proposal: proposal-様-water-counter, sha256: "b1060088b77d3b1b099a60506cfce7fcb6d2f63e922497a53f232285118d0ecc"}
+    - {proposal: proposal-様-sheep-bands, sha256: "2e64feb1f747597bdb66a94c9815e6377856ebd61adb822c0cb8ba3f572dc262"}
+    - {proposal: proposal-様-water-counter, sha256: "64488bb6b3adad8e2864fb5de3d32dc4752340ca123210bde217789d9a88c8b7"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、琥珀の縦の紐が「様」の木偏の縦と払いに沿い、灰緑の横の紐が木偏の横と水の上の横を横切っている。交差が字の交差そのものになっている。
+      再構成面には「様」の木偏の縦と払いの位置に、琥珀の縦の紐と灰緑の横の紐が走っている。縦の紐は木偏の縦に沿って波打って下がり、横の紐は木偏の横を横切っている。紐は字の画と同じ太さで、交差の位置は字の交差と一致し、横の紐が縦の紐より手前に出ている。木偏の横の画の残りと羊と水は活字の黒のままである。字全体は「様」の形として読めて、紐が字の線と同じ向きに走っている。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
+      - {path: assets/previews/proposals/様/wood_weave.reconstruction.png, sha256: "ba98b4c673eed9d148b3439717731766f2eb06a8d50ab1d025f24b68b86857c7"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "72b278b3e785dac54384a5fc0f490a239e5aab39da21d6cc4bc9550a3c9f00dc"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      紐が実測した木偏の縦と払いの上にあり、交差の位置が字の交差と一致する。
+      縦と払いを字の線と同じ向きと太さ走る二本の紐で表すのは、字形の特徴と素材の形が直接結びつく。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
+      - {path: assets/previews/proposals/様/wood_weave.reconstruction.png, sha256: "ba98b4c673eed9d148b3439717731766f2eb06a8d50ab1d025f24b68b86857c7"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "72b278b3e785dac54384a5fc0f490a239e5aab39da21d6cc4bc9550a3c9f00dc"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の sheep-bands（層構造）・water-counter（カウンタ）とは、素材も抽象図も別。
+      同じ字の sheep-bands（積層板）と water-counter（カウンタ）とは、素材も運動則も別で、紐の交差を使う案はこの一つ。
     evidence:
-      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "6a1f90b0b0f56855ad1405e19ce60db2950bd649dea8f39e8c9dd8ff2203cfaf"}
+      - {path: assets/previews/proposals/様/wood_weave.reconstruction.png, sha256: "ba98b4c673eed9d148b3439717731766f2eb06a8d50ab1d025f24b68b86857c7"}
+      - {path: assets/previews/proposals/様/wood_weave.png, sha256: "72b278b3e785dac54384a5fc0f490a239e5aab39da21d6cc4bc9550a3c9f00dc"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

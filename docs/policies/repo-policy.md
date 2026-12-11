@@ -79,6 +79,30 @@
 - stale は「**正しいが古い**」。不正な証跡は「**壊れている**」。前者は再評価で解消し、後者は証跡を作り直さない限り解消しない。
 - 集計（`coverage`）は stale を除外するが、error は fail として扱われる。`coverage` の警告文（`evaluation <id>: stale (not counted)`）と validator の `FAIL` 行は別物である。
 
+**stale と不正な証跡の区別（重要）**
+
+この2つは **別の結果** であり、混同しない。validator は severity で区別する。
+
+| 種別 | 検査 | severity | 意味 | 通常の PR |
+|---|---|---|---|---|
+| **stale（鮮度の失効）** | C12（`subject` の spec / sources / previews / materials の sha256・集合の不一致）、C13（`compared_with` の不一致） | **warning** | 評価した対象のファイルが後から変わった。評価は集計から除外されるが、**記録は正しい淤跡として残っている** | 阻止しない |
+| **不正な証跡** | C5（`成立` の evidence の sha256 不一致・不在・observation 欠落）、C4（evidence 実体の不在）、C6（method と軸種別の不整合）、C14（`該当なし` 理由なし・中核軸の `該当なし`）、C15（取得実証なしの handoff verified）、C16（AE 証跡なしの verified） | **error** | 評価が **存在しない、または嘘の証拠** を指している。記録自体が壊れている | **fail する** |
+
+- stale は「**正しいが古い**」。不正な証跡は「**壊れている**」。前者は再評価で解消し、後者は証跡を作り直さない限り解消しない。
+- 集計（`coverage`）は stale を除外するが、error は fail として扱われる。`coverage` の警告文（`evaluation <id>: stale (not counted)`）と validator の `FAIL` 行は別物である。
+
+**stale と不正な証跡の区別（重要）**
+
+この2つは **別の結果** であり、混同しない。validator は severity で区別する。
+
+| 種別 | 検査 | severity | 意味 | 通常の PR |
+|---|---|---|---|---|
+| **stale（鮮度の失効）** | C12（`subject` の spec / sources / previews / materials の sha256・集合の不一致）、C13（`compared_with` の不一致） | **warning** | 評価した対象のファイルが後から変わった。評価は集計から除外されるが、**記録は正しい淤跡として残っている** | 阻止しない |
+| **不正な証跡** | C5（`成立` の evidence の sha256 不一致・不在・observation 欠落）、C4（evidence 実体の不在）、C6（method と軸種別の不整合）、C14（`該当なし` 理由なし・中核軸の `該当なし`）、C15（取得実証なしの handoff verified）、C16（AE 証跡なしの verified） | **error** | 評価が **存在しない、または嘘の証拠** を指している。記録自体が壊れている | **fail する** |
+
+- stale は「**正しいが古い**」。不正な証跡は「**壊れている**」。前者は再評価で解消し、後者は証跡を作り直さない限り解消しない。
+- 集計（`coverage`）は stale を除外するが、error は fail として扱われる。`coverage` の警告文（`evaluation <id>: stale (not counted)`）と validator の `FAIL` 行は別物である。
+
 ## 5. CI
 
 | job | 内容 | 通常 PR | release |
@@ -112,6 +136,8 @@
 - **評価ファイルは別ディレクトリ・別ファイル。** 製作主体と評価主体が同じファイルを編集しない。
 - **共有設定**（`production/shared/`、`.gitattributes`、`mise.toml`、`.github/workflows/`、`scripts/`）は変更頻度が低い。変更する場合は専用 Issue を作り、影響範囲を明記する。
 - プリセット・共有ランタイムは `production/shared/` または `production/web/tools/` に置く。素材 record は共有設定の変更を前提にしない。
+- **素材1件の追加・変更で `mise.toml` を編集しない。** 再生成コマンドは素材固有のスクリプトのみに基づく（`handoff.md` §5）。素材ごとに `mise.toml` へタスクを追加すると，全资产の PR が同一ファイルを編集し，並列 PR の merge 競合の直接の原因になる。
+- **素材1件の追加・変更で `mise.toml` を編集しない。** 再生成コマンドは素材固有のスクリプトのみに基づく（`handoff.md` §5）。素材ごとに `mise.toml` へタスクを追加すると，全资产の PR が同一ファイルを編集し，並列 PR の merge 競合の直接の原因になる。
 - **素材1件の追加・変更で `mise.toml` を編集しない。** 再生成コマンドは素材固有のスクリプトのみに基づく（`handoff.md` §5）。素材ごとに `mise.toml` へタスクを追加すると，全素材の PR が同一ファイルを編集し，並列 PR の merge 競合の直接の原因になる。
 
 ## 8. LFS と成果物

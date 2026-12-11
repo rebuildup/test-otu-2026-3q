@@ -6,10 +6,10 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/layer-architecture/index.html, sha256: "24728b618707804239f66e1e317e56a76be1d9591f72010d555fe67595c6114f"}
-    - {path: production/web/layer-architecture/main.js, sha256: "5232666f70b19b636cab6412ed0cb62ed8f5c402f5e2d6de39333f1746d30a7b"}
+    - {path: production/web/layer-architecture/main.js, sha256: "e98673b64d9845ed5bd731216af9bf8195c71abec98c930b6476b1aa7250876e"}
     - {path: production/web/layer-architecture/capture.ts, sha256: "9829d7bc386f84c422a27cec345c96cef99e17c5586fbec078ec42252d7bc5bf"}
   spec:
-    - {path: production/web/layer-architecture/record.yaml, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {path: production/web/layer-architecture/record.yaml, sha256: "a0c28cc1f0fd8c6d5cdd5a4697b81752cfae6b752ef9872f5f56d94f3ed27f44"}
   previews:
     - {path: assets/previews/materials/layer-architecture/still.png, sha256: "16b451bc00676316af6d08000642d6391344a42293201bcc22b56ba28f1a25a6"}
     - {path: assets/previews/materials/layer-architecture/motion.mp4, sha256: "bed47cf9bea465ee632324139468ef29ac5c20ee0aaaf2564a6082c6ed80c010"}

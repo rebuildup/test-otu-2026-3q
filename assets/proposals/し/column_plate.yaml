@@ -2,7 +2,8 @@ id: proposal-し-column-plate
 kind: glyph-proposal
 name: 縦を層にした「し」
 target_glyph: し
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「し」の上端の縦を、板が層をなす積層した構造に置き換える。縦の画が「何段かの上階」になる。
 parts:
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「上端の縦」。layer-architecture がその単位に自然に応えて
   置換される。plane-stack として抽象し、上端の縦 を layer-architecture で置き換える。
-
 substitution:
   unit: "上端の縦"
-  region: {x0: 0.0000, y0: 0.0000, x1: 0.1296, y1: 0.6317}
-  material: layer-architecture
+  strokes: [0]
   mode: group
+  material: layer-architecture
+  live_type: [1, 2, 3, 4, 5]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/し/column_plate.reconstruction.png

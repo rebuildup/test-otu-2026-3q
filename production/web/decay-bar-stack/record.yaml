@@ -56,14 +56,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/decay-bar-stack/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/decay-bar-stack/handoff.log (sha256=dd3f9beb5d4c52a27eeeec3c6ef5f5653e814993c5f07139f9935b29ce2d74c5)"
+      evidence: "production/web/decay-bar-stack/handoff.log (sha256=1bd07fd8dc69ac4fd655d201290f60e10cc40a0d915f1f27f8bf7d0b0e4a0c0f)"
   - kind: frame-sequence
     path: deliverables/decay-bar-stack/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/decay-bar-stack/index.html --out deliverables/decay-bar-stack --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/decay-bar-stack/handoff.log (sha256=1bd07fd8dc69ac4fd655d201290f60e10cc40a0d915f1f27f8bf7d0b0e4a0c0f)"
 regenerate:
   command: "bun run production/web/decay-bar-stack/render.ts"
   verified: true

@@ -2,39 +2,42 @@ unit: "proposal-験-right-book"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/験/right_book.yaml, sha256: "f1c66ad5128eec9b2c3df59c4ca6936f6612818af3670c84de619572cd0b2f72"}
+    - {path: assets/proposals/験/right_book.yaml, sha256: "208e146c4c36e340e5956fb6b312e2f76b22f79c7df1f18899e90cdd85ee7b92"}
   previews:
-    - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
+    - {path: assets/previews/proposals/験/right_book.png, sha256: "4b6f4a6e89c59a4fa2d11b8a0ea602f4c5e6edd6ce626e13040e11a775be8118"}
   materials:
-    - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
+    - {id: open-book, sha256: "654c89d997b17c357c31766b0770ca2477bf16d6d2e75e1e4162d730ab7f8ef3"}
   compared_with:
-    - {proposal: proposal-験-crowd-strands, sha256: "1a305555890db5fdf7f10ae2c03203645bfb67ea648d2123ffbae9fb0acf7d84"}
-    - {proposal: proposal-験-four-bits, sha256: "62ad9e32d02651632091382f0fc0d839cbc0dd97eadcfc8f49876978208fc841"}
+    - {proposal: proposal-験-crowd-strands, sha256: "1102ceb3df89fa0978817a0dbead681f05ace86a66a39f8674c3e7288f023dc4"}
+    - {proposal: proposal-験-four-bits, sha256: "2015cba909ae86601c242b83a2b7fd7759685a05978ad0afce8332f15dcdc9c8"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、開いた本が一冊そのまま「験」の右側の矩形領域に置かれている。頁の束と赤い背、捩れた前縁が見え、右側の矩形が本の構造に変わっている。矩形の代用ではない。
+      再構成面には「験」の右側の矩形の囲みの位置に、開いた本がそのまま立っている。頁の束と赤い背と捩れた前縁と下端の頁の重なりが見え、左右の葉が「僉」の矩形いっぱいに開いている。「馬」の縦横の格子と下部の四つの点と鉤は完全に活字の黒のままである。字全体は「験」の形として読めて、本の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
+      - {path: assets/previews/proposals/験/right_book.reconstruction.png, sha256: "6d539aef619645fdb72830d6f9d84e10f55a974477fc4ce5cceeb05ebae111e5"}
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "4b6f4a6e89c59a4fa2d11b8a0ea602f4c5e6edd6ce626e13040e11a775be8118"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      本が実測した右側の矩形領域に収まっている。左右の葉が右側の構文の上下に対応している。
+      矩形の囲みを本に置き換える対応は、素材の形と字の形の輪郭が向き合い、寸法も囲みに合っている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
+      - {path: assets/previews/proposals/験/right_book.reconstruction.png, sha256: "6d539aef619645fdb72830d6f9d84e10f55a974477fc4ce5cceeb05ebae111e5"}
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "4b6f4a6e89c59a4fa2d11b8a0ea602f4c5e6edd6ce626e13040e11a775be8118"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の four-bits・crowd-strands とは素材が別。
+      同じ字の crowd-strands（交差する紐）と four-bits（カウンタ）とは、素材も運動則も別で、この案は静的な紙の本を使う。
     evidence:
-      - {path: assets/previews/proposals/験/right_book.png, sha256: "201fe848cae8e58347c873be78c38f12b066cb5a85ee5b689e24baeebdf72ac5"}
+      - {path: assets/previews/proposals/験/right_book.reconstruction.png, sha256: "6d539aef619645fdb72830d6f9d84e10f55a974477fc4ce5cceeb05ebae111e5"}
+      - {path: assets/previews/proposals/験/right_book.png, sha256: "4b6f4a6e89c59a4fa2d11b8a0ea602f4c5e6edd6ce626e13040e11a775be8118"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

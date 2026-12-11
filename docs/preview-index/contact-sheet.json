@@ -64,6 +64,13 @@
       "still": "assets/previews/materials/complex-map/still.png"
     },
     {
+      "id": "counter-form",
+      "name": "型抜き面 — 文字が抜かれた穴として残る一枚の紙",
+      "kind": "material",
+      "glyph": null,
+      "still": "assets/previews/materials/counter-form/still.png"
+    },
+    {
       "id": "counter-stages",
       "name": "カウンタ・ステージ — 4段の非同期リップルカウンタ",
       "kind": "material",
@@ -247,7 +254,7 @@
     },
     {
       "id": "proposal-た-ligature-type",
-      "name": "二画を活字の連字にした「た」",
+      "name": "右の横画の連なりを活字の連字にした「た」",
       "kind": "proposal",
       "glyph": "た",
       "still": "assets/previews/proposals/た/ligature_type.png"
@@ -261,7 +268,7 @@
     },
     {
       "id": "proposal-で-curve-gyre",
-      "name": "一筆の曲線を数理的造形にした「で」",
+      "name": "下の弧を数理的造形にした「で」",
       "kind": "proposal",
       "glyph": "で",
       "still": "assets/previews/proposals/で/curve_gyre.png"
@@ -310,17 +317,24 @@
     },
     {
       "id": "proposal-期-month-book",
-      "name": "月の矩形を開いた本にした「期」",
+      "name": "月の矩形の枠を開いた本にした「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/month_book.png"
     },
     {
       "id": "proposal-期-radical-ligature",
-      "name": "二つの偏を活字の連字にした「期」",
+      "name": "其の偏を活字の連字にした「期」",
       "kind": "proposal",
       "glyph": "期",
       "still": "assets/previews/proposals/期/radical_ligature.png"
+    },
+    {
+      "id": "proposal-末-counter-form",
+      "name": "字を抜いた穴として残す「末」",
+      "kind": "proposal",
+      "glyph": "末",
+      "still": "assets/previews/proposals/末/counter_form.png"
     },
     {
       "id": "proposal-末-cross-ligature",
@@ -330,15 +344,8 @@
       "still": "assets/previews/proposals/末/cross_ligature.png"
     },
     {
-      "id": "proposal-末-dot-ground",
-      "name": "背景付きドットグラフィックとして「末」",
-      "kind": "proposal",
-      "glyph": "末",
-      "still": "assets/previews/proposals/末/dot_ground.png"
-    },
-    {
       "id": "proposal-末-leg-ellipse",
-      "name": "左右の払いを楕円にした「末」",
+      "name": "左の払いを楕円にした「末」",
       "kind": "proposal",
       "glyph": "末",
       "still": "assets/previews/proposals/末/leg_ellipse.png"
@@ -365,11 +372,11 @@
       "still": "assets/previews/proposals/様/wood_weave.png"
     },
     {
-      "id": "proposal-疲-dot-ground",
-      "name": "背景付きドットグラフィックとして「疲」",
+      "id": "proposal-疲-counter-form",
+      "name": "字を抜いた穴として残す「疲」",
       "kind": "proposal",
       "glyph": "疲",
-      "still": "assets/previews/proposals/疲/dot_ground.png"
+      "still": "assets/previews/proposals/疲/counter_form.png"
     },
     {
       "id": "proposal-疲-illness-void",
@@ -408,7 +415,7 @@
     },
     {
       "id": "proposal-験-crowd-strands",
-      "name": "僉の横画群を交差する紐にした「験」",
+      "name": "僉の吅を交差する紐にした「験」",
       "kind": "proposal",
       "glyph": "験",
       "still": "assets/previews/proposals/験/crowd_strands.png"

@@ -1,17 +1,18 @@
 id: proposal-で-curve-gyre
 kind: glyph-proposal
-name: 一筆の曲線を数理的造形にした「で」
+name: 下の弧を数理的造形にした「で」
 target_glyph: で
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
-  「で」の「て」の一筆の曲線を、扁平な三つの環を持つ一つの数理的造形に置き換える。
-  掃引の曲率が、閉じた運動が持ちうる形になる。
+  「で」の「て」の折れ曲がりを、扁平な三つの環を持つ一つの数理的造形に置き換える。
+  折れ曲がりの曲率が、閉じた運動が持ちうる形になる。
 parts:
   - asset: gyre-ellipse
-    region: "一筆の曲線"
+    region: "「て」の下の弧"
     contribution: >-
-      「て」の一筆の曲線を一つの数理的造形に置き換える。閉じた運動が
-      持ちうる形になり、元の掃引のなめらかさが，失われる。
+      「て」の折れ曲がりを一つの数理的造形に置き換える。閉じた運動が
+      持ちうる形になり、元の折れ曲がりのなめらかさが，失われる。
     role: primary
 approach_key: で-curve-gyre
 status: prototyped
@@ -25,15 +26,15 @@ standalone_criteria:
   - 対応図で抽象部位と素材の対応が1枚で読める
   - 再構成面で素材のスケール・構造・運動が失われていない
 notes: >-
-  抽象化の単位は「一筆の曲線」。gyre-ellipse がその単位に自然に応えて
-  置換される。ellipse として抽象し、一筆の曲線 を gyre-ellipse で置き換える。
-
+  抽象化の単位は「「て」の下の弧」。gyre-ellipse がその単位に自然に応えて
+  置換される。ellipse として抽象し、「て」の下の弧 を gyre-ellipse で置き換える。
 substitution:
-  unit: "一筆の曲線"
-  region: {x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0}
-  material: gyre-ellipse
+  unit: "「て」の下の弧"
+  strokes: [13, 14]
   mode: whole
+  material: gyre-ellipse
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/で/curve_gyre.reconstruction.png

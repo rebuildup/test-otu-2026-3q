@@ -9,22 +9,22 @@ subject:
     - {path: production/web/allocation-mesh/main.js, sha256: "d1c5f954b3b09c98cb3b5e879e3a92640ef28ec7ace239caba0ae613e05d9560"}
     - {path: production/web/allocation-mesh/render.ts, sha256: "5737c55e2fff8627c270853fdac7a3a3332170dd10dea11a8275867f63d456d2"}
   spec:
-    - {path: production/web/allocation-mesh/record.yaml, sha256: "f33906e881c490926a37f727d03a5d3472409e22ab9245f977620610813bc130"}
+    - {path: production/web/allocation-mesh/record.yaml, sha256: "03489cde11e0d5951c18e54d98efec539db175d723e7a4a0fd1ce68b13034919"}
   previews:
-    - {path: assets/previews/materials/allocation-mesh/still.png, sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}
-    - {path: assets/previews/materials/allocation-mesh/motion.mp4, sha256: "8a1f072dcb57517536dc6a0d5e1c3f97e851cf6fa6b8daee8ff212c3c2bede00"}
+    - {path: assets/previews/materials/allocation-mesh/still.png, sha256: "debd69672b1fedc81214542d7f9a3ac561a0d476e1374f136028404a1892a125"}
+    - {path: assets/previews/materials/allocation-mesh/motion.mp4, sha256: "a21bf8bace54e524431c6e34a7626355d29725afcded563258036188dd671d0e"}
 axes:
-  form: {verdict: 成立, method: still, observation: "26×15程度のセル格子が画面上に配され、再帰分割を思わせる矩形領域の区画と、確保済みセル・穴・波頭の明るい縁が幾何学的な粒度で区別される。セルの状態表現に説明できない破綻は見られない。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}]}
-  composition: {verdict: 成立, method: still, observation: "格子が画面中央に整列し、領域ごとの充填度の差がそのまま濃淡のむらとして読める。満ちた領域と穴だらけの領域が混在し、空間の使われ方の不均一が主役になっている。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}]}
-  motion: {verdict: 成立, method: frames, observation: "フレームを追うと領域単位でセルの充填・保持・解放が独立した位相で進行し、領域ごとに異なるタイミングで満ちては空く様子が確認できる。全体が同期せず、波頭が領域内を横切る構造的な変化が観測できる。", evidence: [{path: "assets/previews/materials/allocation-mesh/motion.mp4", sha256: "8a1f072dcb57517536dc6a0d5e1c3f97e851cf6fa6b8daee8ff212c3c2bede00"}]}
-  design: {verdict: 成立, method: still, observation: "冷シアンの充填セル・領域境界の枠・薄いスレートの穴という3段のトーン設計が一貫し、計器的な正確さを保っている。配色は限定的で階層が明瞭。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}]}
-  "motif-embedding": {verdict: 成立, method: still, observation: "アドレス空間の確保・解放と断片化という概念が、領域ごとの充填サイクルと解放後に残る穴の分布として形と運動で表現されている。記号や説明文への依存がない。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}, {path: "assets/previews/materials/allocation-mesh/motion.mp4", sha256: "8a1f072dcb57517536dc6a0d5e1c3f97e851cf6fa6b8daee8ff212c3c2bede00"}]}
-  independence: {verdict: 成立, method: still, observation: "「領域ごとに満ちては空く格子」という構造だけで、説明なしにメモリ割当のような秩序とむらを持つ映像として成立する。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "323075639a15077a42a1b2350a3b96931d36f76d86d6f3d00ac869377d7ae1d6"}]}
+  form: {verdict: 成立, method: still, observation: "26×15程度のセル格子が画面上に配され、再帰分割を思わせる矩形領域の区画と、確保済みセル・穴・波頭の明るい縁が幾何学的な粒度で区別される。セルの状態表現に説明できない破綻は見られない。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "debd69672b1fedc81214542d7f9a3ac561a0d476e1374f136028404a1892a125"}]}
+  composition: {verdict: 成立, method: still, observation: "格子が画面中央に整列し、領域ごとの充填度の差がそのまま濃淡のむらとして読める。満ちた領域と穴だらけの領域が混在し、空間の使われ方の不均一が主役になっている。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "debd69672b1fedc81214542d7f9a3ac561a0d476e1374f136028404a1892a125"}]}
+  motion: {verdict: 成立, method: frames, observation: "フレームを追うと領域単位でセルの充填・保持・解放が独立した位相で進行し、領域ごとに異なるタイミングで満ちては空く様子が確認できる。全体が同期せず、波頭が領域内を横切る構造的な変化が観測できる。", evidence: [{path: "assets/previews/materials/allocation-mesh/motion.mp4", sha256: "a21bf8bace54e524431c6e34a7626355d29725afcded563258036188dd671d0e"}]}
+  design: {verdict: 成立, method: still, observation: "冷シアンの充填セル・領域境界の枠・薄いスレートの穴という3段のトーン設計が一貫し、計器的な正確さを保っている。配色は限定的で階層が明瞭。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "debd69672b1fedc81214542d7f9a3ac561a0d476e1374f136028404a1892a125"}]}
+  "motif-embedding": {verdict: 成立, method: still, observation: "アドレス空間の確保・解放と断片化という概念が、領域ごとの充填サイクルと解放後に残る穴の分布として形と運動で表現されている。記号や説明文への依存がない。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "debd69672b1fedc81214542d7f9a3ac561a0d476e1374f136028404a1892a125"}, {path: "assets/previews/materials/allocation-mesh/motion.mp4", sha256: "a21bf8bace54e524431c6e34a7626355d29725afcded563258036188dd671d0e"}]}
+  independence: {verdict: 成立, method: still, observation: "「領域ごとに満ちては空く格子」という構造だけで、説明なしにメモリ割当のような秩序とむらを持つ映像として成立する。", evidence: [{path: "assets/previews/materials/allocation-mesh/still.png", sha256: "debd69672b1fedc81214542d7f9a3ac561a0d476e1374f136028404a1892a125"}]}
 handoff:
   readiness: verified
   reproducibility: verified
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
-    - {path: production/web/allocation-mesh/handoff.log, sha256: "e5c63154343b7f9d4a1a71331098be410b45c08f9a982126491063b14679aee0"}
+    - {path: production/web/allocation-mesh/handoff.log, sha256: "7bafb4abd300e1fd803a99f95576508ad33258fce9ba18b5c7b1bbad6ff529e9"}
     - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

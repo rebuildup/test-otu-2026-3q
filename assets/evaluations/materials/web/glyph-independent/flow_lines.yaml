@@ -9,7 +9,7 @@ subject:
     - {path: production/web/flow-lines/main.js, sha256: "1dafed608f2b43306830cebd1c7b7f5f4a976dd864fa1abb4dba4f0fb12490a2"}
     - {path: production/web/flow-lines/render.ts, sha256: "23af0f5b4e7a7ede462cf51dd1810365107827cf7e801ccd0ac2e23ca82a468e"}
   spec:
-    - {path: production/web/flow-lines/record.yaml, sha256: "d15492be043e5a89f82d039710e5d71b7c210d225bf1d1bd7ecdf2f31cb43adc"}
+    - {path: production/web/flow-lines/record.yaml, sha256: "94ba7de06170b43798e69ea72813573dc3760a18c8de1f1cdeea56a746e30529"}
   previews:
     - {path: assets/previews/materials/flow-lines/still.png, sha256: "4d69daf04f258e5b39e911de3297d1bb33f59a5113af1eabb793df116cfab461"}
     - {path: assets/previews/materials/flow-lines/motion.mp4, sha256: "0afcf586a356cb9074c2097ed6b14f6f4a030c9e8d50b32f80ec5351dab9a9ae"}

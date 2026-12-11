@@ -55,14 +55,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/nyquist-locus/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/nyquist-locus/handoff.log (sha256=aca6b11f19ee913c0bb1f82142f2f45305f8be294c511cc34386bee3bd15d349)"
+      evidence: "production/web/nyquist-locus/handoff.log (sha256=15c03a0cbc639022a862d29bb74046f4ee2c70d756849f7dc560ce372955efc9)"
   - kind: frame-sequence
     path: deliverables/nyquist-locus/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/nyquist-locus/index.html --out deliverables/nyquist-locus --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/nyquist-locus/handoff.log (sha256=15c03a0cbc639022a862d29bb74046f4ee2c70d756849f7dc560ce372955efc9)"
 regenerate:
   command: "bun run production/web/nyquist-locus/render.ts"
   verified: true

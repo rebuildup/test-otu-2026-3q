@@ -60,14 +60,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/allocation-mesh/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/allocation-mesh/handoff.log (sha256=668dcefd0d64e5921e060d7703d642891dc152356921e279c1ce428b8cf821ce)"
+      evidence: "production/web/allocation-mesh/handoff.log (sha256=7bafb4abd300e1fd803a99f95576508ad33258fce9ba18b5c7b1bbad6ff529e9)"
   - kind: frame-sequence
     path: deliverables/allocation-mesh/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/allocation-mesh/index.html --out deliverables/allocation-mesh --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/allocation-mesh/handoff.log (sha256=7bafb4abd300e1fd803a99f95576508ad33258fce9ba18b5c7b1bbad6ff529e9)"
 regenerate:
   command: "bun run production/web/allocation-mesh/render.ts"
   verified: true

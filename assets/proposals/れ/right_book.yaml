@@ -2,7 +2,8 @@ id: proposal-れ-right-book
 kind: glyph-proposal
 name: 右の囲みを本にした「れ」
 target_glyph: れ
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「れ」の右側の囲みを、開いた本に置き換える。矩形の代用ではなく、頁と背を持つ本の構造をその部分放进う。
 parts:
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「右側の囲み」。open-book がその単位に自然に応えて
   置換される。book-spread として抽象し、右側の囲み を open-book で置き換える。
-
 substitution:
   unit: "右側の囲み"
-  region: {x0: 0.62, y0: 0.14, x1: 1.0, y1: 0.92}
-  material: open-book
+  strokes: [13, 15, 18, 19]
   mode: whole
+  material: open-book
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 20]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/れ/right_book.reconstruction.png

@@ -66,12 +66,23 @@
     palette: { plate: PLATE, edge: EDGE },
     draw(ctx, phase) { render(ctx, 0, 0, W, H, phase); },
     substitute(ctx, spec, phase) {
-      const n = spec.mode === "group" ? Math.max(1, spec.count || 1) : 1;
-      if (n === 1) { plate(ctx, spec.x, spec.y, spec.w, spec.h * 0.16, 0, phase, 0); return; }
-      const gap = spec.h / (n + 1);
-      for (let i = 0; i < n; i++) {
-        plate(ctx, spec.x, spec.y + gap * (i + 0.55), spec.w, spec.h * 0.09, i, phase, i);
+      // The unit is a set of pieces; each piece is one PLATE, and the plate
+      // stands on that piece's own ink. The stack is the material's own form,
+      // so the plates keep their order and their spacing as the character had
+      // them.
+      //
+      // A unit that is ONE piece is answered by the material's WHOLE form: the
+      // whole stack, standing on that piece's ink. A stack of plates is what
+      // the material is; one plate of it is a fragment.
+      const groups = spec.groups || [];
+      if (spec.mode === "group") {
+        for (let i = 0; i < groups.length; i++) {
+          const g = groups[i];
+          plate(ctx, g.x, g.y, g.w, Math.max(g.h, 1), i, phase, i);
+        }
+        return;
       }
+      render(ctx, spec.x, spec.y, spec.w, spec.h, phase);
     },
   };
 })();

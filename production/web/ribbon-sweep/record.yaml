@@ -67,14 +67,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/ribbon-sweep/capture.ts"
       verified: true
-      evidence: "production/web/ribbon-sweep/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+      evidence: "production/web/ribbon-sweep/handoff.log (sha256=f4de71c0d69ac012ce81aea3785b24682a41fe4ca987512f144f1a396c631bbc)"
   - kind: frame-sequence
     path: deliverables/ribbon-sweep/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/ribbon-sweep/index.html --out deliverables/ribbon-sweep --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/ribbon-sweep/frames.log (sha256=e8dac5c9ff487456c48903a5133bd9ab5c72eba8aea1a2079e035127a2355294)"
+      evidence: "production/web/ribbon-sweep/handoff.log (sha256=f4de71c0d69ac012ce81aea3785b24682a41fe4ca987512f144f1a396c631bbc)"
 regenerate:
   command: "bun run production/web/ribbon-sweep/capture.ts"
   verified: true

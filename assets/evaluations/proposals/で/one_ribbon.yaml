@@ -2,39 +2,42 @@ unit: "proposal-で-one-ribbon"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/で/one_ribbon.yaml, sha256: "4af435182bec695cd8411ff3be3ff774f359ffde09eb628991122c78686261b7"}
+    - {path: assets/proposals/で/one_ribbon.yaml, sha256: "1a1ae138d9b03f8f3f065c1616379859c7f13bf5d23734acd657bbcdbb6ca019"}
   previews:
-    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
+    - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "1b74af127670d0ccfae4a2ef89e9a5629718a9cec050a959315bc67f7c9d8483"}
   materials:
-    - {id: ribbon-sweep, sha256: "997eeca55f6c4dd072228a75268406b8ea523c4e65fcdbb533ec5125d1747638"}
+    - {id: ribbon-sweep, sha256: "5f70ff88b1f480b748550ca6cfb5d5aab3d97d4e4d031011c31f96a790647323"}
   compared_with:
-    - {proposal: proposal-で-curve-gyre, sha256: "c294724eb4ee62aa2be4fa54ae3a6a651d04c0bb006c5f35c383672a5eb3c203"}
-    - {proposal: proposal-で-top-layers, sha256: "dd12efa3f29a81b7a56a94a8bf59742c04397bb1cf272a3eb7f59002bcbe1e18"}
+    - {proposal: proposal-で-curve-gyre, sha256: "6f842b2a654cbc00b5a9fbda832c5022c88e8767e5d0320e67aa35983c90fbeb"}
+    - {proposal: proposal-で-top-layers, sha256: "a7040181464fdf1cc36477f757269a0bb8a94df1384ee7390ddf2e05ccb5588e"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、位相の流れる発光する帯が「で」の上の横から下降する曲線に沿って一筆で通っている。シアンとマゼンタの境目が帯の長さ方向に沿って移動しており、掃引の進行がそのまま色の進行になっている。帯は断裂していない。3面と同じ発光の階調が保たれている。
+      再構成面には「で」の「て」の一筆の全体が、シアンとマゼンタの境目を持つ発光する帯として通っている。上の横の画から下降して底を回って鉤に至る経路を一本の帯がたどっている。帯の縁は断裂していない。濁点の二点は黒の活字のまま残っている。字全体は「て」の形として読めて、字の線と帯が同じ場所をなぞっている。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
+      - {path: assets/previews/proposals/で/one_ribbon.reconstruction.png, sha256: "4f95e234f210a7236e284e466f35b78848444eb4b8e1052e70d3cffd557ceff4"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "1b74af127670d0ccfae4a2ef89e9a5629718a9cec050a959315bc67f7c9d8483"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      帯が実測した「で」の上の横と曲線に沿っている。字に無い構造の持ち込みはない。
+      帯が字の線を一筆の経路としてなぞっており、字の線と素材の形が一致する。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
+      - {path: assets/previews/proposals/で/one_ribbon.reconstruction.png, sha256: "4f95e234f210a7236e284e466f35b78848444eb4b8e1052e70d3cffd557ceff4"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "1b74af127670d0ccfae4a2ef89e9a5629718a9cec050a959315bc67f7c9d8483"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の top-layers（層構造）・dakuten-book（開いた本）とは、素材も抽象図も別。
+      同じ字の curve-gyre（数理的造形）と top-layers（積層板）とは、素材も抽象図も別で、発光する帯を使う案はこの一つ。
     evidence:
-      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "c466c45d85da46550afb0ed2607ee7e9afaf0314c63ff6a0c20b0c848da2b1f1"}
+      - {path: assets/previews/proposals/で/one_ribbon.reconstruction.png, sha256: "4f95e234f210a7236e284e466f35b78848444eb4b8e1052e70d3cffd557ceff4"}
+      - {path: assets/previews/proposals/で/one_ribbon.png, sha256: "1b74af127670d0ccfae4a2ef89e9a5629718a9cec050a959315bc67f7c9d8483"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

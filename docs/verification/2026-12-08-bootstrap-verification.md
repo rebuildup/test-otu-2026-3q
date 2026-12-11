@@ -1,7 +1,7 @@
 # 初期構築の検証結果
 
 - 日付: 2026-12-08
-- 対象: `test-otu-2026-3q` 初期構築（設計書 `docs/superpowers/2026-12-08-project-bootstrap-design.md` §13.2）
+- 対象: `test-otu-2026-3q` 初期構築（設計書 `docs/superpowers/specs/2026-12-08-project-bootstrap-design.md` §13.2）
 - 判定手段の区分: **機械的**（fixture / コマンドで Pass/Fail が決まる）と **視覚判断**（評価主体の判断でしか決まらない）を区別して記録する（設計書 §0.1）。
 
 ## 1. 結果サマリ
@@ -28,7 +28,6 @@
 | V18 | 未評価・stale の評価が通常 PR の統合を阻止しない | 機械的 | **PASS**（§3.5） |
 | V19 | worktree 分離で2レーンが並行動作しても干渉しない | 機械的＋人 | **未実施**（§4.4） |
 | V20 | 採用 Skill が27個で lock の hash が全件一致 | 機械的 | **PASS**（§3.2） |
-| V21 | CI が main で green | 機械的 | **PASS**（§3.9） |
 
 **未実施・未成立は、そのまま未決として残す。** 偽の緑にしない。
 
@@ -78,7 +77,7 @@ ok   writing-discipline	rebuildup/writing-skills@15b4c08344be	416298fe07a2
 vendored-skills: 27 skill(s), 0 error(s)
 ```
 
-27 個すべてが `skills-lock.json` の `computedHash` と一致し、lock の `commit` が配布元の公式ピンと一致する（`scripts/skills-contract.ts` が公式ピン表と照合する）。
+27 個すべてが `skills-lock.json` の `computedHash` と一致し、lock の `commit` が配布元の公式ピンと一致する（`scripts/vendored-skills-contract.ts` が公式ピン表と照合する）。
 
 ### 3.3 V3 採用版と tag commit
 
@@ -142,26 +141,6 @@ production/web/assets/z.ts: filter: unspecified
 - `deliverables/`、`lfs/`、`.worktrees/`、`.mace/` は `.gitignore` 済みで、staged なファイルに含まれない。
 - 初期構築時点では素材本体が無いため、追跡対象のバイナリは 0 件（作者ファイルが最初の素材作成時に LFS pointer として入る）。
 - staged ファイルのうち 512KB を超えるものは 0 件。
-
-### 3.9 V21 CI
-
-`main` への push で CI が実際に走ることと、全 job が green であることを確認した。
-
-```
-$ gh run list --repo rebuildup/test-otu-2026-3q
-name  headBranch  conclusion  url
-ci    main        success     https://github.com/rebuildup/test-otu-2026-3q/actions/runs/47986875837
-
-$ gh api repos/rebuildup/test-otu-2026-3q/actions/runs/47986875837/jobs
-{"conclusion":"success","name":"skills"}
-{"conclusion":"success","name":"coverage"}
-{"conclusion":"success","name":"test"}
-{"conclusion":"success","name":"validate"}
-{"conclusion":"skipped","name":"coverage-gate"}
-```
-
-- `coverage-gate` が **skipped** であることは正しい初期状態である。このゲートは `release-exploration-*` または `exploration-complete` ラベルのときだけ走る。初期構築は探索完了を宣言しない（設計書 §10.6）。
-- **注意点（運用記録）**: リポジトリを `gh repo create --source=. --push` で作成したため、**workflow 登録が完了する前に最初の push が処理され、最初の2回の push で CI が起動しなかった**。`workflow state: active` であり YAML も正当（ASCII / LF / `on:` 構文を API 解析で確認済み）であったため、原因は登録のタイムアウトである。通常の commit を push した時点で CI は正常に起動した。**新規リポジトリでは workflow 登録後に1回 push して CI の起動を確認する**こと。
 
 ### 3.8 V9 secret scan
 
@@ -232,15 +211,6 @@ $ ffmpeg -v error -i preview.mp4 -f null -     # デコードエラーなし、e
 worktree による2レーンの並行動作は **本セッションで未実施**。`worktree-workflow` を採用し `.worktrees/` を除外済みだが、2レーンの並行実行による干渉確認は残課題。並行制作が実際に始まる前に実施する（未実施のまま「成立させた」と記録しない）。
 
 ---
-
-## 4.5 ブランチ構成
-
-| ブランチ | 位置づけ |
-|---|---|
-| `main` | 初期構築の bootstrap 結果（設計書 §10.6 の bootstrap 例外）。直接 push は不可（PR 必須、管理者は明示承認で bypass 可） |
-| `release-0-1-0` | 以後の継続作業の integration line。初期構築と同じ commit から開始 |
-
-repository settings: merge commit のみ許可（squash / rebase は不可）、merge 後の branch 削除は自動。`main` は PR 必須。
 
 ## 5. 残る未決（`docs/open-questions.md` を参照）
 

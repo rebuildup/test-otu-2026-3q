@@ -10,10 +10,12 @@ intent: >-
   流れるので、積層全体が剛体で動かない。水平な帯という部位を「層構造」で
   置き換えるための素材。
 subjects:
-  - architecture
-  - slab
-  - section
-  - light
+  - subject: plane-stack
+    terms: [層, 水平面, 重なり]
+    provenance: user-brief
+  - subject: layered-light
+    terms: [層間の光, 隙間]
+    provenance: user-brief
 role: [glyph-component, generative-structure, space]
 media: [2d, abstract-space]
 form_properties: [geometric, horizontal, cool]
@@ -60,7 +62,7 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/layer-architecture/index.html --out deliverables/layer-architecture --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/layer-architecture/handoff.log (sha256=6539ec5afd42362bb2c6a91f0df4b3212dab4b7bd5b358fb8a3e47884772f00c)"
 regenerate:
   command: "bun run production/web/layer-architecture/capture.ts"
   verified: true
@@ -72,10 +74,10 @@ usage:
   matte: null
   editable_source: production/web/layer-architecture/index.html
   ae_notes: >-
-    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque 的一块であり、
+    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque の塊であり、
     AE に取り込むのは deliverables/layer-architecture/frames の連番 PNG である。連番はそのまま
     footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
-  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - 各運動はページ内JSが経過時間から算出する。CSSの@keyframesは使わない
   - ラベル・文字・数値テキストを一切描かない
   - プレビューと AE 用の連番は別の成果物であり、前者をそのまま footage として扱わない

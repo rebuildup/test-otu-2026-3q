@@ -9,7 +9,7 @@ subject:
     - {path: production/web/waveguide-bundle/main.js, sha256: "123d37d6853edadbab55dfc70da366ce45532088cc4c0282e21e99f5c5d1f215"}
     - {path: production/web/waveguide-bundle/render.ts, sha256: "9926566b2146a53e188b5d40e4d8de6657d29332e34ba247e6b9799cb598892c"}
   spec:
-    - {path: production/web/waveguide-bundle/record.yaml, sha256: "d8a939f4f22ca283d2afab13ad241154b693abd4e20d3843e87318f8b7527c5e"}
+    - {path: production/web/waveguide-bundle/record.yaml, sha256: "aad7357152543def150a84d4f340d8e030d8cd90b412eb9f1a6fd72fef31373a"}
   previews:
     - {path: assets/previews/materials/waveguide-bundle/still.png, sha256: "58a6ce29f4097f5dd31b423f31e4d5f547c7a59da652d1f7cda4362fb4d51a2e"}
     - {path: assets/previews/materials/waveguide-bundle/motion.mp4, sha256: "cabce8a459dad323a9900c0057b91fd64ec80845b3fb92804cfdfe9ad2c666e2"}

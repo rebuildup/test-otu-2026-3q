@@ -2,7 +2,8 @@ id: proposal-末-cross-ligature
 kind: glyph-proposal
 name: 上下の横を活字にした「末」
 target_glyph: 末
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「末」の上下の横画を、一対の活字の連字に置き換える。並んだ二つの横が、書字の単位として並ぶ。
 parts:
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「上下の横画」。type-ligature がその単位に自然に応えて
   置換される。type-units として抽象し、上下の横画 を type-ligature で置き換える。
-
 substitution:
   unit: "上下の横画"
-  region: {x0: 0.0387, y0: 0.1324, x1: 0.9613, y1: 0.5898}
+  strokes: [1, 2, 5, 6, 7]
+  mode: group
   material: type-ligature
-  mode: per-part
+  live_type: [0, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/末/cross_ligature.reconstruction.png

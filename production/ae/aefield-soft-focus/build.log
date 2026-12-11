@@ -1,36 +1,36 @@
 start
 launch:ok {"version":"27.0x78","build":"78"}
-comp:ok {"name":"aefield-mxf0fq92","width":960,"height":540,"duration":1,"frameRate":24,"layerCount":0}
+comp:ok {"name":"aefield-mxg2qx72","width":960,"height":540,"duration":1,"frameRate":24,"layerCount":0}
 layer:ok glyph-a blurParam="ADBE Gaussian Blur 2-0001"
 layer:ok glyph-b blurParam="ADBE Gaussian Blur 2-0001"
 layer:ok glyph-c blurParam="ADBE Gaussian Blur 2-0001"
-frame0 {"path":"/var/folders/1l/fmlzfnk57zndv1pxwwkw6xrc0000gn/T/ae-a8n-IoIeC4/artifacts/aenative/af_.00000.png","frame":0,"width":960,"height":540}
-frame 0 9
-frame 1 19
-frame 2 27
-frame 3 33
-frame 4 39
-frame 5 45
-frame 6 52
-frame 7 59
-frame 8 68
-frame 9 76
-frame 10 86
-frame 11 97
-frame 12 107
-frame 13 117
-frame 14 126
-frame 15 136
-frame 16 146
-frame 17 157
-frame 18 169
-frame 19 180
-frame 20 194
-frame 21 207
-frame 22 219
-frame 23 232
+frame0 {"path":"/var/folders/1l/fmlzfnk57zndv1pxwwkw6xrc0000gn/T/ae-a8n-3HOq5p/artifacts/aenative/af_.00000.png","frame":0,"width":960,"height":540}
+frame 0 2
+frame 1 4
+frame 2 7
+frame 3 9
+frame 4 11
+frame 5 13
+frame 6 15
+frame 7 17
+frame 8 19
+frame 9 21
+frame 10 23
+frame 11 25
+frame 12 26
+frame 13 28
+frame 14 31
+frame 15 32
+frame 16 34
+frame 17 37
+frame 18 38
+frame 19 40
+frame 20 42
+frame 21 44
+frame 22 47
+frame 23 49
 rendered 24
-artifactDir /var/folders/1l/fmlzfnk57zndv1pxwwkw6xrc0000gn/T/ae-a8n-IoIeC4/artifacts/aenative
+artifactDir /var/folders/1l/fmlzfnk57zndv1pxwwkw6xrc0000gn/T/ae-a8n-3HOq5p/artifacts/aenative
 copied 24
 DONE
 closed

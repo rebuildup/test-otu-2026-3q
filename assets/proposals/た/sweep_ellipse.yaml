@@ -2,12 +2,13 @@ id: proposal-た-sweep-ellipse
 kind: glyph-proposal
 name: 払いを楕円にした「た」
 target_glyph: た
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「た」の払いの部分を、扁平な三つの環を持つ数理的造形に置き換える。払いの曲率ではなく、閉じた運動が持ちうる形を使う。
 parts:
   - asset: gyre-ellipse
-    region: "払いの部分"
+    region: "「こ」の払いの部分"
     contribution: >-
       「た」の払いの部分を、扁平な三つの環を持つ数理的造形に置き換える。払いの曲率ではなく、閉じた運動が持ちうる形を使う。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「払いの部分」。gyre-ellipse がその単位に自然に応えて
   置換される。ellipse として抽象し、払いの部分 を gyre-ellipse で置き換える。
-
 substitution:
-  unit: "払いの部分"
-  region: {x0: 0.0, y0: 0.52, x1: 1.0, y1: 1.0}
-  material: gyre-ellipse
+  unit: "「こ」の払いの部分"
+  strokes: [13]
   mode: whole
+  material: gyre-ellipse
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/た/sweep_ellipse.reconstruction.png

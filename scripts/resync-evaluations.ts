@@ -18,7 +18,7 @@
 // because it genuinely needs a fresh look.
 //
 // Usage: bun run scripts/resync-evaluations.ts
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 import { loadRepo, sha256 } from "./lib/model";
@@ -111,16 +111,25 @@ function resync(file: string, evaluation: Record<string, any>): { changed: boole
   return { changed: false, comparisonChanged };
 }
 
-const walk = (dir: string): string[] =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-    e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : [],
-  );
-
 const dir = join(root, "assets/evaluations");
 let changed = 0;
 const comparisonChanged: string[] = [];
 
-for (const path of walk(dir)) {
+/** Every evaluation file, in every kind directory and every glyph directory. */
+function evaluationFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) {
+      out.push(...evaluationFiles(path));
+      continue;
+    }
+    if (name.endsWith(".yaml")) out.push(path);
+  }
+  return out;
+}
+
+for (const path of evaluationFiles(dir)) {
   const evaluation = (Bun as any).YAML.parse(readFileSync(path, "utf8"));
   if (!evaluation) continue;
   const result = resync(path, evaluation);

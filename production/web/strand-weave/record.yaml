@@ -9,10 +9,12 @@ intent: >-
   縦横の紐が互いを潜り、上下の順序がはっきりした網。素材が持つのは「交差」
   そのものである。文字の並んだ画を「交差する紐」で置き換えるための素材。
 subjects:
-  - strand
-  - crossing
-  - over-under
-  - thread
+  - subject: woven-strand
+    terms: [糸, 交差, 上下]
+    provenance: user-brief
+  - subject: over-under
+    terms: [織り, 重なり順]
+    provenance: user-brief
 role: [glyph-component, generative-structure, textile]
 media: [2d, diagrammatic]
 form_properties: [organic, linear, earthy]
@@ -58,7 +60,7 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/strand-weave/index.html --out deliverables/strand-weave --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/strand-weave/handoff.log (sha256=df2704cb9f6b18a18b9d8b3ead7f088ec7a1292a6d5be4550eca4a7573cd69f9)"
 regenerate:
   command: "bun run production/web/strand-weave/capture.ts"
   verified: true
@@ -70,10 +72,10 @@ usage:
   matte: null
   editable_source: production/web/strand-weave/index.html
   ae_notes: >-
-    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque 的一块であり、
+    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque の塊であり、
     AE に取り込むのは deliverables/strand-weave/frames の連番 PNG である。連番はそのまま
     footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
-  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - 各運動はページ内JSが経過時間から算出する。CSSの@keyframesは使わない
   - ラベル・文字・数値テキストを一切描かない
   - プレビューと AE 用の連番は別の成果物であり、前者をそのまま footage として扱わない

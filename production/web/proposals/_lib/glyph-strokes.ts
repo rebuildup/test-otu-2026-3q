@@ -30,6 +30,19 @@ export interface Measurement {
   cols: { band: number; x0: number; x1: number; spans: [number, number][] }[];
 }
 
+/**
+ * One piece of a stroke's ink, in fractions of the character's ink box.
+ *
+ * The x range is a fraction of the ink box's WIDTH and the y range a fraction
+ * of its HEIGHT, the same convention the regions use.
+ */
+export interface Cell {
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+}
+
 /** One measured stroke of the character. */
 export interface Stroke {
   /** fractions of the character's ink box */
@@ -42,6 +55,23 @@ export interface Stroke {
   count: number;
   /** where the stroke came from, for the note */
   note: string;
+  /**
+   * The stroke's own ink, piece by piece.
+   *
+   * A stroke's bounding box can contain another stroke's ink -- a horizontal
+   * bar's box spans the vertical that crosses it. So the box is where the
+   * stroke ROUGHLY is, and these cells are where it ACTUALLY is. A substitution
+   * that erases the box would take the crossing with it and leave a stub.
+   */
+  ink?: Cell[];
+  /**
+   * The merged stroke this piece came from.
+   *
+   * A long flat stroke is split into near-square pieces so a material can tile
+   * it; the pieces still belong to ONE stroke of the character. This is the
+   * index of that stroke in the merged list.
+   */
+  parent?: number;
 }
 
 const MEASURE_FILE = join(import.meta.dir, "measurements.json");
@@ -147,6 +177,15 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012, mer
     /** where the pen was when it drew the last span */
     lastAt: [number, number];
     bands: number;
+    /**
+     * The ink this stroke owns, piece by piece.
+     *
+     * A stroke's BOX can contain another stroke's ink -- a horizontal bar's box
+     * spans the vertical that crosses it. The box is where the stroke roughly
+     * is; these cells are where it actually is. A substitution that erases the
+     * box takes the crossing with it and leaves a stub.
+     */
+    cells: Cell[];
   };
   let open: Open[] = [];
   const done: Open[] = [];
@@ -198,9 +237,19 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012, mer
         best.last = [cx0, cx1];
         best.lastAt = centre;
         best.bands += 1;
+        best.cells.push({ x0: cx0, x1: cx1, y0: row.y0, y1: row.y1 });
         next.push(best);
       } else {
-        next.push({ x0: cx0, x1: cx1, y0: row.y0, y1: row.y1, last: [cx0, cx1], lastAt: centre, bands: 1 });
+        next.push({
+          x0: cx0,
+          x1: cx1,
+          y0: row.y0,
+          y1: row.y1,
+          last: [cx0, cx1],
+          lastAt: centre,
+          bands: 1,
+          cells: [{ x0: cx0, x1: cx1, y0: row.y0, y1: row.y1 }],
+        });
       }
     }
     // strokes that did not continue close here
@@ -234,6 +283,7 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012, mer
       target.x1 = Math.max(target.x1, o.x1);
       target.y0 = Math.min(target.y0, o.y0);
       target.y1 = Math.max(target.y1, o.y1);
+      target.cells = target.cells.concat(o.cells);
     } else {
       merged.push({ ...o });
     }
@@ -267,6 +317,13 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012, mer
       // A stroke that is low and wide, and whose ink sits higher on the right
       // than on the left, is a bottom sweep that ends in a tip.
       const rises = bh > 0.06 && bw > bh * 1.6;
+      // A piece owns the cells that fall inside it. The cells are the ink; the
+      // box is only the rough extent.
+      const cells = o.cells.filter((c) => {
+        const cx = (c.x0 + c.x1) / 2;
+        const cy = (c.y0 + c.y1) / 2;
+        return cx >= x0 - 1e-6 && cx <= x1 + 1e-6 && cy >= y0 - 1e-6 && cy <= y1 + 1e-6;
+      });
       return {
         region: {
           x0: Number(x0.toFixed(4)),
@@ -278,6 +335,7 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012, mer
         ...(rises ? { curve: "sweep" as const } : {}),
         count,
         note: "",
+        ink: cells.length ? cells : o.cells,
       };
     };
 
@@ -312,6 +370,262 @@ export function strokesIn(char: string, regions: Region[], minWidth = 0.012, mer
  */
 export function mergedStrokesIn(char: string, regions: Region[], minWidth = 0.012): Stroke[] {
   return strokesIn(char, regions, minWidth, true);
+}
+
+/** The whole character: every stroke, in the measurement's own order. */
+export const WHOLE: Region = { x0: 0, y0: 0, x1: 1, y1: 1 };
+
+/**
+ * The character's strokes, as the whole character sees them.
+ *
+ * This is the index space a proposal's unit names its strokes in. It is
+ * measured from the committed measurement, so the indices are stable and
+ * checkable, and `production/web/tools/glyph/stroke-index.ts` renders them so a
+ * selection can be made by looking rather than by guessing coordinates.
+ */
+export function charStrokes(char: string): Stroke[] {
+  return mergedStrokesIn(char, [WHOLE]);
+}
+
+/**
+ * The character's strokes, split into the near-square pieces a material tiles.
+ *
+ * Each piece carries the index of the stroke it came from, so the pieces of a
+ * named stroke can be found without guessing.
+ */
+export function charStrokePieces(char: string): Stroke[] {
+  return strokesIn(char, [WHOLE]);
+}
+
+/**
+ * One pixel, in the measurement's own units.
+ *
+ * The measurement reports an edge at the LEFT/TOP edge of the pixel it names,
+ * so a band that ends on the last pixel of the band stops one pixel short of
+ * that band's outer edge. Two neighbouring bands then leave a pixel between
+ * them that no cell covers -- and that pixel is ink, so it survives the cut
+ * and shows up as a tick along the stroke that was supposed to be replaced.
+ * The quantum is what closes the gap.
+ */
+function pixelQuantum(m: Measurement): { x: number; y: number } {
+  // the ink box runs 0..(width-1)/width, so one pixel is 1 - that
+  return { x: 1 - m.inkBox.x1, y: 1 - m.inkBox.y1 };
+}
+
+/**
+ * A stroke's own ink, measured ALONG the stroke.
+ *
+ * A horizontal stroke is measured on the rows it spans, a vertical one on the
+ * columns it spans. Measuring along the stroke is what keeps a crossing
+ * honest: the bar's rows and the stem's columns describe DIFFERENT pixels,
+ * so neither claims the other's ink by accident.
+ *
+ * The cells TILE: a cell's far edge is the outer edge of the last pixel it
+ * covers, so neighbouring cells share an edge instead of leaving a pixel
+ * between them. Without that the cut leaves the character's own ink standing
+ * where the material was supposed to stand.
+ */
+export function strokeCorridor(char: string, stroke: Stroke): Cell[] {
+  const m = loadMeasurement(char);
+  const s = stroke.region;
+  const q = pixelQuantum(m);
+  const cells: Cell[] = [];
+  const horizontal = s.x1 - s.x0 >= s.y1 - s.y0;
+  if (horizontal) {
+    for (const r of m.rows) {
+      if (r.y1 <= s.y0 || r.y0 >= s.y1) continue;
+      for (const [a, b] of r.spans) {
+        const x0 = Math.max(a, s.x0);
+        const x1 = Math.min(b, s.x1);
+        if (x1 <= x0) continue;
+        cells.push({
+          x0,
+          x1: x1 + q.x,
+          y0: Math.max(r.y0, s.y0),
+          y1: Math.min(r.y1, s.y1) + q.y,
+        });
+      }
+    }
+  } else {
+    for (const c of m.cols) {
+      if (c.x1 <= s.x0 || c.x0 >= s.x1) continue;
+      for (const [a, b] of c.spans) {
+        const y0 = Math.max(a, s.y0);
+        const y1 = Math.min(b, s.y1);
+        if (y1 <= y0) continue;
+        cells.push({
+          x0: Math.max(c.x0, s.x0),
+          x1: Math.min(c.x1, s.x1) + q.x,
+          y0,
+          y1: y1 + q.y,
+        });
+      }
+    }
+  }
+  // The cells are read in the order the MEASUREMENT found them: a horizontal
+  // stroke band by band (top to bottom), a vertical one column by column
+  // (left to right). A pen writes the other way round -- along the stroke,
+  // left to right or top to bottom -- so the cells are put in that order.
+  // A material that walks a stroke's ink walks the path the character wrote.
+  if (horizontal) {
+    cells.sort((a, b) => a.x0 - b.x0 || a.y0 - b.y0);
+  } else if (cells.length > 1) {
+    const first = cells[0];
+    const last = cells[cells.length - 1];
+    // the pen starts at the top of a stem: if the measurement ended up at the
+    // bottom, the stroke was read backwards
+    if (first.y0 > last.y0) cells.reverse();
+  }
+  return cells;
+}
+
+/**
+ * A stroke's thickness, in the pixels of the measurement canvas.
+ *
+ * The thickness is read ACROSS the stroke, on the profile that crosses it: a
+ * horizontal bar's thickness is the ink's height in each column it spans, a
+ * vertical stem's is the ink's width in each row it spans. The stroke's own
+ * box is not a thickness — a slanted stem's box is far wider than the stem,
+ * and a material that answered with the box's width would draw twice the
+ * weight the character had.
+ */
+export function strokeThickness(char: string, stroke: Stroke): number {
+  const m = loadMeasurement(char);
+  // the ink box's own size in pixels: the fractions run 0..(n-1)/n
+  const bw = 1 / (1 - m.inkBox.x1);
+  const bh = 1 / (1 - m.inkBox.y1);
+  const s = stroke.region;
+  const widths: number[] = [];
+  if (axisOf(stroke) === "x") {
+    for (const c of m.cols) {
+      if (c.x1 <= s.x0 || c.x0 >= s.x1) continue;
+      for (const [a, b] of c.spans) {
+        const y0 = Math.max(a, s.y0);
+        const y1 = Math.min(b, s.y1);
+        if (y1 > y0) widths.push((y1 - y0) * bh);
+      }
+    }
+  } else {
+    for (const r of m.rows) {
+      if (r.y1 <= s.y0 || r.y0 >= s.y1) continue;
+      for (const [a, b] of r.spans) {
+        const x0 = Math.max(a, s.x0);
+        const x1 = Math.min(b, s.x1);
+        if (x1 > x0) widths.push((x1 - x0) * bw);
+      }
+    }
+  }
+  if (!widths.length) return 0;
+  widths.sort((a, b) => a - b);
+  const mid = Math.floor(widths.length / 2);
+  return widths.length % 2 ? widths[mid] : (widths[mid - 1] + widths[mid]) / 2;
+}
+
+/**
+ * The part of A that is not in B, as rectangles.
+ *
+ * The ink of two strokes that cross is shared: at the crossing the pixels
+ * belong to both. Removing one stroke's ink must not remove the other's, so
+ * the pieces are cut against each other. This is rectangle arithmetic --
+ * A minus B is up to four rectangles.
+ */
+export function subtractCell(a: Cell, b: Cell): Cell[] {
+  const ix0 = Math.max(a.x0, b.x0);
+  const ix1 = Math.min(a.x1, b.x1);
+  const iy0 = Math.max(a.y0, b.y0);
+  const iy1 = Math.min(a.y1, b.y1);
+  if (ix1 <= ix0 || iy1 <= iy0) return [a];
+  const out: Cell[] = [];
+  if (a.y0 < iy0) out.push({ x0: a.x0, x1: a.x1, y0: a.y0, y1: iy0 });
+  if (iy1 < a.y1) out.push({ x0: a.x0, x1: a.x1, y0: iy1, y1: a.y1 });
+  if (a.x0 < ix0) out.push({ x0: a.x0, x1: ix0, y0: iy0, y1: iy1 });
+  if (ix1 < a.x1) out.push({ x0: ix1, x1: a.x1, y0: iy0, y1: iy1 });
+  return out;
+}
+
+/** Which way a stroke runs: the axis it is long in. */
+export function axisOf(stroke: Stroke): "x" | "y" {
+  const s = stroke.region;
+  return s.x1 - s.x0 >= s.y1 - s.y0 ? "x" : "y";
+}
+
+/**
+ * The ink each stroke owns, with the crossings settled.
+ *
+ * A horizontal bar and the vertical stem crossing it share the pixels where
+ * they meet, and a band profile cannot tell them apart. The convention here
+ * is the one type itself uses: the bar is drawn OVER the stem, so the bar owns
+ * the crossing. A vertical stroke therefore gives up the pixels a horizontal
+ * stroke already claimed.
+ *
+ * That makes the ink a partition, and a unit can be removed without taking
+ * a stroke it does not contain.
+ */
+export function ownedInk(char: string, strokes: Stroke[]): Cell[][] {
+  const horizontal: Cell[] = [];
+  const perStroke: Cell[][] = strokes.map(() => []);
+  for (let i = 0; i < strokes.length; i += 1) {
+    const cells = strokeCorridor(char, strokes[i]);
+    if (axisOf(strokes[i]) === "x") {
+      horizontal.push(...cells);
+      perStroke[i] = cells;
+    } else {
+      perStroke[i] = cells;
+    }
+  }
+  // the verticals give up what the horizontals already claimed
+  //
+  // A cell that is split by a bar keeps the bar's place in the stroke: the
+  // pieces of one cell are ordered among themselves, and the cells keep the
+  // order they were measured in. A material that walks a stroke's ink walks
+  // it in the order the pen wrote it, and a stroke whose pieces arrive out of
+  // order is a stroke the pen never wrote.
+  for (let i = 0; i < strokes.length; i += 1) {
+    if (axisOf(strokes[i]) !== "y") continue;
+    const cells: Cell[] = [];
+    for (const c of strokeCorridor(char, strokes[i])) {
+      let parts: Cell[] = [c];
+      for (const h of horizontal) {
+        const next: Cell[] = [];
+        for (const p of parts) next.push(...subtractCell(p, h));
+        parts = next;
+      }
+      parts.sort((a, b) => a.y0 - b.y0 || a.x0 - b.x0);
+      cells.push(...parts);
+    }
+    perStroke[i] = cells;
+  }
+  return perStroke;
+}
+
+/**
+ * The ink to remove from the character when a unit of strokes is replaced.
+ *
+ * Only the unit's own ink goes. A stroke the unit does not contain keeps
+ * every pixel it owns, crossings included, so the vertical that crosses the
+ * replaced bar survives.
+ */
+export function unitMask(char: string, strokes: Stroke[], selected: number[]): Cell[] {
+  const owned = ownedInk(char, strokes);
+  const mask: Cell[] = [];
+  for (const i of selected) mask.push(...owned[i]);
+  return mask;
+}
+
+/** The extent of a set of ink rectangles. */
+export function footprintOf(cells: Cell[]): Region | null {
+  if (!cells.length) return null;
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const c of cells) {
+    x0 = Math.min(x0, c.x0);
+    y0 = Math.min(y0, c.y0);
+    x1 = Math.max(x1, c.x1);
+    y1 = Math.max(y1, c.y1);
+  }
+  return { x0, y0, x1, y1 };
 }
 
 /**

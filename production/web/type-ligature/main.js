@@ -52,9 +52,12 @@
     ctx.fillRect(x, y, w, h);
 
     const gw = w * 0.36;
-    const gh = h * 0.74;
+    // The letterforms keep a cap height of their own. Squashed into the height
+    // of a thin stroke they are no longer type, and a material that cannot be
+    // recognised is not the material.
+    const gh = Math.max(h * 0.74, 26);
     const gap = w * 0.015;
-    const oy = y + h * 0.13;
+    const oy = y + (h - gh) / 2;
     const set = 0.02 * Math.sin(phase * Math.PI * 2);
     for (let i = 0; i < 2; i++) {
       const gx = x + w * 0.12 + i * (gw + gap) + w * set;
@@ -81,12 +84,13 @@
       render(ctx, W * 0.18, H * 0.16, W * 0.64, H * 0.7, phase);
     },
     substitute(ctx, spec, phase) {
+      // Each piece of the unit is one LIGATURE — two letterforms set on a
+      // baseline — standing on that piece's own ink.
+      const groups = spec.groups || [];
       if (spec.mode === "group") {
-        const n = Math.max(1, spec.count || 1);
-        const gap = spec.w * 0.04;
-        const cw = (spec.w - gap * (n - 1)) / n;
-        for (let i = 0; i < n; i++) {
-          render(ctx, spec.x + i * (cw + gap), spec.y, cw, spec.h, phase + i * 0.05);
+        for (let i = 0; i < groups.length; i++) {
+          const g = groups[i];
+          render(ctx, g.x, g.y, g.w, g.h, phase + i * 0.05);
         }
         return;
       }

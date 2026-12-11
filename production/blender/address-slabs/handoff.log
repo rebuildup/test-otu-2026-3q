@@ -1,8 +1,8 @@
 # handoff verification — address-slabs
-date: 2026-12-08T18:10:33.011Z
+date: 2026-12-09T11:59:34.362Z
 command: bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/materials/address-slabs
 exit: 0
-elapsed_s: 5.2
+elapsed_s: 5.8
 --- produced preview pair ---
 C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\address-slabs\still.png sha256=771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53 size=850372
 C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\address-slabs\motion.mp4 sha256=bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625 size=995925

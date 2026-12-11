@@ -2,7 +2,8 @@ id: proposal-験-right-book
 kind: glyph-proposal
 name: 右側の矩形を開いた本にした「験」
 target_glyph: 験
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「験」の右側の矩形領域を、開いた本に置き換える。矩形の代用ではなく、本の構造・頁・運動がその部分になる。
 parts:
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「右側の矩形領域」。open-book がその単位に自然に応えて
   置換される。book-spread として抽象し、右側の矩形領域 を open-book で置き換える。
-
 substitution:
   unit: "右側の矩形領域"
-  region: {x0: 0.5, y0: 0.0, x1: 1.0, y1: 0.98}
-  material: open-book
+  strokes: [21, 22, 23, 33, 34]
   mode: whole
+  material: open-book
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28, 29, 30, 31, 32, 35, 36, 37, 38, 39, 40]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/験/right_book.reconstruction.png

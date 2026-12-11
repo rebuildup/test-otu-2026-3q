@@ -1,15 +1,16 @@
 id: proposal-験-crowd-strands
 kind: glyph-proposal
-name: 僉の横画群を交差する紐にした「験」
+name: 僉の吅を交差する紐にした「験」
 target_glyph: 験
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
-  「験」の僉の横画群を、上下の順序のある交差する紐に置き換える。横の群が網の交差になる。
+  「験」の僉の吅を、上下の順序のある交差する紐に置き換える。箱の枠が網の交差になる。
 parts:
   - asset: strand-weave
-    region: "僉の横画群"
+    region: "「僉」の吅"
     contribution: >-
-      「験」の僉の横画群を、上下の順序のある交差する紐に置き換える。横の群が網の交差になる。
+      「験」の僉の吅を、上下の順序のある交差する紐に置き換える。箱の枠が網の交差になる。
     role: primary
 approach_key: 験-crowd-strands
 status: prototyped
@@ -23,15 +24,15 @@ standalone_criteria:
   - 対応図で抽象部位と素材の対応が1枚で読める
   - 再構成面で素材のスケール・構造・運動が失われていない
 notes: >-
-  抽象化の単位は「僉の横画群」。strand-weave がその単位に自然に応えて
-  置換される。grid-lines として抽象し、僉の横画群 を strand-weave で置き換える。
-
+  抽象化の単位は「僉の吅」。strand-weave がその単位に自然に応えて
+  置換される。grid-lines として抽象し、僉の吅 を strand-weave で置き換える。
 substitution:
-  unit: "僉の横画群"
-  region: {x0: 0.4880, y0: 0.0000, x1: 1.0000, y1: 0.7157}
+  unit: "「僉」の吅"
+  strokes: [19, 20, 31, 32]
+  mode: field
   material: strand-weave
-  mode: per-part
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 33, 34, 35, 36, 37, 38, 39, 40]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/験/crowd_strands.reconstruction.png

@@ -2,12 +2,13 @@ id: proposal-し-turn-facet
 kind: glyph-proposal
 name: 折れ曲がりを色面にした「し」
 target_glyph: し
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「し」の底で折れ曲がる部分を、折り畳まれた三角の色面に置き換える。なめらかな掃引を、面の切り替えとして読む。
 parts:
   - asset: fold-plane
-    region: "底で折れ曲がる部分"
+    region: "底の縦の先端"
     contribution: >-
       「し」の底で折れ曲がる部分を、折り畳まれた三角の色面に置き換える。なめらかな掃引を、面の切り替えとして読む。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「底で折れ曲がる部分」。fold-plane がその単位に自然に応えて
   置換される。triangle として抽象し、底で折れ曲がる部分 を fold-plane で置き換える。
-
 substitution:
-  unit: "底で折れ曲がる部分"
-  region: {x0: 0.02, y0: 0.68, x1: 1.0, y1: 1.0}
-  material: fold-plane
+  unit: "底の縦の先端"
+  strokes: [1]
   mode: whole
+  material: fold-plane
+  live_type: [0, 2, 3, 4, 5]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/し/turn_facet.reconstruction.png

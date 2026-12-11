@@ -1,8 +1,8 @@
 unit: "world-depth-strata"
 unit_kind: "world-layer"
-evaluator: agent:eval-01
+evaluator: agent:eval-36c
 produced_by: "agent:prod-world3d"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/blender/world-depth-strata/build.py, sha256: "94c74626b04fc443fc7e0e660c05b04e8b156505a06ca6158b2cda5deadb02d7"}
@@ -14,62 +14,53 @@ subject:
     - {path: assets/previews/worlds/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
     - {path: assets/previews/worlds/world-depth-strata/motion.mp4, sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"}
 axes:
-  "visual-hierarchy":
+  visual-hierarchy:
     verdict: 成立
     method: still
     observation: >-
-      暗い地に、白と生成りの細かいハッチングで埋めた矩形の層が階段状に積み上がっている。ハッチの白が面の明快な部分と奥の暗い部分で二段階に分かれた明度を作り、一段ごとに上面が明るく側面のハッチが濃い。層と層の間の黒い隙間が区切りとして働く。ハッチ以外の色は使われていないので、視線はハッチの密度差だけで層を読む。
+      手前の大段の前面は白に近い縦の波線ハッチで埋まり、その上の段の上面は生成りのシェブロン（右向きの刻み）、右へ後退した側面は斜線ハッチで、白の面と生成りの面が二段階の明度を作る。前面が最も明るく手前の層として立ち、上面の段は一段奥へ後退し、側面はさらに右へ退いている。層どうしの段差が黒い隙間で区切られ、視線はまず最前面の明るい面に落ちる。
     evidence:
       - {path: assets/previews/worlds/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
-  "information-density":
+  information-density:
     verdict: 成立
     method: still
     observation: >-
-      情報量はその面そのもの、矩形の一面の中に細いハッチが何十本も走る。層の数（三段）と段差（各一段分）が一定で、余白は左右と上部にのみある。ハッチの密度はどの段でも同じで、面の大きさが情報量��差を作る。細かさと単純さが同じ画面に同居していて、装飾の過剰ではなく構成の一部として読める。
+      情報量は面そのものではなく面のハッチの密度にある。最前面の縦の面には細い波線が高密度で入り、上面と側面はやや粗いハッチを持つ。画面の上半分と右端はハッチのない黒で、層のある下半分と大きくせめっている。密は塊の中に、疎は空白の中に偏っており、空白が働きかけている。
     evidence:
       - {path: assets/previews/worlds/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
-  "scale-relations":
+  scale-relations:
     verdict: 成立
     method: still
     observation: >-
-      手前の層は大きく、奥の層は小さい。同じハッチの線幅が層ごとに変わらないため、面の大きさがそのまま距離で縮んでいる。段差は画面上部の小さな二段のみで、大部分が一つの大きな矩形の連続になる。空の黒が右上と左上に広く残り、層の抜きがPseudoShape ている。
+      手前の大段の前面は画面の下端を大きく占める、二段上の段の上面と右へ後退した側面はいずれもそれより小さい。ハッチの線幅はどの面でも変わらないので、面の大きさの差がそのまま距離の縮退として読める。段差の大きさは一定で、大きさ比は偶然ではなく段の連続から出ている。
     evidence:
       - {path: assets/previews/worlds/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
-  "motion-relation":
+  motion-relation:
     verdict: 成立
-    method: video
+    method: frames
     observation: >-
-      5コマを並べると、矩形の輪郭と段の形状は保たれたまま、内部のハッチングの向きと位置がフレームごとに変わっている。ハッチは一方向の斜線から別方向へ入れ替わり、面そのものは動かない。**集合（層）が固定されたまま、面の紋様が入れ替わる**。個（ハッチの線）が集（層）の中で入れ替わる関係で、層の集団としての形は変わらない。
+      5コマ（0/12/24/36/47）を順に並べると、ブロックの輪郭と段の形状は一度も動かないのに、内部のハッチがフレームごとに向きを変える。f0 の前面は縦の波線、f12 でも縦の波線だが波の位相と細かさが変わり、f24 は縦線が細かく詰まり、f36 と f47 ではハッチの向きと波の位相がさらに別物になる。集合（段の全体）が固定されたまま、面を刻む線（個）だけが入れ替わる関係になっている。
     evidence:
       - {path: assets/previews/worlds/world-depth-strata/motion.mp4, sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"}
   independence:
     verdict: 成立
-    method: video
+    method: frames
     observation: >-
-      説明なしでも「無限に続く壁の断面が、描線の中で揺れている」として読める。文字も記号もない。独立した映像表現として成立している。
+      説明なしでも「手前に積み重なった壁の断面が、描線の中で入れ替わっている」として読める。文字も記号も計器もない。独立した映像表現として成立している。
     evidence:
       - {path: assets/previews/worlds/world-depth-strata/motion.mp4, sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"}
-  "spatial-composition":
+  spatial-composition:
     verdict: 成立
     method: still
     observation: >-
-      層は画面下から上へ階段状に退き、右上に大きな黒の空白を残し、左上にも黒い矩形が一つ浮く。空白が左上と右上に二か所あり、同じ黒でも層との位置関係が違う。層の集合は画面の下三分の一に集まっており、上二分の一は空と一つの矩形だけ。視線の下と右上を往復する。
+      3D・空間の観測基準で、面の向きが縦の前面・水平の上面・右へ後退する側面の三方向に分かれていて、同じ面が別の向きの面と接して段を作っている。遠近は面どうしの大きさの差と後退する傾きで示され、傾きは右上の一方向へ揃っている。床と壁の実体は描かれず、断面が連なるかたちで空間が組まれている。
     evidence:
       - {path: assets/previews/worlds/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}
 handoff:
   readiness: ready
   reproducibility: verified
-  checked_by: agent:eval-01
-  checked_at: 2026-12-08
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
   evidence:
-    - path: assets/previews/worlds/world-depth-strata/motion.mp4
-      sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"
-      note: >-
-        評価者が build.py を .tmp/repro/scene.blend へ再実行し、render.py で
-        .tmp/repro/out へ再レンダーしたところ motion.mp4 の sha256 が
-        コミット済みプレビューと完全一致(バイト同一)。still.png も全画素
-        平均絶対差0.0で画素一致(PNGバイト列のみメタデータ差)。同一マシン・
-        同一worktree上のtemp dirでの検証であり、別マシンでの再現確認ではない。
-    - path: assets/previews/worlds/world-depth-strata/still.png
-      sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"
-      note: 再レンダー still.png は画素単位で完全一致(平均絶対差0.0、最大0.0)。
+    - {path: assets/previews/worlds/world-depth-strata/motion.mp4, sha256: "86cc514b19d489278768c8b879be7cf708c26990dabdb33856ed386bcbfaa063"}
+    - {path: assets/previews/worlds/world-depth-strata/still.png, sha256: "2e206e6dd17422cc6cd98589fc087d67d8fe3dc460a88e1f0433f9df94b75bd0"}

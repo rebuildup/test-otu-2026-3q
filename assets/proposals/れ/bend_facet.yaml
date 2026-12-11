@@ -2,12 +2,13 @@ id: proposal-れ-bend-facet
 kind: glyph-proposal
 name: 折れ曲がりを三角の色面にした「れ」
 target_glyph: れ
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「れ」の折れ曲がった部分を、三角の色面に置き換える。れの一筆の折れを、面の切り替えとして読む。
 parts:
   - asset: fold-plane
-    region: "折れ曲がった部分"
+    region: "左の折れ曲がる部分"
     contribution: >-
       「れ」の折れ曲がった部分を、三角の色面に置き換える。れの一筆の折れを、面の切り替えとして読む。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「折れ曲がった部分」。fold-plane がその単位に自然に応えて
   置換される。triangle として抽象し、折れ曲がった部分 を fold-plane で置き換える。
-
 substitution:
-  unit: "折れ曲がった部分"
-  region: {x0: 0.0, y0: 0.35, x1: 0.72, y1: 0.9}
-  material: fold-plane
+  unit: "左の折れ曲がる部分"
+  strokes: [4, 5, 6, 7]
   mode: whole
+  material: fold-plane
+  live_type: [0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/れ/bend_facet.reconstruction.png

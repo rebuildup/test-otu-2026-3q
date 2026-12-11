@@ -2,12 +2,13 @@ id: proposal-疲-illness-void
 kind: glyph-proposal
 name: 疒の点を抜けた場にした「疲」
 target_glyph: 疲
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「疲」の疒の点を、規則的な格子から抜けた穴として置く。一点の空白が、場の欠落になる。
 parts:
   - asset: mesh-void
-    region: "疒の点"
+    region: "「疒」の点"
     contribution: >-
       「疲」の疒の点を、規則的な格子から抜けた穴として置く。一点の空白が、場の欠落になる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「疒の点」。mesh-void がその単位に自然に応えて
   置換される。ellipse として抽象し、疒の点 を mesh-void で置き換える。
-
 substitution:
-  unit: "疒の点"
-  region: {x0: 0.4280, y0: 0.0000, x1: 0.7120, y1: 0.1744}
+  unit: "「疒」の点"
+  strokes: [0]
+  mode: field
   material: mesh-void
-  mode: per-part
+  live_type: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/疲/illness_void.reconstruction.png

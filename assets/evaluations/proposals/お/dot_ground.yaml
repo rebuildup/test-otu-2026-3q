@@ -2,39 +2,42 @@ unit: "proposal-お-dot-ground"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/お/dot_ground.yaml, sha256: "c34fa0a04cfb5daec9fc6e4c596f8cbe1d61e0edd3af6d15e4651028b7dd08f6"}
+    - {path: assets/proposals/お/dot_ground.yaml, sha256: "91af060c3e9120372efa2c27943eae414ca80367d5db2a86842bea5046345c0a"}
   previews:
-    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
+    - {path: assets/previews/proposals/お/dot_ground.png, sha256: "2179bce038c3df977fdc2a0e43803c7afae4ce72725d9f90154595795442b7b6"}
   materials:
-    - {id: dot-field, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
+    - {id: dot-field, sha256: "55024c288f15709dcf21636b28df30129543a02996b494ad27bbfcf6ff2b2a02"}
   compared_with:
-    - {proposal: proposal-お-corner-facet, sha256: "c18e9012ea0cc89efdffc5619e83dd7ccca4a0bcda85854db60077b39f91739a"}
-    - {proposal: proposal-お-curve-ellipse, sha256: "28b3051693a99cdc69817e299a05e37a91978d63a48f41dcc650f6627e81fbae"}
+    - {proposal: proposal-お-corner-facet, sha256: "103fc41b464de9fef82f776eea02ca101a8158e29b2d073f86d388da79ba5484"}
+    - {proposal: proposal-お-curve-ellipse, sha256: "b383dea90f059681dc19b876ed29298e613f3406b139dc741fe01d3b76a5830f"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、点が「お」の輪郭をなぞっている。縦の画と上の横と右の輪が点列として現れ、外周の点は暗い赤に沈んでいる。3面と同じ点場と同じ減衰が保たれていて、字形だけが点で作られている。
+      再構成面には「お」全体が点列で描かれている。黒い方形の上に暗紅の点が等間隔で並び、字の線だけが琥珀の明るい点になっている。「十」の縦は縦一列の点列、横は横一列、右上の一画は点の塊、「の」の輪郭は右上に弧状の点列として現れ、外周の点は暗紅に沈む。字全体が一続きの点として読めて、線という連続が点の離散に置き換わっている。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
+      - {path: assets/previews/proposals/お/dot_ground.reconstruction.png, sha256: "9365b9c9ac2033392a125c10d4b29d9361201d61052f624ed7977d42d354a7f0"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "2179bce038c3df977fdc2a0e43803c7afae4ce72725d9f90154595795442b7b6"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      点が実測した「お」のインクの上に重なっている。輪郭の外に灯った点はない。
+      字の線を点的面に置き換える対応は、連続が離散になるだけであり、必然として読める。点の数ではなく点の配置が字を作っている。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
+      - {path: assets/previews/proposals/お/dot_ground.reconstruction.png, sha256: "9365b9c9ac2033392a125c10d4b29d9361201d61052f624ed7977d42d354a7f0"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "2179bce038c3df977fdc2a0e43803c7afae4ce72725d9f90154595795442b7b6"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の curve-ellipse（数理的造形）・corner-facet（色面）とは、素材も抽象図も別。
+      同じ字の corner-facet（折面）と curve-ellipse（数理的造形）とは、素材も運動則も別で、字の全面を点という媒材に載せる案はこの一つ。
     evidence:
-      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "e9cfbdcb6fc320183135d41302070ba12c79f9970f0a53725af81a49d172d90c"}
+      - {path: assets/previews/proposals/お/dot_ground.reconstruction.png, sha256: "9365b9c9ac2033392a125c10d4b29d9361201d61052f624ed7977d42d354a7f0"}
+      - {path: assets/previews/proposals/お/dot_ground.png, sha256: "2179bce038c3df977fdc2a0e43803c7afae4ce72725d9f90154595795442b7b6"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

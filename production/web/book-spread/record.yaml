@@ -55,14 +55,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/book-spread/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/book-spread/handoff.log (sha256=c164a86ee0a648e2f5a7f7bb47bdc3fd6ce408cde2e60c34571371f1805eb912)"
+      evidence: "production/web/book-spread/handoff.log (sha256=b1bcb8e5ee09fdc2468a45feeb04736f937eef62300acc3d1e7919623bf285f8)"
   - kind: frame-sequence
     path: deliverables/book-spread/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/book-spread/index.html --out deliverables/book-spread --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/book-spread/handoff.log (sha256=b1bcb8e5ee09fdc2468a45feeb04736f937eef62300acc3d1e7919623bf285f8)"
 regenerate:
   command: "bun run production/web/book-spread/render.ts"
   verified: true

@@ -2,39 +2,42 @@ unit: "proposal-で-top-layers"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/で/top_layers.yaml, sha256: "dd12efa3f29a81b7a56a94a8bf59742c04397bb1cf272a3eb7f59002bcbe1e18"}
+    - {path: assets/proposals/で/top_layers.yaml, sha256: "a7040181464fdf1cc36477f757269a0bb8a94df1384ee7390ddf2e05ccb5588e"}
   previews:
-    - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
+    - {path: assets/previews/proposals/で/top_layers.png, sha256: "9a3bba215e7c17f95054436a3bcdc80591bde0132d15eb51ed780168dbc58fc8"}
   materials:
-    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {id: layer-architecture, sha256: "a0c28cc1f0fd8c6d5cdd5a4697b81752cfae6b752ef9872f5f56d94f3ed27f44"}
   compared_with:
-    - {proposal: proposal-で-curve-gyre, sha256: "c294724eb4ee62aa2be4fa54ae3a6a651d04c0bb006c5f35c383672a5eb3c203"}
-    - {proposal: proposal-で-one-ribbon, sha256: "4af435182bec695cd8411ff3be3ff774f359ffde09eb628991122c78686261b7"}
+    - {proposal: proposal-で-curve-gyre, sha256: "6f842b2a654cbc00b5a9fbda832c5022c88e8767e5d0320e67aa35983c90fbeb"}
+    - {proposal: proposal-で-one-ribbon, sha256: "1a1ae138d9b03f8f3f065c1616379859c7f13bf5d23734acd657bbcdbb6ca019"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、水平の板が「で」の上の横の位置に積層している。板の層が横に対応し、層どうしの間に光が落ちる。3面の建築の断面と同じ階層が保たれている。
+      再構成面には「で」の上の横の画の位置に、淡い青灰と生成りの板が四枚、段をずらして積層している。板は一枚ずつが別々に描かれていて、上端の横の画の位置を水平の帯としてなぞる。「て」の曲線と濁点の二点は活字の黒のままである。字全体は横の帯と曲線と濁点として読めて、横の帯の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
+      - {path: assets/previews/proposals/で/top_layers.reconstruction.png, sha256: "d10e2acc5c78ce02eb1fe3b80e736824e1449a766e2b656c4d28274e9458d6ad"}
+      - {path: assets/previews/proposals/で/top_layers.png, sha256: "9a3bba215e7c17f95054436a3bcdc80591bde0132d15eb51ed780168dbc58fc8"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      板が実測した「で」の上の横の位置に重なっている。曲線の領域には板が入っていない。
+      横の線分を板の段として表すのは、段の積みが線の並みにそのまま対応する。素材側の層構成が像の组成部分として出ている。
     evidence:
-      - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
+      - {path: assets/previews/proposals/で/top_layers.reconstruction.png, sha256: "d10e2acc5c78ce02eb1fe3b80e736824e1449a766e2b656c4d28274e9458d6ad"}
+      - {path: assets/previews/proposals/で/top_layers.png, sha256: "9a3bba215e7c17f95054436a3bcdc80591bde0132d15eb51ed780168dbc58fc8"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の one-ribbon（位相の帯）・dakuten-book（開いた本）とは、素材も抽象図も別。
+      同じ字の one-ribbon（発光する帯）と curve-gyre（数理的造形）とは、素材も抽象図も別で、この案は静的な積層体を使う。
     evidence:
-      - {path: assets/previews/proposals/で/top_layers.png, sha256: "87a35a33035a10b338338a12c409b6a63b1cd6f66b455fe2d28035ed402ade86"}
+      - {path: assets/previews/proposals/で/top_layers.reconstruction.png, sha256: "d10e2acc5c78ce02eb1fe3b80e736824e1449a766e2b656c4d28274e9458d6ad"}
+      - {path: assets/previews/proposals/で/top_layers.png, sha256: "9a3bba215e7c17f95054436a3bcdc80591bde0132d15eb51ed780168dbc58fc8"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -56,14 +56,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/inheritance-fork/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/inheritance-fork/handoff.log (sha256=ecfff813cec0b325fdbd4f8be24323df39b3c141ec756074d656e3cbe2d8dd61)"
+      evidence: "production/web/inheritance-fork/handoff.log (sha256=6895703104bf6a2e11ddc9afca37ac494a066f0fad4a8840fadf5cb7f56f9171)"
   - kind: frame-sequence
     path: deliverables/inheritance-fork/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/inheritance-fork/index.html --out deliverables/inheritance-fork --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/inheritance-fork/handoff.log (sha256=6895703104bf6a2e11ddc9afca37ac494a066f0fad4a8840fadf5cb7f56f9171)"
 regenerate:
   command: "bun run production/web/inheritance-fork/render.ts"
   verified: true

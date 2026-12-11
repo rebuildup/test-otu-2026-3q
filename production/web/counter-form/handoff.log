@@ -1,0 +1,8 @@
+# handoff verification — counter-form
+date: 2026-12-10T00:34:21.865Z
+command: bun run production/web/counter-form/capture.ts
+exit: 0
+elapsed_s: 77.2
+--- produced preview pair ---
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\counter-form\still.png sha256=0523a9acce1cc582997f114c5dfe21c676c5eee3c23827e85146c00afae3bf68 size=175490
+C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\counter-form\motion.mp4 sha256=f867742f82d0a244d0b6ba0f2b3bb0ddfde754c98d893d0d083e8eaa84c5ce04 size=22853

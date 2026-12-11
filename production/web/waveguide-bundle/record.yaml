@@ -60,14 +60,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/waveguide-bundle/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/waveguide-bundle/handoff.log (sha256=990317039d0cb6a5f92ce96d13b98af6208476e728237414f12e8e79c7d41af5)"
+      evidence: "production/web/waveguide-bundle/handoff.log (sha256=76799716b421c04f3f203ffac6017c0357e87392a1b3d94fe29633b0642def8e)"
   - kind: frame-sequence
     path: deliverables/waveguide-bundle/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/waveguide-bundle/index.html --out deliverables/waveguide-bundle --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/waveguide-bundle/frames.log (sha256=a2e24d40ec682237cc4cbbdea7ee0192d18112a261ef6204b3d872cf0e339479)"
+      evidence: "production/web/waveguide-bundle/handoff.log (sha256=76799716b421c04f3f203ffac6017c0357e87392a1b3d94fe29633b0642def8e)"
 regenerate:
   command: "bun run production/web/waveguide-bundle/render.ts"
   verified: true

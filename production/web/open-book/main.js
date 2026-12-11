@@ -21,7 +21,6 @@
   const LEAF = [214, 206, 188];
 
   // A page turning: one parameter, 0 = flat open, 1 = the fore-edge lifted.
-  function t2() { return 0; }
   function leaf(ctx, cx, cy, w, h, dir, curl, phase) {
     const sway = Math.sin(phase * Math.PI * 2 + dir) * 0.5 + 0.5;
     const lift = curl * (0.35 + 0.65 * sway);
@@ -81,7 +80,7 @@
     for (let i = steps; i >= 0; i--) {
       const u = i / steps;
       const x = u * w;
-      const y = h / 2 + blockH - Math.sin(u * Math.PI) * h * 0.04 * lift - t2(u, lift) * 0;
+      const y = h / 2 + blockH - Math.sin(u * Math.PI) * h * 0.04 * lift;
       if (i === steps) ctx.lineTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.closePath();
@@ -143,12 +142,15 @@
     palette: { paper: PAPER, shade: PAPER_SHADE, bind: BIND },
     draw(ctx, phase) { render(ctx, 0, 0, W, H, phase); },
     substitute(ctx, spec, phase) {
+      // Each piece of the unit is one OPEN BOOK, standing on that piece's own
+      // ink. The book is the material's whole form, so it is not shrunk to fit
+      // a strip of the character: it keeps its own proportions and its own
+      // binding, and the character's part is where it stands.
+      const groups = spec.groups || [];
       if (spec.mode === "group") {
-        const n = Math.max(1, spec.count || 1);
-        const gap = spec.w * 0.06;
-        const cw = (spec.w - gap * (n - 1)) / n;
-        for (let i = 0; i < n; i++) {
-          render(ctx, spec.x + i * (cw + gap), spec.y, cw, spec.h, phase + i * 0.17);
+        for (let i = 0; i < groups.length; i++) {
+          const g = groups[i];
+          render(ctx, g.x, g.y, g.w, g.h, phase + i * 0.17);
         }
         return;
       }

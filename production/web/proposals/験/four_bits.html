@@ -24,38 +24,27 @@
   var INK = "34,32,29";
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
+  // ?only=reconstruction draws the reconstruction ALONE: no reference
+  // character, no mask, no guide. That is the image a proposal is judged on.
+  var ONLY = new URLSearchParams(location.search).get("only") === "reconstruction";
 
-  var PARTS = [{"label":"馬下部の四点","shape":"counter-stages","regions":[{"x0":0.008,"y0":0.6954,"x1":0.332,"y1":1}],"strokes":[{"region":{"x0":0.008,"y0":0.6852,"x1":0.0745,"y1":0.7889},"along":"y","count":2,"note":""},{"region":{"x0":0.008,"y0":0.7667,"x1":0.0745,"y1":0.8704},"along":"y","count":2,"note":""},{"region":{"x0":0.008,"y0":0.8741,"x1":0.0319,"y1":0.8889},"along":"x","count":2,"note":""},{"region":{"x0":0.117,"y0":0.7569,"x1":0.1631,"y1":0.8481},"along":"y","count":2,"note":""},{"region":{"x0":0.1773,"y0":0.9556,"x1":0.2639,"y1":0.9963},"along":"x","count":2,"note":""},{"region":{"x0":0.2454,"y0":0.9556,"x1":0.332,"y1":0.9963},"along":"x","count":2,"note":""},{"region":{"x0":0.2943,"y0":0.9148,"x1":0.332,"y1":0.9519},"along":"y","count":2,"note":""},{"region":{"x0":0.2624,"y0":0.6852,"x1":0.3156,"y1":0.7667},"along":"y","count":2,"note":""},{"region":{"x0":0.1879,"y0":0.6852,"x1":0.2447,"y1":0.8296},"along":"y","count":2,"note":""},{"region":{"x0":0.117,"y0":0.6852,"x1":0.1631,"y1":0.7764},"along":"y","count":2,"note":""}],"substitution":{"unit":"馬下部の四点","region":{"x0":0.008,"y0":0.6954,"x1":0.332,"y1":1},"mode":"per-part","count":4,"shape":"counter-stages"},"parts":[{"x0":0.008,"y0":0.6852,"x1":0.0745,"y1":0.8704},{"x0":0.117,"y0":0.6852,"x1":0.1631,"y1":0.8481},{"x0":0.1879,"y0":0.6852,"x1":0.2447,"y1":0.8296},{"x0":0.2624,"y0":0.6852,"x1":0.3156,"y1":0.7667},{"x0":0.008,"y0":0.8741,"x1":0.0319,"y1":0.8889},{"x0":0.2943,"y0":0.9148,"x1":0.332,"y1":0.9519},{"x0":0.1773,"y0":0.9556,"x1":0.332,"y1":0.9963}]}];
-  var GLYPH = "験";
+  var PARTS = [{"label":"「馬」下部の四点","shape":"flipflop-stages","unit":{"name":"「馬」下部の四点","mode":"group","footprint":{"x0":0,"y0":0.6444,"x1":0.31909999999999994,"y1":0.8741},"ink":[{"x0":0.0603,"x1":0.08149999999999995,"y0":0.6556,"y1":0.8},{"x0":0.039,"x1":0.06019999999999995,"y0":0.6556,"y1":0.863},{"x0":0.0177,"x1":0.038999999999999944,"y0":0.7593,"y1":0.8741},{"x0":0,"x1":0.01769999999999995,"y0":0.8333,"y1":0.8741},{"x0":0.1135,"x1":0.12409999999999995,"y0":0.6667,"y1":0.7111000000000001},{"x0":0.1241,"x1":0.14529999999999996,"y0":0.6593,"y1":0.8518},{"x0":0.1454,"x1":0.16659999999999994,"y0":0.6926,"y1":0.8518},{"x0":0.1844,"x1":0.20559999999999995,"y0":0.6593,"y1":0.7407},{"x0":0.2057,"x1":0.22689999999999994,"y0":0.6593,"y1":0.8111},{"x0":0.227,"x1":0.24819999999999995,"y0":0.7222,"y1":0.8111},{"x0":0.2482,"x1":0.26949999999999996,"y0":0.6444,"y1":0.7000000000000001},{"x0":0.2695,"x1":0.29069999999999996,"y0":0.6444,"y1":0.7667},{"x0":0.2908,"x1":0.31199999999999994,"y0":0.6889,"y1":0.7704000000000001},{"x0":0.3121,"x1":0.31909999999999994,"y0":0.7481,"y1":0.7667}],"cut":[{"x0":0.0603,"x1":0.08149999999999995,"y0":0.6556,"y1":0.8},{"x0":0.039,"x1":0.06019999999999995,"y0":0.6556,"y1":0.863},{"x0":0.0177,"x1":0.038999999999999944,"y0":0.7593,"y1":0.8741},{"x0":0,"x1":0.01769999999999995,"y0":0.8333,"y1":0.8741},{"x0":0.1135,"x1":0.12409999999999995,"y0":0.6667,"y1":0.7111000000000001},{"x0":0.1241,"x1":0.14529999999999996,"y0":0.6593,"y1":0.8518},{"x0":0.1454,"x1":0.16659999999999994,"y0":0.6926,"y1":0.8518},{"x0":0.1844,"x1":0.20559999999999995,"y0":0.6593,"y1":0.7407},{"x0":0.2057,"x1":0.22689999999999994,"y0":0.6593,"y1":0.8111},{"x0":0.227,"x1":0.24819999999999995,"y0":0.7222,"y1":0.8111},{"x0":0.2482,"x1":0.26949999999999996,"y0":0.6444,"y1":0.7000000000000001},{"x0":0.2695,"x1":0.29069999999999996,"y0":0.6444,"y1":0.7667},{"x0":0.2908,"x1":0.31199999999999994,"y0":0.6889,"y1":0.7704000000000001},{"x0":0.3121,"x1":0.31909999999999994,"y0":0.7481,"y1":0.7667}],"others":[{"x0":0.617,"x1":0.7198,"y0":0.0593,"y1":0.08150000000000003},{"x0":0.617,"x1":0.6559999999999999,"y0":0.0815,"y1":0.10370000000000004},{"x0":0.6312,"x1":0.7021,"y0":0.0407,"y1":0.05930000000000003},{"x0":0.6383,"x1":0.7021,"y0":0.0185,"y1":0.040700000000000035},{"x0":0.6454,"x1":0.6984999999999999,"y0":0,"y1":0.018500000000000037},{"x0":0.6844,"x1":0.7374999999999999,"y0":0.0815,"y1":0.10370000000000004},{"x0":0.0567,"x1":0.41129999999999994,"y0":0.0407,"y1":0.05930000000000003},{"x0":0.0567,"x1":0.41129999999999994,"y0":0.0593,"y1":0.08150000000000003},{"x0":0.0567,"x1":0.41129999999999994,"y0":0.0815,"y1":0.10370000000000004},{"x0":0.0567,"x1":0.41129999999999994,"y0":0.0593,"y1":0.08150000000000003},{"x0":0.5177,"x1":0.578,"y0":0.1852,"y1":0.20740000000000003},{"x0":0.539,"x1":0.5956999999999999,"y0":0.1667,"y1":0.18520000000000003},{"x0":0.5532,"x1":0.6134,"y0":0.1444,"y1":0.16670000000000004},{"x0":0.5745,"x1":0.6275999999999999,"y0":0.1222,"y1":0.14440000000000003},{"x0":0.5887,"x1":0.6417999999999999,"y0":0.1037,"y1":0.12220000000000003},{"x0":0.6028,"x1":0.6559999999999999,"y0":0.0815,"y1":0.10370000000000004},{"x0":0.0603,"x1":0.08149999999999995,"y0":0.10370000000000004,"y1":0.2074},{"x0":0.0816,"x1":0.08859999999999994,"y0":0.10370000000000004,"y1":0.2074},{"x0":0.2128,"x1":0.22689999999999994,"y0":0.10370000000000004,"y1":0.2074},{"x0":0.227,"x1":0.24459999999999996,"y0":0.10370000000000004,"y1":0.2074},{"x0":0.5177,"x1":0.578,"y0":0.1852,"y1":0.20740000000000003},{"x0":0.5177,"x1":0.5567,"y0":0.2074,"y1":0.22590000000000005},{"x0":0.5177,"x1":0.5425,"y0":0.2259,"y1":0.24810000000000004},{"x0":0.5177,"x1":0.8403999999999999,"y0":0.2889,"y1":0.31110000000000004},{"x0":0.5177,"x1":0.8403999999999999,"y0":0.3111,"y1":0.33330000000000004},{"x0":0.539,"x1":0.5956999999999999,"y0":0.1667,"y1":0.18520000000000003},{"x0":0.5532,"x1":0.6134,"y0":0.1444,"y1":0.16670000000000004},{"x0":0.5745,"x1":0.6275999999999999,"y0":0.1222,"y1":0.14440000000000003},{"x0":0.5887,"x1":0.6417999999999999,"y0":0.1037,"y1":0.12220000000000003},{"x0":0.7021,"x1":0.7516999999999999,"y0":0.1037,"y1":0.12220000000000003},{"x0":0.7163,"x1":0.7729999999999999,"y0":0.1222,"y1":0.14440000000000003},{"x0":0.734,"x1":0.7942999999999999,"y0":0.1444,"y1":0.16670000000000004},{"x0":0.7553,"x1":0.8156,"y0":0.1667,"y1":0.18520000000000003},{"x0":0.7695,"x1":0.8403999999999999,"y0":0.1852,"y1":0.20740000000000003},{"x0":0.7943,"x1":0.8652,"y0":0.2074,"y1":0.22590000000000005},{"x0":0.8121,"x1":0.8936,"y0":0.2259,"y1":0.24810000000000004},{"x0":0.8404,"x1":0.9289999999999999,"y0":0.2481,"y1":0.27040000000000003},{"x0":0.8688,"x1":0.9289999999999999,"y0":0.2704,"y1":0.28890000000000005},{"x0":0.8936,"x1":0.9289999999999999,"y0":0.2889,"y1":0.31110000000000004},{"x0":0.0567,"x1":0.36519999999999997,"y0":0.2074,"y1":0.22590000000000005},{"x0":0.0567,"x1":0.36519999999999997,"y0":0.2259,"y1":0.24810000000000004},{"x0":0.0567,"x1":0.36519999999999997,"y0":0.2481,"y1":0.27040000000000003},{"x0":0.4184,"x1":0.49289999999999995,"y0":0.2704,"y1":0.28890000000000005},{"x0":0.4433,"x1":0.5176999999999999,"y0":0.2481,"y1":0.27040000000000003},{"x0":0.4716,"x1":0.5425,"y0":0.2259,"y1":0.24810000000000004},{"x0":0.4965,"x1":0.5567,"y0":0.2074,"y1":0.22590000000000005},{"x0":0.0567,"x1":0.36519999999999997,"y0":0.2259,"y1":0.24810000000000004},{"x0":0.0603,"x1":0.08149999999999995,"y0":0.27040000000000003,"y1":0.3741},{"x0":0.0603,"x1":0.08149999999999995,"y0":0.41480000000000006,"y1":0.43700000000000006},{"x0":0.0816,"x1":0.08859999999999994,"y0":0.27040000000000003,"y1":0.3741},{"x0":0.0816,"x1":0.08859999999999994,"y0":0.41480000000000006,"y1":0.43700000000000006},{"x0":0.2128,"x1":0.22689999999999994,"y0":0.27040000000000003,"y1":0.3741},{"x0":0.2128,"x1":0.22689999999999994,"y0":0.41480000000000006,"y1":0.43700000000000006},{"x0":0.227,"x1":0.24459999999999996,"y0":0.27040000000000003,"y1":0.3741},{"x0":0.227,"x1":0.24459999999999996,"y0":0.41480000000000006,"y1":0.43700000000000006},{"x0":0.8688,"x1":0.9573999999999999,"y0":0.2704,"y1":0.28890000000000005},{"x0":0.8936,"x1":1,"y0":0.2889,"y1":0.31110000000000004},{"x0":0.9291,"x1":0.9928999999999999,"y0":0.3111,"y1":0.33330000000000004},{"x0":0.3546,"x1":0.4396999999999999,"y0":0.3111,"y1":0.33330000000000004},{"x0":0.3688,"x1":0.40779999999999994,"y0":0.3333,"y1":0.35180000000000006},{"x0":0.383,"x1":0.47159999999999996,"y0":0.2889,"y1":0.31110000000000004},{"x0":0.656,"x1":0.6666,"y0":0.33330000000000004,"y1":0.437},{"x0":0.6667,"x1":0.6843999999999999,"y0":0.33330000000000004,"y1":0.437},{"x0":0.0567,"x1":0.36519999999999997,"y0":0.3741,"y1":0.39260000000000006},{"x0":0.0567,"x1":0.36519999999999997,"y0":0.3926,"y1":0.41480000000000006},{"x0":0.0603,"x1":0.08149999999999995,"y0":0.437,"y1":0.5407},{"x0":0.0816,"x1":0.08859999999999994,"y0":0.437,"y1":0.5407},{"x0":0.2128,"x1":0.22689999999999994,"y0":0.437,"y1":0.5407},{"x0":0.227,"x1":0.24459999999999996,"y0":0.437,"y1":0.5407},{"x0":0.4539,"x1":0.9007,"y0":0.437,"y1":0.45560000000000006},{"x0":0.4539,"x1":0.9007,"y0":0.4556,"y1":0.47780000000000006},{"x0":0.4574,"x1":0.47869999999999996,"y0":0.47780000000000006,"y1":0.6444},{"x0":0.4787,"x1":0.48929999999999996,"y0":0.47780000000000006,"y1":0.6444},{"x0":0.6099,"x1":0.6241,"y0":0.7148,"y1":0.7481},{"x0":0.6241,"x1":0.6453,"y0":0.6259,"y1":0.6444},{"x0":0.6241,"x1":0.6453,"y0":0.6852,"y1":0.7481},{"x0":0.6454,"x1":0.6666,"y0":0.47780000000000006,"y1":0.6444},{"x0":0.6454,"x1":0.6666,"y0":0.6852,"y1":0.7333000000000001},{"x0":0.6667,"x1":0.6843999999999999,"y0":0.47780000000000006,"y1":0.6444},{"x0":0.6667,"x1":0.6843999999999999,"y0":0.6852,"y1":0.737},{"x0":0.6844,"x1":0.7055999999999999,"y0":0.47780000000000006,"y1":0.5222},{"x0":0.6844,"x1":0.7055999999999999,"y0":0.6852,"y1":0.7481},{"x0":0.7057,"x1":0.7198,"y0":0.7259,"y1":0.7481},{"x0":0.8652,"x1":0.8723,"y0":0.47780000000000006,"y1":0.6444},{"x0":0.8723,"x1":0.8936,"y0":0.47780000000000006,"y1":0.6444},{"x0":0.0567,"x1":0.40069999999999995,"y0":0.5407,"y1":0.5593},{"x0":0.0567,"x1":0.40069999999999995,"y0":0.5593,"y1":0.5815},{"x0":0.0567,"x1":0.40069999999999995,"y0":0.5815,"y1":0.6037},{"x0":0.0567,"x1":0.40069999999999995,"y0":0.5593,"y1":0.5815},{"x0":0.3723,"x1":0.39359999999999995,"y0":0.6037,"y1":0.863},{"x0":0.3511,"x1":0.37229999999999996,"y0":0.6037,"y1":0.9407000000000001},{"x0":0.3333,"x1":0.3509999999999999,"y0":0.8074,"y1":0.9556},{"x0":0.3121,"x1":0.33329999999999993,"y0":0.9037,"y1":0.9556},{"x0":0.3121,"x1":0.33329999999999993,"y0":0.7481,"y1":0.7667},{"x0":0.2943,"x1":0.31199999999999994,"y0":0.9444,"y1":0.9556},{"x0":0.2943,"x1":0.31199999999999994,"y0":0.6889,"y1":0.7741},{"x0":0.4574,"x1":0.8970999999999999,"y0":0.6444,"y1":0.6667000000000001},{"x0":0.4539,"x1":0.9007,"y0":0.6667,"y1":0.6852},{"x0":0.4362,"x1":0.5141,"y0":0.9148,"y1":0.937},{"x0":0.4681,"x1":0.5389999999999999,"y0":0.8926,"y1":0.9148000000000001},{"x0":0.4965,"x1":0.5567,"y0":0.8741,"y1":0.8926000000000001},{"x0":0.5142,"x1":0.5743999999999999,"y0":0.8519,"y1":0.8741},{"x0":0.539,"x1":0.5922,"y0":0.8333,"y1":0.8518},{"x0":0.5532,"x1":0.6063,"y0":0.8111,"y1":0.8333},{"x0":0.5709,"x1":0.6204999999999999,"y0":0.7889,"y1":0.8111},{"x0":0.5851,"x1":0.6312,"y0":0.7704,"y1":0.7889},{"x0":0.5957,"x1":0.6417999999999999,"y0":0.7481,"y1":0.7704000000000001},{"x0":0.6879,"x1":0.734,"y0":0.7481,"y1":0.7704000000000001},{"x0":0.7021,"x1":0.7482,"y0":0.7704,"y1":0.7889},{"x0":0.7163,"x1":0.7695,"y0":0.7889,"y1":0.8111},{"x0":0.734,"x1":0.7907,"y0":0.8111,"y1":0.8333},{"x0":0.7518,"x1":0.8119999999999999,"y0":0.8333,"y1":0.8518},{"x0":0.7695,"x1":0.8368,"y0":0.8519,"y1":0.8741},{"x0":0.7908,"x1":0.8652,"y0":0.8741,"y1":0.8926000000000001},{"x0":0.8121,"x1":0.9007,"y0":0.8926,"y1":0.9148000000000001},{"x0":0.8404,"x1":0.9360999999999999,"y0":0.9148,"y1":0.937},{"x0":0.2163,"x1":0.24459999999999996,"y0":0.8111,"y1":0.8333},{"x0":0.0035,"x1":0.035399999999999945,"y0":0.8741,"y1":0.8926000000000001},{"x0":0.3617,"x1":0.46449999999999997,"y0":0.9556,"y1":0.9778},{"x0":0.3688,"x1":0.42899999999999994,"y0":0.9778,"y1":1},{"x0":0.4043,"x1":0.48929999999999996,"y0":0.937,"y1":0.9556},{"x0":0.8723,"x1":0.9751,"y0":0.937,"y1":0.9556},{"x0":0.9007,"x1":0.9822,"y0":0.9556,"y1":0.9778},{"x0":0.1773,"x1":0.34389999999999993,"y0":0.9556,"y1":0.9778},{"x0":0.1844,"x1":0.32259999999999994,"y0":0.9778,"y1":1},{"x0":0.9397,"x1":0.9573999999999999,"y0":0.9778,"y1":0.9852000000000001}],"strokes":[{"region":{"x0":0,"y0":0.6444,"x1":0.078,"y1":0.8704},"along":"y","count":2,"note":"","ink":[{"x0":0.0532,"x1":0.078,"y0":0.6444,"y1":0.663},{"x0":0.0496,"x1":0.078,"y0":0.6667,"y1":0.6815},{"x0":0.0461,"x1":0.0745,"y0":0.6852,"y1":0.7037},{"x0":0.0426,"x1":0.0745,"y0":0.7074,"y1":0.7222},{"x0":0.039,"x1":0.0709,"y0":0.7259,"y1":0.7444},{"x0":0.0355,"x1":0.0674,"y0":0.7481,"y1":0.7667},{"x0":0.0319,"x1":0.0638,"y0":0.7704,"y1":0.7852},{"x0":0.0248,"x1":0.0603,"y0":0.7889,"y1":0.8074},{"x0":0.0177,"x1":0.0567,"y0":0.8111,"y1":0.8296},{"x0":0.0106,"x1":0.0496,"y0":0.8333,"y1":0.8481},{"x0":0,"x1":0.0426,"y0":0.8519,"y1":0.8704}]},{"region":{"x0":0.1135,"y0":0.6444,"x1":0.1631,"y1":0.8481},"along":"y","count":2,"note":"","ink":[{"x0":0.1241,"x1":0.1383,"y0":0.6444,"y1":0.663},{"x0":0.1135,"x1":0.1418,"y0":0.6667,"y1":0.6815},{"x0":0.117,"x1":0.1454,"y0":0.6852,"y1":0.7037},{"x0":0.1206,"x1":0.1489,"y0":0.7074,"y1":0.7222},{"x0":0.1241,"x1":0.1525,"y0":0.7259,"y1":0.7444},{"x0":0.1277,"x1":0.156,"y0":0.7481,"y1":0.7667},{"x0":0.1312,"x1":0.1596,"y0":0.7704,"y1":0.7852},{"x0":0.1312,"x1":0.1596,"y0":0.7889,"y1":0.8074},{"x0":0.1348,"x1":0.1631,"y0":0.8111,"y1":0.8296},{"x0":0.1348,"x1":0.1631,"y0":0.8333,"y1":0.8481}]},{"region":{"x0":0.1809,"y0":0.6444,"x1":0.2447,"y1":0.8074},"along":"y","count":2,"note":"","ink":[{"x0":0.1844,"x1":0.2057,"y0":0.6444,"y1":0.663},{"x0":0.1809,"x1":0.2128,"y0":0.6667,"y1":0.6815},{"x0":0.1879,"x1":0.2199,"y0":0.6852,"y1":0.7037},{"x0":0.195,"x1":0.227,"y0":0.7074,"y1":0.7222},{"x0":0.2021,"x1":0.2305,"y0":0.7259,"y1":0.7444},{"x0":0.2057,"x1":0.2376,"y0":0.7481,"y1":0.7667},{"x0":0.2128,"x1":0.2411,"y0":0.7704,"y1":0.7852},{"x0":0.2128,"x1":0.2447,"y0":0.7889,"y1":0.8074}]},{"region":{"x0":0.2482,"y0":0.6444,"x1":0.3156,"y1":0.7667},"along":"y","count":2,"note":"","ink":[{"x0":0.2482,"x1":0.2766,"y0":0.6444,"y1":0.663},{"x0":0.2553,"x1":0.2872,"y0":0.6667,"y1":0.6815},{"x0":0.2624,"x1":0.2979,"y0":0.6852,"y1":0.7037},{"x0":0.2695,"x1":0.3014,"y0":0.7074,"y1":0.7222},{"x0":0.2766,"x1":0.3085,"y0":0.7259,"y1":0.7444},{"x0":0.2837,"x1":0.3156,"y0":0.7481,"y1":0.7667}]}],"groups":[{"cells":[{"x0":0.0603,"x1":0.08149999999999995,"y0":0.6556,"y1":0.8},{"x0":0.039,"x1":0.06019999999999995,"y0":0.6556,"y1":0.863},{"x0":0.0177,"x1":0.038999999999999944,"y0":0.7593,"y1":0.8741},{"x0":0,"x1":0.01769999999999995,"y0":0.8333,"y1":0.8741}],"footprint":{"x0":0,"y0":0.6556,"x1":0.08149999999999995,"y1":0.8741}},{"cells":[{"x0":0.1135,"x1":0.12409999999999995,"y0":0.6667,"y1":0.7111000000000001},{"x0":0.1241,"x1":0.14529999999999996,"y0":0.6593,"y1":0.8518},{"x0":0.1454,"x1":0.16659999999999994,"y0":0.6926,"y1":0.8518}],"footprint":{"x0":0.1135,"y0":0.6593,"x1":0.16659999999999994,"y1":0.8518}},{"cells":[{"x0":0.1844,"x1":0.20559999999999995,"y0":0.6593,"y1":0.7407},{"x0":0.2057,"x1":0.22689999999999994,"y0":0.6593,"y1":0.8111},{"x0":0.227,"x1":0.24819999999999995,"y0":0.7222,"y1":0.8111}],"footprint":{"x0":0.1844,"y0":0.6593,"x1":0.24819999999999995,"y1":0.8111}},{"cells":[{"x0":0.2482,"x1":0.26949999999999996,"y0":0.6444,"y1":0.7000000000000001},{"x0":0.2695,"x1":0.29069999999999996,"y0":0.6444,"y1":0.7667},{"x0":0.2908,"x1":0.31199999999999994,"y0":0.6889,"y1":0.7704000000000001},{"x0":0.3121,"x1":0.31909999999999994,"y0":0.7481,"y1":0.7667}],"footprint":{"x0":0.2482,"y0":0.6444,"x1":0.31909999999999994,"y1":0.7704000000000001}}],"strokeInk":[[{"x0":0.0603,"x1":0.08149999999999995,"y0":0.6556,"y1":0.8},{"x0":0.039,"x1":0.06019999999999995,"y0":0.6556,"y1":0.863},{"x0":0.0177,"x1":0.038999999999999944,"y0":0.7593,"y1":0.8741},{"x0":0,"x1":0.01769999999999995,"y0":0.8333,"y1":0.8741}],[{"x0":0.1135,"x1":0.12409999999999995,"y0":0.6667,"y1":0.7111000000000001},{"x0":0.1241,"x1":0.14529999999999996,"y0":0.6593,"y1":0.8518},{"x0":0.1454,"x1":0.16659999999999994,"y0":0.6926,"y1":0.8518}],[{"x0":0.1844,"x1":0.20559999999999995,"y0":0.6593,"y1":0.7407},{"x0":0.2057,"x1":0.22689999999999994,"y0":0.6593,"y1":0.8111},{"x0":0.227,"x1":0.24819999999999995,"y0":0.7222,"y1":0.8111}],[{"x0":0.2482,"x1":0.26949999999999996,"y0":0.6444,"y1":0.7000000000000001},{"x0":0.2695,"x1":0.29069999999999996,"y0":0.6444,"y1":0.7667},{"x0":0.2908,"x1":0.31199999999999994,"y0":0.6889,"y1":0.7704000000000001},{"x0":0.3121,"x1":0.31909999999999994,"y0":0.7481,"y1":0.7667}]],"weight":9.114285714285847}}];
   var SOURCES = ["../../bit-counter/index.html"];
   var GLYPH = "験";
-
-  // ?only=reconstruction draws the reconstruction and nothing else: no panel
-  // furniture, no reference character, no mask, no guide. It is the image the
-  // proposal is judged on.
-  var ONLY = new URLSearchParams(location.search).get("only");
 
   var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
 
   // ---- 2x2 layout ----------------------------------------------------
   // A 原形        B 抽象形状
   // C 素材の運動   D 再構成
-  // The abstraction text can run to three lines, so the panel headings sit
-  // below it rather than inside it.
-  var CELL = { x: 60, y: 152, w: 580, h: 228 };
+  var CELL = { x: 60, y: 130, w: 580, h: 250 };
   var COL2 = 660;
-  var ROW2 = 396;
+  var ROW2 = 400;
 
   var GLYPH_CX = CELL.x + CELL.w / 2, GLYPH_CY = CELL.y + CELL.h / 2 - 6, GLYPH_SIZE = 216;
   var SHAPE_CX = COL2 + 290, SHAPE_CY = CELL.y + CELL.h / 2 - 6;
-  var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 244 };
-  var REC = { x: COL2, y: ROW2, w: 580, h: 244 };
-  // in the standalone mode the reconstruction is the whole frame
-  if (ONLY === "reconstruction") {
-    REC = { x: 0, y: 0, w: W, h: H };
-    CELL = { x: 0, y: 0, w: W, h: H };
-    MAT = { x: 0, y: 0, w: 0, h: 0 };
-  }
+  var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 250 };
+  var REC = ONLY ? { x: 0, y: 0, w: W, h: H } : { x: COL2, y: ROW2, w: 580, h: 250 };
   var MAT_W = 1280, MAT_H = 720;
 
   var mount = document.getElementById("mount");
@@ -77,10 +66,11 @@
     return f;
   }
 
-  var matFrame = null;
-  if (ONLY !== "reconstruction") {
-    matFrame = embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
-  }
+  // The material's own display is shown in panel 3 of the correspondence
+  // diagram. In the guide-free reconstruction it would sit ON TOP of the
+  // character, so it is not mounted there: that image is the reconstruction and
+  // nothing else.
+  var matFrame = ONLY ? null : embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
 
   // One hidden frame per part, used only to call the material's own
   // reconstruct() into the reconstruction panel. The material draws with its
@@ -124,35 +114,11 @@
 
   var inkBox = { x: 0, y: 0, w: 1, h: 1 };
   function measureGlyph() {
-    // The ink's own extent, read off the painted pixels. The font's metrics
-    // can miss a glyph's overhang, and a miss shows as a leftover stroke
-    // beside the substitution.
     gx.setTransform(1, 0, 0, 1, 0, 0);
     var m = gx.measureText(GLYPH);
     var l = m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight;
     var a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
-    var guess = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
-    try {
-      var data = gx.getImageData(0, 0, 520, 520).data;
-      var x0 = 520, y0 = 520, x1 = -1, y1 = -1;
-      for (var yy = 0; yy < 520; yy++) {
-        for (var xx = 0; xx < 520; xx++) {
-          if (data[(yy * 520 + xx) * 4 + 3] > 24) {
-            if (xx < x0) x0 = xx;
-            if (xx > x1) x1 = xx;
-            if (yy < y0) y0 = yy;
-            if (yy > y1) y1 = yy;
-          }
-        }
-      }
-      if (x1 >= x0 && y1 >= y0) {
-        inkBox = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
-        return;
-      }
-    } catch (e) {
-      // a canvas that will not be read falls back to the metrics
-    }
-    inkBox = guess;
+    inkBox = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
   }
   measureGlyph();
 
@@ -167,158 +133,183 @@
   }
 
   // Where a stroke sits in the reconstruction panel, in panel pixels.
-  //
-  // The character is mapped by its INK BOX, not by its em box. An em-box map
-  // makes the reconstruction whatever size the font's side bearings happen to
-  // be -- for a narrow character like し the ink came out around 100px in a
-  // 250px cell, and for a wide one it overflowed. A correspondence you cannot
-  // see is not evidence, so the character's ink is fitted to a fixed size and
-  // panels 1 and 4 use the SAME mapping: the reconstruction can be compared
-  // against the character stroke by stroke.
-  // the standalone reconstruction fills the frame; in the four-panel sheet the
-  // character is sized to sit beside the other three panels
-  var FIT = ONLY === "reconstruction" ? 540 : 212;
-  var INK_SCALE = FIT / Math.max(inkBox.w, inkBox.h);
-  var INK_CX = inkBox.x + inkBox.w / 2;
-  var INK_CY = inkBox.y + inkBox.h / 2;
-  var REC_SCALE = INK_SCALE;
-  var REC_GLYPH_X = REC.x + REC.w / 2 - INK_CX * REC_SCALE;
-  var REC_GLYPH_Y = REC.y + REC.h / 2 - INK_CY * REC_SCALE;
+  // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
+  // the glyph's ink box into the reconstruction cell, so the reconstruction
+  // sits where the character would.
+  var REC_SCALE = (ONLY ? 540 : 215) / 520;
+  var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
+  var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
 
-  function partBoxes(part) {
-    var out = [];
-    var merged = part.parts || [];
-    for (var i = 0; i < merged.length; i++) {
-      var r = merged[i];
-      out.push({
+  // The unit's ink, in panel pixels.
+  //
+  // The unit is a set of the character's MEASURED STROKES, so its place is
+  // measured too: the material stands on the ink those strokes actually own,
+  // and the cut removes exactly that ink. A rectangle could not say "the
+  // horizontal bars and not the vertical that crosses them".
+  function inkRect(cell) {
+    return {
+      x: REC_GLYPH_X + (inkBox.x + cell.x0 * inkBox.w) * REC_SCALE,
+      y: REC_GLYPH_Y + (inkBox.y + cell.y0 * inkBox.h) * REC_SCALE,
+      w: (cell.x1 - cell.x0) * inkBox.w * REC_SCALE,
+      h: (cell.y1 - cell.y0) * inkBox.h * REC_SCALE
+    };
+  }
+
+  // The character's own ink, as a canvas the material can punch a hole in.
+  var silhouetteCv = null;
+  function characterMask() {
+    if (!silhouetteCv) {
+      silhouetteCv = document.createElement("canvas");
+      silhouetteCv.width = 520;
+      silhouetteCv.height = 520;
+    }
+    var g = silhouetteCv.getContext("2d");
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, 520, 520);
+    g.drawImage(glyphCv, 0, 0);
+    return silhouetteCv;
+  }
+
+  // The substitution spec in panel pixels: what the material has to answer.
+  function substitutionSpec(part) {
+    var u = part.unit;
+    var boxes = (u.strokes || []).map(function (st) {
+      var r = st.region;
+      return {
         x: REC_GLYPH_X + (inkBox.x + r.x0 * inkBox.w) * REC_SCALE,
         y: REC_GLYPH_Y + (inkBox.y + r.y0 * inkBox.h) * REC_SCALE,
         w: (r.x1 - r.x0) * inkBox.w * REC_SCALE,
         h: (r.y1 - r.y0) * inkBox.h * REC_SCALE,
-      });
-    }
-    return out;
-  }
-
-  function strokeBoxes(part) {
-    var out = [];
-    for (var s = 0; s < part.strokes.length; s++) {
-      var st = part.strokes[s];
-      out.push({
-        x: REC_GLYPH_X + (inkBox.x + st.region.x0 * inkBox.w) * REC_SCALE,
-        y: REC_GLYPH_Y + (inkBox.y + st.region.y0 * inkBox.h) * REC_SCALE,
-        w: (st.region.x1 - st.region.x0) * inkBox.w * REC_SCALE,
-        h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
-        count: st.count,
         along: st.along,
         curve: st.curve,
         note: st.note
-      });
+      };
+    });
+    // The pieces the material answers one at a time, each with its own ink
+    // extent, so a material that puts one of its own parts on each piece
+    // stands the part ON the piece rather than on a shared box.
+    var groups = (u.groups || []).map(function (g) {
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (var i = 0; i < g.cells.length; i++) {
+        var c = g.cells[i];
+        x0 = Math.min(x0, c.x0); y0 = Math.min(y0, c.y0);
+        x1 = Math.max(x1, c.x1); y1 = Math.max(y1, c.y1);
+      }
+      return {
+        x: REC_GLYPH_X + (inkBox.x + x0 * inkBox.w) * REC_SCALE,
+        y: REC_GLYPH_Y + (inkBox.y + y0 * inkBox.h) * REC_SCALE,
+        w: (x1 - x0) * inkBox.w * REC_SCALE,
+        h: (y1 - y0) * inkBox.h * REC_SCALE
+      };
+    });
+    var f = u.footprint;
+    return {
+      boxes: boxes,
+      groups: groups,
+      count: groups.length || boxes.length || 1,
+      unitWidth: (f.x1 - f.x0) * inkBox.w * REC_SCALE,
+      unitHeight: (f.y1 - f.y0) * inkBox.h * REC_SCALE,
+      mask: characterMask(),
+      maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
+      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
+      glyphScale: REC_SCALE,
+      unit: u.name,
+      mode: u.mode,
+      // how thick the ink the material replaces is, in panel pixels. A material
+      // that answers with a hairline has not answered the stroke: the stroke
+      // was carrying the figure's weight.
+      unitWeight: (u.weight || 0) * REC_SCALE,
+      unitInk: (u.ink || []).map(inkRect),
+      strokeInk: (u.strokeInk || []).map(function (cells) { return cells.map(inkRect); }),
+      shape: part.shape,
+      x: REC_GLYPH_X + (inkBox.x + f.x0 * inkBox.w) * REC_SCALE,
+      y: REC_GLYPH_Y + (inkBox.y + f.y0 * inkBox.h) * REC_SCALE,
+      w: (f.x1 - f.x0) * inkBox.w * REC_SCALE,
+      h: (f.y1 - f.y0) * inkBox.h * REC_SCALE
+    };
+  }
+
+  // The character with the unit's ink cut out of it, in the glyph's own
+  // resolution -- the resolution the measurement was taken at.
+  //
+  // Cut at the panel's scale and the ink's edge falls between the scaled
+  // cells: the stroke that was replaced leaves a row of dashes behind. The
+  // measurement only sees a stroke's core, so the cut reaches one pixel
+  // further, to take the antialiased fringe with it -- and the strokes that
+  // STAY are punched back out, so the wider cut cannot nibble at them.
+  var cutCache = {};
+  function glyphWithout(cells, others) {
+    var key = "";
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      key += c.x0 + "," + c.y0 + "," + c.x1 + "," + c.y1 + ";";
     }
-    return out;
+    key += "|";
+    for (var j = 0; j < (others || []).length; j++) {
+      var o = others[j];
+      key += o.x0 + "," + o.y0 + "," + o.x1 + "," + o.y1 + ";";
+    }
+    if (cutCache[key]) return cutCache[key];
+
+    var mask = document.createElement("canvas");
+    mask.width = 520;
+    mask.height = 520;
+    var m = mask.getContext("2d");
+    m.clearRect(0, 0, 520, 520);
+    m.fillStyle = "#fff";
+    for (var k = 0; k < cells.length; k++) {
+      var r = inkRect(cells[k]);
+      m.fillRect(Math.floor(r.x + 0.5) - 1, Math.floor(r.y + 0.5) - 1,
+                 Math.ceil(r.x + r.w - 0.5) - Math.floor(r.x + 0.5) + 2,
+                 Math.ceil(r.y + r.h - 0.5) - Math.floor(r.y + 0.5) + 2);
+    }
+    m.globalCompositeOperation = "destination-out";
+    m.fillStyle = "#000";
+    for (var n = 0; n < (others || []).length; n++) {
+      var p = inkRect(others[n]);
+      m.fillRect(Math.floor(p.x + 0.5), Math.floor(p.y + 0.5),
+                 Math.ceil(p.x + p.w - 0.5) - Math.floor(p.x + 0.5),
+                 Math.ceil(p.y + p.h - 0.5) - Math.floor(p.y + 0.5));
+    }
+
+    var cv = document.createElement("canvas");
+    cv.width = 520;
+    cv.height = 520;
+    var g = cv.getContext("2d");
+    g.drawImage(glyphCv, 0, 0);
+    g.globalCompositeOperation = "destination-out";
+    g.drawImage(mask, 0, 0);
+    cutCache[key] = cv;
+    return cv;
+  }
+
+  /**
+   * The character as live type, with the UNIT's ink cut out of it.
+   *
+   * The cut is by INK, not by rectangle. A rectangle would take the crossing
+   * with it: 「た」の横画の連なりを層に置き換えると、縦まで切れて棒だけが残る。
+   * The cells are the ink the unit's strokes own and nothing else, so a
+   * stroke the unit does not contain keeps every pixel it claims.
+   *
+   * NO faint reference is laid under it. The reference is not what makes the
+   * drawing read; the type is.
+   */
+  function drawLiveType(ctx, cut, others) {
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.drawImage(glyphWithout(cut, others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+    ctx.restore();
   }
 
   var framesReady = false;
   var loaded = 0;
   function onFrame() {
     loaded += 1;
-    if (loaded >= partFrames.length) {
-      framesReady = true;
-      // Headless capture issues very few BeginFrames, so the rAF loop may
-      // never run again after the last iframe loads. Paint one full frame
-      // here so the reconstruction panel is never captured empty.
-      draw(performance.now() - t0);
-    }
+    if (loaded >= partFrames.length) framesReady = true;
   }
   for (var k = 0; k < partFrames.length; k++) partFrames[k].onload = onFrame;
 
   var reconstructed = false;
-
-
-  // The character's own outline, drawn faintly in the collage panel so the
-  // substitution can be read against what it replaces.
-  function drawCharacterReference() {
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-    ctx.restore();
-  }
-
-  // The substitution spec in panel pixels. The material receives the region it
-  // has to answer and draws its own form there.
-  var silhouetteCv = null;
-  function characterMask(x, y, w, h) {
-    // the character's own ink, drawn into the region it is substituting for
-    if (!silhouetteCv) {
-      silhouetteCv = document.createElement("canvas");
-      silhouetteCv.width = 520;
-      silhouetteCv.height = 520;
-    }
-    var m = silhouetteCv.getContext("2d");
-    m.setTransform(1, 0, 0, 1, 0, 0);
-    m.clearRect(0, 0, 520, 520);
-    m.drawImage(glyphCv, 0, 0);
-    return silhouetteCv;
-  }
-
-  function substitutionSpec(sub, part) {
-    var r = sub.region;
-    return {
-      boxes: part ? strokeBoxes(part) : [],
-      mask: characterMask(),
-      // the character's ink box in the mask canvas' OWN coordinates, and the
-      // panel origin, so a material can map its own region back into them
-      maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
-      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
-      glyphScale: REC_SCALE,
-      unit: sub.unit,
-      mode: sub.mode,
-      count: sub.count || 1,
-      shape: sub.shape || "rect",
-      x: REC_GLYPH_X + (inkBox.x + r.x0 * inkBox.w) * REC_SCALE,
-      y: REC_GLYPH_Y + (inkBox.y + r.y0 * inkBox.h) * REC_SCALE,
-      w: (r.x1 - r.x0) * inkBox.w * REC_SCALE,
-      h: (r.y1 - r.y0) * inkBox.h * REC_SCALE,
-    };
-  }
-
-
-  /**
-   * The character as live type, with the substituted region cut out of it.
-   *
-   * The whole-character proposals are not a material filling the character's
-   * strokes. They are the character SET IN TYPE, with one declared part
-   * replaced by the material's own form. So the reconstruction is drawn the way
-   * a reader would see it -- type, with a hole where the material stands --
-   * and NO faint reference is laid under it. The reference is not what makes
-   * the drawing read; the type is.
-   */
-  function drawLiveType(ctx, holes) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
-    for (var i = 0; i < holes.length; i++) {
-      ctx.rect(holes[i].x - 2, holes[i].y - 2, holes[i].w + 4, holes[i].h + 4);
-    }
-    ctx.clip("evenodd");
-    ctx.globalAlpha = 1;
-    ctx.drawImage(
-      glyphCv,
-      REC_GLYPH_X,
-      REC_GLYPH_Y,
-      520 * REC_SCALE,
-      520 * REC_SCALE,
-    );
-    ctx.restore();
-  }
-
-  // the reference-bearing version, kept as an auxiliary inset
-  function drawReference(ctx) {
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-    ctx.restore();
-  }
 
   function drawReconstruction(phase) {
     // panel ground
@@ -335,47 +326,30 @@
     var failure = null;
     for (var p = 0; p < partFrames.length; p++) {
       var mat = partFrames[p].contentWindow && partFrames[p].contentWindow.MATERIAL;
-      var sub = PARTS[p].substitution;
-      var legacy = false;
-      if (!mat) continue;
-      if (!sub && typeof mat.reconstruct !== "function") continue;
-      if (!sub) legacy = true;
+      var unit = PARTS[p].unit;
+      if (!mat || !unit || typeof mat.substitute !== "function") continue;
       ctx.save();
       ctx.beginPath();
       ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
       ctx.clip();
       try {
-        if (sub && typeof mat.substitute === "function") {
-          // the collage: the character as live type, with the material's own
-          // form standing in the declared part. No reference under it: the
-          // drawing has to read on its own.
-          var spec = substitutionSpec(sub, PARTS[p]);
-          drawLiveType(ctx, [{ x: spec.x, y: spec.y, w: spec.w, h: spec.h }]);
-          if (sub.mode === "per-part") {
-            // a unit made of several parts: the material stands at each of them.
-            // The parts are the MERGED strokes — 「た」's vertical is one part,
-            // not the nine pieces it is tiled with.
-            var parts = partBoxes(PARTS[p]);
-            drawLiveType(ctx, parts);
-            for (var q = 0; q < parts.length; q++) {
-              var one = substitutionSpec(sub, PARTS[p]);
-              one.x = parts[q].x;
-              one.y = parts[q].y;
-              one.w = parts[q].w;
-              one.h = parts[q].h;
-              mat.substitute(ctx, one, phase);
-            }
-          } else {
-            mat.substitute(ctx, substitutionSpec(sub, PARTS[p]), phase);
-          }
-          drew = true;
-        } else if (legacy) {
-          var boxes = strokeBoxes(PARTS[p]);
-          if (boxes.length) {
-            mat.reconstruct(ctx, boxes, phase);
-            drew = true;
-          }
+        // The collage: the character as live type, with the material's own
+        // form standing in the declared unit. No reference under it: the
+        // drawing has to read on its own.
+        var spec = substitutionSpec(PARTS[p]);
+        if (unit.mode === "field") {
+          // the material is a presence OVER the unit, not a solid object that
+          // replaces it: the type stays under it
+          drawLiveType(ctx, [], []);
+          mat.substitute(ctx, spec, phase);
+        } else {
+          // the unit's own INK leaves the character. A stroke the unit does
+          // not contain keeps every pixel it claims, so the vertical that
+          // crosses a replaced bar keeps its continuity.
+          drawLiveType(ctx, unit.cut, unit.others);
+          mat.substitute(ctx, spec, phase);
         }
+        drew = true;
       } catch (e) {
         // A swallowed exception used to print "no reconstruct", which is a
         // different failure and hides the real one. Report it.
@@ -384,6 +358,7 @@
       ctx.restore();
     }
     reconstructed = drew;
+
     // Exposed so a checker can read, per proposal, whether the reconstruction
     // actually drew and whether it threw. A missing reconstruction and a
     // broken one are different failures and must not look alike.
@@ -406,24 +381,18 @@
   }
 
   function draw(t) {
-    if (ONLY === "reconstruction") {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = "#f7f4ee";
-      ctx.fillRect(0, 0, W, H);
-      drawReconstruction(((t % 2000) + 2000) % 2000 / 2000);
-      return;
-    }
     ctx.fillStyle = "#f7f4ee";
     ctx.fillRect(0, 0, W, H);
 
-    // ---- A. the original character: outline only, region filled
-    // The character is mapped by its ink box with the same scale panel 4 uses,
-    // so the two panels are directly comparable.
+    // ---- A. the original character: outline only, the unit's ink filled
+    if (!ONLY) {
     ctx.save();
-    ctx.translate(GLYPH_CX - INK_CX * INK_SCALE, GLYPH_CY - INK_CY * INK_SCALE);
-    ctx.scale(INK_SCALE, INK_SCALE);
+    ctx.translate(GLYPH_CX, GLYPH_CY);
+    var scale = GLYPH_SIZE / 520;
+    ctx.scale(scale, scale);
+    ctx.translate(-260, -260);
 
-    ctx.lineWidth = 2.4 / INK_SCALE;
+    ctx.lineWidth = 2.4 / scale;
     ctx.strokeStyle = "rgba(" + INK + ",0.34)";
     ctx.font = FONT;
     ctx.textAlign = "center";
@@ -441,9 +410,15 @@
     rc.clearRect(0, 0, 520, 520);
     rc.fillStyle = "#000";
     for (var q = 0; q < PARTS.length; q++) {
-      for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
-        regionPath(rc, PARTS[q].regions[q2]);
-        rc.fill();
+      var cells = PARTS[q].unit ? PARTS[q].unit.ink : [];
+      for (var q2 = 0; q2 < cells.length; q2++) {
+        var cc = cells[q2];
+        rc.fillRect(
+          inkBox.x + cc.x0 * inkBox.w,
+          inkBox.y + cc.y0 * inkBox.h,
+          (cc.x1 - cc.x0) * inkBox.w,
+          (cc.y1 - cc.y0) * inkBox.h
+        );
       }
     }
     m2.globalCompositeOperation = "source-in";
@@ -453,23 +428,28 @@
     m2.globalCompositeOperation = "source-over";
     ctx.drawImage(mask, 0, 0);
     ctx.restore();
+    }
 
     // ---- B. the abstract shape
-    for (var i = 0; i < PARTS.length; i++) {
-      drawShape(ctx, PARTS[i].shape, SHAPE_CX, SHAPE_CY, "rgba(" + INK + ",0.66)");
+    if (!ONLY) {
+      for (var i = 0; i < PARTS.length; i++) {
+        drawShape(ctx, PARTS[i].shape, SHAPE_CX, SHAPE_CY, "rgba(" + INK + ",0.66)");
+      }
     }
 
     // ---- D. the reconstruction
     drawReconstruction(((t % 2000) + 2000) % 2000 / 2000);
 
     // ---- panel headings
+    if (!ONLY) {
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 12);
-    ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 12);
-    ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 12);
-    ctx.fillText("4 再構成（下絵なし・実素材を字形へ置換）", REC.x + REC.w / 2, REC.y - 12);
+    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 14);
+    ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 14);
+    ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 14);
+    ctx.fillText("4 再構成（実素材を字形へ局所配置）", REC.x + REC.w / 2, REC.y - 14);
+    }
 
     // ---- the part label under the material
     ctx.fillStyle = "rgba(" + INK + ",0.86)";
@@ -477,17 +457,19 @@
     ctx.fillText(PARTS[0].label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 26);
 
     // ---- the title and the abstraction
+    if (!ONLY) {
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(" + INK + ",0.94)";
     ctx.font = "600 26px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
     ctx.fillText("馬下部の四点を4ビットカウンタにした「験」", 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, "「験」の馬偏下部の四点を、4段のカウンタに置き換える。四点が四ビットになり、反転の順序が性格になる。", 60, 76, 1160, 22);
+    wrapText(ctx, "「験」の馬偏下部の四点を、4段のカウンタに置き換える。四点が四ビットになり、反転の順序が性格になる。", 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
     ctx.fillText("proposal-験-four-bits  /  bit-counter", 60, 700);
+    }
   }
 
   function arrow(c, x, y, dir) {
@@ -524,6 +506,38 @@
   ctx.lineWidth = 2;
   ctx.lineCap = "round";
   switch (shape) {
+    case "horizontal-plane-stack": {
+      for (let i = 0;i < 4; i++) {
+        const py = -52 + i * 34, half = 62 - i * 6;
+        ctx.globalAlpha = 1 - i * 0.14;
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(half, py);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(-half + 11, py + 11);
+        ctx.moveTo(half, py);
+        ctx.lineTo(half + 11, py + 11);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "allocated-slots": {
+      for (let i = 0;i < 6; i++) {
+        const py = -72 + i * 26;
+        if (i === 1 || i === 4) {
+          ctx.setLineDash([5, 4]);
+          ctx.globalAlpha = 0.9;
+        } else
+          ctx.globalAlpha = 1;
+        ctx.strokeRect(-66, py, 132, 20);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
     case "inheritance-fork": {
       ctx.beginPath();
       ctx.moveTo(0, 66);
@@ -539,6 +553,32 @@
       ctx.arc(-52, -60, 6, 0, Math.PI * 2);
       ctx.arc(58, -50, 6, 0, Math.PI * 2);
       ctx.fill();
+      break;
+    }
+    case "stacked-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = 54 - i * 34;
+        ctx.globalAlpha = 0.34 + i * 0.2;
+        ctx.strokeRect(-52 + i * 7, py - 26, 104 - i * 14, 22);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "conjugate-pair": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-74, 0);
+      ctx.lineTo(74, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(-24, s * 34, 12, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(42, s * 24, 9, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       break;
     }
     case "dot-matrix": {
@@ -608,6 +648,15 @@
       ctx.setLineDash([]);
       break;
     }
+    case "nested-levels": {
+      for (let i = 0;i < 4; i++) {
+        const w = 132 - (8 + i * 15) * 2, h = 96 - i * 20, y = 40 - i * 6;
+        ctx.globalAlpha = 0.35 + i * 0.18;
+        ctx.strokeRect(-w / 2, y - h / 2 + 44, w, h);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
     case "type-units": {
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
@@ -668,6 +717,24 @@
       ctx.arc(-46, -52, 5, 0, Math.PI * 2);
       ctx.arc(48, -44, 5, 0, Math.PI * 2);
       ctx.stroke();
+      break;
+    }
+    case "conformal-loop": {
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0;i < 8; i++) {
+        const a = i / 8 * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16);
+        ctx.lineTo(Math.cos(a * 3) * 62, Math.sin(a * 3) * 62);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
       break;
     }
     case "refine-spiral": {
@@ -957,66 +1024,289 @@
       ctx.globalAlpha = 1;
       break;
     }
-    case "ellipse": {
-      for (let i = 0;i < 3; i++) {
-        ctx.save();
-        ctx.rotate(-0.45 + i * 0.45);
-        ctx.scale(1, 0.34 + i * 0.16);
-        ctx.globalAlpha = 0.9 - i * 0.12;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 72, 72, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+    case "ribbon-traversal": {
+      const pts = [];
+      for (let q = 0;q <= 40; q++) {
+        const t = q / 40;
+        pts.push([-150 + t * 300, -104 + Math.sin(t * 2.1) * 118 + t * 44]);
       }
-      ctx.beginPath();
-      ctx.arc(0, 0, 5, 0, Math.PI * 2);
-      ctx.fill();
+      for (let q = 1;q < pts.length; q++) {
+        const u = (q - 1) / (pts.length - 1), r = Math.round(96 + 159 * u), g = Math.round(226 - 134 * u), b = Math.round(255 - 69 * u);
+        ctx.strokeStyle = `rgba(${r},${g},${b},0.9)`;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(pts[q - 1][0], pts[q - 1][1]);
+        ctx.lineTo(pts[q][0], pts[q][1]);
+        ctx.stroke();
+      }
       break;
     }
-    case "triangle": {
-      const pts = [[-58, -42], [62, -50], [8, 58]];
-      for (let i = 0;i < 3; i++) {
-        const a = pts[i], b = pts[(i + 1) % 3];
-        ctx.globalAlpha = 0.92 - i * 0.14;
+    case "slot-column": {
+      for (let i = 0;i < 6; i += 1) {
+        const py = -72 + i * 26;
+        if (i === 1 || i === 4) {
+          ctx.setLineDash([5, 4]);
+          ctx.globalAlpha = 0.9;
+        } else
+          ctx.globalAlpha = 1;
+        ctx.strokeRect(-66, py, 132, 20);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
+    case "plane-stack": {
+      for (let i = 0;i < 4; i += 1) {
+        const py = -52 + i * 34, half = 62 - i * 6;
+        ctx.globalAlpha = 1 - i * 0.14;
         ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(a[0], a[1]);
-        ctx.lineTo(b[0], b[1]);
-        ctx.closePath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(half, py);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(-half + 11, py + 11);
+        ctx.moveTo(half, py);
+        ctx.lineTo(half + 11, py + 11);
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
       break;
     }
-    case "dots": {
-      for (let r = 0;r < 7; r++)
-        for (let c = 0;c < 15; c++) {
-          const dx = (c - 7) / 7, dy = (r - 3) / 3.4, on = dx * dx + dy * dy < 0.3;
-          ctx.globalAlpha = on ? 0.92 : 0.28;
+    case "counter-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = 58 - i * 34, w = 96 - i * 12;
+        ctx.globalAlpha = 0.4 + i * 0.18;
+        ctx.strokeRect(-w / 2, py - 12, w, 22);
+        ctx.beginPath();
+        const period = 18 + i * 14;
+        for (let x = -w / 2 + 4;x < w / 2 - 4; x += 2) {
+          const y = py + (Math.floor((x + 60) / period) % 2 === 0 ? -6 : 6);
+          if (x === -w / 2 + 4)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 6, py - 12);
+        ctx.lineTo(w / 2 - 6, py - 34);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "flipflop-stages": {
+      for (let i = 0;i < 4; i++) {
+        const py = 56 - i * 32, w = 100 - i * 14;
+        ctx.globalAlpha = 0.45 + i * 0.16;
+        ctx.strokeRect(-w / 2, py - 13, w, 24);
+        ctx.beginPath();
+        ctx.arc(-w / 2 + 16, py - 1, 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-w / 2 + 26, py - 1);
+        ctx.lineTo(w / 2 - 10, py - 1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 70);
+      ctx.lineTo(0, 34);
+      ctx.stroke();
+      break;
+    }
+    case "mirror-points": {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-78, 0);
+      ctx.lineTo(78, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const s of [-1, 1])
+        for (let k = 0;k < 4; k++) {
+          ctx.globalAlpha = 1 - k * 0.2;
           ctx.beginPath();
-          ctx.arc(-70 + c * 10, -42 + r * 14, on ? 3.4 : 2.2, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.arc(-28 + k * 16, s * (34 - k * 6), 11 - k * 2, 0, Math.PI * 2);
+          ctx.stroke();
         }
       ctx.globalAlpha = 1;
       break;
     }
-    case "grid-lines": {
-      for (let i = 0;i < 6; i++) {
-        const x = -66 + i * 26;
+    case "warped-polar": {
+      for (let r = 1;r <= 4; r += 1) {
+        ctx.globalAlpha = 0.85 - r * 0.12;
         ctx.beginPath();
-        ctx.moveTo(x, -58);
-        ctx.quadraticCurveTo(x + 14, 0, x, 58);
+        for (let a = 0;a <= Math.PI * 2 + 0.01; a += 0.12) {
+          const rr = (r * 16) ** 1.35 / 2.2, x = Math.cos(a * r) * rr, y = Math.sin(a * r) * rr;
+          if (a === 0)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.closePath();
         ctx.stroke();
       }
-      for (let j = 0;j < 4; j++) {
-        const y = -46 + j * 31;
-        ctx.globalAlpha = 0.55;
+      ctx.globalAlpha = 1;
+      for (let i = 0;i < 10; i += 1) {
+        const a = i / 10 * Math.PI * 2;
         ctx.beginPath();
-        ctx.moveTo(-84, y);
-        ctx.lineTo(84, y + (j % 2 === 0 ? 8 : -8));
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * 74, Math.sin(a) * 74);
         ctx.stroke();
+      }
+      break;
+    }
+    case "traveller-grid": {
+      ctx.setLineDash([4, 4]);
+      for (let i = -3;i <= 3; i += 1) {
+        ctx.beginPath();
+        ctx.moveTo(i * 26, -72);
+        ctx.lineTo(i * 26, 72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-84, i * 22);
+        ctx.lineTo(84, i * 22);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.55;
+      ctx.fillRect(-84, -10, 168, 20);
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.moveTo(-78, 40);
+      ctx.lineTo(74, -34);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(74, -34, 6, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "heap-fragments": {
+      [
+        [-64, -50, 30, 22],
+        [-28, -46, 22, 30],
+        [4, -54, 34, 18],
+        [40, -40, 26, 26],
+        [-56, -14, 26, 26],
+        [-18, -20, 34, 18],
+        [26, -18, 22, 30],
+        [-46, 22, 32, 22],
+        [-4, 18, 26, 30],
+        [34, 26, 30, 18]
+      ].forEach((b, i) => {
+        ctx.globalAlpha = i % 3 === 0 ? 0.35 : 0.9;
+        ctx.strokeRect(b[0], b[1], b[2], b[3]);
+        if (i % 4 === 2) {
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(b[0] + 4, b[1] + 4, b[2] - 8, b[3] - 8);
+          ctx.setLineDash([]);
+        }
+      });
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "mesh-allocation": {
+      [
+        [-78, -62, 34, 28],
+        [-42, -62, 32, 28],
+        [-8, -62, 38, 28],
+        [32, -62, 30, 28],
+        [64, -62, 18, 28],
+        [-78, -32, 26, 26],
+        [-50, -32, 44, 26],
+        [-4, -32, 26, 26],
+        [24, -32, 58, 26],
+        [-78, -4, 44, 24],
+        [-32, -4, 28, 24],
+        [-2, -4, 34, 24],
+        [34, -4, 48, 24],
+        [-78, 22, 30, 26],
+        [-46, 22, 38, 26],
+        [-6, 22, 30, 26],
+        [26, 22, 56, 26],
+        [-70, 50, 40, 22],
+        [-28, 50, 30, 22],
+        [4, 50, 34, 22],
+        [40, 50, 42, 22]
+      ].forEach((c, i) => {
+        const fill = i * 7 % 5 / 5;
+        ctx.globalAlpha = 0.3 + fill * 0.6;
+        ctx.fillRect(c[0], c[1], c[2], c[3]);
         ctx.globalAlpha = 1;
+        ctx.strokeRect(c[0], c[1], c[2], c[3]);
+      });
+      break;
+    }
+    case "slab-stack": {
+      for (let i = 0;i < 6; i += 1) {
+        const py = -74 + i * 26, out = i === 2 || i === 5, half = out ? 78 : 66;
+        ctx.globalAlpha = out ? 1 : 0.6;
+        ctx.strokeRect(-half, py, half * 2, 18);
+        ctx.beginPath();
+        for (let x = -half + 6;x < half - 6; x += 5) {
+          const y = py + 9 + (Math.floor((x + 80) / (24 + i * 9)) % 2 === 0 ? -4 : 4);
+          if (x === -half + 6)
+            ctx.moveTo(x, y);
+          else
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
       }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "light-shafts": {
+      ctx.globalAlpha = 0.35;
+      for (let i = 0;i < 7; i += 1) {
+        const x = -80 + i * 26;
+        ctx.beginPath();
+        ctx.moveTo(x, -76);
+        ctx.lineTo(x + 34, 76);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(0, -70, 7, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case "waveguide-bundle": {
+      ctx.beginPath();
+      ctx.moveTo(0, 74);
+      ctx.lineTo(0, -8);
+      ctx.stroke();
+      const branches = [
+        [-58, -58],
+        [-16, -70],
+        [44, -58],
+        [72, -26]
+      ];
+      for (const [bx, by] of branches) {
+        ctx.beginPath();
+        ctx.moveTo(0, -8);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+        ctx.beginPath();
+        const len = Math.hypot(bx, by + 8);
+        for (let t = 0;t <= 1; t += 0.04) {
+          const px = bx * t, py = -8 + (by + 8) * t, amp = Math.sin(t * Math.PI) * 7, nx = -(by + 8) / len, ny = bx / len, w = Math.sin(t * 9) * amp;
+          if (t === 0)
+            ctx.moveTo(px + nx * w, py + ny * w);
+          else
+            ctx.lineTo(px + nx * w, py + ny * w);
+        }
+        ctx.stroke();
+      }
+      break;
+    }
+    case "taxonomy-nesting": {
+      for (let i = 0;i < 4; i += 1) {
+        const w = 132 - (8 + i * 15) * 2, h = 96 - i * 20, y = 40 - i * 6;
+        ctx.globalAlpha = 0.35 + i * 0.18;
+        ctx.strokeRect(-w / 2, y - h / 2 + 44, w, h);
+      }
+      ctx.globalAlpha = 1;
       break;
     }
     case "ribbon-traversal": {
@@ -1034,6 +1324,24 @@
         ctx.lineTo(pts[q][0], pts[q][1]);
         ctx.stroke();
       }
+      break;
+    }
+    case "grid-lines": {
+      ctx.setLineDash([4, 4]);
+      for (let i = -3;i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 26, -72);
+        ctx.lineTo(i * 26, 72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-84, i * 22);
+        ctx.lineTo(84, i * 22);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(-84, -9, 168, 18);
+      ctx.globalAlpha = 1;
       break;
     }
   }

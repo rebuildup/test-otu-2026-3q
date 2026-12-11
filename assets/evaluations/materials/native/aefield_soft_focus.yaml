@@ -8,7 +8,7 @@ subject:
     - {path: production/ae/aefield-soft-focus/build.mjs, sha256: "1b4757ac3dc856d320fcd69cb0b42691bbfc3ee2fae5b53a0f76ed20cb6b50f2"}
     - {path: production/ae/aefield-soft-focus/render.sh, sha256: "558a085de1f87b3bd6f7f63b566532ce959da6e31d4be42264a043e4744aa347"}
   spec:
-    - {path: production/ae/aefield-soft-focus/record.yaml, sha256: "67e32dffad9f4573a58a5380119b29af053e0b43aa10d44a719a3cdde46627e5"}
+    - {path: production/ae/aefield-soft-focus/record.yaml, sha256: "1507c6dfce7a785a7a9409c0f0dbfaaa003b343e7efe83748fe5f6c09cc03485"}
   previews:
     - {path: assets/previews/materials/aefield-soft-focus/still.png, sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}
     - {path: assets/previews/materials/aefield-soft-focus/motion.mp4, sha256: "5c17132d8fbc559bf835f6b67352296269df19e70536b76ebf93dcbeefd9567e"}
@@ -25,5 +25,5 @@ handoff:
   checked_by: agent:eval-01
   checked_at: 2026-12-08
   evidence:
-    - {path: production/ae/aefield-soft-focus/build.log, sha256: "328e01594f07b479fea839b5920c0fc4a7e62df7418b07c4594590257c757a03"}
-    - {path: production/ae/aefield-soft-focus/handoff.log, sha256: "48d3611cffaae5bed09a9de8c0b77068c4bc1f8a6619a561fdf11bb4a94bc406"}
+    - {path: production/ae/aefield-soft-focus/build.log, sha256: "3138c169e23b1c1769918aac133e7b8534669b98f66a94dfeddc4361a0fd90af"}
+    - {path: production/ae/aefield-soft-focus/handoff.log, sha256: "86561eeef41ef0a88bbc2cc516713e9149fee39d1d0f8bf8f26fa19fd355122b"}

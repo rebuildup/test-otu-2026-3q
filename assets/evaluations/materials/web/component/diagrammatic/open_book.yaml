@@ -6,10 +6,10 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/open-book/index.html, sha256: "32fffb3491664911b57b6860cc50246c227a674d1c9c7ed4477545dbe5e1b36e"}
-    - {path: production/web/open-book/main.js, sha256: "d19a2eeccee0bc48bb5376e97dfc1407eca93844c6fd12f8ee7e4a2cdb4f2473"}
+    - {path: production/web/open-book/main.js, sha256: "06408824ca85337153ef32b91b8e381140a185dfc947bd6eb7dbc7510bec8eb6"}
     - {path: production/web/open-book/capture.ts, sha256: "d897a69a49e138b106f1870fb668725bd5945e65d8ea6e416a12082c73125a6a"}
   spec:
-    - {path: production/web/open-book/record.yaml, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
+    - {path: production/web/open-book/record.yaml, sha256: "654c89d997b17c357c31766b0770ca2477bf16d6d2e75e1e4162d730ab7f8ef3"}
   previews:
     - {path: assets/previews/materials/open-book/still.png, sha256: "f13d7a5143e80dc9b5117c6a7530b4b487134b1a103c2e69374eb3dd36a4c74b"}
     - {path: assets/previews/materials/open-book/motion.mp4, sha256: "2f1640aaf8f922d6c905f7ee4b6440c16bc3242b1d3c458e6112e4b9380178a5"}

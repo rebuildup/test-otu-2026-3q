@@ -29,33 +29,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { strokesIn, mergedStrokesIn, orderAsWritten, type Stroke } from "./glyph-strokes";
+import { type Stroke } from "./glyph-strokes";
+import { measureUnit } from "./unit";
+import { UNITS } from "./units";
 
 /** A region of the character, in fractions of the glyph's ink box. */
 type Region = { x0: number; y0: number; x1: number; y1: number };
-
-/**
- * What the proposal abstracts, and how the material substitutes for it.
- *
- * The unit is free: the whole character, a radical, a set of strokes, a
- * curve, a hole, a count, a silhouette. What matters is that the MATERIAL
- * answers the unit with its own form — an open book standing in for a
- * rectangular region, four counter modules for four points, an ellipse for a
- * curved region. Filling the strokes with fragments of the material is NOT a
- * substitution, and the correspondence diagram refuses to call it one.
- */
-interface Substitution {
-  /** the thing being abstracted, in words */
-  unit: string;
-  /** where it sits, in fractions of the character's ink box */
-  region: Region;
-  /** how the material answers it */
-  mode: "whole" | "group" | "field" | "silhouette";
-  /** how many of the material's own parts answer the unit */
-  count?: number;
-  /** the reduced geometry the unit becomes */
-  shape?: "rect" | "ellipse" | "triangle" | "silhouette" | "dots" | "curve" | "cross";
-}
 
 interface Part {
   label: string;
@@ -63,12 +42,11 @@ interface Part {
   asset: string;
   assetPage: string;
   regions: Region[];
-  substitution?: Substitution;
   /**
    * Where this material's elements go when the character is rebuilt from it.
    * These are NOT written by hand: they are derived from the committed
    * measurement of the character (glyph-strokes.ts), so the reconstruction is
-   * 置かれた on the character's real strokes rather than on a hand-drawn guess.
+   * placed on the character's real strokes rather than on a hand-drawn guess.
    */
   strokes?: Stroke[];
 }
@@ -83,29 +61,6 @@ interface Proposal {
 
 const PROPOSALS: Proposal[] = [
   {
-    id: "proposal-お-curve-ellipse",
-    glyph: "お",
-    title: "曲線を楕円に集約した「お」",
-    abstraction:
-      "「お」の下部の弧を、扁平な三つの環を持つ一つの数理的造形に置き換える。弧の据わりではなく、閉じた曲線そのものが持ちうる運動をそのまま使う。",
-    parts: [
-      {
-        label: "下部の弧の領域",
-        shape: "ellipse",
-        asset: "gyre-ellipse",
-        assetPage: "production/web/gyre-ellipse/index.html",
-        regions: [{ x0: 0.3, y0: 0.42, x1: 0.92, y1: 0.96 }],
-        substitution: {
-          unit: "下部の弧の領域",
-          region: { x0: 0.3, y0: 0.42, x1: 0.92, y1: 0.96 },
-          mode: "whole",
-          count: 1,
-          shape: "ellipse",
-        },
-      },
-    ],
-  },
-  {
     id: "proposal-お-corner-facet",
     glyph: "お",
     title: "角を色面にした「お」",
@@ -113,18 +68,27 @@ const PROPOSALS: Proposal[] = [
       "「お」の折れ曲がった部分を、三つの三角の色面に置き換える。曲線のなめらかさを捨てて、面の切り替わりとして字的を作る。",
     parts: [
       {
-        label: "三画の折れ曲がった部分",
-        shape: "triangle",
+        label: "「の」の折れ曲がる三画",
+        shape: "mirror-points",
         asset: "fold-plane",
         assetPage: "production/web/fold-plane/index.html",
-        regions: [{ x0: 0.22, y0: 0.52, x1: 0.62, y1: 0.8 }],
-        substitution: {
-          unit: "三画の折れ曲がった部分",
-          region: { x0: 0.22, y0: 0.52, x1: 0.62, y1: 0.8 },
-          mode: "whole",
-          count: 1,
-          shape: "triangle",
-        },
+
+      },
+    ],
+  },
+  {
+    id: "proposal-お-curve-ellipse",
+    glyph: "お",
+    title: "曲線を楕円に集約した「お」",
+    abstraction:
+      "「お」の下部の弧を、扁平な三つの環を持つ一つの数理的造形に置き換える。弧の据わりではなく、閉じた曲線そのものが持ちうる運動をそのまま使う。",
+    parts: [
+      {
+        label: "「の」の円弧",
+        shape: "conformal-loop",
+        asset: "gyre-ellipse",
+        assetPage: "production/web/gyre-ellipse/index.html",
+
       },
     ],
   },
@@ -136,18 +100,27 @@ const PROPOSALS: Proposal[] = [
       "「お」全体を、点的面がシルエットになるドットグラフィックとして扱う。字形の輪郭を点の密度で-drive する。",
     parts: [
       {
-        label: "字形全体",
-        shape: "dots",
+        label: "字形全体（点の面）",
+        shape: "dot-matrix",
         asset: "dot-field",
         assetPage: "production/web/dot-field/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "字形全体",
-          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "silhouette",
-          count: 1,
-          shape: "dots",
-        },
+
+      },
+    ],
+  },
+  {
+    id: "proposal-し-column-plate",
+    glyph: "し",
+    title: "縦を層にした「し」",
+    abstraction:
+      "「し」の上端の縦を、板が層をなす積層した構造に置き換える。縦の画が「何段かの上階」になる。",
+    parts: [
+      {
+        label: "上端の縦",
+        shape: "horizontal-plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+
       },
     ],
   },
@@ -163,14 +136,7 @@ const PROPOSALS: Proposal[] = [
         shape: "ribbon-traversal",
         asset: "ribbon-sweep",
         assetPage: "production/web/ribbon-sweep/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "一筆の全体",
-          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "ribbon-traversal",
-        },
+
       },
     ],
   },
@@ -182,41 +148,11 @@ const PROPOSALS: Proposal[] = [
       "「し」の底で折れ曲がる部分を、折り畳まれた三角の色面に置き換える。なめらかな掃引を、面の切り替えとして読む。",
     parts: [
       {
-        label: "底で折れ曲がる部分",
-        shape: "triangle",
+        label: "底の縦の先端",
+        shape: "mirror-points",
         asset: "fold-plane",
         assetPage: "production/web/fold-plane/index.html",
-        regions: [{ x0: 0.02, y0: 0.68, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "底で折れ曲がる部分",
-          region: { x0: 0.02, y0: 0.68, x1: 1.0, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "triangle",
-        },
-      },
-    ],
-  },
-  {
-    id: "proposal-し-column-plate",
-    glyph: "し",
-    title: "縦を層にした「し」",
-    abstraction:
-      "「し」の上端の縦を、板が層をなす積層した構造に置き換える。縦の画が「何段かの上階」になる。",
-    parts: [
-      {
-        label: "上端の縦",
-        shape: "plane-stack",
-        asset: "layer-architecture",
-        assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.0000, y0: 0.0000, x1: 0.1296, y1: 0.6317 }],
-        substitution: {
-          unit: "上端の縦",
-          region: { x0: 0.0000, y0: 0.0000, x1: 0.1296, y1: 0.6317 },
-          mode: "group",
-          count: 6,
-          shape: "plane-stack",
-        },
+
       },
     ],
   },
@@ -228,18 +164,27 @@ const PROPOSALS: Proposal[] = [
       "「た」の横画の連なりを、層をなす水平面の構造に置き換える。横画が層になり、層と層の間に光が入る。",
     parts: [
       {
-        label: "横画の連なり",
-        shape: "plane-stack",
+        label: "「十」の横画の連なり",
+        shape: "horizontal-plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.0000, y0: 0.0000, x1: 0.6720, y1: 0.4441 }],
-        substitution: {
-          unit: "横画の連なり",
-          region: { x0: 0.0000, y0: 0.0000, x1: 0.6720, y1: 0.4441 },
-          mode: "group",
-          count: 3,
-          shape: "plane-stack",
-        },
+
+      },
+    ],
+  },
+  {
+    id: "proposal-た-ligature-type",
+    glyph: "た",
+    title: "右の横画の連なりを活字の連字にした「た」",
+    abstraction:
+      "「た」の右の横画の連なりを、活字の字形を一つに組み込んだ連字として置く。字が書かれる時の並みを、生きた線ではなく活字で示す。",
+    parts: [
+      {
+        label: "右の横画の連なり",
+        shape: "type-units",
+        asset: "type-ligature",
+        assetPage: "production/web/type-ligature/index.html",
+
       },
     ],
   },
@@ -251,64 +196,27 @@ const PROPOSALS: Proposal[] = [
       "「た」の払いの部分を、扁平な三つの環を持つ数理的造形に置き換える。払いの曲率ではなく、閉じた運動が持ちうる形を使う。",
     parts: [
       {
-        label: "払いの部分",
-        shape: "ellipse",
+        label: "「こ」の払いの部分",
+        shape: "conformal-loop",
         asset: "gyre-ellipse",
         assetPage: "production/web/gyre-ellipse/index.html",
-        regions: [{ x0: 0.0, y0: 0.52, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "払いの部分",
-          region: { x0: 0.0, y0: 0.52, x1: 1.0, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "ellipse",
-        },
+
       },
     ],
   },
   {
-    id: "proposal-た-ligature-type",
-    glyph: "た",
-    title: "横の帯を活字にした「た」",
-    abstraction:
-      "「た」の横の帯を、活字の連字が乗るベースラインとして扱う。字が書かれる時の並びを、生きた線ではなく活字で示す。帯は活字そのものが乗る場所であり、資料は自分の縮尺を保ったままそこへ置かれる。",
-    parts: [
-      {
-        label: "横の帯",
-        shape: "type-units",
-        asset: "type-ligature",
-        assetPage: "production/web/type-ligature/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 0.672, y1: 0.444 }],
-        substitution: {
-          unit: "横の帯",
-          region: { x0: 0.0, y0: 0.0, x1: 0.672, y1: 0.444 },
-          mode: "whole",
-          count: 1,
-          shape: "type-units",
-        },
-      },
-    ],
-  },
-  {
-    id: "proposal-で-top-layers",
+    id: "proposal-で-curve-gyre",
     glyph: "で",
-    title: "上の横を層にした「で」",
+    title: "折れ曲がりを数理的造形にした「で」",
     abstraction:
-      "「で」の上の横を、層をなす水平面にして置く。一本の横が層の束になる。",
+      "「で」の「て」の折れ曲がりを、扁平な三つの環を持つ一つの数理的造形に置き換える。 折れ曲がりの曲率が、閉じた運動が持ちうる形になる。",
     parts: [
       {
-        label: "上の横",
-        shape: "plane-stack",
-        asset: "layer-architecture",
-        assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.0000, y0: 0.0000, x1: 0.9240, y1: 0.2149 }],
-        substitution: {
-          unit: "上の横",
-          region: { x0: 0.0000, y0: 0.0000, x1: 0.9240, y1: 0.2149 },
-          mode: "group",
-          count: 4,
-          shape: "plane-stack",
-        },
+        label: "「て」の折れ曲がり",
+        shape: "conformal-loop",
+        asset: "gyre-ellipse",
+        assetPage: "production/web/gyre-ellipse/index.html",
+
       },
     ],
   },
@@ -320,41 +228,27 @@ const PROPOSALS: Proposal[] = [
       "「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。",
     parts: [
       {
-        label: "一筆の曲線",
+        label: "「て」の一筆の全体",
         shape: "ribbon-traversal",
         asset: "ribbon-sweep",
         assetPage: "production/web/ribbon-sweep/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 }],
-        substitution: {
-          unit: "一筆の曲線",
-          region: { x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "ribbon-traversal",
-        },
+
       },
     ],
   },
   {
-    id: "proposal-で-curve-gyre",
+    id: "proposal-で-top-layers",
     glyph: "で",
-    title: "一筆の曲線を数理的造形にした「で」",
+    title: "上の横を層にした「で」",
     abstraction:
-      "「で」の「て」の一筆の曲線を、扁平な三つの環を持つ一つの数理的造形に置き換える。掃引の曲率が、閉じた運動が持ちうる形になる。",
+      "「で」の上の横を、層をなす水平面にして置く。一本の横が層の束になる。",
     parts: [
       {
-        label: "一筆の曲線",
-        shape: "ellipse",
-        asset: "gyre-ellipse",
-        assetPage: "production/web/gyre-ellipse/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 }],
-        substitution: {
-          unit: "一筆の曲線",
-          region: { x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "ellipse",
-        },
+        label: "「て」の上の横",
+        shape: "horizontal-plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+
       },
     ],
   },
@@ -366,18 +260,11 @@ const PROPOSALS: Proposal[] = [
       "「れ」の折れ曲がった部分を、三角の色面に置き換える。れの一筆の折れを、面の切り替えとして読む。",
     parts: [
       {
-        label: "折れ曲がった部分",
-        shape: "triangle",
+        label: "左の折れ曲がる部分",
+        shape: "mirror-points",
         asset: "fold-plane",
         assetPage: "production/web/fold-plane/index.html",
-        regions: [{ x0: 0.0, y0: 0.35, x1: 0.72, y1: 0.9 }],
-        substitution: {
-          unit: "折れ曲がった部分",
-          region: { x0: 0.0, y0: 0.35, x1: 0.72, y1: 0.9 },
-          mode: "whole",
-          count: 1,
-          shape: "triangle",
-        },
+
       },
     ],
   },
@@ -393,14 +280,7 @@ const PROPOSALS: Proposal[] = [
         shape: "book-spread",
         asset: "open-book",
         assetPage: "production/web/open-book/index.html",
-        regions: [{ x0: 0.62, y0: 0.14, x1: 1.0, y1: 0.92 }],
-        substitution: {
-          unit: "右側の囲み",
-          region: { x0: 0.62, y0: 0.14, x1: 1.0, y1: 0.92 },
-          mode: "whole",
-          count: 1,
-          shape: "book-spread",
-        },
+
       },
     ],
   },
@@ -416,14 +296,7 @@ const PROPOSALS: Proposal[] = [
         shape: "grid-lines",
         asset: "strand-weave",
         assetPage: "production/web/strand-weave/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "縦と横の交差",
-          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "grid-lines",
-        },
+
       },
     ],
   },
@@ -435,64 +308,59 @@ const PROPOSALS: Proposal[] = [
       "「期」の其の上部の横棒群を、層をなす水平面構造に置き換える。横棒が層になり、層どうしの間に光が落ちる。",
     parts: [
       {
-        label: "其の上部の横棒群",
-        shape: "plane-stack",
+        label: "「其」の上部の横棒群",
+        shape: "horizontal-plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.1480, y0: 0.0000, x1: 0.5720, y1: 0.3804 }],
-        substitution: {
-          unit: "其の上部の横棒群",
-          region: { x0: 0.1480, y0: 0.0000, x1: 0.5720, y1: 0.3804 },
-          mode: "group",
-          count: 4,
-          shape: "plane-stack",
-        },
+
       },
     ],
   },
   {
     id: "proposal-期-month-book",
     glyph: "期",
-    title: "月の矩形を開いた本にした「期」",
+    title: "月の矩形の枠を開いた本にした「期」",
     abstraction:
-      "「期」の月の矩形領域を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。",
+      "「期」の「月」の矩形の枠を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。",
     parts: [
       {
-        label: "月の矩形領域",
+        label: "「月」の二つの中の横",
         shape: "book-spread",
         asset: "open-book",
         assetPage: "production/web/open-book/index.html",
-        regions: [{ x0: 0.6, y0: 0.06, x1: 1.0, y1: 0.72 }],
-        substitution: {
-          unit: "月の矩形領域",
-          region: { x0: 0.6, y0: 0.06, x1: 1.0, y1: 0.72 },
-          mode: "whole",
-          count: 1,
-          shape: "book-spread",
-        },
+
       },
     ],
   },
   {
     id: "proposal-期-radical-ligature",
     glyph: "期",
-    title: "二つの偏を活字の連字にした「期」",
+    title: "其の偏を活字の連字にした「期」",
     abstraction:
-      "「期」の「其」と「月」という二つの偏を、活字の二形を一つに組み込んだ連字として置く。左右に並ぶ二つの字が、書字の単位で一つになる。字が組まれるときの並びを、.liveな線ではなく活字で示す。",
+      "「期」の「其」の偏を、活字の字形を一つに組み込んだ連字として置く。 字が書かれる時の並びを、生きた線ではなく活字で示す。",
     parts: [
       {
-        label: "其と月の二つの偏",
+        label: "「其」の偏",
         shape: "type-units",
         asset: "type-ligature",
         assetPage: "production/web/type-ligature/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "其と月の二つの偏",
-          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "group",
-          count: 2,
-          shape: "type-units",
-        },
+
+      },
+    ],
+  },
+  {
+    id: "proposal-末-counter-form",
+    glyph: "末",
+    title: "字を抜いた穴として残す「末」",
+    abstraction:
+      "「末」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。",
+    parts: [
+      {
+        label: "字形全体（抜いた穴）",
+        shape: "allocated-slots",
+        asset: "counter-form",
+        assetPage: "production/web/counter-form/index.html",
+
       },
     ],
   },
@@ -508,60 +376,23 @@ const PROPOSALS: Proposal[] = [
         shape: "type-units",
         asset: "type-ligature",
         assetPage: "production/web/type-ligature/index.html",
-        regions: [{ x0: 0.0387, y0: 0.1324, x1: 0.9613, y1: 0.5898 }],
-        substitution: {
-          unit: "上下の横画",
-          region: { x0: 0.0387, y0: 0.1324, x1: 0.9613, y1: 0.5898 },
-          mode: "per-part",
-          count: 2,
-          shape: "type-units",
-        },
+
       },
     ],
   },
   {
     id: "proposal-末-leg-ellipse",
     glyph: "末",
-    title: "左右の払いを楕円にした「末」",
+    title: "左の払いを楕円にした「末」",
     abstraction:
-      "「末」の左右の払いを、扁平な環を持つ一つの数理的造形に置き換える。二つの払いが一つの運動体になる。",
+      "「末」の左の払いを、扁平な環を持つ一つの数理的造形に置き換える。 払いの掃引が、閉じた運動体になる。",
     parts: [
       {
-        label: "左右の払い",
-        shape: "ellipse",
+        label: "左の払い",
+        shape: "conformal-loop",
         asset: "gyre-ellipse",
         assetPage: "production/web/gyre-ellipse/index.html",
-        regions: [{ x0: 0.0, y0: 0.5, x1: 1.0, y1: 0.96 }],
-        substitution: {
-          unit: "左右の払い",
-          region: { x0: 0.0, y0: 0.5, x1: 1.0, y1: 0.96 },
-          mode: "per-part",
-          count: 1,
-          shape: "ellipse",
-        },
-      },
-    ],
-  },
-  {
-    id: "proposal-末-dot-ground",
-    glyph: "末",
-    title: "背景付きドットグラフィックとして「末」",
-    abstraction:
-      "「末」全体を、点面がシルエットになるドットグラフィックとして扱う。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "dots",
-        asset: "dot-field",
-        assetPage: "production/web/dot-field/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "字形全体",
-          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "silhouette",
-          count: 1,
-          shape: "dots",
-        },
+
       },
     ],
   },
@@ -573,41 +404,11 @@ const PROPOSALS: Proposal[] = [
       "「様」の羊の三段の横画を、層をなす水平面に置き換える。三本の横が層になって積み上がる。",
     parts: [
       {
-        label: "羊の三段の横画",
-        shape: "plane-stack",
+        label: "「羊」の三段の横画",
+        shape: "horizontal-plane-stack",
         asset: "layer-architecture",
         assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.4880, y0: 0.0000, x1: 0.9398, y1: 0.4246 }],
-        substitution: {
-          unit: "羊の三段の横画",
-          region: { x0: 0.4880, y0: 0.0000, x1: 0.9398, y1: 0.4246 },
-          mode: "group",
-          count: 3,
-          shape: "plane-stack",
-        },
-      },
-    ],
-  },
-  {
-    id: "proposal-様-wood-weave",
-    glyph: "様",
-    title: "木偏を交差する紐にした「様」",
-    abstraction:
-      "「様」の木偏を、上下の順序のある交差する紐に置き換える。縦の画と払いが交差し、網になる。",
-    parts: [
-      {
-        label: "木偏の縦と払い",
-        shape: "grid-lines",
-        asset: "strand-weave",
-        assetPage: "production/web/strand-weave/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 0.36, y1: 1.0 }],
-        substitution: {
-          unit: "木偏の縦と払い",
-          region: { x0: 0.0, y0: 0.0, x1: 0.36, y1: 1.0 },
-          mode: "per-part",
-          count: 1,
-          shape: "grid-lines",
-        },
+
       },
     ],
   },
@@ -619,18 +420,43 @@ const PROPOSALS: Proposal[] = [
       "「様」の右の水の部分を、4段のカウンタに置き換える。散る水的下部が、四つの段階を持つ機械になる。",
     parts: [
       {
-        label: "右の水の部分",
-        shape: "counter-stages",
+        label: "「水」の部分",
+        shape: "flipflop-stages",
         asset: "bit-counter",
         assetPage: "production/web/bit-counter/index.html",
-        regions: [{ x0: 0.4280, y0: 0.4229, x1: 1.0000, y1: 1.0000 }],
-        substitution: {
-          unit: "右の水の部分",
-          region: { x0: 0.4280, y0: 0.4229, x1: 1.0000, y1: 1.0000 },
-          mode: "group",
-          count: 4,
-          shape: "counter-stages",
-        },
+
+      },
+    ],
+  },
+  {
+    id: "proposal-様-wood-weave",
+    glyph: "様",
+    title: "木偏を交差する紐にした「様」",
+    abstraction:
+      "「様」の木偏を、上下の順序のある交差する紐に置き換える。縦の画と払いが交差し、網になる。",
+    parts: [
+      {
+        label: "「木」偏の縦と払い",
+        shape: "grid-lines",
+        asset: "strand-weave",
+        assetPage: "production/web/strand-weave/index.html",
+
+      },
+    ],
+  },
+  {
+    id: "proposal-疲-counter-form",
+    glyph: "疲",
+    title: "字を抜いた穴として残す「疲」",
+    abstraction:
+      "「疲」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。",
+    parts: [
+      {
+        label: "字形全体（紙面を埋める穴）",
+        shape: "allocated-slots",
+        asset: "counter-form",
+        assetPage: "production/web/counter-form/index.html",
+
       },
     ],
   },
@@ -642,18 +468,11 @@ const PROPOSALS: Proposal[] = [
       "「疲」の疒の点を、規則的な格子から抜けた穴として置く。一点の空白が、場の欠落になる。",
     parts: [
       {
-        label: "疒の点",
-        shape: "ellipse",
+        label: "「疒」の点",
+        shape: "mesh-allocation",
         asset: "mesh-void",
         assetPage: "production/web/mesh-void/index.html",
-        regions: [{ x0: 0.4280, y0: 0.0000, x1: 0.7120, y1: 0.1744 }],
-        substitution: {
-          unit: "疒の点",
-          region: { x0: 0.4280, y0: 0.0000, x1: 0.7120, y1: 0.1744 },
-          mode: "per-part",
-          count: 1,
-          shape: "ellipse",
-        },
+
       },
     ],
   },
@@ -665,64 +484,11 @@ const PROPOSALS: Proposal[] = [
       "「疲」の皮の構文を、開いた本の頁の重なりにする。方形になった構文が、紙の層になる。",
     parts: [
       {
-        label: "皮の構文",
+        label: "「皮」の構文",
         shape: "book-spread",
         asset: "open-book",
         assetPage: "production/web/open-book/index.html",
-        regions: [{ x0: 0.3, y0: 0.26, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "皮の構文",
-          region: { x0: 0.3, y0: 0.26, x1: 1.0, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "book-spread",
-        },
-      },
-    ],
-  },
-  {
-    id: "proposal-疲-dot-ground",
-    glyph: "疲",
-    title: "背景付きドットグラフィックとして「疲」",
-    abstraction:
-      "「疲」全体を、点面がシルエットになるドットグラフィックとして扱う。",
-    parts: [
-      {
-        label: "字形全体",
-        shape: "dots",
-        asset: "dot-field",
-        assetPage: "production/web/dot-field/index.html",
-        regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "字形全体",
-          region: { x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "silhouette",
-          count: 1,
-          shape: "dots",
-        },
-      },
-    ],
-  },
-  {
-    id: "proposal-試-speech-layers",
-    glyph: "試",
-    title: "言偏の横棒群を層構造にした「試」",
-    abstraction:
-      "「試」の言偏の横棒群を、層をなす水平面構造に置き換える。言偏の横の連なりが、階層の束になる。",
-    parts: [
-      {
-        label: "言偏の横棒群",
-        shape: "plane-stack",
-        asset: "layer-architecture",
-        assetPage: "production/web/layer-architecture/index.html",
-        regions: [{ x0: 0.0080, y0: 0.0475, x1: 0.3520, y1: 0.7146 }],
-        substitution: {
-          unit: "言偏の横棒群",
-          region: { x0: 0.0080, y0: 0.0475, x1: 0.3520, y1: 0.7146 },
-          mode: "group",
-          count: 5,
-          shape: "plane-stack",
-        },
+
       },
     ],
   },
@@ -734,18 +500,11 @@ const PROPOSALS: Proposal[] = [
       "「試」の言偏下の口を、開いた本に置き換える。四角い口が、頁を持つ本の形に変わる。",
     parts: [
       {
-        label: "言偏下の口",
+        label: "「言」偏下の口",
         shape: "book-spread",
         asset: "open-book",
         assetPage: "production/web/open-book/index.html",
-        regions: [{ x0: 0.04, y0: 0.7, x1: 0.34, y1: 0.98 }],
-        substitution: {
-          unit: "言偏下の口",
-          region: { x0: 0.04, y0: 0.7, x1: 0.34, y1: 0.98 },
-          mode: "whole",
-          count: 1,
-          shape: "book-spread",
-        },
+
       },
     ],
   },
@@ -757,64 +516,27 @@ const PROPOSALS: Proposal[] = [
       "「試」の式の構文を、位相を運びながら流れる発光する帯に置き換える。弋の払いと鉤が一筆の経路になる。",
     parts: [
       {
-        label: "式の構文",
+        label: "「式」の構文",
         shape: "ribbon-traversal",
         asset: "ribbon-sweep",
         assetPage: "production/web/ribbon-sweep/index.html",
-        regions: [{ x0: 0.62, y0: 0.0, x1: 1.0, y1: 1.0 }],
-        substitution: {
-          unit: "式の構文",
-          region: { x0: 0.62, y0: 0.0, x1: 1.0, y1: 1.0 },
-          mode: "whole",
-          count: 1,
-          shape: "ribbon-traversal",
-        },
+
       },
     ],
   },
   {
-    id: "proposal-験-four-bits",
-    glyph: "験",
-    title: "馬下部の四点を4ビットカウンタにした「験」",
+    id: "proposal-試-speech-layers",
+    glyph: "試",
+    title: "言偏の横棒群を層構造にした「試」",
     abstraction:
-      "「験」の馬偏下部の四点を、4段のカウンタに置き換える。四点が四ビットになり、反転の順序が性格になる。",
+      "「試」の言偏の横棒群を、層をなす水平面構造に置き換える。言偏の横の連なりが、階層の束になる。",
     parts: [
       {
-        label: "馬下部の四点",
-        shape: "counter-stages",
-        asset: "bit-counter",
-        assetPage: "production/web/bit-counter/index.html",
-        regions: [{ x0: 0.0080, y0: 0.6954, x1: 0.3320, y1: 1.0000 }],
-        substitution: {
-          unit: "馬下部の四点",
-          region: { x0: 0.0080, y0: 0.6954, x1: 0.3320, y1: 1.0000 },
-          mode: "per-part",
-          count: 4,
-          shape: "counter-stages",
-        },
-      },
-    ],
-  },
-  {
-    id: "proposal-験-right-book",
-    glyph: "験",
-    title: "右側の矩形を開いた本にした「験」",
-    abstraction:
-      "「験」の右側の矩形領域を、開いた本に置き換える。矩形の代用ではなく、本の構造・頁・運動がその部分になる。",
-    parts: [
-      {
-        label: "右側の矩形領域",
-        shape: "book-spread",
-        asset: "open-book",
-        assetPage: "production/web/open-book/index.html",
-        regions: [{ x0: 0.5, y0: 0.0, x1: 1.0, y1: 0.98 }],
-        substitution: {
-          unit: "右側の矩形領域",
-          region: { x0: 0.5, y0: 0.0, x1: 1.0, y1: 0.98 },
-          mode: "whole",
-          count: 1,
-          shape: "book-spread",
-        },
+        label: "「言」偏の横棒群",
+        shape: "horizontal-plane-stack",
+        asset: "layer-architecture",
+        assetPage: "production/web/layer-architecture/index.html",
+
       },
     ],
   },
@@ -826,18 +548,43 @@ const PROPOSALS: Proposal[] = [
       "「験」の僉の横画群を、上下の順序のある交差する紐に置き換える。横の群が網の交差になる。",
     parts: [
       {
-        label: "僉の横画群",
+        label: "「馬」の縦横の格子",
         shape: "grid-lines",
         asset: "strand-weave",
         assetPage: "production/web/strand-weave/index.html",
-        regions: [{ x0: 0.4880, y0: 0.0000, x1: 1.0000, y1: 0.7157 }],
-        substitution: {
-          unit: "僉の横画群",
-          region: { x0: 0.4880, y0: 0.0000, x1: 1.0000, y1: 0.7157 },
-          mode: "per-part",
-          count: 1,
-          shape: "grid-lines",
-        },
+
+      },
+    ],
+  },
+  {
+    id: "proposal-験-four-bits",
+    glyph: "験",
+    title: "馬下部の四点を4ビットカウンタにした「験」",
+    abstraction:
+      "「験」の馬偏下部の四点を、4段のカウンタに置き換える。四点が四ビットになり、反転の順序が性格になる。",
+    parts: [
+      {
+        label: "「馬」下部の四点",
+        shape: "flipflop-stages",
+        asset: "bit-counter",
+        assetPage: "production/web/bit-counter/index.html",
+
+      },
+    ],
+  },
+  {
+    id: "proposal-験-right-book",
+    glyph: "験",
+    title: "右側の矩形を開いた本にした「験」",
+    abstraction:
+      "「験」の右側の矩形領域を、開いた本に置き換える。矩形の代用ではなく、本の構造・頁・運動がその部分になる。",
+    parts: [
+      {
+        label: "右側の矩形の囲み",
+        shape: "book-spread",
+        asset: "open-book",
+        assetPage: "production/web/open-book/index.html",
+
       },
     ],
   },
@@ -853,6 +600,42 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
   ctx.lineCap = "round";
 
   switch (shape) {
+    case "horizontal-plane-stack": {
+      // parallel planes seen edge-on, each with a visible thickness
+      for (let i = 0; i < 4; i++) {
+        const py = -52 + i * 34;
+        const half = 62 - i * 6;
+        ctx.globalAlpha = 1 - i * 0.14;
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(half, py);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-half, py);
+        ctx.lineTo(-half + 11, py + 11);
+        ctx.moveTo(half, py);
+        ctx.lineTo(half + 11, py + 11);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "allocated-slots": {
+      // a column of cells; two of them are hollow (released)
+      for (let i = 0; i < 6; i++) {
+        const py = -72 + i * 26;
+        if (i === 1 || i === 4) {
+          ctx.setLineDash([5, 4]);
+          ctx.globalAlpha = 0.9;
+        } else {
+          ctx.globalAlpha = 1;
+        }
+        ctx.strokeRect(-66, py, 132, 20);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+      break;
+    }
     case "inheritance-fork": {
       ctx.beginPath();
       ctx.moveTo(0, 66);
@@ -868,6 +651,34 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.arc(-52, -60, 6, 0, Math.PI * 2);
       ctx.arc(58, -50, 6, 0, Math.PI * 2);
       ctx.fill();
+      break;
+    }
+    case "stacked-stages": {
+      // four stacked stages, each shorter than the one below
+      for (let i = 0; i < 4; i++) {
+        const py = 54 - i * 34;
+        ctx.globalAlpha = 0.34 + i * 0.2;
+        ctx.strokeRect(-52 + i * 7, py - 26, 104 - i * 14, 22);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
+    case "conjugate-pair": {
+      // a mirrored pair about a horizontal axis
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-74, 0);
+      ctx.lineTo(74, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(-24, s * 34, 12, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(42, s * 24, 9, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       break;
     }
     case "dot-matrix": {
@@ -938,6 +749,19 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.setLineDash([]);
       break;
     }
+    case "nested-levels": {
+      // containment drawn as literal nesting: each level inside its parent
+      for (let i = 0; i < 4; i++) {
+        const pad = 8 + i * 15;
+        const w = 132 - pad * 2;
+        const h = 96 - i * 20;
+        const y = 40 - i * 6;
+        ctx.globalAlpha = 0.35 + i * 0.18;
+        ctx.strokeRect(-w / 2, y - h / 2 + 44, w, h);
+      }
+      ctx.globalAlpha = 1;
+      break;
+    }
     case "type-units": {
       // a baseline row of abstract units; the middle one swells past cap
       ctx.setLineDash([5, 4]);
@@ -1005,6 +829,25 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.arc(-46, -52, 5, 0, Math.PI * 2);
       ctx.arc(48, -44, 5, 0, Math.PI * 2);
       ctx.stroke();
+      break;
+    }
+    case "conformal-loop": {
+      // a closed loop being folded by a power map: spokes converge, rings compress
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16);
+        ctx.lineTo(Math.cos(a * 3) * 62, Math.sin(a * 3) * 62);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
       break;
     }
     case "refine-spiral": {
@@ -1324,74 +1167,6 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
       ctx.globalAlpha = 1;
       break;
     }
-    case "ellipse": {
-      // three flattened rings on different axes: the gyroscope's own form
-      for (let i = 0; i < 3; i++) {
-        ctx.save();
-        ctx.rotate(-0.45 + i * 0.45);
-        ctx.scale(1, 0.34 + i * 0.16);
-        ctx.globalAlpha = 0.9 - i * 0.12;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 72, 72, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.beginPath();
-      ctx.arc(0, 0, 5, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
-    case "triangle": {
-      // three triangular facets meeting at a point
-      const pts = [[-58, -42], [62, -50], [8, 58]];
-      for (let i = 0; i < 3; i++) {
-        const a = pts[i], b = pts[(i + 1) % 3];
-        ctx.globalAlpha = 0.92 - i * 0.14;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(a[0], a[1]);
-        ctx.lineTo(b[0], b[1]);
-        ctx.closePath();
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      break;
-    }
-    case "dots": {
-      // a field of dots, dense where the silhouette is
-      for (let r = 0; r < 7; r++) {
-        for (let c = 0; c < 15; c++) {
-          const dx = (c - 7) / 7, dy = (r - 3) / 3.4;
-          const on = dx * dx + dy * dy < 0.3;
-          ctx.globalAlpha = on ? 0.92 : 0.28;
-          ctx.beginPath();
-          ctx.arc(-70 + c * 10, -42 + r * 14, on ? 3.4 : 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.globalAlpha = 1;
-      break;
-    }
-    case "grid-lines": {
-      // strands crossing with a definite over-under order
-      for (let i = 0; i < 6; i++) {
-        const x = -66 + i * 26;
-        ctx.beginPath();
-        ctx.moveTo(x, -58);
-        ctx.quadraticCurveTo(x + 14, 0, x, 58);
-        ctx.stroke();
-      }
-      for (let j = 0; j < 4; j++) {
-        const y = -46 + j * 31;
-        ctx.globalAlpha = 0.55;
-        ctx.beginPath();
-        ctx.moveTo(-84, y);
-        ctx.lineTo(84, y + (j % 2 === 0 ? 8 : -8));
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-      break;
-    }
     case "ribbon-traversal": {
       // one unbroken band: down the left, then a long sweep to the right,
       // with the colour phase shifting along its length
@@ -1412,6 +1187,25 @@ function drawShape(ctx: any, shape: string, cx: number, cy: number, ink: string)
         ctx.lineTo(pts[q][0], pts[q][1]);
         ctx.stroke();
       }
+      break;
+    }
+    case "grid-lines": {
+      // a traveller grid: orthogonal lines plus one highlighted scan band
+      ctx.setLineDash([4, 4]);
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 26, -72);
+        ctx.lineTo(i * 26, 72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-84, i * 22);
+        ctx.lineTo(84, i * 22);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(-84, -9, 168, 18);
+      ctx.globalAlpha = 1;
       break;
     }
   }
@@ -1444,38 +1238,27 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   var INK = "34,32,29";
   var SOFT = "150,144,132";
   var ACC = "184,69,47";
+  // ?only=reconstruction draws the reconstruction ALONE: no reference
+  // character, no mask, no guide. That is the image a proposal is judged on.
+  var ONLY = new URLSearchParams(location.search).get("only") === "reconstruction";
 
-  var PARTS = ${JSON.stringify(p.parts.map((part) => ({ label: part.label, shape: part.shape, regions: part.regions, strokes: part.strokes ?? [], substitution: part.substitution ?? null, parts: mergedStrokesIn(p.glyph, part.regions).map((st) => st.region) })))};
-  var GLYPH = ${JSON.stringify(p.glyph)};
+  var PARTS = ${JSON.stringify(p.parts.map((part) => ({ label: part.label, shape: part.shape, unit: part.unit })))};
   var SOURCES = ${JSON.stringify(p.parts.map((part) => "../../" + part.assetPage.replace("production/web/", "")))};
   var GLYPH = ${JSON.stringify(p.glyph)};
-
-  // ?only=reconstruction draws the reconstruction and nothing else: no panel
-  // furniture, no reference character, no mask, no guide. It is the image the
-  // proposal is judged on.
-  var ONLY = new URLSearchParams(location.search).get("only");
 
   var FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
 
   // ---- 2x2 layout ----------------------------------------------------
   // A 原形        B 抽象形状
   // C 素材の運動   D 再構成
-  // The abstraction text can run to three lines, so the panel headings sit
-  // below it rather than inside it.
-  var CELL = { x: 60, y: 152, w: 580, h: 228 };
+  var CELL = { x: 60, y: 130, w: 580, h: 250 };
   var COL2 = 660;
-  var ROW2 = 396;
+  var ROW2 = 400;
 
   var GLYPH_CX = CELL.x + CELL.w / 2, GLYPH_CY = CELL.y + CELL.h / 2 - 6, GLYPH_SIZE = 216;
   var SHAPE_CX = COL2 + 290, SHAPE_CY = CELL.y + CELL.h / 2 - 6;
-  var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 244 };
-  var REC = { x: COL2, y: ROW2, w: 580, h: 244 };
-  // in the standalone mode the reconstruction is the whole frame
-  if (ONLY === "reconstruction") {
-    REC = { x: 0, y: 0, w: W, h: H };
-    CELL = { x: 0, y: 0, w: W, h: H };
-    MAT = { x: 0, y: 0, w: 0, h: 0 };
-  }
+  var MAT = { x: CELL.x, y: ROW2, w: CELL.w, h: 250 };
+  var REC = ONLY ? { x: 0, y: 0, w: W, h: H } : { x: COL2, y: ROW2, w: 580, h: 250 };
   var MAT_W = 1280, MAT_H = 720;
 
   var mount = document.getElementById("mount");
@@ -1497,10 +1280,11 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     return f;
   }
 
-  var matFrame = null;
-  if (ONLY !== "reconstruction") {
-    matFrame = embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
-  }
+  // The material's own display is shown in panel 3 of the correspondence
+  // diagram. In the guide-free reconstruction it would sit ON TOP of the
+  // character, so it is not mounted there: that image is the reconstruction and
+  // nothing else.
+  var matFrame = ONLY ? null : embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
 
   // One hidden frame per part, used only to call the material's own
   // reconstruct() into the reconstruction panel. The material draws with its
@@ -1544,35 +1328,11 @@ const PAGE = (p: Proposal): string => `<!doctype html>
 
   var inkBox = { x: 0, y: 0, w: 1, h: 1 };
   function measureGlyph() {
-    // The ink's own extent, read off the painted pixels. The font's metrics
-    // can miss a glyph's overhang, and a miss shows as a leftover stroke
-    // beside the substitution.
     gx.setTransform(1, 0, 0, 1, 0, 0);
     var m = gx.measureText(GLYPH);
     var l = m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight;
     var a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent;
-    var guess = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
-    try {
-      var data = gx.getImageData(0, 0, 520, 520).data;
-      var x0 = 520, y0 = 520, x1 = -1, y1 = -1;
-      for (var yy = 0; yy < 520; yy++) {
-        for (var xx = 0; xx < 520; xx++) {
-          if (data[(yy * 520 + xx) * 4 + 3] > 24) {
-            if (xx < x0) x0 = xx;
-            if (xx > x1) x1 = xx;
-            if (yy < y0) y0 = yy;
-            if (yy > y1) y1 = yy;
-          }
-        }
-      }
-      if (x1 >= x0 && y1 >= y0) {
-        inkBox = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
-        return;
-      }
-    } catch (e) {
-      // a canvas that will not be read falls back to the metrics
-    }
-    inkBox = guess;
+    inkBox = { x: 260 - r, y: 260 - a, w: l + r, h: a + d };
   }
   measureGlyph();
 
@@ -1587,158 +1347,183 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   }
 
   // Where a stroke sits in the reconstruction panel, in panel pixels.
-  //
-  // The character is mapped by its INK BOX, not by its em box. An em-box map
-  // makes the reconstruction whatever size the font's side bearings happen to
-  // be -- for a narrow character like し the ink came out around 100px in a
-  // 250px cell, and for a wide one it overflowed. A correspondence you cannot
-  // see is not evidence, so the character's ink is fitted to a fixed size and
-  // panels 1 and 4 use the SAME mapping: the reconstruction can be compared
-  // against the character stroke by stroke.
-  // the standalone reconstruction fills the frame; in the four-panel sheet the
-  // character is sized to sit beside the other three panels
-  var FIT = ONLY === "reconstruction" ? 540 : 212;
-  var INK_SCALE = FIT / Math.max(inkBox.w, inkBox.h);
-  var INK_CX = inkBox.x + inkBox.w / 2;
-  var INK_CY = inkBox.y + inkBox.h / 2;
-  var REC_SCALE = INK_SCALE;
-  var REC_GLYPH_X = REC.x + REC.w / 2 - INK_CX * REC_SCALE;
-  var REC_GLYPH_Y = REC.y + REC.h / 2 - INK_CY * REC_SCALE;
+  // The glyph is drawn at GLYPH_SIZE inside a 520-unit em box; the panel maps
+  // the glyph's ink box into the reconstruction cell, so the reconstruction
+  // sits where the character would.
+  var REC_SCALE = (ONLY ? 540 : 215) / 520;
+  var REC_GLYPH_X = REC.x + REC.w / 2 - 260 * REC_SCALE;
+  var REC_GLYPH_Y = REC.y + REC.h / 2 - 260 * REC_SCALE;
 
-  function partBoxes(part) {
-    var out = [];
-    var merged = part.parts || [];
-    for (var i = 0; i < merged.length; i++) {
-      var r = merged[i];
-      out.push({
+  // The unit's ink, in panel pixels.
+  //
+  // The unit is a set of the character's MEASURED STROKES, so its place is
+  // measured too: the material stands on the ink those strokes actually own,
+  // and the cut removes exactly that ink. A rectangle could not say "the
+  // horizontal bars and not the vertical that crosses them".
+  function inkRect(cell) {
+    return {
+      x: REC_GLYPH_X + (inkBox.x + cell.x0 * inkBox.w) * REC_SCALE,
+      y: REC_GLYPH_Y + (inkBox.y + cell.y0 * inkBox.h) * REC_SCALE,
+      w: (cell.x1 - cell.x0) * inkBox.w * REC_SCALE,
+      h: (cell.y1 - cell.y0) * inkBox.h * REC_SCALE
+    };
+  }
+
+  // The character's own ink, as a canvas the material can punch a hole in.
+  var silhouetteCv = null;
+  function characterMask() {
+    if (!silhouetteCv) {
+      silhouetteCv = document.createElement("canvas");
+      silhouetteCv.width = 520;
+      silhouetteCv.height = 520;
+    }
+    var g = silhouetteCv.getContext("2d");
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, 520, 520);
+    g.drawImage(glyphCv, 0, 0);
+    return silhouetteCv;
+  }
+
+  // The substitution spec in panel pixels: what the material has to answer.
+  function substitutionSpec(part) {
+    var u = part.unit;
+    var boxes = (u.strokes || []).map(function (st) {
+      var r = st.region;
+      return {
         x: REC_GLYPH_X + (inkBox.x + r.x0 * inkBox.w) * REC_SCALE,
         y: REC_GLYPH_Y + (inkBox.y + r.y0 * inkBox.h) * REC_SCALE,
         w: (r.x1 - r.x0) * inkBox.w * REC_SCALE,
         h: (r.y1 - r.y0) * inkBox.h * REC_SCALE,
-      });
-    }
-    return out;
-  }
-
-  function strokeBoxes(part) {
-    var out = [];
-    for (var s = 0; s < part.strokes.length; s++) {
-      var st = part.strokes[s];
-      out.push({
-        x: REC_GLYPH_X + (inkBox.x + st.region.x0 * inkBox.w) * REC_SCALE,
-        y: REC_GLYPH_Y + (inkBox.y + st.region.y0 * inkBox.h) * REC_SCALE,
-        w: (st.region.x1 - st.region.x0) * inkBox.w * REC_SCALE,
-        h: (st.region.y1 - st.region.y0) * inkBox.h * REC_SCALE,
-        count: st.count,
         along: st.along,
         curve: st.curve,
         note: st.note
-      });
+      };
+    });
+    // The pieces the material answers one at a time, each with its own ink
+    // extent, so a material that puts one of its own parts on each piece
+    // stands the part ON the piece rather than on a shared box.
+    var groups = (u.groups || []).map(function (g) {
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (var i = 0; i < g.cells.length; i++) {
+        var c = g.cells[i];
+        x0 = Math.min(x0, c.x0); y0 = Math.min(y0, c.y0);
+        x1 = Math.max(x1, c.x1); y1 = Math.max(y1, c.y1);
+      }
+      return {
+        x: REC_GLYPH_X + (inkBox.x + x0 * inkBox.w) * REC_SCALE,
+        y: REC_GLYPH_Y + (inkBox.y + y0 * inkBox.h) * REC_SCALE,
+        w: (x1 - x0) * inkBox.w * REC_SCALE,
+        h: (y1 - y0) * inkBox.h * REC_SCALE
+      };
+    });
+    var f = u.footprint;
+    return {
+      boxes: boxes,
+      groups: groups,
+      count: groups.length || boxes.length || 1,
+      unitWidth: (f.x1 - f.x0) * inkBox.w * REC_SCALE,
+      unitHeight: (f.y1 - f.y0) * inkBox.h * REC_SCALE,
+      mask: characterMask(),
+      maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
+      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
+      glyphScale: REC_SCALE,
+      unit: u.name,
+      mode: u.mode,
+      // how thick the ink the material replaces is, in panel pixels. A material
+      // that answers with a hairline has not answered the stroke: the stroke
+      // was carrying the figure's weight.
+      unitWeight: (u.weight || 0) * REC_SCALE,
+      unitInk: (u.ink || []).map(inkRect),
+      strokeInk: (u.strokeInk || []).map(function (cells) { return cells.map(inkRect); }),
+      shape: part.shape,
+      x: REC_GLYPH_X + (inkBox.x + f.x0 * inkBox.w) * REC_SCALE,
+      y: REC_GLYPH_Y + (inkBox.y + f.y0 * inkBox.h) * REC_SCALE,
+      w: (f.x1 - f.x0) * inkBox.w * REC_SCALE,
+      h: (f.y1 - f.y0) * inkBox.h * REC_SCALE
+    };
+  }
+
+  // The character with the unit's ink cut out of it, in the glyph's own
+  // resolution -- the resolution the measurement was taken at.
+  //
+  // Cut at the panel's scale and the ink's edge falls between the scaled
+  // cells: the stroke that was replaced leaves a row of dashes behind. The
+  // measurement only sees a stroke's core, so the cut reaches one pixel
+  // further, to take the antialiased fringe with it -- and the strokes that
+  // STAY are punched back out, so the wider cut cannot nibble at them.
+  var cutCache = {};
+  function glyphWithout(cells, others) {
+    var key = "";
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      key += c.x0 + "," + c.y0 + "," + c.x1 + "," + c.y1 + ";";
     }
-    return out;
+    key += "|";
+    for (var j = 0; j < (others || []).length; j++) {
+      var o = others[j];
+      key += o.x0 + "," + o.y0 + "," + o.x1 + "," + o.y1 + ";";
+    }
+    if (cutCache[key]) return cutCache[key];
+
+    var mask = document.createElement("canvas");
+    mask.width = 520;
+    mask.height = 520;
+    var m = mask.getContext("2d");
+    m.clearRect(0, 0, 520, 520);
+    m.fillStyle = "#fff";
+    for (var k = 0; k < cells.length; k++) {
+      var r = inkRect(cells[k]);
+      m.fillRect(Math.floor(r.x + 0.5) - 1, Math.floor(r.y + 0.5) - 1,
+                 Math.ceil(r.x + r.w - 0.5) - Math.floor(r.x + 0.5) + 2,
+                 Math.ceil(r.y + r.h - 0.5) - Math.floor(r.y + 0.5) + 2);
+    }
+    m.globalCompositeOperation = "destination-out";
+    m.fillStyle = "#000";
+    for (var n = 0; n < (others || []).length; n++) {
+      var p = inkRect(others[n]);
+      m.fillRect(Math.floor(p.x + 0.5), Math.floor(p.y + 0.5),
+                 Math.ceil(p.x + p.w - 0.5) - Math.floor(p.x + 0.5),
+                 Math.ceil(p.y + p.h - 0.5) - Math.floor(p.y + 0.5));
+    }
+
+    var cv = document.createElement("canvas");
+    cv.width = 520;
+    cv.height = 520;
+    var g = cv.getContext("2d");
+    g.drawImage(glyphCv, 0, 0);
+    g.globalCompositeOperation = "destination-out";
+    g.drawImage(mask, 0, 0);
+    cutCache[key] = cv;
+    return cv;
+  }
+
+  /**
+   * The character as live type, with the UNIT's ink cut out of it.
+   *
+   * The cut is by INK, not by rectangle. A rectangle would take the crossing
+   * with it: 「た」の横画の連なりを層に置き換えると、縦まで切れて棒だけが残る。
+   * The cells are the ink the unit's strokes own and nothing else, so a
+   * stroke the unit does not contain keeps every pixel it claims.
+   *
+   * NO faint reference is laid under it. The reference is not what makes the
+   * drawing read; the type is.
+   */
+  function drawLiveType(ctx, cut, others) {
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.drawImage(glyphWithout(cut, others), REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
+    ctx.restore();
   }
 
   var framesReady = false;
   var loaded = 0;
   function onFrame() {
     loaded += 1;
-    if (loaded >= partFrames.length) {
-      framesReady = true;
-      // Headless capture issues very few BeginFrames, so the rAF loop may
-      // never run again after the last iframe loads. Paint one full frame
-      // here so the reconstruction panel is never captured empty.
-      draw(performance.now() - t0);
-    }
+    if (loaded >= partFrames.length) framesReady = true;
   }
   for (var k = 0; k < partFrames.length; k++) partFrames[k].onload = onFrame;
 
   var reconstructed = false;
-
-
-  // The character's own outline, drawn faintly in the collage panel so the
-  // substitution can be read against what it replaces.
-  function drawCharacterReference() {
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-    ctx.restore();
-  }
-
-  // The substitution spec in panel pixels. The material receives the region it
-  // has to answer and draws its own form there.
-  var silhouetteCv = null;
-  function characterMask(x, y, w, h) {
-    // the character's own ink, drawn into the region it is substituting for
-    if (!silhouetteCv) {
-      silhouetteCv = document.createElement("canvas");
-      silhouetteCv.width = 520;
-      silhouetteCv.height = 520;
-    }
-    var m = silhouetteCv.getContext("2d");
-    m.setTransform(1, 0, 0, 1, 0, 0);
-    m.clearRect(0, 0, 520, 520);
-    m.drawImage(glyphCv, 0, 0);
-    return silhouetteCv;
-  }
-
-  function substitutionSpec(sub, part) {
-    var r = sub.region;
-    return {
-      boxes: part ? strokeBoxes(part) : [],
-      mask: characterMask(),
-      // the character's ink box in the mask canvas' OWN coordinates, and the
-      // panel origin, so a material can map its own region back into them
-      maskRect: { x: inkBox.x, y: inkBox.y, w: inkBox.w, h: inkBox.h },
-      glyphOrigin: { x: REC_GLYPH_X, y: REC_GLYPH_Y },
-      glyphScale: REC_SCALE,
-      unit: sub.unit,
-      mode: sub.mode,
-      count: sub.count || 1,
-      shape: sub.shape || "rect",
-      x: REC_GLYPH_X + (inkBox.x + r.x0 * inkBox.w) * REC_SCALE,
-      y: REC_GLYPH_Y + (inkBox.y + r.y0 * inkBox.h) * REC_SCALE,
-      w: (r.x1 - r.x0) * inkBox.w * REC_SCALE,
-      h: (r.y1 - r.y0) * inkBox.h * REC_SCALE,
-    };
-  }
-
-
-  /**
-   * The character as live type, with the substituted region cut out of it.
-   *
-   * The whole-character proposals are not a material filling the character's
-   * strokes. They are the character SET IN TYPE, with one declared part
-   * replaced by the material's own form. So the reconstruction is drawn the way
-   * a reader would see it -- type, with a hole where the material stands --
-   * and NO faint reference is laid under it. The reference is not what makes
-   * the drawing read; the type is.
-   */
-  function drawLiveType(ctx, holes) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
-    for (var i = 0; i < holes.length; i++) {
-      ctx.rect(holes[i].x - 2, holes[i].y - 2, holes[i].w + 4, holes[i].h + 4);
-    }
-    ctx.clip("evenodd");
-    ctx.globalAlpha = 1;
-    ctx.drawImage(
-      glyphCv,
-      REC_GLYPH_X,
-      REC_GLYPH_Y,
-      520 * REC_SCALE,
-      520 * REC_SCALE,
-    );
-    ctx.restore();
-  }
-
-  // the reference-bearing version, kept as an auxiliary inset
-  function drawReference(ctx) {
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.drawImage(glyphCv, REC_GLYPH_X, REC_GLYPH_Y, 520 * REC_SCALE, 520 * REC_SCALE);
-    ctx.restore();
-  }
 
   function drawReconstruction(phase) {
     // panel ground
@@ -1755,47 +1540,30 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     var failure = null;
     for (var p = 0; p < partFrames.length; p++) {
       var mat = partFrames[p].contentWindow && partFrames[p].contentWindow.MATERIAL;
-      var sub = PARTS[p].substitution;
-      var legacy = false;
-      if (!mat) continue;
-      if (!sub && typeof mat.reconstruct !== "function") continue;
-      if (!sub) legacy = true;
+      var unit = PARTS[p].unit;
+      if (!mat || !unit || typeof mat.substitute !== "function") continue;
       ctx.save();
       ctx.beginPath();
       ctx.rect(REC.x + 1, REC.y + 1, REC.w - 2, REC.h - 2);
       ctx.clip();
       try {
-        if (sub && typeof mat.substitute === "function") {
-          // the collage: the character as live type, with the material's own
-          // form standing in the declared part. No reference under it: the
-          // drawing has to read on its own.
-          var spec = substitutionSpec(sub, PARTS[p]);
-          drawLiveType(ctx, [{ x: spec.x, y: spec.y, w: spec.w, h: spec.h }]);
-          if (sub.mode === "per-part") {
-            // a unit made of several parts: the material stands at each of them.
-            // The parts are the MERGED strokes — 「た」's vertical is one part,
-            // not the nine pieces it is tiled with.
-            var parts = partBoxes(PARTS[p]);
-            drawLiveType(ctx, parts);
-            for (var q = 0; q < parts.length; q++) {
-              var one = substitutionSpec(sub, PARTS[p]);
-              one.x = parts[q].x;
-              one.y = parts[q].y;
-              one.w = parts[q].w;
-              one.h = parts[q].h;
-              mat.substitute(ctx, one, phase);
-            }
-          } else {
-            mat.substitute(ctx, substitutionSpec(sub, PARTS[p]), phase);
-          }
-          drew = true;
-        } else if (legacy) {
-          var boxes = strokeBoxes(PARTS[p]);
-          if (boxes.length) {
-            mat.reconstruct(ctx, boxes, phase);
-            drew = true;
-          }
+        // The collage: the character as live type, with the material's own
+        // form standing in the declared unit. No reference under it: the
+        // drawing has to read on its own.
+        var spec = substitutionSpec(PARTS[p]);
+        if (unit.mode === "field") {
+          // the material is a presence OVER the unit, not a solid object that
+          // replaces it: the type stays under it
+          drawLiveType(ctx, [], []);
+          mat.substitute(ctx, spec, phase);
+        } else {
+          // the unit's own INK leaves the character. A stroke the unit does
+          // not contain keeps every pixel it claims, so the vertical that
+          // crosses a replaced bar keeps its continuity.
+          drawLiveType(ctx, unit.cut, unit.others);
+          mat.substitute(ctx, spec, phase);
         }
+        drew = true;
       } catch (e) {
         // A swallowed exception used to print "no reconstruct", which is a
         // different failure and hides the real one. Report it.
@@ -1804,6 +1572,7 @@ const PAGE = (p: Proposal): string => `<!doctype html>
       ctx.restore();
     }
     reconstructed = drew;
+
     // Exposed so a checker can read, per proposal, whether the reconstruction
     // actually drew and whether it threw. A missing reconstruction and a
     // broken one are different failures and must not look alike.
@@ -1826,24 +1595,18 @@ const PAGE = (p: Proposal): string => `<!doctype html>
   }
 
   function draw(t) {
-    if (ONLY === "reconstruction") {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = "#f7f4ee";
-      ctx.fillRect(0, 0, W, H);
-      drawReconstruction(((t % 2000) + 2000) % 2000 / 2000);
-      return;
-    }
     ctx.fillStyle = "#f7f4ee";
     ctx.fillRect(0, 0, W, H);
 
-    // ---- A. the original character: outline only, region filled
-    // The character is mapped by its ink box with the same scale panel 4 uses,
-    // so the two panels are directly comparable.
+    // ---- A. the original character: outline only, the unit's ink filled
+    if (!ONLY) {
     ctx.save();
-    ctx.translate(GLYPH_CX - INK_CX * INK_SCALE, GLYPH_CY - INK_CY * INK_SCALE);
-    ctx.scale(INK_SCALE, INK_SCALE);
+    ctx.translate(GLYPH_CX, GLYPH_CY);
+    var scale = GLYPH_SIZE / 520;
+    ctx.scale(scale, scale);
+    ctx.translate(-260, -260);
 
-    ctx.lineWidth = 2.4 / INK_SCALE;
+    ctx.lineWidth = 2.4 / scale;
     ctx.strokeStyle = "rgba(" + INK + ",0.34)";
     ctx.font = FONT;
     ctx.textAlign = "center";
@@ -1861,9 +1624,15 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     rc.clearRect(0, 0, 520, 520);
     rc.fillStyle = "#000";
     for (var q = 0; q < PARTS.length; q++) {
-      for (var q2 = 0; q2 < PARTS[q].regions.length; q2++) {
-        regionPath(rc, PARTS[q].regions[q2]);
-        rc.fill();
+      var cells = PARTS[q].unit ? PARTS[q].unit.ink : [];
+      for (var q2 = 0; q2 < cells.length; q2++) {
+        var cc = cells[q2];
+        rc.fillRect(
+          inkBox.x + cc.x0 * inkBox.w,
+          inkBox.y + cc.y0 * inkBox.h,
+          (cc.x1 - cc.x0) * inkBox.w,
+          (cc.y1 - cc.y0) * inkBox.h
+        );
       }
     }
     m2.globalCompositeOperation = "source-in";
@@ -1873,23 +1642,28 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     m2.globalCompositeOperation = "source-over";
     ctx.drawImage(mask, 0, 0);
     ctx.restore();
+    }
 
     // ---- B. the abstract shape
-    for (var i = 0; i < PARTS.length; i++) {
-      drawShape(ctx, PARTS[i].shape, SHAPE_CX, SHAPE_CY, "rgba(" + INK + ",0.66)");
+    if (!ONLY) {
+      for (var i = 0; i < PARTS.length; i++) {
+        drawShape(ctx, PARTS[i].shape, SHAPE_CX, SHAPE_CY, "rgba(" + INK + ",0.66)");
+      }
     }
 
     // ---- D. the reconstruction
     drawReconstruction(((t % 2000) + 2000) % 2000 / 2000);
 
     // ---- panel headings
+    if (!ONLY) {
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "15px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 12);
-    ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 12);
-    ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 12);
-    ctx.fillText("4 再構成（下絵なし・実素材を字形へ置換）", REC.x + REC.w / 2, REC.y - 12);
+    ctx.fillText("1 元字形（抽象部位を強調）", GLYPH_CX, CELL.y - 14);
+    ctx.fillText("2 形の抽象化", SHAPE_CX, CELL.y - 14);
+    ctx.fillText("3 素材単体の運動", MAT.x + MAT.w / 2, MAT.y - 14);
+    ctx.fillText("4 再構成（実素材を字形へ局所配置）", REC.x + REC.w / 2, REC.y - 14);
+    }
 
     // ---- the part label under the material
     ctx.fillStyle = "rgba(" + INK + ",0.86)";
@@ -1897,17 +1671,19 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     ctx.fillText(PARTS[0].label, MAT.x + MAT.w / 2, MAT.y + MAT.h + 26);
 
     // ---- the title and the abstraction
+    if (!ONLY) {
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(" + INK + ",0.94)";
     ctx.font = "600 26px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
     ctx.fillText(${JSON.stringify(p.title)}, 60, 50);
     ctx.fillStyle = "rgba(" + SOFT + ",1)";
     ctx.font = "16px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-    wrapText(ctx, ${JSON.stringify(p.abstraction)}, 60, 76, 1160, 22);
+    wrapText(ctx, ${JSON.stringify(p.abstraction)}, 60, 78, 1160, 24);
 
     ctx.fillStyle = "rgba(" + SOFT + ",0.75)";
     ctx.font = "13px ui-monospace, Menlo, Consolas, monospace";
     ctx.fillText(${JSON.stringify(p.id + "  /  " + p.parts[0].asset)}, 60, 700);
+    }
   }
 
   function arrow(c, x, y, dir) {
@@ -1962,9 +1738,26 @@ for (const proposal of PROPOSALS) {
   // inside the region this proposal abstracts, read off the committed
   // measurement. A proposal states which part of the character it abstracts;
   // the geometry of that part is the character's own.
+  // The unit is MEASURED, not authored. The proposal declares WHICH strokes
+  // it abstracts; the geometry of that unit -- where its ink is, which pixels
+  // the crossing stroke shares with it -- comes from the character's own
+  // measurement, so the cut follows the ink and not a rectangle.
+  const spec = UNITS[proposal.id];
+  const geometry = measureUnit(glyph, spec.strokes, spec.mode, spec.groups);
   const parts = proposal.parts.map((part) => ({
     ...part,
-    strokes: part.strokes ?? orderAsWritten(strokesIn(glyph, part.regions)),
+    unit: {
+      name: spec.name,
+      mode: geometry.mode,
+      footprint: geometry.footprint,
+      ink: geometry.ink,
+      cut: geometry.cut,
+      others: geometry.others,
+      strokes: geometry.strokes,
+      groups: geometry.groups.map((g) => ({ cells: g.cells, footprint: g.footprint })),
+      strokeInk: geometry.strokeInk,
+      weight: geometry.weight,
+    },
   }));
   const resolved: Proposal = { ...proposal, parts };
   const dir = join(root, "production", "web", "proposals", glyph);

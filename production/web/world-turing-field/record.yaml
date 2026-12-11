@@ -46,14 +46,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/world-turing-field/render.ts"
       verified: true
-      evidence: "production/web/world-turing-field/frames.log (sha256=dc2452abcf7e830c83ffab53eac6c13409f6503ca90a8f3729b50222ab79f492)"
+      evidence: "production/web/world-turing-field/frames.log (sha256=c159efd31972df94f71b947b13ad45d56d8ea56dfbba16090a29d3adccff1601)"
   - kind: frame-sequence
     path: deliverables/world-turing-field/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/world-turing-field/index.html --out deliverables/world-turing-field --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/world-turing-field/frames.log (sha256=dc2452abcf7e830c83ffab53eac6c13409f6503ca90a8f3729b50222ab79f492)"
+      evidence: "production/web/world-turing-field/frames.log (sha256=c159efd31972df94f71b947b13ad45d56d8ea56dfbba16090a29d3adccff1601)"
 regenerate:
   command: "bun run production/web/world-turing-field/render.ts"
   verified: true

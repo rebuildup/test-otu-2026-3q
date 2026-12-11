@@ -146,10 +146,56 @@ notes: ""
 **規定**
 
 - `status: prototyped` 以上では `preview.still`（字形と素材の対応図）を必須とする。
-- `glyph_scope: parts` で算入されるには `coverage_complete: true` が必要。
+- `glyph_scope` と `coverage_complete` は別の問いに答える。
+  - `glyph_scope: whole` — 素材が**字全体**を答える。`parts` — 素材が**字の一部**を答える。
+  - `coverage_complete` — `parts` のとき、**構成全体（素材＋意図的に作られた残りの部分）が
+    字全体対応を成立させるか**。评审の要求はここにある。`parts` のまま数えるには
+    `coverage_complete: true` が必要。
+- 置換されない部分は**活的字**として置く（下絵や参照像を残さない）。それが意図的な
+  造形になっていることが `coverage_complete` の根拠である。
 - `parts[].asset` は実在する material の id。`region` と `contribution` は対応の説明に使う。
 - `approach_key` は補助情報。同一字形の算入対象案どうしで異なることを要求するが、差異そのものを保証しない。
 - `target_glyph` は対象11字のいずれか。
+
+### `substitution` — 抽象化の単位
+
+案が抽象化する部位は、矩形でなく**文字の実測した画**で宣言する。矩形で宣言すると、
+矩形の内側にERO 사람らも-operatedControlledCrossingsが入ってしまう。
+
+```yaml
+substitution:
+  unit: "「十」の横画の連なり"       # 抽象化する部位の名称
+  strokes: [2, 3, 4, 5]              # 単位を構成する画の添字
+  groups: [[2], [3], [4], [5]]        # 素材が一つずつ答えるまとまり（省略可）
+  mode: group                         # whole | group | field | silhouette
+  material: layer-architecture
+  live_type: [0, 1, 6, 7, 8, 9, 10]  # 活字のまま残す画
+  type_region: >-
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+  evidence:
+    - assets/previews/proposals/た/band_architecture.reconstruction.png
+```
+
+**規定**
+
+- `strokes` は対象文字の**実測した画の添字**。添字は
+  `production/web/proposals/_lib/glyph-strokes.ts` の `charStrokes`（字全体の
+  結合画の列）における位置で、`production/web/tools/glyph/stroke-index.ts` が番号を
+  描画するので、見て選べる。対象文字の添字atexの範囲外は不正。
+- `unit` の画の**相交する画**は、置換された領域から取り除かれる。结合画の
+  交接する画素は横画が縦画より手前にある type の规矩どおり横画が所有する。
+  単位に含まれない画は、自分の画素をすべて保つ。したがって縦画は切られない。
+- `groups` は、素材が自分の一部で一つずつ答えるまとまり。単位が一つの部分なら
+  省略してよい。
+- `mode` は素材が単位に答える manner：
+  - `whole` — 単位は一つの塊。素材の自分の形がその塊を埋める。
+  - `group` — 単位は mandatのまとまり。素材はまとまりごとに自分の一部を置く。
+  - `field` — 素材が単位を覆うfieldとして描かれ、単位の輪郭がその field を描く。
+  - `silhouette` — 単位が字形全体。素材が字形の輪郭を描く。
+- `live_type` は、活字のまま残す画。**置換される領域は live_type に含まれない**。
+  ここが「旧筆画を残さない」の記録上の根拠になる。
+- `evidence` は、指南針のない再構成像（下絵なし）。その像が単位の置き換えと
+  文字全体の成立を示している。
 
 ## 3. 世界レイヤー（world-layer）
 

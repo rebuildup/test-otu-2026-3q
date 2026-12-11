@@ -25,13 +25,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「一筆の全体」。ribbon-sweep がその単位に自然に応えて
   置換される。ribbon-traversal として抽象し、一筆の全体 を ribbon-sweep で置き換える。
-
 substitution:
   unit: "一筆の全体"
-  region: {x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0}
-  material: ribbon-sweep
+  strokes: [0, 1, 2, 3, 4, 5]
   mode: whole
+  material: ribbon-sweep
+  live_type: []
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/し/one_ribbon.reconstruction.png

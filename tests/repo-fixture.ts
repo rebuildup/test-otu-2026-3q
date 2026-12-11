@@ -246,7 +246,7 @@ export function buildEvaluation(
   }
 
   for (const axis of opts.omitAxes ?? []) delete defaultAxes[axis];
-  const axes = { ...defaultAxes, ...(opts.axes ?? {}) };
+  const axes = { ...defaultAxes, ...opts.axes };
 
   return {
     unit,
@@ -262,7 +262,7 @@ export function buildEvaluation(
       checked_by: null,
       checked_at: null,
       evidence: [],
-      ...(opts.handoff ?? {}),
+      ...opts.handoff,
     },
   };
 }

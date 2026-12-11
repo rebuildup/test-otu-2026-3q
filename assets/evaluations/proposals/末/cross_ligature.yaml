@@ -2,39 +2,42 @@ unit: "proposal-末-cross-ligature"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/末/cross_ligature.yaml, sha256: "8a40092686425936aee0a21bedc43402520f5b75b5ad94c583d04693ce0b2300"}
+    - {path: assets/proposals/末/cross_ligature.yaml, sha256: "904f4a1a84f9d22055998e61174fcadaba2024c16998a98fa79aaa2f8734eeb3"}
   previews:
-    - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
+    - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "aaa389a7801225c7a535934b3cef1f1b5c7a14c0b27d02c23d2938e521a61e2f"}
   materials:
-    - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
+    - {id: type-ligature, sha256: "dcc169dee5fcd1702e8d68a7a98cd8072e46e563ae55e858863ea98bdaf342ef"}
   compared_with:
-    - {proposal: proposal-末-dot-ground, sha256: "4031ed118244b0f7e6456ec3474a468af3443a58ffab05fd7561200d7423ac0f"}
-    - {proposal: proposal-末-leg-ellipse, sha256: "1c12a5febe98ea4bdc7a01b345d3604c33bf35b383e6e2630fb0d180506b4ded"}
+    - {proposal: proposal-末-counter-form, sha256: "6bf40e6832c6acafc872599cec6beaa371a2b452e533d34351a5c7fde0047efd"}
+    - {proposal: proposal-末-leg-ellipse, sha256: "a3213222d355aa96caa992fc11fd2edb864c1c7c8dc8dd20e95285b2b80dd5f0"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、活字の二形が「末」の上の横と下の横に一つずつ、上下に積まれてある。ベースラインがその下を横切り、字が書かれる時の並びが活字で示されている。
+      再構成面には「末」の上下の横の画の位置に、一対の活字の連字が置かれている。連字は n 型のアーチと D 型の字形を保ったままで、ベースラインの紙の上に立っている。縦の幹と左右の払いは活字の黒のままである。字全体は「末」の形として読めて、横の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
+      - {path: assets/previews/proposals/末/cross_ligature.reconstruction.png, sha256: "fac9778aeba98f3d3a9330ab8ea02d21147817f612e8989d71738309d5686d4c"}
+      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "aaa389a7801225c7a535934b3cef1f1b5c7a14c0b27d02c23d2938e521a61e2f"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      二つの活字が実測した上下の横画の位置にそれぞれある。活字は資料と同じ大きさで、帯の上に乗っている。
+      上下の横を書字の単位としての活字の連字に置き換える対応は、横の線分を文字の単位として読むという考えをそのまま字に出している。連字の字形は最小の高さをおいて字だと読めるので、素材の形と字の形の結びつきがそのまま見える。
     evidence:
-      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
+      - {path: assets/previews/proposals/末/cross_ligature.reconstruction.png, sha256: "fac9778aeba98f3d3a9330ab8ea02d21147817f612e8989d71738309d5686d4c"}
+      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "aaa389a7801225c7a535934b3cef1f1b5c7a14c0b27d02c23d2938e521a61e2f"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の dot-ground（ドット面）・leg-ellipse（数理的造形）とは、素材も抽象図も別。
+      同じ字の counter-form（穴）と leg-ellipse（数理的造形）とは、素材も抽象図も別で、字を穴にする案と字を活字にする案は別々の思路に基づく。
     evidence:
-      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "7e5f91d8a8674d0dc4f3e6096d74321edfc7d11118db3309565f7f1c70ce9ab2"}
+      - {path: assets/previews/proposals/末/cross_ligature.reconstruction.png, sha256: "fac9778aeba98f3d3a9330ab8ea02d21147817f612e8989d71738309d5686d4c"}
+      - {path: assets/previews/proposals/末/cross_ligature.png, sha256: "aaa389a7801225c7a535934b3cef1f1b5c7a14c0b27d02c23d2938e521a61e2f"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

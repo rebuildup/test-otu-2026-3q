@@ -2,12 +2,13 @@ id: proposal-試-rite-ribbon
 kind: glyph-proposal
 name: 式の構文を位相の帯にした「試」
 target_glyph: 試
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「試」の式の構文を、位相を運びながら流れる発光する帯に置き換える。弋の払いと鉤が一筆の経路になる。
 parts:
   - asset: ribbon-sweep
-    region: "式の構文"
+    region: "「式」の構文"
     contribution: >-
       「試」の式の構文を、位相を運びながら流れる発光する帯に置き換える。弋の払いと鉤が一筆の経路になる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「式の構文」。ribbon-sweep がその単位に自然に応えて
   置換される。ribbon-traversal として抽象し、式の構文 を ribbon-sweep で置き換える。
-
 substitution:
-  unit: "式の構文"
-  region: {x0: 0.62, y0: 0.0, x1: 1.0, y1: 1.0}
-  material: ribbon-sweep
+  unit: "「式」の構文"
+  strokes: [0, 9, 12, 13, 14, 18, 23, 25]
   mode: whole
+  material: ribbon-sweep
+  live_type: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 15, 16, 17, 19, 20, 21, 22, 24, 26, 27, 28, 29, 30, 31, 32]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/試/rite_ribbon.reconstruction.png

@@ -9,7 +9,7 @@ subject:
     - {path: production/web/taxonomy-levels/main.js, sha256: "97828461f5847799359b86f5abf17ca3ff564291c946a41860d6289d7a11a18d"}
     - {path: production/web/taxonomy-levels/capture.ts, sha256: "00023f9c411c6b6e223d281a90ca990d74d773a257c992eb093740fa1fa32185"}
   spec:
-    - {path: production/web/taxonomy-levels/record.yaml, sha256: "49836f23f9f8b7f6cee9539bab1aece1ea515af9d5d210dd4c291daa924f83e1"}
+    - {path: production/web/taxonomy-levels/record.yaml, sha256: "362a18a862ec118e9c346e7bf353f5a2c4dd279e66cd1d76887d30cd47437b81"}
   previews:
     - {path: assets/previews/materials/taxonomy-levels/still.png, sha256: "a8f130634eb3789cb73ec31e24d2bbd79d3690218de9daf7732e9231cf475493"}
     - {path: assets/previews/materials/taxonomy-levels/motion.mp4, sha256: "18fd1205b698090e80257cbc2d4d333a463bb1a02bc0ffb34517e170500a9b56"}

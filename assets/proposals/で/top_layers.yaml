@@ -2,12 +2,13 @@ id: proposal-で-top-layers
 kind: glyph-proposal
 name: 上の横を層にした「で」
 target_glyph: で
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「で」の上の横を、層をなす水平面にして置く。一本の横が層の束になる。
 parts:
   - asset: layer-architecture
-    region: "上の横"
+    region: "「て」の上の横"
     contribution: >-
       「で」の上の横を、層をなす水平面にして置く。一本の横が層の束になる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「上の横」。layer-architecture がその単位に自然に応えて
   置換される。plane-stack として抽象し、上の横 を layer-architecture で置き換える。
-
 substitution:
-  unit: "上の横"
-  region: {x0: 0.0000, y0: 0.0000, x1: 0.9240, y1: 0.2149}
-  material: layer-architecture
+  unit: "「て」の上の横"
+  strokes: [0, 1, 2, 3, 4, 5, 7, 8]
   mode: group
+  material: layer-architecture
+  live_type: [6, 9, 10, 11, 12, 13, 14]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/で/top_layers.reconstruction.png

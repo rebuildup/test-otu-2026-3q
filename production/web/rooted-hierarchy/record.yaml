@@ -58,14 +58,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/rooted-hierarchy/capture.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/rooted-hierarchy/handoff.log (sha256=3140feb301ee1c62d1f18e04747b9b0c4d3a4e67d7d47eddcd2404e710a398fd)"
+      evidence: "production/web/rooted-hierarchy/handoff.log (sha256=6bd76f18297bdd5443236a4953cbf4c6a9c9dc768672eda1c1da146ad0e02b6c)"
   - kind: frame-sequence
     path: deliverables/rooted-hierarchy/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/rooted-hierarchy/index.html --out deliverables/rooted-hierarchy --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/rooted-hierarchy/frames.log (sha256=5b1edcd0c358f091a01d4f286ec455a89225f3cf9df0af019c4c88f8c35090e5)"
+      evidence: "production/web/rooted-hierarchy/handoff.log (sha256=6bd76f18297bdd5443236a4953cbf4c6a9c9dc768672eda1c1da146ad0e02b6c)"
 regenerate:
   command: "bun run production/web/rooted-hierarchy/capture.ts"
   verified: true

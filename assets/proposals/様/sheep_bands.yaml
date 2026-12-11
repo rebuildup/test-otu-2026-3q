@@ -2,12 +2,13 @@ id: proposal-様-sheep-bands
 kind: glyph-proposal
 name: 羊の三段を層構造にした「様」
 target_glyph: 様
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「様」の羊の三段の横画を、層をなす水平面に置き換える。三本の横が層になって積み上がる。
 parts:
   - asset: layer-architecture
-    region: "羊の三段の横画"
+    region: "「羊」の三段の横画"
     contribution: >-
       「様」の羊の三段の横画を、層をなす水平面に置き換える。三本の横が層になって積み上がる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「羊の三段の横画」。layer-architecture がその単位に自然に応えて
   置換される。plane-stack として抽象し、羊の三段の横画 を layer-architecture で置き換える。
-
 substitution:
-  unit: "羊の三段の横画"
-  region: {x0: 0.4880, y0: 0.0000, x1: 0.9398, y1: 0.4246}
-  material: layer-architecture
+  unit: "「羊」の三段の横画"
+  strokes: [3, 4, 5]
   mode: group
+  material: layer-architecture
+  live_type: [0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/様/sheep_bands.reconstruction.png

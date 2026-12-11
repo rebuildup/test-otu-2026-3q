@@ -259,16 +259,115 @@
    * only unit it can answer honestly is a curve — and it answers it with ONE
    * continuous band through the curve, not with fragments laid along it.
    */
+  /**
+   * The path through a stroke's own ink.
+   *
+   * A stroke's BOX says nothing about which way the stroke leans: the box of
+   * a diagonal is a square, and a band built from squares walks a path the
+   * character never wrote. The ink says it: the cells of a stroke are its own
+   * pixels, in order, so their centres ARE the path.
+   *
+   * The centres are the path's SPINE, not its ends: a stroke that turns
+   * sharply has a wide cell at the turn, and its centre is in the middle of
+   * the turn, not at the end of the stroke. The ends are snapped to the cells
+   * they share, so two strokes that meet meet.
+   */
+  function pathThroughInk(cells) {
+    if (!cells || !cells.length) return [];
+    if (cells.length === 1) {
+      // a stroke measured in one piece: the band runs across it
+      const one = cells[0];
+      if (one.w >= one.h) {
+        return [[one.x, one.y + one.h / 2], [one.x + one.w, one.y + one.h / 2]];
+      }
+      return [[one.x + one.w / 2, one.y], [one.x + one.w / 2, one.y + one.h]];
+    }
+    const raw = [];
+    for (let i = 0; i < cells.length; i++) {
+      const c = cells[i];
+      raw.push([c.x + c.w / 2, c.y + c.h / 2]);
+    }
+    // the cells are measured on a grid, so their centres step; smooth them
+    // into a path that reads as a pen's line
+    const pts = [];
+    for (let k = 0; k < raw.length; k++) {
+      const a = raw[Math.max(0, k - 1)];
+      const b = raw[k];
+      const d = raw[Math.min(raw.length - 1, k + 1)];
+      pts.push([(a[0] + b[0] * 2 + d[0]) / 4, (a[1] + b[1] * 2 + d[1]) / 4]);
+    }
+    return pts;
+  }
+
+  /** The closest point on a cell's rectangle to a given point. */
+  function nearestOnCell(cell, p) {
+    const x = Math.min(Math.max(p[0], cell.x), cell.x + cell.w);
+    const y = Math.min(Math.max(p[1], cell.y), cell.y + cell.h);
+    return [x, y];
+  }
+
+  /** The closest pair of points on two cells: where two strokes meet. */
+  function meet(a, b) {
+    const pa = nearestOnCell(a, [b.x + b.w / 2, b.y + b.h / 2]);
+    const pb = nearestOnCell(b, pa);
+    return [nearestOnCell(a, pb), pb];
+  }
+
+  /**
+   * Do two cells touch?
+   *
+   * Two strokes of the same character either touch — they are one pen path
+   * that the measurement happened to split — or they only cross, and the
+   * crossing's ink belongs to one of them, so their ink does not meet. A band
+   * that runs through a crossing set is one band per stroke; a band that runs
+   * through a single pen path is one band, however many pieces it was
+   * measured in.
+   */
+  function touches(a, b) {
+    if (!a || !b) return false;
+    const eps = 1.5;
+    const x0 = a.x, y0 = a.y, x1 = a.x + a.w, y1 = a.y + a.h;
+    const u0 = b.x, v0 = b.y, u1 = b.x + b.w, v1 = b.y + b.h;
+    if (Math.abs(x1 - u0) < eps && Math.min(y1, v1) - Math.max(y0, v0) > -eps) return true;
+    if (Math.abs(y1 - v0) < eps && Math.min(x1, u1) - Math.max(x0, u0) > -eps) return true;
+    return false;
+  }
+
   function substitute(ctx, spec, phase) {
-    var boxes = spec.boxes || [];
-    var pts = [];
-    if (boxes.length) {
-      // the boxes are the character's own strokes, in the order they are
-      // written; the band runs through them as one path
-      for (var i = 0; i < boxes.length; i++) {
-        var b = boxes[i];
-        var x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
-        var seg;
+    const boxes = spec.boxes || [];
+    const ink = spec.strokeInk || [];
+    // One band per PEN PATH. A character's one stroke is often measured in
+    // several pieces, and those pieces touch: they are one path, and the band
+    // runs through all of them as one. Strokes that only CROSS each other do
+    // not touch — the crossing's ink belongs to one of them — and each gets its
+    // own band, because a single band threaded through a crossing set
+    // zigzags and loses the shape the character had.
+    let segs = [];
+    let cells = [];
+    let total = 0;
+    if (ink.length && ink.every(function (c) { return c && c.length >= 1; })) {
+      for (let s = 0; s < ink.length; s++) {
+        const seg = pathThroughInk(ink[s]);
+        if (seg.length < 2) continue;
+        segs.push(seg);
+        cells.push(ink[s]);
+        total += seg.length;
+      }
+      // where one stroke meets the next, the band must MEET: pull the two
+      // ends onto the closest pair of points their own ink allows
+      for (let m = 0; m + 1 < segs.length; m++) {
+        const j = meet(cells[m][cells[m].length - 1], cells[m + 1][0]);
+        segs[m][segs[m].length - 1] = j[0];
+        segs[m + 1][0] = j[1];
+      }
+    }
+    if (!segs.length && boxes.length) {
+      // no ink to walk: the boxes are the character's own strokes, in the
+      // order they are written
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i];
+        const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
+        let seg;
         if (b.along === "y") {
           seg = quad([x0 + b.w * 0.7, y0], [x0 + b.w * 0.35, y0 + b.h * 0.55], [x0 + b.w * 0.28, y1], 40);
         } else if (b.curve === "sweep") {
@@ -277,19 +376,44 @@
         } else {
           seg = [[x0, y0 + b.h * 0.5], [x1, y0 + b.h * 0.5]];
         }
-        if (pts.length) seg = seg.slice(1);
-        pts = pts.concat(seg);
+        segs.push(seg);
+        cells.push([{ x: x0, y: y0, w: b.w, h: b.h }]);
+        total += seg.length;
       }
     }
-    if (pts.length < 2) {
+    if (!segs.length) {
       // no path: the band stands in for the region as its own arc
-      pts = quad([spec.x, spec.y + spec.h * 0.9], [spec.x + spec.w * 0.35, spec.y + spec.h * 0.1],
-                 [spec.x + spec.w, spec.y + spec.h * 0.6], 60);
+      segs = [quad([spec.x, spec.y + spec.h * 0.9], [spec.x + spec.w * 0.35, spec.y + spec.h * 0.1],
+                   [spec.x + spec.w, spec.y + spec.h * 0.6], 60)];
+      cells = [[{ x: spec.x, y: spec.y, w: spec.w, h: spec.h }]];
+      total = segs[0].length;
     }
-    for (var e = 2; e >= 1; e--) {
-      ribbon(ctx, pts, { width: 4, phase: phase, offset: e * 0.1, alpha: 0.34, glow: 0.7 });
+    // group the strokes into the paths the pen drew: strokes whose ink touches
+    // are one stroke of the character, measured in pieces
+    const paths = [];
+    for (let g = 0; g < segs.length; g++) {
+      const last = paths.length ? paths[paths.length - 1] : null;
+      if (last && touches(last.last, cells[g][0])) {
+        last.segs.push(segs[g]);
+        last.points = last.points.concat(segs[g].slice(1));
+        last.last = cells[g][cells[g].length - 1];
+      } else {
+        paths.push({ segs: [segs[g]], points: segs[g].slice(), last: cells[g][cells[g].length - 1] });
+      }
     }
-    ribbon(ctx, pts, { width: 8, phase: phase, offset: 0, alpha: 1, glow: 1 });
+    // The band is as wide as the stroke it replaces. A hairline in place of a
+    // stroke does not carry the character's weight, and the figure stops
+    // reading as a figure.
+    const w = Math.max(4, spec.unitWeight || 8);
+    let acc = 0;
+    for (let k = 0; k < paths.length; k++) {
+      const off = total ? acc / total : 0;
+      acc += paths[k].points.length;
+      for (let e = 2; e >= 1; e--) {
+        ribbon(ctx, paths[k].points, { width: w * 0.5, phase: phase + off, offset: e * 0.1, alpha: 0.34, glow: 0.7 });
+      }
+      ribbon(ctx, paths[k].points, { width: w, phase: phase + off, offset: 0, alpha: 1, glow: 1 });
+    }
   }
 
   window.MATERIAL = {

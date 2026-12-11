@@ -2,12 +2,13 @@ id: proposal-疲-skin-book
 kind: glyph-proposal
 name: 皮の構文を開いた本にした「疲」
 target_glyph: 疲
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「疲」の皮の構文を、開いた本の頁の重なりにする。方形になった構文が、紙の層になる。
 parts:
   - asset: open-book
-    region: "皮の構文"
+    region: "「皮」の構文"
     contribution: >-
       「疲」の皮の構文を、開いた本の頁の重なりにする。方形になった構文が、紙の層になる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「皮の構文」。open-book がその単位に自然に応えて
   置換される。book-spread として抽象し、皮の構文 を open-book で置き換える。
-
 substitution:
-  unit: "皮の構文"
-  region: {x0: 0.3, y0: 0.26, x1: 1.0, y1: 1.0}
-  material: open-book
+  unit: "「皮」の構文"
+  strokes: [15, 16, 17, 21]
   mode: whole
+  material: open-book
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 22, 23, 24, 25, 26, 27]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/疲/skin_book.reconstruction.png

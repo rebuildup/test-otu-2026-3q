@@ -2,39 +2,42 @@ unit: "proposal-た-sweep-ellipse"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/た/sweep_ellipse.yaml, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
+    - {path: assets/proposals/た/sweep_ellipse.yaml, sha256: "79a81433087df4289f640a106f3f7b8dc98d8bdf923882850ab13face6c0e0f1"}
   previews:
-    - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
+    - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "64c5d3e3ad4cb455e75ce30b824c03eca7a6969180c4abb2dc71187cafeeebd8"}
   materials:
-    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {id: gyre-ellipse, sha256: "029f560b5df096a9b14b53edcc0e76322bd07922eca0146e4bbf473e886f0a88"}
   compared_with:
-    - {proposal: proposal-た-band-architecture, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
-    - {proposal: proposal-た-ligature-type, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
+    - {proposal: proposal-た-band-architecture, sha256: "1d96d20c76f8930c48799b9c130f6c0227ba5c66d6177a76ab57f83cfaa23d7b"}
+    - {proposal: proposal-た-ligature-type, sha256: "eac31abd5ed10608766e4c24012c588a40a208a78e7c2136aedc94ce2870195d"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、扁平な三つの環が「た」の払いの部分にある。環はそれぞれの軸で回り、中心に質量が一つ。3面と同じ形と運動が出ている。
+      再構成面には「た」の「こ」の払いの位置に、青と黄土と青緑の三つの扁平な環と琥珀の質量が重なった姿がある。環は「こ」の下の弧の終わりにちょうど乗じ、その位置の古い墨はない。「十」の縦横と右の偏の上の弧は活字の黒のままである。字全体は「た」の形として読めて、払いの位置は確かに環に置き換わっている。
     evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.reconstruction.png, sha256: "6f85c3f452f0a06eee21204ab7c33b4a310733c22688d42772b7ac899238c209"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "64c5d3e3ad4cb455e75ce30b824c03eca7a6969180c4abb2dc71187cafeeebd8"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      環が実測した「た」の払いの領域に重なっている。
+      扁平な環が払いの弧を置き換えるのは、素材の形が字の線と一致する。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.reconstruction.png, sha256: "6f85c3f452f0a06eee21204ab7c33b4a310733c22688d42772b7ac899238c209"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "64c5d3e3ad4cb455e75ce30b824c03eca7a6969180c4abb2dc71187cafeeebd8"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の band-architecture（層構造）・ligature-type（活字）とは、素材も抽象図も別。
+      同じ字の band-architecture（積層板）と ligature-type（活字の連字）とは、素材も抽象図も別で、この案は回転する数理的造形を使う。
     evidence:
-      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "eb8f925d6c00b4f3295729298cdf5c627ea1194de95f41343809304c4541a656"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.reconstruction.png, sha256: "6f85c3f452f0a06eee21204ab7c33b4a310733c22688d42772b7ac899238c209"}
+      - {path: assets/previews/proposals/た/sweep_ellipse.png, sha256: "64c5d3e3ad4cb455e75ce30b824c03eca7a6969180c4abb2dc71187cafeeebd8"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

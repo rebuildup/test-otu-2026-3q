@@ -56,14 +56,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/allocator-slots/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/allocator-slots/handoff.log (sha256=d256b3298e03966f44abcbe9391d7eae433ee4f11cd31eed2f9ca5c3cf20955f)"
+      evidence: "production/web/allocator-slots/handoff.log (sha256=1812d2e542f6bd49b74bbf7cc40c42b8ad72c429d72e996566f993f2403d1a14)"
   - kind: frame-sequence
     path: deliverables/allocator-slots/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/allocator-slots/index.html --out deliverables/allocator-slots --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/allocator-slots/handoff.log (sha256=1812d2e542f6bd49b74bbf7cc40c42b8ad72c429d72e996566f993f2403d1a14)"
 regenerate:
   command: "bun run production/web/allocator-slots/render.ts"
   verified: true

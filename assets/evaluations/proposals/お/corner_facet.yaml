@@ -2,39 +2,42 @@ unit: "proposal-お-corner-facet"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/お/corner_facet.yaml, sha256: "c18e9012ea0cc89efdffc5619e83dd7ccca4a0bcda85854db60077b39f91739a"}
+    - {path: assets/proposals/お/corner_facet.yaml, sha256: "103fc41b464de9fef82f776eea02ca101a8158e29b2d073f86d388da79ba5484"}
   previews:
-    - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
+    - {path: assets/previews/proposals/お/corner_facet.png, sha256: "5692ee4b87dae589e1a1e4dc29ec460975601378a3f176135728237bc1b4c329"}
   materials:
-    - {id: fold-plane, sha256: "0ea104a52c8fff61a8567af4aa236e2ea5104b0ae8b4c51aaaa925233443fac1"}
+    - {id: fold-plane, sha256: "3ad47779fd243c1925d00bfd7dd02c12c113425c31eaefe2ae0be82fba1b3bd5"}
   compared_with:
-    - {proposal: proposal-お-curve-ellipse, sha256: "28b3051693a99cdc69817e299a05e37a91978d63a48f41dcc650f6627e81fbae"}
-    - {proposal: proposal-お-dot-ground, sha256: "c34fa0a04cfb5daec9fc6e4c596f8cbe1d61e0edd3af6d15e4651028b7dd08f6"}
+    - {proposal: proposal-お-curve-ellipse, sha256: "b383dea90f059681dc19b876ed29298e613f3406b139dc741fe01d3b76a5830f"}
+    - {proposal: proposal-お-dot-ground, sha256: "91af060c3e9120372efa2c27943eae414ca80367d5db2a86842bea5046345c0a"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、三つの三角の色面が「お」の折れ曲がった部分にある。面どうしの切り替わりが元の丸みを置き換えており、3面の紙と面の質感が保たれている。
+      再構成面には「お」の「の」の折れ曲がった位置に、折面の材料が置かれている。折面（三面の三角）が生成りの面の上に立ち、「の」の折れ曲がりの黒がそこにない。字全体は「十」の縦横と右上の一画と「の」の残りが活字の黒で残り、「お」は字全体として読めて、折れ曲がりの部位に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
+      - {path: assets/previews/proposals/お/corner_facet.reconstruction.png, sha256: "d6085c0aa37cd06a74433717209d171267d4eded98e6aff3dfb4e9e7520d6126"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "5692ee4b87dae589e1a1e4dc29ec460975601378a3f176135728237bc1b4c329"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      面が実測した「お」の折れ曲がりの位置に重なっている。
+      角を折面へ移す対応は、素材が折り畳まれた紙である以上そのまま出ていて、三角の面が角の折れを継いでいる。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
+      - {path: assets/previews/proposals/お/corner_facet.reconstruction.png, sha256: "d6085c0aa37cd06a74433717209d171267d4eded98e6aff3dfb4e9e7520d6126"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "5692ee4b87dae589e1a1e4dc29ec460975601378a3f176135728237bc1b4c329"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の curve-ellipse（数理的造形）・dot-ground（ドット面）とは、素材も抽象図も別。
+      同じ字の curve-ellipse（数理的造形）と dot-ground（点の面）とは、素材も生成規則も別で、dot-ground が字全体を点の面で塗るのに対し、こちらは字の一部だけを折面に差し替えている。
     evidence:
-      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "462b84f95c57b548665b9dfc3a4d4e5eee8d8b1cd21184134bb7a5ae92434d74"}
+      - {path: assets/previews/proposals/お/corner_facet.reconstruction.png, sha256: "d6085c0aa37cd06a74433717209d171267d4eded98e6aff3dfb4e9e7520d6126"}
+      - {path: assets/previews/proposals/お/corner_facet.png, sha256: "5692ee4b87dae589e1a1e4dc29ec460975601378a3f176135728237bc1b4c329"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

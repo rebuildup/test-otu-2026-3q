@@ -2,12 +2,13 @@ id: proposal-で-one-ribbon
 kind: glyph-proposal
 name: 一筆の曲線を帯にした「で」
 target_glyph: で
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。
 parts:
   - asset: ribbon-sweep
-    region: "一筆の曲線"
+    region: "「て」の一筆の曲線"
     contribution: >-
       「で」の一筆の曲線を、位相の流れる発光する帯に置き換える。上の横から掃き上がる一筆の連続が帯の経路になる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「一筆の曲線」。ribbon-sweep がその単位に自然に応えて
   置換される。ribbon-traversal として抽象し、一筆の曲線 を ribbon-sweep で置き換える。
-
 substitution:
-  unit: "一筆の曲線"
-  region: {x0: 0.0, y0: 0.0, x1: 0.85, y1: 1.0}
-  material: ribbon-sweep
+  unit: "「て」の一筆の曲線"
+  strokes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14]
   mode: whole
+  material: ribbon-sweep
+  live_type: [9, 12]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/で/one_ribbon.reconstruction.png

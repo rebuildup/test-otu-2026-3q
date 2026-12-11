@@ -26,7 +26,6 @@
   function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
 
   const BODY = [20, 24, 28];
-  const BODY_LIT = [34, 41, 46];
   const EDGE = [64, 74, 82];
   const LAMP_OFF = [58, 40, 30];
   const LAMP_ON = [255, 168, 72];
@@ -94,7 +93,11 @@
     ctx.lineWidth = Math.max(0.8, w * 0.012);
     ctx.stroke();
 
-    // the state plate: the bit, read as 0 or 1
+    // the state plate: the bit, read as light or dark.
+    //
+    // The bit is a BAR, not a digit. This material's own rule is that no label,
+    // letter or numeral is drawn anywhere, and a digit drawn with fillText
+    // breaks it; the plate says the same thing with a lit segment.
     const pw = w * 0.30, ph = h * 0.26;
     const px = x + w * 0.08, py = y + h * 0.13;
     ctx.fillStyle = rgba([6, 10, 9], 1);
@@ -102,11 +105,11 @@
     ctx.strokeStyle = bit ? rgba(LAMP_ON, 0.9) : rgba(WAVE, 0.35);
     ctx.lineWidth = Math.max(0.6, w * 0.008);
     ctx.strokeRect(px, py, pw, ph);
+    // the lit segment: a bar across the plate when the bit is high
     ctx.fillStyle = bit ? rgba(LAMP_ON, 0.95) : rgba(WAVE, 0.55);
-    ctx.font = "600 " + Math.round(ph * 0.72) + "px ui-monospace, Menlo, Consolas, monospace";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(bit ? "1" : "0", px + pw / 2, py + ph / 2);
+    const segH = ph * (bit ? 0.34 : 0.14);
+    const segY = py + ph * (bit ? 0.33 : 0.43);
+    ctx.fillRect(px + pw * 0.18, segY, pw * 0.64, segH);
 
     // the lamp, which flashes on the stage's own inversion
     const lr = Math.max(1.6, Math.min(w, h) * 0.06);
@@ -128,9 +131,8 @@
   }
 
   /** The stage's own output waveform: high for 2^k clocks, low for 2^k. */
-  function stageWave(ctx, x, y, w, h, k, clock) {
-    const half = Math.pow(2, k);          // the half period
-    const period = half * 2;              // 2^(k+1): the OUTPUT's period
+  function stageWave(ctx, x, y, w, h, k) {
+    const half = Math.pow(2, k);          // the half period: high for 2^k clocks, low for 2^k
     ctx.save();
     ctx.strokeStyle = rgba(WAVE, 0.92);
     ctx.lineWidth = Math.max(0.8, w * 0.012);
@@ -202,7 +204,7 @@
     // each stage's own output waveform
     for (let k = 0; k < STAGES; k++) {
       const x = ox + k * (cw + gap);
-      stageWave(ctx, x + cw * 0.06, oy + ch * 0.76, cw * 0.88, ch * 0.2, k, clock);
+      stageWave(ctx, x + cw * 0.06, oy + ch * 0.76, cw * 0.88, ch * 0.2, k);
     }
 
     // the carry: it lights when the chain leaves all-ones
@@ -216,10 +218,46 @@
     }
   }
 
+  /**
+   * Substitute the counter for the character's part.
+   *
+   * One module per part, sized to that part, so the counter's own structure --
+   * the plate, the lamp, the output waveform -- is what stands in the place of
+   * the character's stroke.
+   */
+  function substitute(ctx, spec, phase) {
+    // Each piece of the unit is one MODULE of the counter, standing on that
+    // piece's own ink. The four dots of 「馬」の下部 are four stages of the
+    // chain, and the chain runs through them in the order they were written.
+    const groups = spec.groups || [];
+    const clock = phase * CLOCKS;
+    if (spec.mode === "group") {
+      for (let i = 0; i < groups.length; i++) {
+        const g = groups[i];
+        module(ctx, g.x, g.y, g.w, Math.max(g.h, 2), i % STAGES, clock);
+      }
+      return;
+    }
+    const boxes = spec.boxes || [];
+    if (!boxes.length) {
+      const cw0 = spec.w / STAGES;
+      const gap = spec.w * 0.04;
+      for (let k = 0; k < STAGES; k++) {
+        module(ctx, spec.x + k * (cw0 + gap), spec.y, cw0, spec.h, k, clock);
+      }
+      return;
+    }
+    for (let j = 0; j < boxes.length; j++) {
+      const b = boxes[j];
+      module(ctx, b.x, b.y, b.w, b.h, j % STAGES, clock);
+    }
+  }
+
   window.MATERIAL = {
     id: "bit-counter",
     width: W, height: H,
     palette: { body: BODY, wave: WAVE, lamp: LAMP_ON, carry: CARRY },
     draw(ctx, phase) { draw(ctx, phase); },
+    substitute: substitute,
   };
 })();

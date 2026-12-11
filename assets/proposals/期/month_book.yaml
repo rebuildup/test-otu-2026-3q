@@ -1,15 +1,16 @@
 id: proposal-期-month-book
 kind: glyph-proposal
-name: 月の矩形を開いた本にした「期」
+name: 月の矩形の枠を開いた本にした「期」
 target_glyph: 期
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
-  「期」の月の矩形領域を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。
+  「期」の「月」の矩形の枠を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。
 parts:
   - asset: open-book
-    region: "月の矩形領域"
+    region: "「月」の矩形の枠"
     contribution: >-
-      「期」の月の矩形領域を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。
+      「期」の「月」の矩形の枠を、開いた本に置き換える。四角の代用ではなく、頁・背・捩れを持つ本の構造がその部分になる。
     role: primary
 approach_key: 期-month-book
 status: prototyped
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「月の矩形領域」。open-book がその単位に自然に応えて
   置換される。book-spread として抽象し、月の矩形領域 を open-book で置き換える。
-
 substitution:
-  unit: "月の矩形領域"
-  region: {x0: 0.6, y0: 0.06, x1: 1.0, y1: 0.72}
-  material: open-book
+  unit: "「月」の矩形の枠"
+  strokes: [2, 3, 4, 5, 13, 14, 23, 25]
   mode: whole
+  material: open-book
+  live_type: [0, 1, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/期/month_book.reconstruction.png

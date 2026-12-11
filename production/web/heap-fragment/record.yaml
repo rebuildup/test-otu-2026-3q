@@ -65,14 +65,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/heap-fragment/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/heap-fragment/handoff.log (sha256=a2badb3fdf3f0761265f5b1fc38c5956d1256eee830d5347b31294d158983d0e)"
+      evidence: "production/web/heap-fragment/handoff.log (sha256=25f311696f029b311cf316a153bebcd75fa560af60b77366939053feb05f8b4b)"
   - kind: frame-sequence
     path: deliverables/heap-fragment/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/heap-fragment/index.html --out deliverables/heap-fragment --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/heap-fragment/handoff.log (sha256=25f311696f029b311cf316a153bebcd75fa560af60b77366939053feb05f8b4b)"
 regenerate:
   command: "bun run production/web/heap-fragment/render.ts"
   verified: true

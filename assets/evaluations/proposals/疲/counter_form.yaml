@@ -1,0 +1,46 @@
+unit: "proposal-疲-counter-form"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/疲/counter_form.yaml, sha256: "fc3500606a615f06980649c06cad0ec7a70cf26ba98049514664d67dc21525e7"}
+  previews:
+    - {path: assets/previews/proposals/疲/counter_form.png, sha256: "6f67c87353403f237b5b0385b86f7e706ff8b34277711ebc662ea153fa86b247"}
+  materials:
+    - {id: counter-form, sha256: "1e83933ecb2f9470a29e8065dd03428c7e4e87d66e0f21e3810b2284d7f02639"}
+  compared_with:
+    - {proposal: proposal-疲-illness-void, sha256: "b8bb02ff01a6ebb702a15a6484a8b6849c06bd5cadf3329f603393f7b6006c47"}
+    - {proposal: proposal-疲-skin-book, sha256: "98c4e1a7deaa72935c9685a9b9ae6cdea341fe2dea29ac812719d61a5e18e71e"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には「疲」全体が、温灰の紙面から抜かれた穴として白い打刻りの形で残っている。「疒」の点と横の画と左の払いと「皮」の構文の輪郭がそのまま穴の輪郭になり、影が穴の内側に落ちる。字全体は穴の形だけで「疲」と読めて、活字の黒は一切残っていない。
+    evidence:
+      - {path: assets/previews/proposals/疲/counter_form.reconstruction.png, sha256: "3890eb3f98a18057d1940511b6051e105271bee2e17653da7935eeb9b028d986"}
+      - {path: assets/previews/proposals/疲/counter_form.png, sha256: "6f67c87353403f237b5b0385b86f7e706ff8b34277711ebc662ea153fa86b247"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      字を「ある」側から「ない」側に置くという対応は、輪郭という字そのものの特徴を穴として残すという形であり、必然として読める。
+    evidence:
+      - {path: assets/previews/proposals/疲/counter_form.reconstruction.png, sha256: "3890eb3f98a18057d1940511b6051e105271bee2e17653da7935eeb9b028d986"}
+      - {path: assets/previews/proposals/疲/counter_form.png, sha256: "6f67c87353403f237b5b0385b86f7e706ff8b34277711ebc662ea153fa86b247"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の illness-void（格子の欠落）と skin-book（開いた本）とは、素材も生成規則も別で、字全体を一つの素材に委ねる案はこの一つ。
+    evidence:
+      - {path: assets/previews/proposals/疲/counter_form.reconstruction.png, sha256: "3890eb3f98a18057d1940511b6051e105271bee2e17653da7935eeb9b028d986"}
+      - {path: assets/previews/proposals/疲/counter_form.png, sha256: "6f67c87353403f237b5b0385b86f7e706ff8b34277711ebc662ea153fa86b247"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

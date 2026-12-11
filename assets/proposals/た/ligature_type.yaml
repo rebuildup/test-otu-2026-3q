@@ -1,15 +1,16 @@
 id: proposal-た-ligature-type
 kind: glyph-proposal
-name: 二画を活字の連字にした「た」
+name: 右の横画の連なりを活字の連字にした「た」
 target_glyph: た
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
-  「た」の二つの主な画を、活字の字形を一つに組み込んだ連字として置く。字が書かれる時の並みを、生きた stroke ではなく活字で示す。
+  「た」の右の横画の連なりを、活字の字形を一つに組み込んだ連字として置く。字が書かれる時の並みを、生きた線ではなく活字で示す。
 parts:
   - asset: type-ligature
-    region: "縦と払いの二つの部分"
+    region: "右の横画の連なり"
     contribution: >-
-      「た」の二つの主な画を、活字の字形を一つに組み込んだ連字として置く。字が書かれる時の並みを、生きた stroke ではなく活字で示す。
+      「た」の右の横画の連なりを、活字の字形を一つに組み込んだ連字として置く。字が書かれる時の並みを、生きた線ではなく活字で示す。
     role: primary
 approach_key: た-ligature-type
 status: prototyped
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「縦と払いの二つの部分」。type-ligature がその単位に自然に応えて
   置換される。type-units として抽象し、縦と払いの二つの部分 を type-ligature で置き換える。
-
 substitution:
-  unit: "横の帯"
-  region: {x0: 0.0, y0: 0.0, x1: 0.672, y1: 0.444}
-  material: type-ligature
+  unit: "右の横画の連なり"
+  strokes: [8, 9, 10, 11]
   mode: whole
+  material: type-ligature
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15, 16]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/た/ligature_type.reconstruction.png

@@ -2,12 +2,13 @@ id: proposal-験-four-bits
 kind: glyph-proposal
 name: 馬下部の四点を4ビットカウンタにした「験」
 target_glyph: 験
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「験」の馬偏下部の四点を、4段のカウンタに置き換える。四点が四ビットになり、反転の順序が性格になる。
 parts:
   - asset: bit-counter
-    region: "馬下部の四点"
+    region: "「馬」下部の四点"
     contribution: >-
       「験」の馬偏下部の四点を、4段のカウンタに置き換える。四点が四ビットになり、反転の順序が性格になる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「馬下部の四点」。bit-counter がその単位に自然に応えて
   置換される。counter-stages として抽象し、馬下部の四点 を bit-counter で置き換える。
-
 substitution:
-  unit: "馬下部の四点"
-  region: {x0: 0.0080, y0: 0.6954, x1: 0.3320, y1: 1.0000}
+  unit: "「馬」下部の四点"
+  strokes: [27, 28, 29, 30]
+  mode: group
   material: bit-counter
-  mode: per-part
+  live_type: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/験/four_bits.reconstruction.png

@@ -2,39 +2,42 @@ unit: "proposal-様-sheep-bands"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/様/sheep_bands.yaml, sha256: "9ad759ba88f354972de1b1bf8934ed11d7932c352733ae851d513725c55f70c2"}
+    - {path: assets/proposals/様/sheep_bands.yaml, sha256: "2e64feb1f747597bdb66a94c9815e6377856ebd61adb822c0cb8ba3f572dc262"}
   previews:
-    - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
+    - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "0ebf9a2232db81bc541c252ff5ae980dfa235bb8cc9c8b6e694929e7c400f65a"}
   materials:
-    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {id: layer-architecture, sha256: "a0c28cc1f0fd8c6d5cdd5a4697b81752cfae6b752ef9872f5f56d94f3ed27f44"}
   compared_with:
-    - {proposal: proposal-様-water-counter, sha256: "b1060088b77d3b1b099a60506cfce7fcb6d2f63e922497a53f232285118d0ecc"}
-    - {proposal: proposal-様-wood-weave, sha256: "cdd67d9814280ff0f012d8bb955658ae4bb442b1a094b9ccd0249b2feea4e93f"}
+    - {proposal: proposal-様-water-counter, sha256: "64488bb6b3adad8e2864fb5de3d32dc4752340ca123210bde217789d9a88c8b7"}
+    - {proposal: proposal-様-wood-weave, sha256: "42cc237f3739b0b0f85cee6fd43f12f85db101f798de333adc46bb71a6c847bd"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、水平の板が「様」の羊の三段の横画の位置に積層している。板の層が三本の横に対応し、層どうしの間に光が落ちる。
+      再構成面には「様」の「羊」の三段の横画の位置に、淡い青灰と生成りの板が数枚、段をずらして積層している。板は一枚ずつが別々に描かれていて、三本の横画の位置を水平の帯としてなぞる。木偏と水と羊の残りは活字の黒のままである。字全体は「様」の形として読めて、横の帯の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
+      - {path: assets/previews/proposals/様/sheep_bands.reconstruction.png, sha256: "9252b98e14f5492facac5fd61c6a03213eba1833d007699271746c403fa5447b"}
+      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "0ebf9a2232db81bc541c252ff5ae980dfa235bb8cc9c8b6e694929e7c400f65a"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      板が実測した羊の三段の横画の位置に重なっている。木偏と水の部分には板が入っていない。
+      三段の横画を積層した板の帯で表すのは、横の本数と層の枚数が向き合い、層構成が像の中に出ている。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
+      - {path: assets/previews/proposals/様/sheep_bands.reconstruction.png, sha256: "9252b98e14f5492facac5fd61c6a03213eba1833d007699271746c403fa5447b"}
+      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "0ebf9a2232db81bc541c252ff5ae980dfa235bb8cc9c8b6e694929e7c400f65a"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の wood-weave（交差する紐）・water-counter（カウンタ）とは、素材も抽象図も別。
+      同じ字の wood-weave（交差する紐）と water-counter（カウンタ）とは、素材も運動則も別で、この案は静的な積層体を使う。
     evidence:
-      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "1ccd1bd2730bc5edbbb18ea53b98f2cca365434133c472828f52e1cc146cbd29"}
+      - {path: assets/previews/proposals/様/sheep_bands.reconstruction.png, sha256: "9252b98e14f5492facac5fd61c6a03213eba1833d007699271746c403fa5447b"}
+      - {path: assets/previews/proposals/様/sheep_bands.png, sha256: "0ebf9a2232db81bc541c252ff5ae980dfa235bb8cc9c8b6e694929e7c400f65a"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

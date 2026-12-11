@@ -2,39 +2,42 @@ unit: "proposal-お-curve-ellipse"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/お/curve_ellipse.yaml, sha256: "28b3051693a99cdc69817e299a05e37a91978d63a48f41dcc650f6627e81fbae"}
+    - {path: assets/proposals/お/curve_ellipse.yaml, sha256: "b383dea90f059681dc19b876ed29298e613f3406b139dc741fe01d3b76a5830f"}
   previews:
-    - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
+    - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "9cfb05ef890f1a86f013ed2eaec78283826be6285ef9d0cbd933d487e004ca63"}
   materials:
-    - {id: gyre-ellipse, sha256: "1da43fbafce7dc1d3fcd3eb702c35cf2b45671df71b484bbd993d72eecc3131f"}
+    - {id: gyre-ellipse, sha256: "029f560b5df096a9b14b53edcc0e76322bd07922eca0146e4bbf473e886f0a88"}
   compared_with:
-    - {proposal: proposal-お-corner-facet, sha256: "c18e9012ea0cc89efdffc5619e83dd7ccca4a0bcda85854db60077b39f91739a"}
-    - {proposal: proposal-お-dot-ground, sha256: "c34fa0a04cfb5daec9fc6e4c596f8cbe1d61e0edd3af6d15e4651028b7dd08f6"}
+    - {proposal: proposal-お-corner-facet, sha256: "103fc41b464de9fef82f776eea02ca101a8158e29b2d073f86d388da79ba5484"}
+    - {proposal: proposal-お-dot-ground, sha256: "91af060c3e9120372efa2c27943eae414ca80367d5db2a86842bea5046345c0a"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、扁平な三つの環が「お」の下部の弧の位置にある。環はそれぞれ別の軸に据えられていて、互いを軸にゆっくり回り、中心に質量が一つ。元の弧が持ち得ない運動に置き換わっている。3面と同じ環と質量が保たれている。
+      再構成面には「お」の「の」の円弧の終わりに、扁平な三つの環と琥珀の質量が重なった姿がある。環は「の」の右下の弧の先にちょうど乗じ、その位置の古い墨はない。字全体は「十」の縦横と右上の一画と「の」の残りが活字の黒で残り、「お」は字全体として読めて、環の尺度は置き換えた弧の尺度にほぼ合っている。
     evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
+      - {path: assets/previews/proposals/お/curve_ellipse.reconstruction.png, sha256: "a6f6d08d415ddb92226dcccee2acf7aced25ba720f11a7595f3c73b13c8d6cec"}
+      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "9cfb05ef890f1a86f013ed2eaec78283826be6285ef9d0cbd933d487e004ca63"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      環が実測した「お」の下の弧の領域に重なっている。中心の質量が弧の最深部にある。
+      扁平な環が円弧を置き換えるのは、素材そのものが環である以上、字の線と素材の形が直接結びつく。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
+      - {path: assets/previews/proposals/お/curve_ellipse.reconstruction.png, sha256: "a6f6d08d415ddb92226dcccee2acf7aced25ba720f11a7595f3c73b13c8d6cec"}
+      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "9cfb05ef890f1a86f013ed2eaec78283826be6285ef9d0cbd933d487e004ca63"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の corner-facet（色面）・dot-ground（ドット面）とは、素材も抽象図も別。
+      同じ字の corner-facet（折面）と dot-ground（点の面）とは、素材も抽象図も別で、字全体を一つの面に載せる dot-ground とは手法が違う。
     evidence:
-      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "90c3d03f9a17359aa0a60860884ed27e9d743802e821b5198b07b63d366a23c1"}
+      - {path: assets/previews/proposals/お/curve_ellipse.reconstruction.png, sha256: "a6f6d08d415ddb92226dcccee2acf7aced25ba720f11a7595f3c73b13c8d6cec"}
+      - {path: assets/previews/proposals/お/curve_ellipse.png, sha256: "9cfb05ef890f1a86f013ed2eaec78283826be6285ef9d0cbd933d487e004ca63"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

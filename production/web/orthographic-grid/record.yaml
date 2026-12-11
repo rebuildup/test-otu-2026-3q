@@ -63,14 +63,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/orthographic-grid/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/orthographic-grid/handoff.log (sha256=5eece8635264dcf17c837e9a3f98e621decc72e310194c294dced3e9831e52f0)"
+      evidence: "production/web/orthographic-grid/handoff.log (sha256=dbd99d99915131c63adfa6eab5c5c071804586cdff9f60b7d8fce0a436cc0a29)"
   - kind: frame-sequence
     path: deliverables/orthographic-grid/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/orthographic-grid/index.html --out deliverables/orthographic-grid --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/orthographic-grid/frames.log (sha256=7e0009676d0b395d458c5e4beb6a859e24036e27d02d82cc4b294ed6ff272e88)"
+      evidence: "production/web/orthographic-grid/handoff.log (sha256=dbd99d99915131c63adfa6eab5c5c071804586cdff9f60b7d8fce0a436cc0a29)"
 regenerate:
   command: "bun run production/web/orthographic-grid/render.ts"
   verified: true

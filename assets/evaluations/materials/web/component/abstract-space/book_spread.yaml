@@ -8,7 +8,7 @@ subject:
     - {path: production/web/book-spread/index.html, sha256: "78d82c547952c28fdb872a5e571bc465f942629dcf174fe9722992613f6e90d0"}
     - {path: production/web/book-spread/render.ts, sha256: "5f2f93cc491d3194e4e8280712052aa65b442eb8fa5427dd3bc35354d0b61813"}
   spec:
-    - {path: production/web/book-spread/record.yaml, sha256: "dfe7371f51a8259c93a4e16c727e0f4407cc189be3704253024161cbfeec2e8a"}
+    - {path: production/web/book-spread/record.yaml, sha256: "c4691b1f09c60b1e07f17a52f2972f9e4a1f9d896df1dde76b58e4f3f366b230"}
   previews:
     - {path: assets/previews/materials/book-spread/still.png, sha256: "d3d3b62ebb6c96c5b625957f364493d3bc35127ef5b04ef9804279c3a6cadf03"}
     - {path: assets/previews/materials/book-spread/motion.mp4, sha256: "2f319aa9c26331e3daec0820118821761bd960a1e43877287f421c09e1fa8afb"}

@@ -8,7 +8,7 @@ subject:
     - {path: production/web/nyquist-locus/index.html, sha256: "b6f9828ee37ebb592cfe51d797a650154dd58e37f6031f501cf8e7ee9abc438e"}
     - {path: production/web/nyquist-locus/render.ts, sha256: "cdde759e110d3593d5eaafc2b4049abff08f534bb297e665db23e19d482f838c"}
   spec:
-    - {path: production/web/nyquist-locus/record.yaml, sha256: "b05a6c0cf354cb867cc6d715e73c9d4d45cc7a7d53939bf392801d62922a9d0e"}
+    - {path: production/web/nyquist-locus/record.yaml, sha256: "17973ae36fdde1844854289b588778e94d1bae02ddf4d57a71cdd27ffd3e5856"}
   previews:
     - {path: assets/previews/materials/nyquist-locus/still.png, sha256: "7af3dea80e87127e6d92ff27632d20127790d5bbc29fbec4f552f00437d9c342"}
     - {path: assets/previews/materials/nyquist-locus/motion.mp4, sha256: "07899b2cdc1c9c7b6c28cd61b521902eb16ba2ebc9ad33fc8cab2b122d26e2be"}

@@ -6,13 +6,13 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/type-ligature/index.html, sha256: "66c5f00543b3c491014d48647e5366078403755ca7b38c31e2d9e2f676dedc7d"}
-    - {path: production/web/type-ligature/main.js, sha256: "0bd344b81a3081f706007f9ae1fb3d376267db871ea0ef2b6ebe56ec808b639e"}
+    - {path: production/web/type-ligature/main.js, sha256: "c59a8a6953bf4f4f37a23881f203b490402e2eb8a163e9a04982d61b174bba9e"}
     - {path: production/web/type-ligature/capture.ts, sha256: "1ca658019e35ccf4b5ef55c0316ca20a8c39ed15d10d04eed403e6986982279d"}
   spec:
-    - {path: production/web/type-ligature/record.yaml, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
+    - {path: production/web/type-ligature/record.yaml, sha256: "dcc169dee5fcd1702e8d68a7a98cd8072e46e563ae55e858863ea98bdaf342ef"}
   previews:
     - {path: assets/previews/materials/type-ligature/still.png, sha256: "b75cf8fcdfb0a0ab97ab4728e0c91ceb31d4321073f341f5bf31aaec2b6d361f"}
-    - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "4f09250e66335097abdd55102f35177f1c8eed281cb0bc88c6464d396f0dbd11"}
+    - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "388563b9577240dc56dff68a4e2a0adbec87f1839d8287948fb5e81931fc7096"}
 axes:
   "form":
     verdict: 成立
@@ -34,12 +34,12 @@ axes:
     observation: >-
       5コマを並べると、二つの活字の組がわずかに左右に摇れている。f0 は中央より左、f12 は右、f24 はさらに右、f36 は左に戻り、f47 は中央。ベースラインは動かない。
     evidence:
-      - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "4f09250e66335097abdd55102f35177f1c8eed281cb0bc88c6464d396f0dbd11"}
+      - {path: assets/previews/materials/type-ligature/motion.mp4, sha256: "388563b9577240dc56dff68a4e2a0adbec87f1839d8287948fb5e81931fc7096"}
   "design":
     verdict: 成立
     method: still
     observation: >-
-      生成り地に真っ黒の活字。色は二色だけで、活字の彫り込みの shades だけが値の階層を作る。
+      生成り地に真っ黒の活字。色は二色だけで、活字の彫り込みの陰影だけが値の階層を作る。
     evidence:
       - {path: assets/previews/materials/type-ligature/still.png, sha256: "b75cf8fcdfb0a0ab97ab4728e0c91ceb31d4321073f341f5bf31aaec2b6d361f"}
   "motif-embedding":

@@ -9,7 +9,7 @@ subject:
     - {path: production/web/light-shaft-field/main.js, sha256: "9c8e2bfacef5c71da0d2b82a549fc9673610238af70109e53d171f68b0906804"}
     - {path: production/web/light-shaft-field/render.ts, sha256: "e53f935f7b8cd9b31284612fe1430c3c65c07ea4b925feef1d50a38b7046149c"}
   spec:
-    - {path: production/web/light-shaft-field/record.yaml, sha256: "ce85afcee273066af21ebbb7bfec0163a338f9ba50ae12550149f6833b9f1726"}
+    - {path: production/web/light-shaft-field/record.yaml, sha256: "791e030cbd851ee791e62025e01878f12eda028c38620490c21a281a467450d0"}
   previews:
     - {path: assets/previews/materials/light-shaft-field/still.png, sha256: "3dfcd620bfe212f70671046e87646bc41c95acf8f337da85cbd2eebb40df8042"}
     - {path: assets/previews/materials/light-shaft-field/motion.mp4, sha256: "45b1e48dea87fe9396419c11a36f6d8bf5cc73a1d3c4de5221d743132920bcdd"}

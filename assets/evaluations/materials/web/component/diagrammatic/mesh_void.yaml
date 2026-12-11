@@ -9,7 +9,7 @@ subject:
     - {path: production/web/mesh-void/main.js, sha256: "cdba898b06f0d43cd27bcf095643d9cd977ea18cbec23c121427813d6f0e1a2c"}
     - {path: production/web/mesh-void/capture.ts, sha256: "041667f75c92782b6d1c1ecaa7f1cbbabe38d939dbea1e6c1ea870b3e67477cf"}
   spec:
-    - {path: production/web/mesh-void/record.yaml, sha256: "a1c8c2403ccc072eb8275452b825d1da0fa39323d48d8e667b13644a82c71d3b"}
+    - {path: production/web/mesh-void/record.yaml, sha256: "60c2f9207cc25cb94e9dfc6942ff79cf050b88cee2f817a16abef4f7261dad7c"}
   previews:
     - {path: assets/previews/materials/mesh-void/still.png, sha256: "1c7e80bef237243a4a39b9364afb1ce6ad36ab8b8d6661c52c8221930e4a34de"}
     - {path: assets/previews/materials/mesh-void/motion.mp4, sha256: "3e809dc1734ff701cc1a21521dabcd711aeccbb6d3d39a2620f93dbeba0c8256"}

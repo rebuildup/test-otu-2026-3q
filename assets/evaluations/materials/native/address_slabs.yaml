@@ -9,7 +9,7 @@ subject:
     - {path: production/blender/address-slabs/render.py, sha256: "c2d87011ddabe2bec58485e15ce9af9f84e691cd9e959c3bf8203c1a62dde558"}
     - {path: production/blender/address-slabs/scene.blend, sha256: "662e5664e2df94d3a3b76cae33b1352e89139eff32a65989d8debd177968a65f"}
   spec:
-    - {path: production/blender/address-slabs/record.yaml, sha256: "cad825136fc2877df845e2894d7c294e5bbd36a72cbdb95ff2fa60c49afb280b"}
+    - {path: production/blender/address-slabs/record.yaml, sha256: "c3d3b53a6fd0f0c5373c70ee1a10ee362470cf9ba5c088e79af5f856332aad18"}
   previews:
     - {path: assets/previews/materials/address-slabs/still.png, sha256: "771b93af5a6b32d7399bcab4b8b7527a86d510def57455a61884c5d34116dc53"}
     - {path: assets/previews/materials/address-slabs/motion.mp4, sha256: "bb9f421902ec329e1e5f64ee4ef14119fad8dde24f8feb64d96f986afbb95625"}
@@ -26,5 +26,5 @@ handoff:
   checked_by: agent:eval-main
   checked_at: 2026-12-08
   evidence:
-    - {path: production/blender/address-slabs/handoff.log, sha256: "33772f9d38adfe403de87106b999bdaddc8d83176f56c1cab0edc323acceed89"}
+    - {path: production/blender/address-slabs/handoff.log, sha256: "14d711f4f50770f4ee1567f55cf81ec734aa708ca6fad89ca996ba408083d22d"}
     - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}

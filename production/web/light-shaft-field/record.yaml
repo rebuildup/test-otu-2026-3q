@@ -58,14 +58,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/light-shaft-field/render.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/light-shaft-field/handoff.log (sha256=116b242f06f0be0a996c8a1369de31110b5d809978dbd4be83ca401e1f03cd7f)"
+      evidence: "production/web/light-shaft-field/handoff.log (sha256=f3318e23fbaac29228f468303292c034f67b6925d63043c3b83365cde6ea50d8)"
   - kind: frame-sequence
     path: deliverables/light-shaft-field/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/light-shaft-field/index.html --out deliverables/light-shaft-field --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/light-shaft-field/handoff.log (sha256=f3318e23fbaac29228f468303292c034f67b6925d63043c3b83365cde6ea50d8)"
 regenerate:
   command: "bun run production/web/light-shaft-field/render.ts"
   verified: true

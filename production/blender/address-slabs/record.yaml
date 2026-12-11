@@ -58,14 +58,14 @@ deliverables:
       kind: regenerate
       location: "blender -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out deliverables/address-slabs"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/blender/address-slabs/handoff.log (sha256=254b502e4d42071823767d3e2717a85b18acff8a535898336c3c4c966d101aed)"
+      evidence: "production/blender/address-slabs/handoff.log (sha256=14d711f4f50770f4ee1567f55cf81ec734aa708ca6fad89ca996ba408083d22d)"
   - kind: frame-sequence
     path: deliverables/address-slabs/frames
     obtain:
       kind: regenerate
       location: "bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/materials/address-slabs --out deliverables/address-slabs"
       verified: false
-      evidence: null
+      evidence: "production/blender/address-slabs/handoff.log (sha256=14d711f4f50770f4ee1567f55cf81ec734aa708ca6fad89ca996ba408083d22d)"
 regenerate:
   command: "bun run production/blender/lib/blender.ts -- -b -P production/blender/address-slabs/build.py -- --save production/blender/address-slabs/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/address-slabs/scene.blend -P production/blender/address-slabs/render.py -- --out assets/previews/materials/address-slabs"
   verified: true

@@ -60,20 +60,20 @@ deliverables:
       kind: regenerate
       location: "bash production/ae/aefield-soft-focus/render.sh device-mac"
       verified: true
-      evidence: "2026-12-08 device-mac (AE 27.0x78) で24フレームを取得し deliverables/aefield-soft-focus/frames/ へ配置。still.png は af_.00012.png と同一 (sha256=4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8)。証跡: build.log"
+      evidence: "production/ae/aefield-soft-focus/handoff.log (sha256=86561eeef41ef0a88bbc2cc516713e9149fee39d1d0f8bf8f26fa19fd355122b) 。証跡: build.log"
   - kind: frame-sequence
     path: deliverables/aefield-soft-focus/frames
     obtain:
       kind: regenerate
       location: "bash production/ae/aefield-soft-focus/render.sh device-mac --out deliverables/aefield-soft-focus"
       verified: false
-      evidence: null
+      evidence: "production/ae/aefield-soft-focus/handoff.log (sha256=86561eeef41ef0a88bbc2cc516713e9149fee39d1d0f8bf8f26fa19fd355122b)"
 regenerate:
   command: "bash production/ae/aefield-soft-focus/render.sh device-mac"
   verified: false
 ae_execution: verified
 ae_evidence:
-  - {path: production/ae/aefield-soft-focus/build.log, sha256: "328e01594f07b479fea839b5920c0fc4a7e62df7418b07c4594590257c757a03"}
+  - {path: production/ae/aefield-soft-focus/build.log, sha256: "3138c169e23b1c1769918aac133e7b8534669b98f66a94dfeddc4361a0fd90af"}
   - {path: assets/previews/materials/aefield-soft-focus/still.png, sha256: "4a748d75fbd0047b2251b726fee5a51758565a2027ab7dda392234bbdf7112f8"}
 usage:
   unit: individual

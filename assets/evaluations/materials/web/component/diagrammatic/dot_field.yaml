@@ -6,10 +6,10 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/dot-field/index.html, sha256: "a3579a6ea1ea6e73e45f179feb9fb233b5d7e3bc27635a54a6869141c951d1c4"}
-    - {path: production/web/dot-field/main.js, sha256: "d65790fae46709e55b727df6f259f82570cb5b9c22e948239238cb03b8bda3da"}
+    - {path: production/web/dot-field/main.js, sha256: "a18a1d3f90f38b803607463573ef67029a3f6b37eb147fb67abf38a653c43835"}
     - {path: production/web/dot-field/capture.ts, sha256: "1db67be358527d01542f6b59a53ae7ccee6aaba1ceb461d4285a289ea29bad03"}
   spec:
-    - {path: production/web/dot-field/record.yaml, sha256: "16cdbbe2885d38117e2c6b074b451f46788dc91523a1541459a8ddc991d30a3f"}
+    - {path: production/web/dot-field/record.yaml, sha256: "55024c288f15709dcf21636b28df30129543a02996b494ad27bbfcf6ff2b2a02"}
   previews:
     - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
     - {path: assets/previews/materials/dot-field/motion.mp4, sha256: "4eb188ad0e23d98fec2da1861dd910110d2481e1301201790dd93703d2bb1271"}
@@ -53,7 +53,7 @@ axes:
     verdict: 成立
     method: still
     observation: >-
-      説明なしでも「点歌声で形.archiveされた面」として読める。独立した表現として成立している。
+      説明なしでも「点が点の面上に集まって形を作る面」として読める。独立した表現として成立している。
     evidence:
       - {path: assets/previews/materials/dot-field/still.png, sha256: "8059df7df1be606d092b7418bfba87a4cb4de7d4346399b41c45e3a242008f20"}
 handoff:

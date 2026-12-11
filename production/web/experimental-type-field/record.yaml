@@ -58,14 +58,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/experimental-type-field/capture.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/experimental-type-field/handoff.log (sha256=d19f5fbbcb8ff9462388fffab90721c67d9f1bb35d4cc584a4b3e85549bfdc61)"
+      evidence: "production/web/experimental-type-field/handoff.log (sha256=ac2fb51c6cbfab06053be764c2b11c080686d50dd527094db50f0ca3f302098e)"
   - kind: frame-sequence
     path: deliverables/experimental-type-field/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/experimental-type-field/index.html --out deliverables/experimental-type-field --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/experimental-type-field/handoff.log (sha256=ac2fb51c6cbfab06053be764c2b11c080686d50dd527094db50f0ca3f302098e)"
 regenerate:
   command: "bun run production/web/experimental-type-field/capture.ts"
   verified: true

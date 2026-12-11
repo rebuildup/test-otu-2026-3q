@@ -1,8 +1,8 @@
 # handoff verification — flipflop-tower
-date: 2026-12-08T18:10:38.176Z
+date: 2026-12-09T11:59:40.142Z
 command: bun run production/blender/lib/blender.ts -- -b -P production/blender/flipflop-tower/build.py -- --save production/blender/flipflop-tower/scene.blend && bun run production/blender/lib/blender.ts -- -b production/blender/flipflop-tower/scene.blend -P production/blender/flipflop-tower/render.py -- --out assets/previews/materials/flipflop-tower
 exit: 0
-elapsed_s: 2.6
+elapsed_s: 2.3
 --- produced preview pair ---
 C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\flipflop-tower\still.png sha256=aeb7a2a5b2267f94058a7231b8fc809523664333843a28f976293010fe7b2dac size=919710
 C:\Users\rebui\Desktop\test-otu-2026-3q\assets\previews\materials\flipflop-tower\motion.mp4 sha256=86b1e90f0c8e04c23f92aea1a6519d58b9964e8153c006fa4975c4d7a54a831d size=738610

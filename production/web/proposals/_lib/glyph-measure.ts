@@ -21,7 +21,7 @@
 //     band  1  y 0.063..0.125  x 0.398..0.455
 //     ...
 import { spawnSync } from "node:child_process";
-import { mkdirSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const args = process.argv.slice(2);

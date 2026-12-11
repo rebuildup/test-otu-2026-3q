@@ -2,39 +2,42 @@ unit: "proposal-た-ligature-type"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/た/ligature_type.yaml, sha256: "fffc8859359655ea503ce92a3bc3b173c37db043b3e4b0eb40473e3e07ae60e1"}
+    - {path: assets/proposals/た/ligature_type.yaml, sha256: "eac31abd5ed10608766e4c24012c588a40a208a78e7c2136aedc94ce2870195d"}
   previews:
-    - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
+    - {path: assets/previews/proposals/た/ligature_type.png, sha256: "d11bc329ea7f547e3f80054004cfeda2b820dd7c29abc4b8deff5890acae4af0"}
   materials:
-    - {id: type-ligature, sha256: "871ac71ee254976272a9d485f1dd1e0a18a5e51ddc352ce50094074099f697c8"}
+    - {id: type-ligature, sha256: "dcc169dee5fcd1702e8d68a7a98cd8072e46e563ae55e858863ea98bdaf342ef"}
   compared_with:
-    - {proposal: proposal-た-band-architecture, sha256: "fbc46e2b87bc5819aa2de05c468991353142eee7acf88a465331f0bf0905ed9a"}
-    - {proposal: proposal-た-sweep-ellipse, sha256: "a8f5dd67e46a2a4c2cad6fbb8a22d811a326fec963078f86e859e393a53efb69"}
+    - {proposal: proposal-た-band-architecture, sha256: "1d96d20c76f8930c48799b9c130f6c0227ba5c66d6177a76ab57f83cfaa23d7b"}
+    - {proposal: proposal-た-sweep-ellipse, sha256: "79a81433087df4289f640a106f3f7b8dc98d8bdf923882850ab13face6c0e0f1"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、活字の二形が「た」の横の帯に、ベースラインの上に乗った形で置かれている。字形は3面と同じ大きさで、肩と彫り込みとベースラインが見え、活字そのものが帯の上にある。資料の縮尺が保たれている。
+      再構成面には「た」の右の偏の上の横画の位置に、一対の活字の連字が置かれている。連字は黒の n 型と D 型で、白いベースラインの紙の上に乗っている。「十」の縦横と右の偏の下の弧は活字の黒のままである。字全体は「た」の形として読めて、横画の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
+      - {path: assets/previews/proposals/た/ligature_type.reconstruction.png, sha256: "e64c76b580f963cbf383bec70e08d7987b54c8a7ec1ee9dbba2b813c95516fb2"}
+      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "d11bc329ea7f547e3f80054004cfeda2b820dd7c29abc4b8deff5890acae4af0"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      活字が実測した横の帯の位置にある。ベースラインが帯の横を横切り、活字がその上に乗っている。
+      横画を書字の単位としての活字の連字に置き換える対応は、横の線分を文字の単位として読むという考えをそのまま字に出している。素材側の活字の形も見て取れる。
     evidence:
-      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
+      - {path: assets/previews/proposals/た/ligature_type.reconstruction.png, sha256: "e64c76b580f963cbf383bec70e08d7987b54c8a7ec1ee9dbba2b813c95516fb2"}
+      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "d11bc329ea7f547e3f80054004cfeda2b820dd7c29abc4b8deff5890acae4af0"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の band-architecture（層構造）・sweep-ellipse（数理的造形）とは、素材も抽象図も別。
+      同じ字の band-architecture（積層板）と sweep-ellipse（数理的造形）とは、素材も抽象図も別で、この案は活字の連字を使う。
     evidence:
-      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "2dfbdd95d5fed894b647cfab2810621bd4f4e4a13acc2ff0779eee8cceb8f7de"}
+      - {path: assets/previews/proposals/た/ligature_type.reconstruction.png, sha256: "e64c76b580f963cbf383bec70e08d7987b54c8a7ec1ee9dbba2b813c95516fb2"}
+      - {path: assets/previews/proposals/た/ligature_type.png, sha256: "d11bc329ea7f547e3f80054004cfeda2b820dd7c29abc4b8deff5890acae4af0"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

@@ -1,0 +1,76 @@
+unit: "counter-form"
+unit_kind: "material"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-10
+subject:
+  sources:
+    - {path: production/web/counter-form/index.html, sha256: "911c95374b8ea29ed36f4053958cee34457f0602b5059b667d7780cb4d2e0381"}
+    - {path: production/web/counter-form/main.js, sha256: "27c0cfe94e512c68cd4300ea7924b39006ddf635a2c7ceeb584894910c08842f"}
+    - {path: production/web/counter-form/capture.ts, sha256: "2d243f5dbbc0828f6c66f8f57fd704c09844ca8868a8eb209cd99ddc8536cbc7"}
+  spec:
+    - {path: production/web/counter-form/record.yaml, sha256: "1e83933ecb2f9470a29e8065dd03428c7e4e87d66e0f21e3810b2284d7f02639"}
+  previews:
+    - {path: assets/previews/materials/counter-form/still.png, sha256: "0523a9acce1cc582997f114c5dfe21c676c5eee3c23827e85146c00afae3bf68"}
+    - {path: assets/previews/materials/counter-form/motion.mp4, sha256: "ccb6ca199301949b9d5c40ce23ab48336a4bda7327f921a7720f476007cce294"}
+axes:
+  "form":
+    verdict: 成立
+    method: still
+    observation: >-
+      黒い地に、温灰の紙面が影を伴って一枚浮いている。紙面から楕円形の穴が一つ空いており、
+      穴は純黒で、縁には紙の厚みがわずかに残っている。紙は一枚の連続した面として読め、
+      抜けた部分だけが別物（何かの抜け方）として立ち上がる。繊維の筋が一方向に走り、
+      面の層ではなく繊維として弱く現れている。
+    evidence:
+      - {path: assets/previews/materials/counter-form/still.png, sha256: "0523a9acce1cc582997f114c5dfe21c676c5eee3c23827e85146c00afae3bf68"}
+  "composition":
+    verdict: 成立
+    method: still
+    observation: >-
+      紙面が画面の中央を大きく占め、穴だけがその中央やや上に置かれている。周囲は黒で、
+      紙の面が四角く立ち、穴の楕円が面の広さの中で小さい。面の連続が穴を囲んで対立させ、
+      穴の暗さと紙の明るさの差が前景を穴が作る。
+    evidence:
+      - {path: assets/previews/materials/counter-form/still.png, sha256: "0523a9acce1cc582997f114c5dfe21c676c5eee3c23827e85146c00afae3bf68"}
+  "motion":
+    verdict: 成立
+    method: video
+    observation: >-
+      48コマを並べると、穴の楕円がわずかに息をするように大きさを変え、紙の面もフレームごとに
+      数ピクセルずつ位置をずらす。穴の形は楕円のままで一定で、動いているのは穴の寸法と
+      紙面の位置と繊維の筋だけ。周期末尾で寸法は戻り、繊維は元の位置に戻る。
+    evidence:
+      - {path: assets/previews/materials/counter-form/motion.mp4, sha256: "ccb6ca199301949b9d5c40ce23ab48336a4bda7327f921a7720f476007cce294"}
+  "design":
+    verdict: 成立
+    method: still
+    observation: >-
+      色は紙（温灰）・穴（純黒）・地の黒の三系統に収まっている。穴は真四角ではなく両端の丸い
+      楕円、繊維の筋は層ではなく繊維として弱く、穴だけが前景になる。
+    evidence:
+      - {path: assets/previews/materials/counter-form/still.png, sha256: "0523a9acce1cc582997f114c5dfe21c676c5eee3c23827e85146c00afae3bf68"}
+  "motif-embedding":
+    verdict: 成立
+    method: still
+    observation: >-
+      字形を「ある」のではなく「ない」形で持つということ。ドットグラフィックが点で字を
+      作るのとは逆の考えで、字は穴の輪郭としてしか存在しない。点の数ではなく
+      面の穴が絵になっている。
+    evidence:
+      - {path: assets/previews/materials/counter-form/still.png, sha256: "0523a9acce1cc582997f114c5dfe21c676c5eee3c23827e85146c00afae3bf68"}
+  "independence":
+    verdict: 成立
+    method: still
+    observation: >-
+      説明なしでも「紙に一つの穴が抜かれた面」として読める。文字も記号も見えない。
+      独立した表現として成立している。
+    evidence:
+      - {path: assets/previews/materials/counter-form/still.png, sha256: "0523a9acce1cc582997f114c5dfe21c676c5eee3c23827e85146c00afae3bf68"}
+handoff:
+  readiness: verified
+  reproducibility: unverified
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-10
+  evidence:
+    - {path: production/web/counter-form/handoff.log, sha256: "679e9070798464d0698491e210e1168417031dfd1dbea0bd0dadb44b8f15baf1"}

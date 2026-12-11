@@ -82,7 +82,7 @@
 | **T2** | 字形非依存の素材探索（軸B） | [#2](https://github.com/rebuildup/test-otu-2026-3q/issues/2) | `production/`（record） |
 | **T3** | 試作・視覚検証 | [#3](https://github.com/rebuildup/test-otu-2026-3q/issues/3) | `assets/evaluations/` `preview` |
 | **T4** | 世界レイヤーの設計・制作（軸C・D） | [#4](https://github.com/rebuildup/test-otu-2026-3q/issues/4) | `production/`（world record） |
-| **T0** | 管理・整合（レジストリ・集計・台帳・ADR） | [#5](https://github.com/rebuildup/test-otu-2026-3q/issues/5) | `docs/decisions/` `docs/adr/` |
+| **T0** | 管理・整合（レジストリ・集計・台帳・ADR） | [#5](https://github.com/rebuildup/test-otu-2026-3q/issues/5) | `docs/open-questions.md` `docs/adr/` |
 
 - **各 track は相互に block しない。** T4 は T1 の完了を待たない。T1 の成立数が他の軸の達成を代替しない。
 - 集計（`bun run coverage`）は **Git に commit しない**。CI の job summary と artifact として公開する。

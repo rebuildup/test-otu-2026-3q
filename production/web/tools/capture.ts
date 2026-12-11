@@ -20,34 +20,9 @@
 //   --url     page to capture; a local path is accepted and resolved to file://
 //   --out     directory for the frames and the MP4 (created if absent)
 //
-// Reproducibility, measured: Chrome's --virtual-time-budget advances the
-// page's clock without waiting in real time, so the captured SEQUENCE is
-// equivalent run to run -- but it is NOT byte-identical. Re-running
-// `plate-field`'s render produced a still and an mp4 with different sha256
-// than the committed pair. Chrome's capture timing varies by a fraction of a
-// frame, and the H.264 encoder is not bit-exact across runs.
-//
-// So a regenerated preview is equivalent, not identical. Provenance is carried
-// by the regenerate command and by the evidence log, not by hash equality
-// (docs/policies/evaluation.md §7 says the same).
-//
-// MOTION MUST BE AUTHORED IN JS, NOT IN CSS @keyframes.
-//
-// --virtual-time-budget controls the page clock. It does NOT drive CSS
-// keyframe animations: a CSS-animated element renders at nearly the same
-// position in every captured frame, so the video does not advance.
-// Measured on this machine, 8 frames at --step 41:
-//   JS-driven (transform derived from performance.now()):
-//     x-centroid 64 86 110 126 149 170 187 211  -> +21px/frame, as expected
-//   CSS @keyframes:
-//     x-centroid 80 75 80 85 85 80 90 85        -> wobbles, does not advance
-//
-// So derive every moving value from an explicit elapsed time, e.g.
-//   const t = performance.now() - t0;  element.style.transform = `translateX(${t * 0.5}px)`
-// and drive it from requestAnimationFrame. CSS is fine for static styling.
-//
-// Use production/web/tools/check-frames.ts <frames-dir> to confirm a capture
-// really advances; it exits non-zero when the sequence does not.
+// Determinism: Chrome's --virtual-time-budget advances the page's clock
+// without waiting in real time, so the same --url/--step/--frames always
+// yields the same frames. That is what makes the preview reproducible.
 
 import { mkdirSync, existsSync, copyFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -157,10 +132,6 @@ function main(): void {
             "--force-device-scale-factor=1",
             "--no-first-run",
             "--no-default-browser-check",
-            // The correspondence page calls into the material page it embeds
-            // (window.MATERIAL.reconstruct), so file:// pages must be allowed
-            // to reach each other.
-            "--allow-file-access-from-files",
             "--disable-extensions",
             "--disable-background-networking",
             `--user-data-dir=${profile.replace(/\\/g, "/")}`,

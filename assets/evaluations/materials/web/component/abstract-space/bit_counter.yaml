@@ -6,56 +6,71 @@ evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/bit-counter/index.html, sha256: "da71b1123f2767764ee8a639f5ae5658d822736363a7682f24f5afa1cc6a7e7f"}
-    - {path: production/web/bit-counter/main.js, sha256: "56faf1040657601d029a1f86d2884f67704fb25636d96ca93eb1ab747b3220d6"}
+    - {path: production/web/bit-counter/main.js, sha256: "ae0339c725fd8fa84ea701065e8c52c81f6e008f3e49475f6940728d9e2f5355"}
     - {path: production/web/bit-counter/capture.ts, sha256: "739e682378395fd46815cb2689ca416cc60c3326ef912fdd75e65ac983998c87"}
   spec:
-    - {path: production/web/bit-counter/record.yaml, sha256: "8a16d802fa1cc44bf4de35591f0e2dc019c5605f4f6ffa2d600fa6dfdeefcfd1"}
+    - {path: production/web/bit-counter/record.yaml, sha256: "a0713f921fae1eb59a900340850c03a75e57c853757c38ae74dfc5ce56dfc1bd"}
   previews:
-    - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
-    - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "5f8580e3a78061efd331fbd049082a81ade62c75890a054643417a7a20fc137e"}
+    - {path: assets/previews/materials/bit-counter/still.png, sha256: "51f0afa3be6a9818782388ee724cb04d5acf8c4a681f3c581fa1edb1669afb0b"}
+    - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "e0006716b0f4e6d9f4beda9d37c63496f88b459c8ca1f4c770ae533f39ff4285"}
 axes:
   "form":
     verdict: 成立
     method: still
     observation: >-
-      暗い筐体に四つの段が横一列に並ぶ。各段は 0/1 を示す発光するプレートと琥珀のランプ、下に段ごとの出力波形を持つ。
+      暗い筐体が四つ、左から右へ等間隔に並ぶ。各段は小さな枠の中に 0 を示す細い青緑の帯か、
+      1 を示す琥珀の帯を持ち、その右隣にランプ（点灯は琥珀の円、消灯は暗い褐色の円）が付く。
+      段の下には出力波形が走り、画面の上端を朱の刻みが横切る。段の構成が四つとも同じで、
+      ビットの帯の太さと色、ランプの明度だけが段ごとに違う。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "51f0afa3be6a9818782388ee724cb04d5acf8c4a681f3c581fa1edb1669afb0b"}
   "composition":
     verdict: 成立
     method: still
     observation: >-
-      四つの筐体が画面の左から中央へ等間隔で並び、上は空けて暗い地面になる。ランプの光量が画面の右端で最も強く、左へ弱くなる。
+      四つの筐体が画面の左から中央へ等間隔で並び、上の半分は朱の刻みと持ち上がり線だけの空、
+      下の半分は波形が埋まり、画面の右端は空白のままである。最左の段のランプだけが他の段より
+      大きく、暗い褐色の球として描かれる。左右に同じ幅の余白が残り、四つの段が帯の列として
+      等間隔に読めている。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "51f0afa3be6a9818782388ee724cb04d5acf8c4a681f3c581fa1edb1669afb0b"}
   "motion":
     verdict: 成立
     method: video
     observation: >-
-      5コマ（0/12/24/36/47）を並べると、四つの段の 0/1 がそれぞれ別の時に反転している。f0 で 1,0,0,0、f12 で 0,0,0,1、f24 で 1,0,0,0、f36 で 0,0,0,1、f47 で 1,1,1,1。四段が同時に反転することはない。段ごとの出力波形は周期が 2,4,8,16 クロックと倍々になり、左の段から順に密になる。反転間隔が段ごとに 1,2,4,8 と伸びるため、出力波形の周期は 2^(k+1) と倍々になる。
+      5コマ（0/12/24/36/47）を順に並べると、四つの段のビットがそれぞれ別の時刻に 0 と 1 を
+      入れ替えた。f0 は四段とも 0 で、反転の状態は青緑の細い帯と消灯のランプ。f12 は右端の段
+      だけが琥珀の帯と点灯のランプに変わる。f24 は左から二段目が 1、f36 は最左の段が 1、
+      f47 は四段とも 1 になる。反転は右端から左へ一段ずつ遅れて現れ、四段が同時に反転すること
+      はない。上端の朱の刻みは常に動いており、薄荷色の持ち上がり線は段の反転に合わせて段ごとに
+      段差を上げている。出力波形は段ごとに周期が倍になり、左の段ほど密で細くなる。
     evidence:
-      - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "5f8580e3a78061efd331fbd049082a81ade62c75890a054643417a7a20fc137e"}
+      - {path: assets/previews/materials/bit-counter/motion.mp4, sha256: "e0006716b0f4e6d9f4beda9d37c63496f88b459c8ca1f4c770ae533f39ff4285"}
   "design":
     verdict: 成立
     method: still
     observation: >-
-      地がほぼ黒で、筐体は黒と藍、波形は青緑、ランプとプレートは琥珀。白は使われず、光はランプとプレートだけで構成される。
+      地がほぼ黒で、筐体は黒と藍、波形と 0 の帯と枠は青緑、1 の帯とランプは琥珀、
+      上端の刻みは朱。値の階層は帯の太さと点灯の明度で決まっており、文字や数字のグリフは
+      一つも置かれていない。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "51f0afa3be6a9818782388ee724cb04d5acf8c4a681f3c581fa1edb1669afb0b"}
   "motif-embedding":
     verdict: 成立
     method: still
     observation: >-
-      4ビットカウンタという内容を、反転間隔の階段とランプの追従で表している。0/1 の数字そのものは表示の補助で、整数ではなくカウンタの運動原理が本体。
+      4ビットカウンタという内容を、反転間隔の階段とランプの追従で表している。ビットは 0 と 1 の
+      帯という形で示され、数字や文字は一度も描かれていない。整数ではなくカウンタの運動原理が
+      本体で、概念は記号ではなく形と運動で埋め込まれている。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "51f0afa3be6a9818782388ee724cb04d5acf8c4a681f3c581fa1edb1669afb0b"}
   "independence":
     verdict: 成立
     method: still
     observation: >-
       説明なしでも「四つの段が別々に反転する計器」として読める。文字も記号もない。
     evidence:
-      - {path: assets/previews/materials/bit-counter/still.png, sha256: "15e86d44c4aa23fa0b7ba49a8c8708663aacb65728bd9ec6eaa6e09a5985a304"}
+      - {path: assets/previews/materials/bit-counter/still.png, sha256: "51f0afa3be6a9818782388ee724cb04d5acf8c4a681f3c581fa1edb1669afb0b"}
 handoff:
   readiness: verified
   reproducibility: unverified

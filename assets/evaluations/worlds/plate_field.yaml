@@ -1,8 +1,8 @@
 unit: "world-plate-field"
 unit_kind: "world-layer"
-evaluator: agent:eval-01
+evaluator: agent:eval-36c
 produced_by: "agent:world-lane-8"
-evaluated_at: 2026-12-08
+evaluated_at: 2026-12-09
 subject:
   sources:
     - {path: production/web/world-plate-field/index.html, sha256: "e3c241f157eaae658ebcabb3fecdbc3a1848e767dfea0c71ea818fbc131abb79"}
@@ -15,55 +15,56 @@ subject:
     - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
     - {path: assets/previews/worlds/world-plate-field/motion.mp4, sha256: "4176298af50f55b17e6f0153a4614ff1da5d4db6ca7189b9cf5811ac8f791480"}
   materials:
-    - {id: plate-field, sha256: "982713fae450878f2cb4d4c7a1e699a5f93aa198cdb5f7a203edc059e2641aa0"}
-    - {id: orthographic-grid, sha256: "ac5e2bfdf069de9c859c946c9b4216f2d5e34676df75dfcf4adf8d5ec6593508"}
+    - {id: plate-field, sha256: "46959a26410953db04d2ac41a32dda4bba9f82f1ceaeaac0bf244a5b0a51878b"}
+    - {id: orthographic-grid, sha256: "497403d2b595a97bcc46453a6a153a2379db5f8864f13d44a2ea88e825bdea92"}
 axes:
-  "visual-hierarchy":
+  visual-hierarchy:
     verdict: 成立
     method: still
     observation: >-
-      紙面に印刷された版面が最前景にあり、その上に方眼の縦線が半透明で重なっている。版面の色（藍・朱・青緑・黄土）が四つの値を作り、方眼の線は紙より明度が上がって一段手前，读える。奥にある位置合わせのトンボと下辺の色見本は、版面より小さく明度が低く、印刷物の中位として後退する。値の階層は版面 → 方眼線 → トンボ・色見本 の三段で、一方向に読め、視線はまず版面に落ちる。
+      紙面に刷られた藍の版面が左から中央へ大きく構える、その下から重なって朱の版が赤く透けて出る。右側には黄土と青緑の網点の版面と縦の黄土の帯が並び、この帯の上に縦長の網点の矩形が重なっている。位置合わせのトンボと下辺の色見本は版面より小さく明度が低く、印刷工程の中位として後退する。値の階層は 版面 → 網点 → トンボ・色見本 の三段で一方向に読め、視線はまず藍の版面へ落ちる。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
-  "information-density":
+      - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
+  information-density:
     verdict: 成立
     method: still
     observation: >-
-      版面は大きいが情報量は低く、色面と網点という二種の矩形構造に留まる。方眼の縦線が全面を等間隔に貫くことで密度は上方に偏るが、線幅が細いので空白が保たれている。左下の色見本は小さな記号の列で、画面全体の数パーセントにすぎない。密集は下方の色見本の帯と右上の網点の矩形に限られ、面の大きさと情報量の分離が読める。
+      版面は面積が大きいのに情報量は低く、色面と網点という二つの矩形構造に留まっている。等間隔に貫く方眼の縦線が地面の上を等間隔に貫いて一様な密度を作るが線幅が細く、空白が保たれている。左下の色見本は小さな記号の列で画面の数パーセントにすぎない。密は右上の網点の矩形と下辺の色見本の帯に限られ、面の大きさと情報量が分離して読めている。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
-  "scale-relations":
+      - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
+  scale-relations:
     verdict: 成立
     method: still
     observation: >-
-      同じ網点の格子でも右上の矩形では一辺が数ピクセルで、左下の色見本では数ピクセルに縮む。印刷物の一枚の中で縮尺が二段あり、版面が紙に対して持つ比率（紙面の半分から四分の三）も読み取れる。方眼線は上下で間隔が変わらないため、紙面の平面性は保たれている。
+      同じ網点の格子でも右上の矩形では一辺が数ピクセルで、左下の色見本ではもっと小さく縮む。一枚の中で縮尺が二段ある。版面が紙に対して持つ比率（紙面の半分から四分の三）も読み取れる。方眼線は上下で間隔が変わらないので、紙面の平面性は保たれている。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
-  "motion-relation":
+      - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
+  motion-relation:
     verdict: 成立
-    method: video
+    method: frames
     observation: >-
-      5コマ（0/12/24/36/47）を並べると、版面はフレームごとに数ピクセルずつずれている（藍の版面の右端、赤い小版面、網点の矩形がそれぞれ別方向に動く）。これに対して方眼の縦線と位置合わせのトンボは動かない。**印刷された版面だけが一つの層としてドリフトし、他の層は固定されている**。個（版面）が集（版面集合）で同じ速度で動いているのではなく、面ごとに異なる速さでずれているため、版面どうしの位置関係も変わっていく。
+      5コマ（0/12/24/36/47）を順に並べると、版面はフレームごとに数ピクセルずつずれていく。藍の版面の左端、重ねられた朱の版面、右上の網点の矩形がそれぞれ別方向へ別々の速さで動いている。これに対して方眼の縦線と位置合わせのトンボは動かない。版面だけが一つの層としてドリフトし、他の層は固定されている。個（版面）が集（版面集合）の中で一斉ではなく面ごとに違う速さでずれるため、版面どうしの重なり関係も変わっていく。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/motion.mp4", sha256: "4176298af50f55b17e6f0153a4614ff1da5d4db6ca7189b9cf5811ac8f791480"}
+      - {path: assets/previews/worlds/world-plate-field/motion.mp4, sha256: "4176298af50f55b17e6f0153a4614ff1da5d4db6ca7189b9cf5811ac8f791480"}
   independence:
     verdict: 成立
     method: still
     observation: >-
       説明なしでも「一枚の印刷物に、別の版面の層が重なった紙面」として読める。文字も計器も記号の参照もない（トンボと色見本は印刷工程の記号であって文字ではない）。独立した映像表現として成立している。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
-  "spatial-composition":
+      - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
+  spatial-composition:
     verdict: 成立
     method: still
     observation: >-
-      版面は左から右へ大・小・縦長の順に並び、右側に縦長の黄と青緑が縦に積み重なって版面群の右的重心を作る。方眼の縦線は全面を等間隔に貫いて水平方向を締めている。上下は非対称で、上にトンボの余白、下に色見本の帯があり、余白の作り方が違う。中心は画面よりわずかに右にあり、版面群の重心を保っている。
+      印刷物の観測基準で、版面の大小と縦長の帯の並び、方眼の縦線が版面群を等間隔に貫く格子になっている。四隅のトンボが見当を示し、下辺の色見本が紙面の縁に対する的水平の帯として余白を締めている。上下は非対称で、上はトンボの余白、下は色見本の帯で余白の作り方が違う。中心は画面よりわずかに右にあり、版面群の重心を保っている。
     evidence:
-      - {path: "assets/previews/worlds/world-plate-field/still.png", sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
+      - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}
 handoff:
   readiness: ready
-  reproducibility: verified
-  checked_by: agent:eval-01
-  checked_at: 2026-12-08
+  reproducibility: unverified
+  checked_by: agent:eval-36c
+  checked_at: 2026-12-09
   evidence:
-    - {path: docs/verification/2026-12-08-device-mac-regeneration.md, sha256: "bf34461799f138128e9443122215b097119bbc1e93ece2a778707974e8682c5c"}
+    - {path: assets/previews/worlds/world-plate-field/motion.mp4, sha256: "4176298af50f55b17e6f0153a4614ff1da5d4db6ca7189b9cf5811ac8f791480"}
+    - {path: assets/previews/worlds/world-plate-field/still.png, sha256: "14b49c914187063fdda8c2eeeb2b4b7b1a1c4d15b6db391f03b24d8ed93dc7ce"}

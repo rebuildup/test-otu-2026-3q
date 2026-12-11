@@ -10,16 +10,18 @@ intent: >-
   反転し、出力波形の周期はその2倍。4段が同時に同じように反転することはない。
   4つの点という部位を「カウンタの4モジュール」で置き換えるための素材。
 subjects:
-  - electronics
-  - flip-flop
-  - binary
-  - waveform
+  - subject: logic-circuit-a
+    terms: [4ビットカウンタ, 非同期式, 状態遷移, クロック, 桁上がり]
+    provenance: user-brief
+  - subject: waveform-trace
+    terms: [矩形波, 出力波形, 伝搬遅延]
+    provenance: user-brief
 role: [glyph-component, generative-structure, machine]
 media: [2d, abstract-space]
 form_properties: [geometric, rectilinear, dark]
 motion_properties: [cyclic, asynchronous, stepped]
 form: >-
-  暗い筐体に四つの段が横一列に並ぶ。各段は0/1を示す発光するプレートと琥珀の
+  暗い筐体に四つの段が横一列に並ぶ。各段は0/1を光で示す発光するプレートと琥珀の
   ランプを持ち、下に段ごとの出力波形が付く。段ごとに反転間隔が伸びる。
 motion: >-
   前段の出力の立上りを次段が数えるという連鎖で反転が決まる。前段の波形が
@@ -54,14 +56,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/bit-counter/capture.ts"
       verified: true
-      evidence: "production/web/bit-counter/handoff.log (sha256=975fc32911b383ce83b67ba3f2b8ac6bdc94fefe891d1eed53b44d0ae6654518)"
+      evidence: "production/web/bit-counter/handoff.log (sha256=226cce46bc6ecdb8776ff7261418705c09974b8ea0fc47440e388dcce59b3914)"
   - kind: frame-sequence
     path: deliverables/bit-counter/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/bit-counter/index.html --out deliverables/bit-counter --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: false
-      evidence: null
+      evidence: "production/web/bit-counter/handoff.log (sha256=226cce46bc6ecdb8776ff7261418705c09974b8ea0fc47440e388dcce59b3914)"
 regenerate:
   command: "bun run production/web/bit-counter/capture.ts"
   verified: true
@@ -73,10 +75,10 @@ usage:
   matte: null
   editable_source: production/web/bit-counter/index.html
   ae_notes: >-
-    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque 的一块であり、
+    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque の塊であり、
     AE に取り込むのは deliverables/bit-counter/frames の連番 PNG である。連番はそのまま
     footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
 constraints:
-  - 各运动は页面内JSが経過時間から算出する。CSSの@keyframesは使わない
+  - 各運動はページ内JSが経過時間から算出する。CSSの@keyframesは使わない
   - ラベル・文字・数値テキストを一切描かない
   - プレビューと AE 用の連番は別の成果物であり、前者をそのまま footage として扱わない

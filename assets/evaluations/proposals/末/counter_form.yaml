@@ -1,0 +1,46 @@
+unit: "proposal-末-counter-form"
+unit_kind: "glyph-proposal"
+evaluator: agent:eval-36c
+produced_by: "agent:main"
+evaluated_at: 2026-12-10
+subject:
+  spec:
+    - {path: assets/proposals/末/counter_form.yaml, sha256: "6bf40e6832c6acafc872599cec6beaa371a2b452e533d34351a5c7fde0047efd"}
+  previews:
+    - {path: assets/previews/proposals/末/counter_form.png, sha256: "0a5eecfef0e4c5b9be203b990bc34834e52f09a3d9a3cc0244b37d11b86d6be7"}
+  materials:
+    - {id: counter-form, sha256: "1e83933ecb2f9470a29e8065dd03428c7e4e87d66e0f21e3810b2284d7f02639"}
+  compared_with:
+    - {proposal: proposal-末-cross-ligature, sha256: "904f4a1a84f9d22055998e61174fcadaba2024c16998a98fa79aaa2f8734eeb3"}
+    - {proposal: proposal-末-leg-ellipse, sha256: "a3213222d355aa96caa992fc11fd2edb864c1c7c8dc8dd20e95285b2b80dd5f0"}
+axes:
+  correspondence:
+    verdict: 成立
+    method: still
+    observation: >-
+      再構成面には「末」全体が、温灰の紙面から抜かれた穴として白い打刻りの形で残っている。縦の幹と上下の横と左右の払いの輪郭がそのまま穴の輪郭になり、影が穴の内側に落ちる。字全体は穴の形だけで「末」と読めて、活字の黒は一切残っていない。
+    evidence:
+      - {path: assets/previews/proposals/末/counter_form.reconstruction.png, sha256: "54ea0150951e57b2b0336c29cf3a551d2af0a9b1e46796b1f276fc54f6b663b4"}
+      - {path: assets/previews/proposals/末/counter_form.png, sha256: "0a5eecfef0e4c5b9be203b990bc34834e52f09a3d9a3cc0244b37d11b86d6be7"}
+  "glyph-fit":
+    verdict: 成立
+    method: still
+    observation: >-
+      字を「ある」側から「ない」側に置くという対応は、輪郭という字そのものの特徴を穴として残すという形であり、必然として読める。
+    evidence:
+      - {path: assets/previews/proposals/末/counter_form.reconstruction.png, sha256: "54ea0150951e57b2b0336c29cf3a551d2af0a9b1e46796b1f276fc54f6b663b4"}
+      - {path: assets/previews/proposals/末/counter_form.png, sha256: "0a5eecfef0e4c5b9be203b990bc34834e52f09a3d9a3cc0244b37d11b86d6be7"}
+  distinctness:
+    verdict: 成立
+    method: still
+    observation: >-
+      同じ字の cross-ligature（活字の連字）と leg-ellipse（数理的造形）とは、素材も生成規則も別で、字全体を一つの素材に委ねる案はこの一つ。
+    evidence:
+      - {path: assets/previews/proposals/末/counter_form.reconstruction.png, sha256: "54ea0150951e57b2b0336c29cf3a551d2af0a9b1e46796b1f276fc54f6b663b4"}
+      - {path: assets/previews/proposals/末/counter_form.png, sha256: "0a5eecfef0e4c5b9be203b990bc34834e52f09a3d9a3cc0244b37d11b86d6be7"}
+handoff:
+  readiness: incomplete
+  reproducibility: unverified
+  checked_by: null
+  checked_at: null
+  evidence: []

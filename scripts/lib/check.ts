@@ -211,15 +211,48 @@ function checkSubjectIntegrity(repo: Repo, file: string, evalRec: AnyRecord, kin
  * Only the top level of the document is scanned -- that is where a record's
  * schema lives, and where the duplication was found.
  */
+/**
+ * Every key repeated in the SAME mapping.
+ *
+ * A YAML mapping with the same key twice parses to the LAST value and says
+ * nothing. That is how a record can carry one material's name and another
+ * material's spec: the file looks right and is not. The duplicate has to be
+ * found in the text, not in the parse.
+ *
+ * The check follows the indentation, so a nested mapping is checked too: a
+ * record whose `subjects:` list carries two `subject:` keys is as broken as
+ * one whose top level repeats `name:`, and both parse silently.
+ */
 export function duplicateTopLevelKeys(text: string): string[] {
-  const seen = new Set<string>();
   const dups = new Set<string>();
-  for (const line of text.split(String.fromCharCode(10))) {
-    const m = /^([A-Za-z_][A-Za-z0-9_]*):(?:\s|$)/.exec(line);
+  /** the mappings currently open, innermost last */
+  const stack: { column: number; keys: Set<string> }[] = [];
+  for (const raw of text.split(String.fromCharCode(10))) {
+    if (!raw.trim() || raw.trimStart().startsWith("#")) continue;
+    const m = /^(\s*)(-\s+)?([A-Za-z_][A-Za-z0-9_]*):(?:\s|$)/.exec(raw);
     if (!m) continue;
-    const key = m[1];
-    if (seen.has(key)) dups.add(key);
-    seen.add(key);
+    const dash = Boolean(m[2]);
+    // A list item's keys sit two columns right of its dash, so
+    //   - kind: a
+    //     path: b
+    // are one mapping, and a second dash starts a NEW one.
+    const column = m[1].length + (dash ? 2 : 0);
+    const key = m[3];
+    while (stack.length && stack[stack.length - 1].column > column) stack.pop();
+    const top = stack[stack.length - 1];
+    if (dash) {
+      // a dash opens a fresh mapping, replacing the previous item's
+      if (top && top.column === column) stack.pop();
+      stack.push({ column, keys: new Set([key]) });
+      continue;
+    }
+    if (top && top.column === column) {
+      // the same mapping: a repeated key here parses to the last value
+      if (top.keys.has(key)) dups.add(key);
+      top.keys.add(key);
+    } else {
+      stack.push({ column, keys: new Set([key]) });
+    }
   }
   return [...dups];
 }

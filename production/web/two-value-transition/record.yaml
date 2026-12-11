@@ -58,14 +58,14 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/two-value-transition/capture.ts"
       verified: true
-      evidence: "C:/Users/rebui/Desktop/test-otu-2026-3q/production/web/two-value-transition/handoff.log (sha256=aa5841a1e27dc7401141a47e67674b1fae46d50d2783edd55a3f250ff1c43d8f)"
+      evidence: "production/web/two-value-transition/handoff.log (sha256=2b52472095ce23013e04fcb14c21b75f9672e2dff778954031ab165eef003ed4)"
   - kind: frame-sequence
     path: deliverables/two-value-transition/frames
     obtain:
       kind: regenerate
       location: "bun run production/web/tools/capture.ts --url production/web/two-value-transition/index.html --out deliverables/two-value-transition --frames 48 --fps 24 --size 1280x720 --step 41"
       verified: true
-      evidence: "production/web/two-value-transition/frames.log (sha256=8a446166a15f485b106be19978bbdf9bda3cfbb7b7d0689a47af5cc31784d29f)"
+      evidence: "production/web/two-value-transition/handoff.log (sha256=2b52472095ce23013e04fcb14c21b75f9672e2dff778954031ab165eef003ed4)"
 regenerate:
   command: "bun run production/web/two-value-transition/capture.ts"
   verified: true

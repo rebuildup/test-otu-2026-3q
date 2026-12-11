@@ -2,39 +2,42 @@ unit: "proposal-期-month-book"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/期/month_book.yaml, sha256: "0c2dcd35538b08484d85a0b242e79662739641db530f4e94ef6a4ad29321d70d"}
+    - {path: assets/proposals/期/month_book.yaml, sha256: "3bd612e3572a217cc4cc8c3203cd5f147dcbc6f515731e2c80314878cfd424f3"}
   previews:
-    - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
+    - {path: assets/previews/proposals/期/month_book.png, sha256: "eee54626c2bb310ce21c86a3a23e2dda5b87d64e83cfba29844fe0a9a6a10c26"}
   materials:
-    - {id: open-book, sha256: "8f0c940ad29e5717b970c0e7f9bb1749177f330e0a078e2a2651ce1c9dee02dc"}
+    - {id: open-book, sha256: "654c89d997b17c357c31766b0770ca2477bf16d6d2e75e1e4162d730ab7f8ef3"}
   compared_with:
-    - {proposal: proposal-期-layer-stacks, sha256: "b9105e8ea6373e4661ada5407d0c034e86491dd3153615c8b2c6167b24964662"}
-    - {proposal: proposal-期-radical-ligature, sha256: "c27e2c54d32c5ba58febcd7c105285a1e16935a8c8c48d86af717f0eba33a026"}
+    - {proposal: proposal-期-layer-stacks, sha256: "c4ab6bcfa026dec3744222cbcbbc4980233469ca2cc2e00d6f2db7126740df87"}
+    - {proposal: proposal-期-radical-ligature, sha256: "a9ddcde09c41eb0e304257736b319876573839949cc41e14accb4526340f95cf"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、開いた本が一冊そのまま「期」の月の矩形領域に置かれている。頁の束と赤い背、捩れた前縁が見え、月という矩形の部位が本の構造に変わっている。3面の紙の質感が保たれていて、矩形の代用ではない。
+      再構成面には「期」の「月」の二つの中の横の位置に、開いた本が縦に立っている。頁の束と背と重ねられた頁の縁が見え、「月」の枠の左右の縦と下の横と払いと鉤は活字の黒のままで残る。「其」の側も梯子と八のまま活字である。字全体は「期」の形として読めて、横の位置に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
+      - {path: assets/previews/proposals/期/month_book.reconstruction.png, sha256: "68314e7611f550e67efa4b6db6c8b3815c4013f0aed0797d5bcd10da96e6e4b8"}
+      - {path: assets/previews/proposals/期/month_book.png, sha256: "eee54626c2bb310ce21c86a3a23e2dda5b87d64e83cfba29844fe0a9a6a10c26"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      本が実測した月の領域に収まっている。本の背が其との境目に立ち、左右の葉が月の枠の上下に対応する。
+      月の中の横を開いた本の背と頁の重来った縁に置き換える対応は、素材の形が字の位置と重なり、必然として読める。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
+      - {path: assets/previews/proposals/期/month_book.reconstruction.png, sha256: "68314e7611f550e67efa4b6db6c8b3815c4013f0aed0797d5bcd10da96e6e4b8"}
+      - {path: assets/previews/proposals/期/month_book.png, sha256: "eee54626c2bb310ce21c86a3a23e2dda5b87d64e83cfba29844fe0a9a6a10c26"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の layer-stacks（層構造）・radical-ligature（活字の連字）とは、素材も抽象図も別。
+      同じ字の layer-stacks（積層板）と radical-ligature（活字の連字）とは、素材も抽象図も別で、この案は紙の本を使う。
     evidence:
-      - {path: assets/previews/proposals/期/month_book.png, sha256: "6c5faa081a3ec0c8fae1ecd50b87a797a44f1348cd38a382a5712c9c9759e12a"}
+      - {path: assets/previews/proposals/期/month_book.reconstruction.png, sha256: "68314e7611f550e67efa4b6db6c8b3815c4013f0aed0797d5bcd10da96e6e4b8"}
+      - {path: assets/previews/proposals/期/month_book.png, sha256: "eee54626c2bb310ce21c86a3a23e2dda5b87d64e83cfba29844fe0a9a6a10c26"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

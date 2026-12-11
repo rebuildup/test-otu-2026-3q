@@ -2,39 +2,42 @@ unit: "proposal-し-column-plate"
 unit_kind: "glyph-proposal"
 evaluator: agent:eval-36c
 produced_by: "agent:main"
-evaluated_at: 2026-12-09
+evaluated_at: 2026-12-10
 subject:
   spec:
-    - {path: assets/proposals/し/column_plate.yaml, sha256: "aab4fc78e8a08cd46bff2090bc0542debebe1e92ed4c54f686f8e11d46aaba20"}
+    - {path: assets/proposals/し/column_plate.yaml, sha256: "afd6fa65627b4cb86bb14ab265743b29ab6ae89e856fdd1d5529d59525feb14c"}
   previews:
-    - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
+    - {path: assets/previews/proposals/し/column_plate.png, sha256: "ae084cb4d6c0b214f84f57ab468eae0532b1de33088db6a256684ee2cbbbb5c6"}
   materials:
-    - {id: layer-architecture, sha256: "f6ab0184b408461a43af5b6b96cadd3702062eaa7e8875dab96b94dc7e715042"}
+    - {id: layer-architecture, sha256: "a0c28cc1f0fd8c6d5cdd5a4697b81752cfae6b752ef9872f5f56d94f3ed27f44"}
   compared_with:
-    - {proposal: proposal-し-one-ribbon, sha256: "74f387ea23d11ba20668ca1393789ab533aa3344d555f4f7c4279ccfa7e6bb25"}
-    - {proposal: proposal-し-turn-facet, sha256: "4999264a78cd344c5f6c29e56c78f5dd2893b03c655b01acf3b08cf8fc813b56"}
+    - {proposal: proposal-し-one-ribbon, sha256: "bca1791f53ad7690e2619a6d92a5e2ac85cc8dd27975e29d062a8ab30b37f25a"}
+    - {proposal: proposal-し-turn-facet, sha256: "831ad597dd5bcf8ee83c7c623252783048ba9e14db547e01a14645ba7c97599c"}
 axes:
   correspondence:
     verdict: 成立
     method: still
     observation: >-
-      再構成面には、水平の板が「し」の上端の縦の位置に積み重なっている。縦の画が段の積層に置き換わり、層と層の間に光が落ちている。板の厚みが見え、3面の建築の断面と同じ階層が保たれている。
+      再構成面には「し」の上端の縦の画の位置に、淡い一枚の板が立ち上がっている。板は生成りの縁と灰青の芯の細い柱で、縦の画のすぐ左に接して高さを保っている。縦の画の残りと底の掃引は活字の黒のままである。字全体は縦と底の掃引として読めて、縦の上端に古い墨が残っていない。
     evidence:
-      - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
+      - {path: assets/previews/proposals/し/column_plate.reconstruction.png, sha256: "074994e423e0d3d3f5fd3fac2837f4bcaed821130e4124d5f8e13baa4357f71a"}
+      - {path: assets/previews/proposals/し/column_plate.png, sha256: "ae084cb4d6c0b214f84f57ab468eae0532b1de33088db6a256684ee2cbbbb5c6"}
   "glyph-fit":
     verdict: 成立
     method: still
     observation: >-
-      板が実測した縦の画の上端に重なっている。層の高さが縦の画の長さに比例する。
+      縦の画を積層した板に置き換えるという対応は、素材が積層体である以上そのまま出ていて、板が画の軸上に並ぶ。字に無い構造の持ち込みはない。
     evidence:
-      - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
+      - {path: assets/previews/proposals/し/column_plate.reconstruction.png, sha256: "074994e423e0d3d3f5fd3fac2837f4bcaed821130e4124d5f8e13baa4357f71a"}
+      - {path: assets/previews/proposals/し/column_plate.png, sha256: "ae084cb4d6c0b214f84f57ab468eae0532b1de33088db6a256684ee2cbbbb5c6"}
   distinctness:
     verdict: 成立
     method: still
     observation: >-
-      同じ字の one-ribbon（帯）・turn-facet（色面）とは、素材も抽象図も別。
+      同じ字の one-ribbon（発光する帯）と turn-facet（折面）とは、素材も運動則も別で、この案は静的な積層体を使う。
     evidence:
-      - {path: assets/previews/proposals/し/column_plate.png, sha256: "1ae2ef271dddb25e4c7b70d2f67b57c7f533b6aab9540bf03d1610f76721eadb"}
+      - {path: assets/previews/proposals/し/column_plate.reconstruction.png, sha256: "074994e423e0d3d3f5fd3fac2837f4bcaed821130e4124d5f8e13baa4357f71a"}
+      - {path: assets/previews/proposals/し/column_plate.png, sha256: "ae084cb4d6c0b214f84f57ab468eae0532b1de33088db6a256684ee2cbbbb5c6"}
 handoff:
   readiness: incomplete
   reproducibility: unverified

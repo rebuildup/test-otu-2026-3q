@@ -1,23 +1,4 @@
 {
   "version": 1,
-  "findings": [
-    {
-      "rule": "rules/code/lint-baseline",
-      "path": "production/web/ribbon-sweep/main.js",
-      "code": "eslint/no-unused-vars",
-      "message": "Variable 'PERIOD' is declared but never used. Unused variables should start with a '_'."
-    },
-    {
-      "rule": "rules/code/lint-baseline",
-      "path": "production/web/tools/_cdp.ts",
-      "code": "eslint/no-unused-vars",
-      "message": "Identifier 'mkdtempSync' is imported but never used."
-    },
-    {
-      "rule": "rules/code/lint-baseline",
-      "path": "scripts/apply-visual-observations.ts",
-      "code": "eslint/prefer-const",
-      "message": "`missing` is never reassigned."
-    }
-  ]
+  "findings": []
 }

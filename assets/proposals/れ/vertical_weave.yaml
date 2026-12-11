@@ -2,7 +2,8 @@ id: proposal-れ-vertical-weave
 kind: glyph-proposal
 name: 縦の交差を紐にした「れ」
 target_glyph: れ
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「れ」の縦のRuns とそれ intersects を、上下の順序のある交差する紐に置き換える。交差そのものが絵になる。
 parts:
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「縦と横の交差」。strand-weave がその単位に自然に応えて
   置換される。grid-lines として抽象し、縦と横の交差 を strand-weave で置き換える。
-
 substitution:
   unit: "縦と横の交差"
-  region: {x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0}
-  material: strand-weave
+  strokes: [0, 4]
   mode: whole
+  material: strand-weave
+  live_type: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/れ/vertical_weave.reconstruction.png

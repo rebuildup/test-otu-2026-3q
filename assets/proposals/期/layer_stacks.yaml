@@ -2,12 +2,13 @@ id: proposal-期-layer-stacks
 kind: glyph-proposal
 name: 其の横棒群を層構造にした「期」
 target_glyph: 期
-glyph_scope: whole
+glyph_scope: parts
+coverage_complete: true
 abstraction: >-
   「期」の其の上部の横棒群を、層をなす水平面構造に置き換える。横棒が層になり、層どうしの間に光が落ちる。
 parts:
   - asset: layer-architecture
-    region: "其の上部の横棒群"
+    region: "「其」の上部の横棒群"
     contribution: >-
       「期」の其の上部の横棒群を、層をなす水平面構造に置き換える。横棒が層になり、層どうしの間に光が落ちる。
     role: primary
@@ -25,13 +26,13 @@ standalone_criteria:
 notes: >-
   抽象化の単位は「其の上部の横棒群」。layer-architecture がその単位に自然に応えて
   置換される。plane-stack として抽象し、其の上部の横棒群 を layer-architecture で置き換える。
-
 substitution:
-  unit: "其の上部の横棒群"
-  region: {x0: 0.1480, y0: 0.0000, x1: 0.5720, y1: 0.3804}
-  material: layer-architecture
+  unit: "「其」の上部の横棒群"
+  strokes: [6, 7, 8]
   mode: group
+  material: layer-architecture
+  live_type: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
   type_region: >-
-    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。
+    この部位以外は字形を実際の活字として置く。置換された部位には旧筆画を残さない。未置換の画は活的字とし、置換部位は素材の形で置き換える。
   evidence:
     - assets/previews/proposals/期/layer_stacks.reconstruction.png
