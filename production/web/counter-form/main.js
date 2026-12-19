@@ -118,12 +118,31 @@
     return c;
   }
 
+  function drawCutout(ctx, phase, spec) {
+    const holes = holeCanvas(spec);
+    // Keep the input shape at the same measured bounds and scale used by the
+    // correspondence renderer. The page and the proposal both call this
+    // material implementation; only the supplied mask differs by glyph.
+    const mx = spec.w * 0.12;
+    const my = spec.h * 0.12;
+    sheet(
+      ctx,
+      spec.x - mx, spec.y - my, spec.w + 2 * mx, spec.h + 2 * my,
+      phase, holes,
+      spec.x, spec.y, spec.w, spec.h,
+    );
+  }
+
   window.MATERIAL = {
     id: "counter-form",
     width: W,
     height: H,
     palette: { sheet: SHEET, cut: CUT, edge: EDGE },
-    draw(ctx, phase) {
+    draw(ctx, phase, shapeSpec) {
+      if (shapeSpec) {
+        drawCutout(ctx, phase, shapeSpec);
+        return;
+      }
       // Without a character to punch, the sheet carries a form cut out of it
       // of its own: a written stroke with a stem, a cross stroke and tapered
       // ends. An oval hole would read as a hole of no shape; a cut stroke
@@ -160,18 +179,7 @@
       sheet(ctx, W * 0.08, H * 0.1, W * 0.84, H * 0.8, phase, holes);
     },
     substitute(ctx, spec, phase) {
-      const holes = holeCanvas(spec);
-      // The sheet is larger than the hole: a character's ink box is the
-      // character's own extremity, so a sheet cut exactly to it would open
-      // on all four sides and stop being a sheet. The paper keeps a margin.
-      const mx = spec.w * 0.12;
-      const my = spec.h * 0.12;
-      sheet(
-        ctx,
-        spec.x - mx, spec.y - my, spec.w + 2 * mx, spec.h + 2 * my,
-        phase, holes,
-        spec.x, spec.y, spec.w, spec.h,
-      );
+      drawCutout(ctx, phase, spec);
     },
   };
 })();

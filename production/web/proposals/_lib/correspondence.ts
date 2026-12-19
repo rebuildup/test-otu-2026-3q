@@ -79,6 +79,8 @@ interface Proposal {
   title: string;
   abstraction: string;
   parts: Part[];
+  /** Keep tall or square material compositions whole inside the motion panel. */
+  containMaterialPreview?: boolean;
 }
 
 const PROPOSALS: Proposal[] = [
@@ -571,12 +573,13 @@ const PROPOSALS: Proposal[] = [
     title: "字を抜いた穴として残す「末」",
     abstraction:
       "「末」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。点で字を作るドットグラフィックに対する、負の側の答え方。",
+    containMaterialPreview: true,
     parts: [
       {
         label: "字形全体",
         shape: "punched-sheet",
         asset: "counter-form",
-        assetPage: "production/web/counter-form/index.html",
+        assetPage: "production/web/counter-form/index.html?glyph=末",
         regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
         substitution: {
           unit: "字形全体",
@@ -732,12 +735,13 @@ const PROPOSALS: Proposal[] = [
     title: "字を抜いた穴として残す「疲」",
     abstraction:
       "「疲」全体を、字形を抜いた穴として残す一枚の紙として扱う。字は「ある」側ではなく「ない」側に立つ。点で字を作るドットグラフィックに対する、負の側の答え方。",
+    containMaterialPreview: true,
     parts: [
       {
         label: "字形全体",
         shape: "punched-sheet",
         asset: "counter-form",
-        assetPage: "production/web/counter-form/index.html",
+        assetPage: "production/web/counter-form/index.html?glyph=疲",
         regions: [{ x0: 0.0, y0: 0.0, x1: 1.0, y1: 1.0 }],
         substitution: {
           unit: "字形全体",
@@ -1565,14 +1569,14 @@ const PAGE = (p: Proposal): string => `<!doctype html>
     f.width = MAT_W;
     f.height = MAT_H;
     f.style.transform = "scale(" + scale + ")";
-    wrap.appendChild(f);
+${p.containMaterialPreview ? '    f.style.marginLeft = ((box.w - MAT_W * scale) / 2) + "px";\n' : ''}    wrap.appendChild(f);
     mount.appendChild(wrap);
     return f;
   }
 
   var matFrame = null;
   if (ONLY !== "reconstruction") {
-    matFrame = embedFrame(SOURCES[0], MAT, MAT.w / MAT_W);
+    matFrame = embedFrame(SOURCES[0], MAT, ${p.containMaterialPreview ? "Math.min(MAT.w / MAT_W, MAT.h / MAT_H)" : "MAT.w / MAT_W"});
   }
 
   // One hidden frame per part, used only to call the material's own

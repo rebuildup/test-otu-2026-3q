@@ -16,28 +16,94 @@
 // tool advances the virtual clock by 41 ms per frame, and 48 frames is one
 // full period of the generative rule.
 //
+// ?glyph=<character> supplies the same measured ink mask that the
+// correspondence page supplies to MATERIAL.substitute(). This makes the
+// independently captured output use the actual reconstructed shape.
 // ?phase=<0..1> renders exactly one frame at that phase and stops (the still).
 (function () {
   const PERIOD = 1968;
   const canvas = document.getElementById("stage");
   const ctx = canvas.getContext("2d");
-  const forced = new URLSearchParams(location.search).get("phase");
+  const params = new URLSearchParams(location.search);
+  const forced = params.get("phase");
+  const glyph = params.get("glyph");
+  const FONT = "300 300px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'MS Gothic', sans-serif";
+  let shapeSpec = null;
+  // In the proposal renderer, the sheet is painted over a #fbf9f5 panel and
+  // destination-out reveals the page ground (#f7f4ee) through the cut. Keep
+  // those two layers separate so this standalone export composites alike.
+  const pageGround = glyph ? "#f7f4ee" : "#0d0c0a";
+  document.documentElement.style.background = pageGround;
+  document.body.style.background = pageGround;
+
+  function glyphSpec(char) {
+    const mask = document.createElement("canvas");
+    mask.width = 520;
+    mask.height = 520;
+    const g = mask.getContext("2d");
+    g.font = FONT;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillStyle = "#000";
+    g.fillText(char, 260, 260);
+
+    const data = g.getImageData(0, 0, 520, 520).data;
+    let x0 = 520, y0 = 520, x1 = -1, y1 = -1;
+    for (let y = 0; y < 520; y += 1) {
+      for (let x = 0; x < 520; x += 1) {
+        if (data[(y * 520 + x) * 4 + 3] > 24) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+      }
+    }
+    if (x1 < x0 || y1 < y0) return null;
+
+    const maskRect = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+    const scale = 540 / Math.max(maskRect.w, maskRect.h);
+    const w = maskRect.w * scale;
+    const h = maskRect.h * scale;
+    return {
+      mask,
+      maskRect,
+      x: (canvas.width - w) / 2,
+      y: (canvas.height - h) / 2,
+      w,
+      h,
+    };
+  }
 
   function render(phase) {
-    window.MATERIAL.draw(ctx, phase);
+    ctx.fillStyle = glyph ? "#fbf9f5" : "#0d0c0a";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    window.MATERIAL.draw(ctx, phase, shapeSpec);
   }
 
-  if (forced !== null) {
-    render(Number(forced));
-  } else {
-    const tick = () => {
-      const now = performance.now();
-      render((((now % PERIOD) + PERIOD) % PERIOD) / PERIOD);
+  function start() {
+    shapeSpec = glyph ? glyphSpec(Array.from(glyph)[0]) : null;
+    if (glyph && !shapeSpec) {
+      window.__captureError = "No visible glyph pixels for ?glyph=" + glyph;
+      return;
+    }
+    if (forced !== null) {
+      render(Number(forced));
+    } else {
+      const tick = () => {
+        const now = performance.now();
+        render((((now % PERIOD) + PERIOD) % PERIOD) / PERIOD);
+        requestAnimationFrame(tick);
+      };
+      render(0);
       requestAnimationFrame(tick);
-    };
-    render(0);
-    requestAnimationFrame(tick);
+    }
   }
+
+  // The Japanese font can load after this page's scripts; measure and paint
+  // only once the browser has settled on the same font used by the proposal.
+  if (glyph && document.fonts) document.fonts.ready.then(start);
+  else start();
 })();
 </script>
 </body>

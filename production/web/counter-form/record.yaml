@@ -2,7 +2,7 @@ id: counter-form
 kind: material
 name: 型抜き面 — 文字が抜かれた穴として残る一枚の紙
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-12
 status: prototyped
 produced_by: agent:main
 intent: >-
@@ -23,8 +23,8 @@ motion_properties: [cyclic, drifting, subtle]
 form: >-
   温白色の紙面。字形の ink がそのまま穴として抜かれ、穴の縁に光が
   溜まる。紙は一枚の連続した面であり、穴だけが字の形をしている。
-  単体表示では、一つの字形（縦の茎と横の画、端がわずかに先細る）が
-  抜かれた形で示され、素材が何を抜くのかが形そのもので分かる。
+  単体表示では `?glyph=<一字>` で渡した字形マスクを抜く。未指定時は
+  縦の茎と横の画からなる既定のテスト形を使う。
 motion: >-
   紙面の目（繊維の筋）がフレームごとに少しずつずれる。穴の形そのものは
   動かない。周期末尾で繊維は元の位置に戻る。
@@ -56,17 +56,24 @@ deliverables:
       kind: regenerate
       location: "bun run production/web/counter-form/capture.ts"
       verified: true
-      evidence: "production/web/counter-form/handoff.log (sha256=9b633c74a2102999cbcacaf17a353a26aa15a0dd3fe9c8465ffbaf6f27ed3cc8)"
+      evidence: "production/web/counter-form/handoff.log (sha256=594b78be1cc9999b0264ccf9964a583ac412a3824d8dede985cd0ef1d3577c11)"
   - kind: frame-sequence
-    path: deliverables/counter-form/frames
+    path: deliverables/counter-form/末/frames
     obtain:
       kind: regenerate
-      location: "bun run production/web/tools/capture.ts --url production/web/counter-form/index.html --out deliverables/counter-form --frames 48 --fps 24 --size 1280x720 --step 41"
+      location: "bun run production/web/counter-form/capture.ts --sequences-only (末・疲を連番出力)"
       verified: false
-      evidence: null
+      evidence: "production/web/counter-form/handoff.log (sha256=594b78be1cc9999b0264ccf9964a583ac412a3824d8dede985cd0ef1d3577c11)"
+  - kind: frame-sequence
+    path: deliverables/counter-form/疲/frames
+    obtain:
+      kind: regenerate
+      location: "bun run production/web/counter-form/capture.ts --sequences-only (末・疲を連番出力)"
+      verified: false
+      evidence: "production/web/counter-form/handoff.log (sha256=594b78be1cc9999b0264ccf9964a583ac412a3824d8dede985cd0ef1d3577c11)"
 regenerate:
   command: "bun run production/web/counter-form/capture.ts"
-  verified: true
+  verified: false
 ae_execution: not-applicable
 ae_evidence: []
 usage:
@@ -75,10 +82,11 @@ usage:
   matte: null
   editable_source: production/web/counter-form/index.html
   ae_notes: >-
-    Web 制作。プレビュー（still.png / motion.mp4）は alpha opaque の塊であり、
-    AE に取り込むのは deliverables/counter-form/frames の連番 PNG である。連番はそのまま
-    footage として読み込める。色は sRGB、矩形は 1280x720 の原寸。
+    Web 制作。プレビュー（still.png / motion.mp4）は評価用。AEへ持ち込む実体は
+    record の deliverables にある字形別の連番PNGで、素材の描画ページと同じ
+    `drawCutout()` を通る。色は sRGB、矩形は 1280x720、24 fps。
 constraints:
   - 各運動はページ内JSが経過時間から算出する。CSSの@keyframesは使わない
   - ラベル・文字・数値テキストを一切描かない
   - プレビューと AE 用の連番は別の成果物であり、前者をそのまま footage として扱わない
+  - '`?glyph=<一字>` の単体出力と `substitute()` は同じ `drawCutout()` を使う'
